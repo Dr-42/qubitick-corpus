@@ -44,10 +44,10 @@ class TestParity(unittest.TestCase):
             os.unlink(path)
 
     def test_annotation_debt_is_pinned(self):
-        """Every block should carry a name and a field kind. The count of blocks
-        still waiting is pinned so the debt is visible and can only shrink."""
+        """Every block carries a name and a field kind. The count of blocks still
+        waiting is pinned so the debt can only shrink; it is now zero."""
         n = self.conn.execute("SELECT count(*) FROM block WHERE name IS NULL").fetchone()[0]
-        self.assertEqual(n, 64)
+        self.assertEqual(n, 0)
 
     def test_citation_kinds(self):
         q = ("SELECT kind, count(*) FROM citation GROUP BY kind")

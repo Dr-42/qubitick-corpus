@@ -69,17 +69,20 @@ identities and existence/uniqueness over the abstract structure.
 - Strata present: BT (41), QB (45), BO (47), FR (50), HD (72), AT (39), IT (25).
 - Citations: 1177 internal over 204 citing blocks, 248 distinct targets;
   540 external tag rows over 18 labels, all described in `qcorpus/tags.py`.
-- Annotations: 261 named, **64 outstanding** (all of AT and IT).
+- Annotations: **325 named, 0 outstanding.** Every block carries a name, a field
+  kind and a paragraph; the debt pin in `tests/test_store.py` is at 0.
 - `checks/`: 71/71 pass, but they describe the 261-block core only — AT and IT
   have no checks yet.
 
 ## Next
 
-1. **Annotate AT (39) and IT (25).** Same method as the other strata: read a tier,
-   propose names and one paragraph each, append to `data/corpus/qubitick_annotations.md`,
-   then `track_collisions.py`.
-2. **Extend `checks/` to AT and IT** once annotated; wire them to the db so each
-   block carries its own verification (`checker` table, not yet created).
+1. **Extend `checks/` to AT and IT** (64 blocks, no checks). Prefer a derivation
+   over a self-check, and wire them to the db so each block carries its own
+   verification (`checker` table, not yet created).
+2. **17 annotation headers list the wrong symbols** (HD and FR only; AT and IT
+   are exact). Most are drift, some are wrong names — `T.HD.5.2` says
+   `Q_{\mathrm{c}}` where the block declares `Q_{\mathrm{corr}}`. Harmless to the
+   build, since the header's symbol list is documentary, but it misdescribes.
 3. **Resolve `T.BO.0.8–4.3`** (cited by T.BO.4.4): range-shaped but carries no
    expansion, so it contributes no DAG edge.
 4. **`COLLISIONS.md` section 5** holds six open threads needing decisions, chief

@@ -1082,6 +1082,267 @@ Exactly five pairs of integers at least three satisfy the Platonic inequality, a
 
 A cycle floor carries one unit of interior energy per edge, and the mass built from it diverges as the tick scale vanishes — for any positive strength. A deviation from the maximally mixed state expands over the fifteen frame directions with its spectrum confined to the quarter-width interval, and every two-site expectation of a state stays within the unit bound.
 
+
+## AT — Atomic Strata: Strata 5 at Era 2
+
+**D.AT.0.1** $G_\varepsilon,M,m_\ell,m_r,m_r^{(A,Z)}$ — **Atom Floor** · Phys.
+
+An atom is fixed by the capacity of its strongest shell, the electromagnetic mass the extra proton of a neutron costs, the bare nuclear mass of an integer charge number, and the electron, reduced and per-ion masses built from the floor scales. The electron mass is the two-colour oscillator's share of the floor mass, and each reduced mass is the harmonic mean of that electron mass with the mass it is bound to.
+
+**T.AT.0.1** $G_\varepsilon,M,m_r$ — **Shell Sequence** · Phys.
+
+The capacities of the first four shells are the sequence one, ten, two hundred eighty and fifteen thousand four hundred, and every shell's parity alternates with its charge number while its interior weight stays a multiple of four. Increasing the charge number by one raises the mass by the same defect throughout, the shell radius is three charges each of the floor length, and the reduced and per-ion masses fall as fixed ratios of the proton and electron masses — the reduced mass never exceeding a quarter of the proton.
+
+**D.AT.1.1** $E_n,\Delta E_{n\to m},a_{\mathrm{B}},\mathrm{cap},\mathrm{Cum}$ — **Atom Tower** · Phys.
+
+A level's energy is the binding of one charge number at that level, carried by the reduced mass of the atom it belongs to, and the gap between two levels is their energy difference. The Bohr radius is the reciprocal of the coupling times that reduced mass, while the capacity and its cumulant count the two states a level can hold, the cumulant ranging over all levels below it.
+
+**T.AT.1.1** $E_n,\Delta E_{n\to m},a_{\mathrm{B}},\mathrm{cap},\mathrm{Cum}$ — **Atom Spectrum** · Phys.
+
+The hydrogen-like tower has the ground energy fixed by the reduced mass of the hydrogen atom, each higher level falling as the inverse square of its number, the spacings equal to that same inverse-square difference and the first three of them in the ratio five to twenty-seven. The Bohr radius measures four spheres per squared charge in floor lengths and is half a floor length in units of the floor's own step, while the cumulant of the capacity is the sum of the squares up to that level.
+
+**D.AT.2.1** $\kappa_{\mathrm{B}},\mathfrak{M}_n,\Delta_n$ — **Atom Coupling** · Phys.
+
+The binding coupling is the fine-structure constant squared times the reduced mass, so every shell and ion inherits that one number. The total mass at a level is the bare nuclear mass plus two electron masses plus the level's energy at the per-ion reduced mass, and its spacing is the difference of successive levels.
+
+**T.AT.2.1** $E_1,\Delta x_{n\ell},\Delta p_n,\Delta_n$ — **Atom Bounds** · Phys.
+
+The ground level's share of the total mass is bounded by a specific share of the bare mass, and the same share for the ion of charge number falls off as the square of the charge. Relative to the shell's mean extent and its momentum spread, the uncertainty product is bounded below by one and above by a level-dependent ceiling, so no shell localises more sharply than this ceiling permits — while the binding mass exceeds the level spacing from the second pair of levels onwards.
+
+**D.AT.3.1** $\mathfrak{m}_{[2]},\mathcal{E}_A,\mathcal{F}_A,\eta_A,G_A,b_A,\xi$ — **Shell Binding** · Phys.
+
+The shell capacity of a charge number is the capacity count per pair of particles, its bond count is that count per triple, and their combination and bond-weighted sum are the tier's occupancy numbers. The binding budget adds a collective component — the ensemble binding of the extended chain minus that of the base chain — to a colour component proportional to the bond sum, and the hidden-electron parameter is the ratio of the pole to the floor electron mass.
+
+**T.AT.3.1** $\mathfrak{m}_{[2]},G_A,b_A,\xi$ — **Shell Budget** · Phys.
+
+The bare mass of a charge number is three floor lengths each, and the shell's bond count relative to its capacity count is one less than the charge number, so the collective and colour bindings sit in fixed ratios across charge numbers two to four. Each of them vanishes exactly on the uniform chain and rises with the non-uniformity, the colour part scaling with the charge number, while the hidden-parameter corrections to the reduced mass and the coupling never lower it.
+
+**D.AT.4.1** $\mathfrak{d}_n,\eta$ — **Atom Names** · Phys.
+
+The deformation of a level is what the floor threshold exceeds its own capacity, and the electromagnetic defect is the coupling scaled by the fine-structure constant. Two shell parameters, one for the level and one for the defect, name the content of every atomic identity below.
+
+**T.AT.4.1** $\mathfrak{d}_n,\kappa_{\mathrm{B}},m_\ell$ — **Atom Colouring** · Phys.
+
+The capacity is one of sixteen, and the deformation is non-negative from the floor onwards, falling as the shell narrows from one level to the next. The ratio of the ground energy to the electron mass and the ratio of the electron mass to the reduced mass are both fixed by the electromagnetic defect, and the binding coupling equals the defect squared times the reduced mass exactly on the shell of the electron mass squared.
+
+**T.AT.4.2** $\eta,M,m_r^{(A,Z)}$ — **Atom Arithmetic** · Phys.
+
+For matter made of protons and neutrons, the ionic mass is the charge number plus the neutron count each carrying the defect, and adding one electron per charge raises it further by a third of a charge number. Dividing through by the neutron mass expresses the reduced mass of an ion and the total mass at a level as ratios of the same defect; for a bound nucleus, the measured gap between the binding energy and the ideal packing line equals the excess of the measured defect over the model's, less the binding itself — zero when they agree.
+
+**D.AT.5.1** $\rho_{\mathcal{V}},\rho_{\mathcal{R}},E_\mu,B^\mu,u^\mu(s),M_{ij},\psi$ — **Atom Fields** · Phys.
+
+An atom's visible and hidden registers carry the states the parity complex distinguishes, and the electromagnetic field is split along the worldline into what the frame's acceleration measures and what its rotation does, with the two invariants completing the split. The mass matrix is the identity plus a small symmetric perturbation, and the deformation field is the same boost rescaled by the mass matrix and by the total coupling.
+
+**T.AT.5.1** $\rho_{\mathcal{V}},\rho_{\mathcal{R}},\mathcal{E}_{++},\mathcal{E}_{+-},\mathfrak{u}$ — **Atom Registers** · Phys.
+
+The visible register is the maximally mixed state away from the sharp one, sitting at three quarters of the pure-state radius, and its relative entropy against the maximally mixed state is twice the natural logarithm of two, while the hidden register carries a third of the weight and a smaller divergence. The parity complex splits the frame's directions into seven even-even, three even-odd and three odd-odd, with the metric components falling into the two positive classes. The pentahedral angle exceeds one, which is what makes the first rigidity ratio negative while the closed-shell ratio is the plain value of $\frac{100}{2-\mathfrak{u}}$.
+
+**T.AT.5.2** $E_\mu,B^\mu,u^\mu(s),w$ — **Atom Flow** · Phys.
+
+The frame's acceleration and rotation are orthogonal to the worldline it flows along, and the two field invariants reduce to the squared accelerations. Under a boost the acceleration's sign flips with the shift, the step is a fixed positive number, and the displacement's norm is bounded below by the square of the timelike step wherever the shift and the mass matrix vanish; the shift itself is read off from the step and the mass matrix.
+
+**T.AT.5.3** $\psi,E_i^{\mathrm{mix}}$ — **Atom Mixing** · Phys.
+
+The frame's rotation is aligned with the flow of the total coupling, which turns the boost vector into the mass-matrix contraction with the rotation axis and the deformation field into the product of the two invariants. The flow then adds a linear response of the frame whose expectation is bounded strictly by the rotation's magnitude over the mass-weighted frequency — a bound never attained at any finite total coupling.
+
+**D.AT.6.1** $2T,\mathcal{W},b,\Sigma$ — **Binary Atom** · Phys.
+
+The binary tetrahedral frame is generated by the quaternion units and the three Pauli matrices, and the atom's four-dimensional Born matrix is the direct sum of the maximally mixed state with a trace-one matrix of the same shape. The frame acts on trace-one matrices by twirling over the twenty-four elements, and the pairing component is the squared sum of the quaternion units with itself.
+
+**T.AT.6.1** $2T,\mathcal{W},b$ — **Atom Twirl** · Phys.
+
+The twirl over the binary tetrahedral frame is an orthogonal projection onto the commutant of the spin algebra, which is exactly the span of the two frame projectors, and the complement of the pairing component is one minus that component. The frame's magnitude is one of twenty-four, and it is zero or full exactly when the complement is full or zero, at the same resolution.
+
+**T.AT.6.2** $F,\Sigma,b$ — **Atom Components** · Phys.
+
+The pairing component and its complement decompose into the identity and the sigma-tensor sum, so the Born matrix is a fixed affine function of that sum, and the pairing component of a trace-one matrix is the trace of the sigma-tensor sum with a fixed offset. That sum is the identity in the even-even class and the sigma-tensor sum in the odd-odd, and the last term's coefficient vanishes at the identity.
+
+**D.AT.7.1** $\mathcal{T}_{\mathcal{J}}^2,f_{\mathrm{adm}}$ — **Atom Capacity** · Phys.
+
+The capacity of an atom is the tensor square of its single-bit register, and the admissible fraction is the binomial sum over the first four occupation levels. The capacity is graded by the number of levels below it, so the floor of the graded ladder is the cap itself, and the admissible fraction never exceeds one.
+
+**T.AT.7.1** $C_{\mathrm{cap}},N_{\mathrm{col}},\Pi_k$ — **Atom Cutoff** · Phys.
+
+The capacity constraint cuts the shell number at the third level, at which the deficit still covers the level's dimension, while the colour count is one less than the capacity's binary logarithm. No level of three or more can appear in the colour channel, so the floor's Gram matrix is trace-free inside the cap, while the metric is conformally flat and its energy density vanishes whenever the total coupling is positive.
+
+**T.AT.7.2** $\mathcal{T}_{\mathcal{J}}^2,f_{\mathrm{adm}}$ — **Atom Interior** · Phys.
+
+The tensor product of the two chiralities has a two-dimensional kernel and its dimension grows quadratically with the length of the chain, so the interior of an atom is a square of a growing count. The admissible fraction is the binomial tail from four upwards; for chains of four or more the interior never closes and grows monotonically with the occupation probability, and at the eight-fold rung it holds more than a third of the weight, at the scale the eight-colour rung fixes.
+
+**D.AT.8.1** $\sigma_{\mathrm{shell}},S_{\mathrm{hor}},C_n,\mathfrak{Q}_B$ — **Atom Horizon** · Phys.
+
+The shell's net charge is the lag of the exterior potential, and the horizon area is fixed by the shell's radius and the floor step. The Catalan number counts the ways a chain of a given length can close, and the capacity of the bound is the set of chains of all lengths up to that bound modulo the boundary.
+
+**T.AT.8.1** $f_{v_i},\mathfrak{Q}_B,\sigma_{\mathrm{shell}},S_{\mathrm{hor}}$ — **Atom Discharge** · Phys.
+
+A chain's total edge flux is half of its end-to-end difference and so is the negative of its charge: exactly half of the chains of a given length are neutral, and of those all but the two uniform ones do carry flux. The set of chains of length up to a bound has an exponential count of its own and a linear count once boundary identification is imposed, while the shell's exterior potential and horizon area follow from the critical radius and the floor step, the radius always exceeding the step.
+
+**T.AT.8.2** $\Lambda_c,\mathrm{Rot},\mathrm{Aut}$ — **Atom Symmetry** · Phys.
+
+The Cauchy-Schwarz bound on the step lengths holds with equality exactly when all steps are equal, and a uniform shell fixes the displacement through the mass matrix. Every sphere's rotation group has order twice its edge count and its automorphism group twice that again, with the edge's rotation stabiliser trivial and its automorphism stabiliser two — the nontrivial automorphism reversing orientation and fixing a plane.
+
+**T.AT.8.3** $Q_J,\delta K,C_n$ — **Atom Reconstruction** · Phys.
+
+The quantum Fisher information of a binary channel is greatest exactly halfway, which is where the shell's three-slot weights are equal and the matrix is symmetric, with the antisymmetric component's spectrum pinned to two values. Both cells of the critical-energy split are inhabited — above the critical energy the bound admits up to three vacancies, below it at least four — so no linear reconstruction of the vacuum energy from the boundary term exists, and the trace of the Gram matrix's square is the Catalan number of the shell, its first eight values fixed.
+
+**D.AT.9.1** $N_k,R_k,W_d,w_c$ — **Atom Rigidity** · Phys.
+
+The averaged powers of the signed strand distances generate a resolvent in the squared width, and the rigidity kernel is the reciprocal of the squared depth times the shell widths. The critical width is the reciprocal of the square root of those widths, so the floor's rigidity equals the width scale at the cap.
+
+**T.AT.9.1** $W_k,\mathcal{B}_{\mathrm{ens}}^{(n)},\mathsf{g}$ — **Atom Kernel** · Phys.
+
+The rigidity kernel of a two-strand shell is four and of a three-strand shell fifteen at unit depth or twenty at vanishing depth, and the shell's gravitational energy falls as the inverse square of its radius while its extent shrinks the same way. The ensemble binding grows in magnitude with the number of levels, and the detachment ratio of a scaled coupling exceeds the inverse square of the level count.
+
+**T.AT.9.2** $N_k,R_k,W_d,w_c$ — **Atom Resolvent** · Phys.
+
+The averaged signed powers are integers, the one-strand kernel constant and the two-strand kernel doubling in steps of two from the first power upwards, while the resolvent is a rational combination over the strand distances and its radius of convergence is at least twice the reciprocal of the strand count. The critical width is at least two and equals two exactly when the shell's imbalance is one eighth; the rigidity of a depth scales as its inverse square, matching the inverse-square shrinkage of the floor extent, and at that one-eighth imbalance the width itself is twice the reciprocal of the depth.
+
+**D.AT.10.1** $\mathrm{Hol}_w,\Theta_{\mathrm{drag}},\widehat{D}_{\mathrm{drag}},W_i^{\mathrm{ext}},\mathcal{F}_0,\widehat{M}$ — **Atom Clock** · Phys.
+
+The holonomy of a closed path is the sum of the shift contracted with each step, and the drag phase is that sum weighted by the timelike steps, so both are additive over a chain. The drag operator is the diagonal phase the drag angle rotates, the external frame sits on the second factor alone, and the mass operator of a path is the sum of its interior weights times the product of the four gamma factors.
+
+**T.AT.10.1** $\mathrm{Hol}_w,\Theta_{\mathrm{drag}},\widehat{D}_{\mathrm{drag}}$ — **Atom Holonomy** · Phys.
+
+The shift holonomy vanishes on any path whose steps sum to zero with a constant shift, and for a single edge family it is the shift contracted with the step summed over the path's length — reversing the path negates it. The drag phase splits the two chiralities' phases, whose difference fixes the winding, and the drag operator is the same phase raised to the chirality, exchanged with the other two frame directions by conjugation and its own inverse — while the minimum winding is negative exactly on the odd part of the counting index.
+
+**T.AT.10.2** $\mathcal{F}_0,\gamma_{\mathcal{F}_0},\widehat{M}$ — **Atom Closure** · Phys.
+
+Any matrix commuting with the three frame generators lies in the second factor, and no matrix anticommutes with all three — while the product of the four gamma factors is the chirality and anticommutes with each of them. The lifted frame preserves the same property, the rotation by the winding reduces to its plane form, and every finite graph's interior weight sum vanishes; on an open path the mass operator is the chirality scaled by the path's charge, and its spectrum is two pairs of opposite signs.
+
+**D.AT.11.1** $a_{k,d},c_k,B_{\min},\langle\aleph\rangle^{(n)}$ — **Atom Coverage** · Phys.
+
+The centred binomial coefficient of a level is the multiplicity of its central weight, and the closed level's coefficient counts the pairings that close it while the open level's constant vanishes. The minimum span of a chain of a given length is fixed by the alternation of its two vertex types, and the average coverage of a level is the weighted sum of the coverage numbers over the chain's thicknesses.
+
+**T.AT.11.1** $\mathcal{K}_n,N_{\mathrm{EW}},M_{\mathrm{EW}}$ — **Atom Weak** · Phys.
+
+The capacity of the three-level chain is one of twenty-five, and once the monopole is admitted every longer chain reaches twenty-six — the monopole arising exactly at the fourth level, which is where the level's dimension first exceeds the cap. The electromagnetic capacity with the three frame generators reproduces the dimension of the rank-two algebra, their squares summing to twice the pairing projector; the electroweak mass matrix is the Gram matrix of the connection, with two equal masses, one massless direction along the hypercharge axis and one heavy combination.
+
+**T.AT.11.2** $R_k,B_{\min},R_\theta$ — **Atom Cover** · Phys.
+
+The level resolvent is a constant plus a sum of simple poles at the odd or even depths, with the residues summing to one and the deepest residue halving with each level. A literal cover containing a directed cycle of even length needs a span growing linearly with the cycle's half-length, and at that minimum span an odd half-length forces a vertex of degree at least four; the minimum-span cover of the second length is the theta graph, every edge of which has coverage one.
+
+**T.AT.11.3** $\widehat{M},\aleph,\langle\aleph\rangle^{(n)}$ — **Atom Invariance** · Phys.
+
+The mass operator's expectation over any sector equals its tree-level value, so the shell's mass defect vanishes at this order. Reversing the chain's orientations flips the charge's sign and multiplies the weight by the negative of the length's parity, so the tree-level amplitude vanishes at zero source; the trace of the orientation product is the product over odd-coverage edges, giving the charges of an open chain and positive unity on a closed one, with the mean winding growing linearly with the chain's length.
+
+**D.AT.12.1** $\sigma^{\mu\nu},P_\pm,\mathsf{S}_i^\pm,\mathcal{D},\mathfrak{F}_{ab},\Sigma_{(ij)},\mathfrak{D}_{\mathrm{floor}}$ — **Atom Frame** · Phys.
+
+The commutators of the gamma factors are the spin generators, the chiral projectors are the halves of the identity less or plus the chirality, and the translation generators are their combinations with the dual. The floor connection is a sum over the complete graph's edges of the step operator with the twist, and the pair correlations are the sums of the Pauli matrices on the two sites.
+
+**T.AT.12.1** $\sigma^{\mu\nu},\mathsf{S}_i^\pm$ — **Atom Chirality** · Phys.
+
+The spin generators' spatial blocks are the frame generators and their timelike blocks the chirality-weighted Pauli matrix, so the whole combination is the field strength contracted with the spin plus its dual. Multiplying by the chirality turns the generator into its dual, and the mass operator trades the field strength for its dual scaled by the charge; on the chiral subspaces the generators reduce to the Pauli matrix alone, each forming a representation of its own sign, and the two signs commute.
+
+**T.AT.12.2** $\mathcal{D},\mathfrak{F}_{ab},U(\phi,\hat{n})$ — **Atom Square** · Phys.
+
+The square of the connection splits into the sum of the factor matrices' squares plus the field strength contracted with the spin, which swaps only the spatial field strengths for their duals and so commutes with the chirality. The mass operator enters the fermionic form as the square of the twist matrix, and the two-level rotations compose by the cross product of their axes with no part along the axes themselves.
+
+**T.AT.12.3** $\Sigma_{(ij)},\Pi_k,\mathfrak{D}_{\mathrm{floor}}$ — **Atom Spin** · Phys.
+
+The commutant of the spin algebra on the tensor power is spanned by the permutation operators, and the projections sit at the weight fixed by the level; the pair correlations commute with the total spin, each projecting onto a three-dimensional space of the same size. Their sum over all pairs is twice the total spin squared minus a term proportional to the number of sites, and the change of basis in the second factor carries the connection across without change; the floor connection is Hermitian and anticommutes with the lifted chirality.
+
+
+## IT — Isotopic Strata: Strata 6 at Era 2
+
+**D.IT.0.1** $S_{\mathrm{inv}},g,g_\varepsilon,g_\delta,\delta_{\mathrm{sh}},E_{\mathrm{int}}^{\mathrm{disj}},E_{\mathrm{int}}^{\mathrm{tree}}$ — **Isotope Floor** · Phys.
+
+An isotope's floor is the entropy of the state interpolated between the maximally mixed register and the visible one, and the count of ways to write its stride as twos and threes, split into the ways built from closed triples alone and the disjoint remainder. The sharing defect is the ratio of that remainder to the whole, and the two interior energies at a step are the disjoint and tree-level values of the same stride.
+
+**T.IT.0.1** $S_{\mathrm{inv}},N_4,N_2,\ln 1280$ — **Isotope Invariance** · Phys.
+
+Every chain has exactly two interior-flat configurations, its critical coupling exceeds one, and the invariant entropy is bounded by twice the natural logarithm of two, attained only at three quarters of the interpolation. The four-strand count exceeds twice the two-strand count by the last term of the doubling, and the ratio of the two outer logarithms is irrational at every rational offset.
+
+**T.IT.0.2** $g,g_\varepsilon,g_\delta,\delta_{\mathrm{sh}}$ — **Isotope Count** · Phys.
+
+The ten-way count of strides satisfies a recursion in the last element, begins with one and none at the first two strides, and its first eight values run one, one, three, ten, twenty-five, one hundred five, three hundred eighty-five and one thousand five hundred forty. The closed-triple count is positive exactly when the stride divides by three, so the disjoint part vanishes at the third stride and the sharing defect climbs from zero through three fifths and nine elevenths to three hundred eighty-seven over four hundred twenty-seven as the stride grows in threes.
+
+**T.IT.0.3** $W_5,W_6,\mathcal{K}_\Sigma$ — **Isotope Weights** · Phys.
+
+The central weights of the fifth and sixth strides are two hundred fifty-two and nine hundred twenty-four, each summing to four raised to the stride over all charges, and each stride's weight at a charge is a positive combination of three neighbouring weights of the stride below — so the weight grows monotonically with the stride. The frame of an isotope has dimension nine plus its electromagnetic and strong contributions, taking any of four values, and the sealed electromagnetic sector reaches eighteen at the fourth stride, which is where the tick ledger first exceeds the cap.
+
+**D.IT.1.1** $W_9^{\mathrm{nuc}},\lambda_{\mathrm{K}},Q_\beta,E_\ell^{\max},\Delta M_{\mathrm{tree}}$ — **Isotope Nucleus** · Phys.
+
+A nucleus is nine strands in three slots, weighted by the binomial over its charge, and the decay metric is the squared length of the displacement less all the pairings of its coordinates. The decay momentum is the mass deficit of the transition, the maximal lepton energy its two-body value, and the tree-level mass gap the difference of the two interior energies at the floor.
+
+**T.IT.1.1** $W_9,W_9^{\mathrm{nuc}},W_{12},\lambda_{\mathrm{K}},Q_\beta$ — **Isotope Decay** · Phys.
+
+The nine-strand weight at unit charge exceeds its neighbour and sums to four to the ninth over all charges, and the nucleus's own weight carries less than half of it at both. The sharing defect ratios rise through the stride range and the closed triple's share of the twelfth stride is forty over four hundred twenty-seven, while the decay momentum is negative for a tritium-like nucleus with any lepton mass — the gap between the two-body energy and the mass itself being negative, and the decay metric vanishing when the lepton mass is twice the nucleon mass.
+
+**T.IT.1.2** $E_{\mathrm{int}}^{\mathrm{disj}},E_{\mathrm{int}}^{\mathrm{tree}},\Delta M_{\mathrm{tree}}$ — **Isotope Splitting** · Phys.
+
+Two paired strands carry a charge that cancels against its reverse, so their product parity is positive whenever their separation vanishes. The tree-level interior energy exceeds the disjoint one by twice the step's excess, so the tree mass gap is positive from the first step onwards, while the two-level ensemble binding is negative and the fourth stride's clerk count is one of sixteen.
+
+**D.IT.2.1** $T_3,E_{\mathrm{int}}^{\mathrm{glue}}$ — **Isotope Lattice** · Phys.
+
+The triple weight is the number of ways three strand charges can sum to a value, so the lattice of charges only reaches as far as the three strands allow. The glue energy is the total of the two incoming interiors less the exchanged interior.
+
+**T.IT.2.1** $g,T_3,E_{\mathrm{int}}^{\mathrm{glue}},Z^{\mathrm{amp}}$ — **Isotope Glue** · Phys.
+
+The strides of four, five and six admit one, one and two decompositions into twos and threes, so the fourth and fifth strides have no closed-triple part while the sixth splits into fifteen disjoint and ten closed. The triple weight runs one, three, six, seven and back down, sums to twenty-seven over all charges, and the sixth stride's glue energy falls by two when the exchanged interior rises by the same amount — the first pair of taper ratios reducing.
+
+**T.IT.2.2** $Q_{\mathrm{corr}},\Delta x_{\mathrm{B}},\varepsilon,\ln 1280$ — **Isotope Correction** · Phys.
+
+The corrected decay momentum is negative, bounded below by the negated sum of the defect and the lepton masses, and vanishing never. The floor extent and the shell radius multiply to the squared floor step over twice the natural logarithm of two, the shell parity is positive exactly on the even charge numbers while the sixth stride's parity fails to divide by four, and the closed-triple count of the twelfth stride falls short of its disjoint count.
+
+**D.IT.3.1** $M_H,v_\mu,C_{\mu\nu},M_\times,S_\times,T_\times,M_{\mathrm{ion}}$ — **Isotope Matrix** · Phys.
+
+An isotope carries a two-by-two matrix mixing a light and a heavy state by an off-diagonal complex coupling of fixed magnitude and phase. From it are read four real coefficients by the trace against the Pauli basis, the second-order coefficients as their pairwise products, and the symmetric and antisymmetric parts of the tensor square; the ion matrix carries the loading of the shell on the diagonal.
+
+**T.IT.3.1** $\nu_\Gamma,W_i^{\mathrm{ext}},M_H,C_{\mu\nu}$ — **Isotope Weight** · Phys.
+
+Each chain's weight has unit modulus once the transported phase and the current are unit-modulus, so the total weight over all configurations is the size of the configuration space. The external frame generators commute with the left and right projectors on the second factor, and the Hermitian matrix's four real coefficients reconstruct it, with the determinant given by the trace and the modulus of the coupling.
+
+**T.IT.3.2** $M_\times,S_\times,T_\times,F$ — **Isotope Pairing** · Phys.
+
+The mixing matrix's diagonal entries share a mass dimension and its off-diagonal entries carry none, so the product of the diagonals dominates the product of the couplings, and the ratio of the two carries one dimension less. Swapping the couplings transposes the matrix and leaves the symmetric part of its square alone while negating the antisymmetric part, and only two of the spin generators are antisymmetric — while the conjugation keeps the matrix outside the span of the generators.
+
+**T.IT.3.3** $E_{\mathrm{int}}^{\mathrm{disj}},M_{\mathrm{ion}},S_\times,T_\times$ — **Isotope Ion** · Phys.
+
+The disjoint interior energy of a stride is twice the number of its slots, and the ion matrix at zero loading is nilpotent while at unit loading its trace and determinant are fixed by the slot count and the offset. The trace of the square is the square of the trace and its determinant the fourth power, while the symmetric and antisymmetric pair entries are fixed by the sum and difference of the two couplings, the symmetric one quadratic and strictly convex in that difference.
+
+**D.IT.4.1** $\mathcal{K},R_W,A_i,B_i,R_{\mathrm{ref}},\mathcal{S},\mathcal{T},N_{\min}$ — **Isotope Rigidity** · Phys.
+
+The folding rigidity is the mean square of the strand offsets over the square of their sum, and the weight ratio is the central weight of a stride over the weight one step off it. The rising and lowering generators are the halves of the frame and boost generators, and the reference rotation is the eighth-turn phase of the mass matrix; the minimum slot count is the ceiling of the interior energy over the step.
+
+**T.IT.4.1** $\mathcal{K},R_W,A_i,B_i,R_{\mathrm{ref}}$ — **Isotope Algebra** · Phys.
+
+The folding rigidity of a fixed-length strand set is twice the reciprocal of the count, and each stride's weight ratio is one plus the reciprocal of the stride, so the rigidity untwists the ratio by a factor growing linearly with the count. The generators close to the full rank-three unitary algebra without the identity, their products spanning the pairing and polarisation projectors, and the identity's coefficient in the tensor square is half the difference of the two invariants; the reference rotation swaps the two families of generators while preserving the third, is an involution up to a sign, and its fourth power is the imaginary identity.
+
+**T.IT.4.2** $\Delta,\Delta\tau_{\mathrm{rt}},d\tau_\pm$ — **Isotope Interval** · Phys.
+
+The discriminant of the cubic in the unfolding parameter is proportional to two less its square, so the three roots are distinct exactly below the square root of two, and the parameterised cubic factors through a linear root. The two proper times differ by twice the shift over the difference of the squares of the lapse and the shift, while their mean is the squared lapse over the same difference; the odd moments of the signed offsets vanish, the round-trip interval is even, and the four marked strands admit exactly one ordering.
+
+**T.IT.4.3** $N_{\min},g,W_{3m}$ — **Isotope Threshold** · Phys.
+
+The minimum slot count is exactly the smallest count whose product with the step covers twice the interior energy. The counts of the fifteenth and eighteenth strides are fixed, with the closed triples taking a share that rises from one hundred forty-seven over one hundred fifty-five to fourteen thousand six hundred ninety-seven over fifteen thousand one hundred forty-five, and the weight split of the three-slot stride is exact only at the first stride.
+
+**D.IT.5.1** $E_{\mathrm{int}}^{\mathrm{tree}},D_m,P_{\min},L_{\mathrm{cap}},\mathcal{R}_{\mathrm{lock}}$ — **Isotope Lock** · Phys.
+
+The lock's tree energy is the disjoint flow plus twice the excess of the block count over one, and the discrete transform of a length-$n$ sequence is evaluated at the roots of the cyclotomic polynomial. The minimum polynomial is the product over the non-vanishing transform values, the lock capacity sums the doubled loads over the levels, and the lock rigidity is the clerk count at twice the depth over the depth.
+
+**T.IT.5.1** $E_{\mathrm{int}}^{\mathrm{tree}},\Sigma,W_i,N^2$ — **Isotope Lock Law** · Phys.
+
+The disjoint interior energy is twice the slot count less twice the strand count, so the tree energy exceeds it by twice the block count less two — the gap still zero at the first block. The mass matrix commutes with the frame generators, the lapse deficit is fixed by the shift through the mass matrix's adjugate, and every even binomial sum to the stride is the half power — while the chain's transported phase reduces to the product of its parities.
+
+**T.IT.5.2** $D_m,P_{\min},L_{\mathrm{cap}}$ — **Isotope Transform** · Phys.
+
+The transform of a length-$n$ sequence is inverted by the same transform with the conjugate phase, and its squared modulus is preserved, so the sum of the transform's squared moduli is the sum of the sequence's. Translation of the sequence multiplies each transform value by the phase raised to its index, so the minimum polynomial absorbs every translation, and the lock capacity equals the clerk count of the stride times the stride itself.
+
+**T.IT.5.3** $n(v),\mathcal{R}_{\mathrm{lock}},g(8)$ — **Isotope Lock Count** · Phys.
+
+A graph's degrees sum to twice its edge count, so the number of odd-degree vertices is even, and pairs of even degree force the triple-degree clusters to come in even numbers. A stride's block count has the same parity as the stride itself, the eighth stride admits exactly two block splits, and the lock rigidity rises from vanishing at the first depth to thirty-two over one hundred twenty-five at the fourth before falling again.
+
+**D.IT.6.1** $M_{\mathrm{nuc}},T_p,\Delta M_\beta,r_{\mathrm{dil}}$ — **Isotope Dilution** · Phys.
+
+A nucleus is the two-by-two Hermitian matrix whose diagonal holds the strand count and whose upper off-diagonal holds the conjugate charge, and the pairing matrix is the outer product of the count vector with itself. The beta kernel is the difference of the rate matrices at the two charge orientations, and the dilution factor compares the block offset against the same offset counterscaled by the loading.
+
+**T.IT.6.1** $M_{\mathrm{nuc}},T_p$ — **Nucleus Spectrum** · Phys.
+
+The nuclear matrix's trace is one more than the strand count, its determinant the count less the squared modulus of the charge, and its discriminant the square of one less the count plus four times that modulus — all invariant under the phase of the charge. At integer count and charge the determinant vanishes exactly when the count is the square of the charge, while the pairing matrix is symmetric with rank at most one and a vanishing determinant, so its ten independent entries carry no volume.
+
+**T.IT.6.2** $M_{\mathrm{nuc}},\Delta M_\beta,r_{\mathrm{dil}}$ — **Isotope Beta** · Phys.
+
+The unit nucleus is the identity, and the chargeless one splits into the identity, the first Pauli matrix and the third with weights summing to one; the beta kernel splits the same way, one third carried by the symmetric part and two thirds by the first Pauli matrix, with unit trace. Adding a multiple of the identity doubles the coefficient of the trace while leaving the trace-free norm alone, and the dilution factor decreases monotonically in the offset whenever the coupling condition holds, approaching one without reaching it.
 ---
 
 **Composing.** `parse_corpus.py` needs `Name` in the field regex; `build_html.js` prints
