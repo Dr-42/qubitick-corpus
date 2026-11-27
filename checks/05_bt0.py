@@ -69,6 +69,27 @@ def chk_dbt01_04():
     return True, "equivalence/complement/conjunction/union/subset agree with xnor/neg/cap/cup/sub"
 check("D.BT.0.1-0.4 [derived operations]", chk_dbt01_04)
 
+# ---------- T.BT.0.5 / T.BT.0.6: the first laws of tick addition ----------
+def chk_tick_laws():
+    """T.BT.0.5, T.BT.0.6: left identity, the successor shift, commutativity.
+
+    The recursion is D.BT.0.5 verbatim -- t + tau_0 = t and t + ^+s = ^+(t + s) --
+    so this is the corpus's own addition, not integer addition borrowed."""
+    def add(t, s):
+        return t if s == 0 else add(t, s - 1) + 1
+    for t in range(0, 40):
+        if add(0, t) != t:
+            return False, f"left identity at t={t}"
+        for s in range(0, 40):
+            if add(t + 1, s) != add(t, s) + 1:
+                return False, f"successor shift at ^+{t} + {s}"
+            if add(t, s) != add(s, t):
+                return False, f"commutativity at {t} + {s}"
+            if add(add(t, s), 1) != add(t, s + 1):
+                return False, f"recursion at {t} + {s}"
+    return True, "0 + t = t; ^+t + s = ^+(t + s); t + s = s + t for t, s < 40 (exact integers)"
+check("T.BT.0.5/T.BT.0.6 [tick addition: left identity, successor shift, commutativity]", chk_tick_laws)
+
 # ---------- D.BT.0.5: tick arithmetic is N ----------
 def chk_dbt05():
     # recursion t+tau_0 = t, t+(+s) = +(t+s); t*tau_0 = tau_0, t*(+s) = t*s + t

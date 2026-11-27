@@ -98,6 +98,14 @@ The weighted census of degree sums evaluates in closed form to $n \cdot 2^{n+1}$
 
 ---
 
+**T.BT.0.5** $\tau_0,+$ — **Left Identity** · Math.
+
+The ledger's recursion acts on the right, so adding the zero tick on the left is a theorem rather than a definition, and the same induction carries a successor across a sum. Both are the first two steps any account of counting takes.
+
+**T.BT.0.6** $\tau,+$ — **Addition Commutes** · Math.
+
+Laying two ledgers side by side does not depend on which is laid first, so the order of a sum carries no information about either ledger.
+
 **D.BT.1.1** $\mathbb{Z},\mathbb{Q}$ — **Numbers** · Math.
 
 Every integer is a difference of ticks, and every rational a ratio of integers; the rational shares $\Delta_{m-1}(\mathbb{Q})$ are the non-negative $m$-tuples summing to one.

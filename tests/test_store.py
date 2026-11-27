@@ -53,8 +53,9 @@ class TestParity(unittest.TestCase):
         got = {r[0]: r[1] for r in self.conn.execute(q)}
         # T.AT.7.1's cutoff row cites the three BT blocks that carry its operands
         # (T.BT.0.4, T.BT.1.2, T.BT.3.2); T.HD.11.3's degree row cites T.BT.3.2
-        # for [M:Q] = C_q; T.HD.2.3 cites the four blocks behind the three ceilings.
-        self.assertEqual(got["block"], 1185)
+        # for [M:Q] = C_q; T.HD.2.3 cites the four blocks behind the three ceilings;
+        # T.BT.0.6 cites the two laws it builds on.
+        self.assertEqual(got["block"], 1192)
         self.assertEqual(got["tag"], 540)
 
     def test_tokens_are_the_only_field_storage(self):
@@ -64,9 +65,9 @@ class TestParity(unittest.TestCase):
 
     def test_vocabulary_is_closed(self):
         n = self.conn.execute("SELECT count(*) FROM token").fetchone()[0]
-        # 996: T.HD.2.3 is the first block to cite T.FR.1.4, whose citation
-        # label is a vocabulary token like any other.
-        self.assertEqual(n, 996)
+        # a first-time citation label is a vocabulary token: T.FR.1.4 at 996,
+        # T.BT.0.5 at 997.
+        self.assertEqual(n, 997)
 
 
 if __name__ == "__main__":

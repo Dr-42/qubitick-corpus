@@ -68,6 +68,23 @@ T.BT.0.4 [S_\Xi]
 Stmt: \forall n \in \tau_+ : S_\Xi(n) = \sum_{k=1}^{n} (k+1) 2^k = n \cdot 2^{n+1}
 Proof: \[\begin{aligned} \vert{}\Xi_k\vert{} &= \vert{}\{(a,b) \in \tau^2 : a + b = k\}\vert{} = k + 1 \wedge \vert{}\Phi_0\vert{} = 2 && [\text{A.2}, \text{D.BT.0.8}, \text{T.BT.0.2}] \\ S_\Xi(1) &= (1 + 1) \cdot 2^1 = 4 = 1 \cdot 2^{1+1} && [\text{D.BT.0.9}] \\ S_\Xi(n) = n \cdot 2^{n+1} &\implies S_\Xi({}^+n) = n \cdot 2^{n+1} + (n + 2) \cdot 2^{n+1} = (2n + 2) \cdot 2^{n+1} = (n + 1) \cdot 2^{n+2} && [\text{D.BT.0.9}] \\ &\implies \forall n \in \tau_+ : S_\Xi(n) = n \cdot 2^{n+1} && [\text{A.3}] \quad \blacksquare \end{aligned}\]
 
+T.BT.0.5 [\tau_0,+]
+Stmt: \forall t, s \in \tau : \bigl( \tau_0 + t = t \bigr) \wedge \bigl( {}^+t + s = {}^+(t + s) \bigr)
+Proof:
+\[\begin{aligned}
+\tau_0 + \tau_0 = \tau_0 \wedge \bigl( \tau_0 + t = t \implies \tau_0 + {}^+t = {}^+(\tau_0 + t) = {}^+t \bigr) &\implies \forall t \in \tau : \tau_0 + t = t && [\text{D.BT.0.5}, \text{A.3}] \\
+{}^+t + \tau_0 = {}^+t = {}^+(t + \tau_0) \wedge \bigl( {}^+t + s = {}^+(t + s) \implies {}^+t + {}^+s = {}^+({}^+t + s) = {}^+{}^+(t + s) = {}^+(t + {}^+s) \bigr) && [\text{D.BT.0.5}] \\
+&\implies \forall s \in \tau : {}^+t + s = {}^+(t + s) && [\text{A.3}] \quad \blacksquare
+\end{aligned}\]
+
+T.BT.0.6 [\tau,+]
+Stmt: \forall t, s \in \tau : t + s = s + t
+Proof:
+\[\begin{aligned}
+t + \tau_0 = t = \tau_0 + t \wedge \bigl( t + s = s + t \implies t + {}^+s = {}^+(t + s) = {}^+(s + t) = {}^+s + t \bigr) && [\text{D.BT.0.5}, \text{T.BT.0.5}] \\
+&\implies \forall s \in \tau : t + s = s + t && [\text{A.3}] \quad \blacksquare
+\end{aligned}\]
+
 D.BT.1.1 [\mathbb{Z},\mathbb{Q}]
 Type: \mathbb{Z}, \mathbb{Q} : \mathbf{Set} \wedge \Delta_{m-1}(\mathbb{Q}) \subset \mathbb{Q}^m
 Sema: \bigl( (a,b) \sim_{\mathbb{Z}} (c,d) :\iff a + d = b + c \bigr) \wedge \mathbb{Z} := (\tau \times \tau) / {\sim_{\mathbb{Z}}} \wedge \bigl( (p,q) \sim_{\mathbb{Q}} (r,s) :\iff p \cdot s = q \cdot r \bigr) \wedge \mathbb{Q} := (\mathbb{Z} \times (\mathbb{Z} \setminus \{0\})) / {\sim_{\mathbb{Q}}} \wedge \Delta_{m-1}(\mathbb{Q}) := \Bigl\{ s \in \mathbb{Q}_{\ge 0}^m : \sum_{j=1}^{m} s_j = 1 \Bigr\}
