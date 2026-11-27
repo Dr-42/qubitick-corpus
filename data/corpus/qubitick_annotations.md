@@ -298,9 +298,9 @@ An edge leaves a site exactly when it is routed by the degree of its target toge
 
 A site's degree stays within the capacity exactly while it is at most three, the largest internal dimension is three, and the degree is at least twice the number of distinct neighbours — so a site shared by two pairs overflows.
 
-**D.QB.1.1** $g_{\mu\nu},\Upsilon,\mathfrak{h}$ — **Emergent Metric** · Phys.
+**D.QB.1.1** $g_{\mu\nu},\Upsilon,\mathfrak{h},\mathfrak{h}_0$ — **Emergent Metric** · Phys.
 
-The eight model parameters are collected in $\theta_{\mathrm{P4}}$, and a pair's two sector components supply the volume and the shape from which the lapse, the shift and the spatial metric are read off. Newton's constant is fixed by the tick scale, dimension is carried by $\mathfrak{h}$ alone with $c$, $\hbar$ and $k_B$ at one, and $\Upsilon$ is the logarithm of the lapse.
+The eight model parameters are collected in $\theta_{\mathrm{P4}}$, and a pair's two sector components supply the volume and the shape from which the lapse, the shift and the spatial metric are read off. The tick scale is the informational distance across one step, a field $\mathfrak{h}$ whose value $\mathfrak{h}_0$ where informational and metric distance agree fixes Newton's constant, and dimension is carried by that length with $c$, $\hbar$ and $k_B$ at one; $\Upsilon$ is the logarithm of the lapse.
 
 **D.QB.1.2** $\delta h,J^\pm,\mathfrak{C}(\mathcal{R})$ — **Chains** · Phys.
 
@@ -582,7 +582,7 @@ The $D^-$ stress is pressureless dust, its weight is zero, and its density vanis
 
 The two dark sectors are distinct because their weights differ. The extremal entropy pairs are $\ln 4$ against zero, zero against zero, and at most $\ln 3$ against more than $3\ln 2$; a region with no registered edges carries no entropy, no ledger entropy and no dark density.
 
-**T.BO.4.4** $\mathfrak{S},\mathfrak{h}$ — **Scale Invariance** · Phys.
+**T.BO.4.4** $\mathfrak{S},\mathfrak{h}_0$ — **Scale Invariance** · Phys.
 
 The law ring admits at least one valid ledger. Rescaling the tick scale by a positive factor rescales every charge by a fixed power while leaving the capacity, the counts, the mass ratio and the two dark weights untouched — and any one of the listed failures refutes the axioms jointly with the real/virtual split and the weights.
 
