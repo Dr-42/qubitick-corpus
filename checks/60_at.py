@@ -155,20 +155,16 @@ def chk_tower():
     ratio = sp.nsimplify((En(2) - En(3)) / (En(1) - En(2)))
     if ratio != sp.Rational(5, 27):
         return False, f"dE(3->2)/dE(2->1) = {ratio}"
-    # Both T.AT.1.1 and T.AT.4.1 use dE(a->b) = E_a - E_b, which is positive for
-    # a > b because E_n = -kappa/(2n^2) rises with n.  D.AT.1.1's Sema writes
-    # dE(n->m) := E_m - E_n, the opposite order; that is the slip, not the
-    # theorems, which agree with each other.
+    # D.AT.1.1, T.AT.1.1 and T.AT.4.1 all order the spacing as dE(n->m) = E_n - E_m,
+    # positive for n > m because E_n = -kappa/(2n^2) rises with n.
     vals = {eps: sp.Rational(1, 10), c: sp.Rational(1, 2), h: 1}
     gap = lambda a_, b_: sp.simplify(En(a_) - En(b_))
     if float(gap(2, 1).subs(vals)) <= 0:
         return False, "the spacing E_2 - E_1 is not positive"
     if sp.simplify(gap(2, 1) - eps ** 2 * mr / 2 * (1 - sp.Rational(1, 4))) != 0:
         return False, "the spacing does not match eps^2 m_r/2 (1/m^2 - 1/n^2)"
-    if sp.simplify(En(2) - En(1) + (En(1) - En(2))) != 0:
+    if sp.simplify(gap(2, 1) + gap(1, 2)) != 0:
         return False, "the two operand orders do not differ by a sign"
-    if float((En(1) - En(2)).subs(vals)) >= 0:
-        return False, "the Sema's order E_m - E_n is not the negative one"
     # Bohr radius ratios
     aB = 1 / (eps * mr)
     if sp.simplify(aB / h - 4 * sp.pi * (4 + 3 * c * eps) / (6 * (4 * sp.pi * eps) * ln2 * (1 + c * eps))) != 0:

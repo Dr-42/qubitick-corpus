@@ -486,11 +486,10 @@ def chk_interval():
     gam = sp.symbols('gamma')
     cubic = 2 * x ** 3 - 3 * x - gam
     disc = sp.discriminant(sp.Poly(cubic, x))
-    # The corpus's discriminant convention is the monic one, -4p^3 - 27q^2 (as
-    # T.FR.5.1 uses it).  Applied to 2x^3 - 3x - gamma, the polynomial written is
-    # not monic, so the quoted 27/4 (2 - gamma^2) is the monic value and the
-    # discriminant of the cubic as written is 2^4 times it.
-    if sp.simplify(disc - 16 * sp.Rational(27, 4) * (2 - gam ** 2)) != 0:
+    # 2x^3 - 3x - gamma is not monic: the monic value -4p^3 - 27q^2 evaluated on
+    # the normalised cubic is 27/4 (2 - gamma^2), and a^4 = 2^4 scales it to the
+    # discriminant of the cubic as written, 108 (2 - gamma^2).
+    if sp.simplify(disc - 108 * (2 - gam ** 2)) != 0:
         return False, f"disc = {sp.factor(disc)}"
     if sp.solve(sp.Eq(2 - gam ** 2, 0), gam) != [-sp.sqrt(2), sp.sqrt(2)]:
         return False, "the discriminant does not vanish at +-sqrt 2"
@@ -519,7 +518,7 @@ def chk_interval():
              and p.index('r1') < p.index('e2')]
     if len(perms) != 1:
         return False, f"the ordering count is {len(perms)}"
-    return True, "disc = 2^4 (27/4)(2-gamma^2); factorisation; dtau; odd moments vanish; one ordering"
+    return True, "disc = 108 (2-gamma^2); factorisation; dtau; odd moments vanish; one ordering"
 check("T.IT.4.2 [cubic discriminant, proper times, odd moments]", chk_interval)
 
 
