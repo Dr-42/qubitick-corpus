@@ -40,6 +40,7 @@ honour both `sp` and `nl`, or every proof collapses onto one line.
 | `python3 tools/census_report.py` | token kinds and the language residue |
 | `python3 tools/dep_report.py` | citations, tags, fan-in/out, DAG verdict |
 | `python3 tools/track_collisions.py` | regenerates `COLLISIONS.md` |
+| `python3 tools/dag_ledger.py` | applies the capacity law to the corpus's own citation DAG |
 | `cd checks && /home/dsh/genspace/qubitick_formal/venv/bin/python runner.py` | 116 corpus checks |
 
 The checks runner needs the sympy venv of the retired `qubitick_formal`

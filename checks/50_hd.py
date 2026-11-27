@@ -15,6 +15,32 @@ def pauli():
     s3 = np.array([[1,0],[0,-1]], dtype=complex)
     return [s0, s1, s2, s3]
 
+# ---------- T.HD.2.3: three ceilings, one capacity bound ----------
+def chk_threefold():
+    """T.HD.2.3: the vertex-degree, Lie-algebra and Planck ceilings all land on 3
+    because each is the level count reaching the capacity the tick count saturates at."""
+    Dtau = lambda n: 2 ** (n + 1)
+    Cq = 16
+    if Dtau(3) != Cq:
+        return False, f"D_tau(3) = {Dtau(3)}, not C_q"
+    for n in range(1, 13):                       # the hinge, both directions
+        if (Dtau(n) <= Cq) != (n <= 3):
+            return False, f"the cutoff fails at n={n}"
+    if Dtau(4) - Cq != 16:                       # O(4), the first overflow
+        return False, "O(4)"
+    if math.floor(math.log2(Cq)) - 1 != 3:       # degree ceiling
+        return False, "N_c = floor(log2 C_q) - 1"
+    dim_obs = 9                                  # 5+1+3 and 1+8, T.FR.1.4
+    for N in range(4, 13):                       # Lie ceiling
+        if N ** 2 - 1 <= dim_obs:
+            return False, f"an su({N}) embedding would fit"
+    ln2 = sp.log(2)                              # Planck ceiling
+    for E in range(1, 13):
+        if (float(4 / (E ** 2 * ln2)) < 1.0) != (E >= 3):
+            return False, f"the Planck threshold fails at E_int={E}"
+    return True, "D_tau(3)=C_q=16; cutoff iff n<=3; N_c=3; dim su(N)>=15>9 for N>=4; x_B<l_G iff E_int>=3"
+check("T.HD.2.3 [three ceilings, one capacity bound]", chk_threefold)
+
 # ---------- D.HD.0.1 / T.HD.0.2: W_k(Q) = [z^Q](2+z+z⁻¹)^k; g_δ/g_ε ----------
 def chk_Wk():
     z = sp.symbols('z')
