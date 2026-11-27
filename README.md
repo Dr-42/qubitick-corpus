@@ -72,6 +72,9 @@ restricted to ids and tags and eventually removed.
   stopped at the first `]` silently ate two blocks.
 - Several checkers verify arithmetic symbolically and never read the corpus text,
   so a defect in a block's sentence can pass 116/116.
+- Annotation prose has twice flattened a conditional into a flat assertion
+  (`T.BO.3.4`'s mass implication, `T.HD.7.3`'s action). Both were caught before the
+  corpus took them; re-scan every card for an implication written as an equality.
 - `awk`/`sed` range patterns aimed at annotation cards run to end of file: there
   are no `---` separators between cards. Read by line numbers.
 - `pdftoppm`/`pdfinfo` are absent; `chromium --headless=new --single-process` with
