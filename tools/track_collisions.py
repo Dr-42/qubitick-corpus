@@ -34,21 +34,8 @@ KNOWN = [
 
 # --- curated: substantive threads, each needing a decision rather than an edit ---
 THREADS = [
-    ("Capacity = field degree",
-     "T.BT.3.2 puts the capacity at C_q = dim_R H(C^4) = 16; T.HD.11.3 puts the degree of "
-     "Q(sqrt 2, sqrt 3, 2cos(pi/10)) over Q at 16, by 2*2*4. The same sixteen, and the "
-     "irrationality results rest on it, but no block states the identity.",
-     "decide whether to state it; if so the clause belongs in T.HD.11.3"),
-    ("Threefold thresholds",
-     "Three ceilings land on 3 for three different reasons: T.QB.0.15 (2^(n+1) <= 16), "
-     "T.FR.1.4 (dim su(N) = N^2 - 1 >= 15 > 9), T.HD.2.2 (E_int^2 ln 2 > 4).",
-     "decide whether one mechanism is claimed to produce all three; if not, they stay three "
-     "separate facts"),
-    ("Pair weight peak",
-     "T.HD.11.1's W_pair = 1/4 - 16(eps_q - 1/8)^2 peaks at eps_q = 1/8, the midpoint of the "
-     "admissible interval [0, 1/4) that T.QB.0.12 fixes -- not of its two read-off windows, "
-     "which meet at 1/2. The coincidence is unstated.",
-     "decide whether the peak sitting at the interval's midpoint is intended, and say why if so"),
+    # empty: every thread raised during the annotation loop has been answered and
+    # implemented. Add rows here when a new question needs his decision.
 ]
 
 
@@ -123,11 +110,16 @@ def render(text):
     for kind, blocks, detail, status in KNOWN:
         lines.append(f"| {kind} | {blocks} | {detail} | {status} |")
 
-    lines += ["", "## 5. Open threads", "",
-              "Substantive items awaiting a decision. Each is a question, not an edit.", "",
-              "| thread | what it is | action |", "|---|---|---|"]
-    for name, detail, action in THREADS:
-        lines.append(f"| {name} | {detail} | {action} |")
+    lines += ["", "## 5. Open threads", ""]
+    if not THREADS:
+        lines += ["None. Every thread raised while annotating has been answered and "
+                  "implemented; add rows to `THREADS` in the tool when a new question needs a "
+                  "decision."]
+    else:
+        lines += ["Substantive items awaiting a decision. Each is a question, not an edit.", "",
+                  "| thread | what it is | action |", "|---|---|---|"]
+        for name, detail, action in THREADS:
+            lines.append(f"| {name} | {detail} | {action} |")
 
     return "\n".join(lines) + "\n"
 

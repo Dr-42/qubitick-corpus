@@ -23,7 +23,7 @@ $\mathcal{K}$ the top. Edges are countably many pairwise disjoint atoms, each a 
 
 **A.2 — Capacity** · Math.
 
-Every pair of distinct vertices carries one unit of capacity, one qubit. The phase alphabet is $\{0, \pi\}$ with signs $+1$ and $-1$, the two phases mutually exclusive, and the capacity
+Every pair of distinct vertices carries one unit of capacity, one qubit. That unit is what completes to sixteen: a single qubit is where the counting meets the complex numbers, and the real registers that can see it number sixteen. The phase alphabet is $\{0, \pi\}$ with signs $+1$ and $-1$, the two phases mutually exclusive, and the capacity
 unit is a scalar rather than the event top.
 
 **A.3 — Registration** · Phys.
@@ -1008,7 +1008,7 @@ The dodecahedral angle generates a field of degree sixteen together with the two
 
 **T.HD.11.1** $\mathrm{CP},\mu_{\mathrm{CP}},\mathcal{W}_{\mathrm{pair}},W_2$ — **Pair Weight** · Phys.
 
-Charge-parity is an involution preserving the phase's magnitude, trivial on even windings, and it reverses the charge. The pair weight completes the square about one eighth — peaking at a quarter there and vanishing at both ends of the read-off.
+Charge-parity is an involution preserving the phase's magnitude, trivial on even windings, and it reverses the charge. The pair weight completes the square about one eighth — peaking at a quarter there and vanishing at both ends of the read-off. That eighth is where the four vacuum barriers stand: with the electromagnetic channel present the edge phase is never exactly $0$ or $\pi$, and $\frac{\pi}{4}$ and $\frac{3\pi}{4}$ are one and the same virtual pole, so transitions and thresholds gather at the midpoint rather than at the ends.
 
 **T.HD.11.2** $\hat{P}_{12},\hat{P}_{12}^{\mathrm{orient}},\varepsilon$ — **Exchange Operator** · Math.
 

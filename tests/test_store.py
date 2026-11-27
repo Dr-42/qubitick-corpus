@@ -51,9 +51,10 @@ class TestParity(unittest.TestCase):
     def test_citation_kinds(self):
         q = ("SELECT kind, count(*) FROM citation GROUP BY kind")
         got = {r[0]: r[1] for r in self.conn.execute(q)}
-        # 1178 since T.AT.7.1's cutoff row cites the three BT blocks that carry
-        # its operands (T.BT.0.4, T.BT.1.2, T.BT.3.2) in place of two that do not.
-        self.assertEqual(got["block"], 1178)
+        # T.AT.7.1's cutoff row cites the three BT blocks that carry its operands
+        # (T.BT.0.4, T.BT.1.2, T.BT.3.2); T.HD.11.3's degree row cites T.BT.3.2
+        # for [M:Q] = C_q.
+        self.assertEqual(got["block"], 1179)
         self.assertEqual(got["tag"], 540)
 
     def test_tokens_are_the_only_field_storage(self):
