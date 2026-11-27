@@ -97,14 +97,21 @@ After any change: **rebuild → tests → commit.**
   written is `108(2-\gamma^2)`, larger by `2^4`. The sign criterion `\gamma^2 < 2`
   is unaffected.
 
-- **`D_{\mathrm{tick}}` and `C_{\mathrm{cap}}` are never defined.** Both appear only
-  in the AT/IT part (six and nine times) and neither carries a `:=` anywhere in
-  the tracked parts, though the AT blocks cite `D.QB.1.5` for them. Their values
-  are pinned only by assertions — `D_{\mathrm{tick}}(n) = 2^{n+1}` and
-  `C_{\mathrm{cap}} = 16` — and the whole capacity ladder rests on them: the
-  three-level cutoff, `N_{\mathrm{col}} = 3`, the dark-sector threshold
-  `2^{n+1} > C_{\mathrm{cap}}`, and `L_{\mathrm{cap}}(n)/n = D_{\mathrm{tick}}(n)`.
-  `60_at.py` pins the assertions, which is weaker than checking a definition.
+- **`D_{\mathrm{tick}}` and `C_{\mathrm{cap}}` are aliases, and nothing says so.** Both
+  are derived, but under other names and in the BT stratum: `D.BT.1.2` sets
+  `D_\tau(n) := S_\Xi(n)/n` with `S_\Xi(n) = n2^{n+1}` from `T.BT.0.4`, so
+  `T.BT.1.2` gives `D_\tau(n) = 2^{n+1}`; `D.BT.3.5` sets
+  `C_{\mathfrak q} := \dim_{\mathbb R}\mathfrak h(\mathcal H_{pq})`, so `T.BT.3.2`
+  gives `C_{\mathfrak q} = 16`, and `O(n) := \max(0, D_\tau(n) - C_{\mathfrak q})`.
+  The AT/IT blocks rename them without stating the correspondence, so a search
+  for either spelling in the tracked parts returns uses only. Reading that as
+  "undefined" is a trap — it caught this agent once.
+- **`T.AT.7.1` cites the wrong blocks.** Its first proof row derives
+  `D_{\mathrm{tick}}(n) = 2^{n+1} \le C_{\mathrm{cap}} = 16 \iff n \le 3` and closes
+  with `[D.QB.1.5, T.BT.1.1]`. `D.QB.1.5` defines the frame basis and `T.BT.1.1`
+  establishes `\mathbb{Q}`; neither contains the tick count or the capacity, and
+  `T.BT.3.2` already proves the cutoff `D_\tau(n) \le C_{\mathfrak q} \iff n \le 3`
+  outright. The row should cite `T.BT.1.2`, `T.BT.3.2` and `T.BT.0.4`.
 
 Two earlier readings that looked like defects and are not, recorded so they are
 not re-reported:

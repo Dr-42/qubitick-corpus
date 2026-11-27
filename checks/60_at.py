@@ -47,6 +47,31 @@ def proj_V():
 M4 = lambda: np.eye(4, dtype=complex)
 
 
+def bt_capacity():
+    """The tick ledger and the capacity, derived from the BT stratum.
+
+    T.BT.0.4  S_Xi(n) = sum_{k=1..n} (k+1) 2^k = n 2^{n+1}
+    D.BT.1.2  D_tau(n) := S_Xi(n)/n, so D_tau(n) = 2^{n+1}   (T.BT.1.2)
+    D.BT.3.5  C_q := dim_R h(C^4) = 16                        (T.BT.3.2)
+    D.BT.3.5  O(n) := max(0, D_tau(n) - C_q)
+
+    The AT/IT blocks write these as D_tick and C_cap.  Same quantities, three
+    names: C_q / C_cap, D_tau / D_tick.  Deriving them here means the atomic
+    cutoff is checked against the BT census, not against a restatement.
+    """
+    Sxi = lambda n: sum((k + 1) * 2 ** k for k in range(1, n + 1))
+    Dtau = {}
+    for n in range(1, 12):
+        if Sxi(n) != n * 2 ** (n + 1):
+            raise AssertionError(f"the census closed form fails at n={n}")
+        Dtau[n] = Fraction(Sxi(n), n)
+    Cq = 4 ** 2                      # dim_R of the 4x4 Hermitian matrices
+    O = lambda n: max(0, Dtau[n] - Cq)
+    return Dtau, Cq, O
+
+
+
+
 # ---------- D.AT.0.1 / T.AT.0.1: the atom floor ----------
 def chk_masses():
     """D.AT.0.1: the reduced mass is the harmonic mean of the electron mass and
@@ -596,10 +621,21 @@ check("T.AT.6.2 [projector decomposition, pairing range]", chk_components)
 def chk_cutoff():
     """T.AT.7.1: the tick ladder stops at the third level, the colour count is
     one less than the capacity's binary logarithm, and no cubic colour survives."""
-    Ccap = 16
+    Dtau, Ccap, Ov = bt_capacity()
+    for n in range(1, 9):
+        if Dtau[n] != 2 ** (n + 1):
+            return False, f"D_tau({n}) != 2^(n+1), so D_tick != D_tau"
+    if Ccap != 16:
+        return False, f"C_q = {Ccap}"
     for n in range(0, 8):
-        if (2 ** (n + 1) <= Ccap) != (n <= 3):
-            return False, f"2^(n+1) <= 16 fails at n = {n}"
+        if (Dtau[max(n, 1)] <= Ccap) != (n <= 3) or (2 ** (n + 1) <= Ccap) != (n <= 3):
+            return False, f"the cutoff 2^(n+1) <= C_q fails at n = {n}"
+    # the overflow O of D.BT.3.5 vanishes below the cutoff and is 16 at it
+    for n in (1, 2, 3):
+        if Ov(n) != 0:
+            return False, f"the overflow does not vanish at n={n}"
+    if Ov(4) != 16:
+        return False, f"O(4) = {Ov(4)}"
     if math.floor(math.log2(Ccap)) - 1 != 3:
         return False, "N_col != 3"
     if any(math.comb(2, k) != 0 for k in range(3, 9)):

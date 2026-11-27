@@ -13,6 +13,8 @@ import sympy as sp
 import itertools, math
 from fractions import Fraction
 from runner import check, corpus_generators
+import importlib
+_at = importlib.import_module("60_at")
 
 ln2 = sp.log(2)
 h = sp.symbols('h', positive=True)
@@ -115,8 +117,11 @@ def chk_weights():
     dims = {9 + a + 8 * b for a in (0, 1) for b in (0, 1)}
     if dims != {9, 10, 17, 18}:
         return False, f"the frame dimensions {dims}"
-    if 2 ** 3 != 8 or 2 ** 4 != 16 or 2 ** 5 != 32:
-        return False, "the tick ladder"
+    Dtau, Ccap, Ov = _at.bt_capacity()
+    if (Dtau[2], Dtau[3], Dtau[4]) != (8, 16, 32):
+        return False, "the tick ladder from D.BT.1.2"
+    if Dtau[3] != Ccap or not (Dtau[3] <= Ccap < Dtau[4]):
+        return False, "the cap does not sit exactly at the third tick"
     return True, "W_5(0)=252, W_6(0)=924; sum 4^n; recurrence and growth; dim in {9,10,17,18}"
 check("T.IT.0.3 [central weights, frame dimension]", chk_weights)
 
@@ -624,10 +629,11 @@ def chk_transform():
         if not np.allclose(Dt, np.array([z ** (-m) for m in range(n)]) * D, atol=1e-10):
             return False, f"the translation rule at n={n}"
     # the capacity is the tick ledger times the stride
+    Dtau, Ccap, Ov = _at.bt_capacity()
     for n in range(1, 12):
         L = sum((k + 1) * 2 ** k for k in range(1, n + 1))
-        if L != n * 2 ** (n + 1):
-            return False, f"the lock capacity at n={n}"
+        if L != n * Dtau[n]:
+            return False, f"the lock capacity at n={n} is not the stride times D_tau"
         if L // n != 2 ** (n + 1):
             return False, f"the capacity over the stride at n={n}"
     return True, "DFT inverts, Parseval, translation rule; L_cap(n) = n 2^(n+1) = n D_tick(n)"
@@ -662,7 +668,11 @@ def chk_lock_count():
         return False, f"g(8) = {g8}"
     if Fraction(math.factorial(8), math.factorial(4) * 2 ** 4) != 105:
         return False, "the first split is not 105"
-    row = [Fraction(max(0, 2 ** (2 * d + 1) - 16), d) for d in range(1, 6)]
+    # R_lock(d) = O(2d)/d with O the overflow of D.BT.3.5, not a fresh formula
+    Dtau, Ccap, Ov = _at.bt_capacity()
+    if any(Ov(2 * d) != max(0, 2 ** (2 * d + 1) - 16) for d in range(1, 6)):
+        return False, "the overflow does not match max(0, 2^(n+1) - C_q)"
+    row = [Fraction(Ov(2 * d), d) for d in range(1, 6)]
     if row != [Fraction(0), Fraction(8), Fraction(112, 3), Fraction(124), Fraction(2032, 5)]:
         return False, f"the lock rigidity {row}"
     return True, "handshake parity; block parity; eighth splits (4,0),(1,2); g(8)=385; rigidity row"
