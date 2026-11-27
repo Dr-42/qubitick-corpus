@@ -67,7 +67,7 @@ identities and existence/uniqueness over the abstract structure.
 
 - 325 blocks: 6 axioms, 92 definitions, 163+ theorems, three parts of work.
 - Strata present: BT (41), QB (45), BO (47), FR (50), HD (72), AT (39), IT (25).
-- Citations: 1177 internal over 204 citing blocks, 248 distinct targets;
+- Citations: 1178 internal over 204 citing blocks, 248 distinct targets;
   540 external tag rows over 18 labels, all described in `qcorpus/tags.py`.
 - Annotations: **325 named, 0 outstanding.** Every block carries a name, a field
   kind and a paragraph; the debt pin in `tests/test_store.py` is at 0.
@@ -84,15 +84,11 @@ identities and existence/uniqueness over the abstract structure.
 1. **Wire `checks/` to the db** so each block carries its own verification
    (`checker` table, not yet created). The checks currently record only a name,
    not a block id, so that link is by convention and could rot.
-2. **17 annotation headers list the wrong symbols** (HD and FR only; AT and IT
-   are exact). Most are drift, some are wrong names — `T.HD.5.2` says
-   `Q_{\mathrm{c}}` where the block declares `Q_{\mathrm{corr}}`. Harmless to the
-   build, since the header's symbol list is documentary, but it misdescribes.
-3. **Resolve `T.BO.0.8–4.3`** (cited by T.BO.4.4): range-shaped but carries no
+2. **Resolve `T.BO.0.8–4.3`** (cited by T.BO.4.4): range-shaped but carries no
    expansion, so it contributes no DAG edge.
-4. **`COLLISIONS.md` section 5** holds six open threads needing decisions, chief
+3. **`COLLISIONS.md` section 5** holds six open threads needing decisions, chief
    among them stating `[M:Q] = C_q` explicitly.
-5. **PDF is parked.** `tectonic` needs GLIBC 2.38 (system has older). The
+4. **PDF is parked.** `tectonic` needs GLIBC 2.38 (system has older). The
    chromium + KaTeX path works (`tools/emit_pdf.py`) but the user found the fonts
    ugly. Do not spend time here without being asked.
 
@@ -107,3 +103,7 @@ identities and existence/uniqueness over the abstract structure.
   chunked at top-level `\wedge` — proofs are exempt, they are already aligned.
 - `T.BO.1.11` appears twice as a mis-transcription of `T.BO.4.1`. Two independent
   parts made the same slip, so treat it as systematic.
+- AT and IT spell BT's `D_\tau`, `C_{\mathfrak q}` and `S_\Xi` as `D_{\mathrm{tick}}`,
+  `C_{\mathrm{cap}}` and `L_{\mathrm{cap}}`. The cards at `T.AT.4.1`, `T.AT.7.1` and
+  `D.IT.5.1` say so; the LaTeX has no `:=` for any of the three spellings, so a
+  symbol search finds uses only.

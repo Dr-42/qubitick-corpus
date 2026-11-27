@@ -10,8 +10,8 @@ Same word doing work in more than one name. Each row is a candidate for qualific
 
 | word | blocks | note |
 |---|---|---|
-| atom | `D.AT.0.1` Atom Floor (Phys.) · `D.AT.1.1` Atom Tower (Phys.) · `T.AT.1.1` Atom Spectrum (Phys.) · `D.AT.2.1` Atom Coupling (Phys.) · `T.AT.2.1` Atom Bounds (Phys.) · `D.AT.4.1` Atom Names (Phys.) · `T.AT.4.1` Atom Colouring (Phys.) · `T.AT.4.2` Atom Arithmetic (Phys.) · `D.AT.5.1` Atom Fields (Phys.) · `T.AT.5.1` Atom Registers (Phys.) · `T.AT.5.2` Atom Flow (Phys.) · `T.AT.5.3` Atom Mixing (Phys.) · `D.AT.6.1` Binary Atom (Phys.) · `T.AT.6.1` Atom Twirl (Phys.) · `T.AT.6.2` Atom Components (Phys.) · `D.AT.7.1` Atom Capacity (Phys.) · `T.AT.7.1` Atom Cutoff (Phys.) · `T.AT.7.2` Atom Interior (Phys.) · `D.AT.8.1` Atom Horizon (Phys.) · `T.AT.8.1` Atom Discharge (Phys.) · `T.AT.8.2` Atom Symmetry (Phys.) · `T.AT.8.3` Atom Reconstruction (Phys.) · `D.AT.9.1` Atom Rigidity (Phys.) · `T.AT.9.1` Atom Kernel (Phys.) · `T.AT.9.2` Atom Resolvent (Phys.) · `D.AT.10.1` Atom Clock (Phys.) · `T.AT.10.1` Atom Holonomy (Phys.) · `T.AT.10.2` Atom Closure (Phys.) · `D.AT.11.1` Atom Coverage (Phys.) · `T.AT.11.1` Atom Weak (Phys.) · `T.AT.11.2` Atom Cover (Phys.) · `T.AT.11.3` Atom Invariance (Phys.) · `D.AT.12.1` Atom Frame (Phys.) · `T.AT.12.1` Atom Chirality (Phys.) · `T.AT.12.2` Atom Square (Phys.) · `T.AT.12.3` Atom Spin (Phys.) | crowded |
-| isotope | `D.IT.0.1` Isotope Floor (Phys.) · `T.IT.0.1` Isotope Invariance (Phys.) · `T.IT.0.2` Isotope Count (Phys.) · `T.IT.0.3` Isotope Weights (Phys.) · `D.IT.1.1` Isotope Nucleus (Phys.) · `T.IT.1.1` Isotope Decay (Phys.) · `T.IT.1.2` Isotope Splitting (Phys.) · `D.IT.2.1` Isotope Lattice (Phys.) · `T.IT.2.1` Isotope Glue (Phys.) · `T.IT.2.2` Isotope Correction (Phys.) · `D.IT.3.1` Isotope Matrix (Phys.) · `T.IT.3.1` Isotope Weight (Phys.) · `T.IT.3.2` Isotope Pairing (Phys.) · `T.IT.3.3` Isotope Ion (Phys.) · `D.IT.4.1` Isotope Rigidity (Phys.) · `T.IT.4.1` Isotope Algebra (Phys.) · `T.IT.4.2` Isotope Interval (Phys.) · `T.IT.4.3` Isotope Threshold (Phys.) · `D.IT.5.1` Isotope Lock (Phys.) · `T.IT.5.1` Isotope Lock Law (Phys.) · `T.IT.5.2` Isotope Transform (Phys.) · `T.IT.5.3` Isotope Lock Count (Phys.) · `D.IT.6.1` Isotope Dilution (Phys.) · `T.IT.6.2` Isotope Beta (Phys.) | crowded |
+| atom | `D.AT.0.1` Atom Floor (Phys.) · `D.AT.1.1` Atom Tower (Phys.) · `T.AT.1.1` Atom Spectrum (Phys.) · `D.AT.2.1` Atom Coupling (Phys.) · `T.AT.2.1` Atom Bounds (Phys.) · `D.AT.4.1` Atom Names (Phys.) · `T.AT.4.1` Atom Colouring (Phys.) · `T.AT.4.2` Atom Arithmetic (Phys.) · `D.AT.5.1` Atom Fields (Phys.) · `T.AT.5.1` Atom Registers (Phys.) · `T.AT.5.2` Atom Flow (Phys.) · `T.AT.5.3` Atom Mixing (Phys.) · `D.AT.6.1` Binary Atom (Phys.) · `T.AT.6.1` Atom Twirl (Math.) · `T.AT.6.2` Atom Components (Phys.) · `D.AT.7.1` Atom Capacity (Phys.) · `T.AT.7.1` Atom Cutoff (Phys.) · `T.AT.7.2` Atom Interior (Phys.) · `D.AT.8.1` Atom Horizon (Phys.) · `T.AT.8.1` Atom Discharge (Phys.) · `T.AT.8.2` Atom Symmetry (Phys.) · `T.AT.8.3` Atom Reconstruction (Phys.) · `D.AT.9.1` Atom Rigidity (Phys.) · `T.AT.9.1` Atom Kernel (Phys.) · `T.AT.9.2` Atom Resolvent (Math.) · `D.AT.10.1` Atom Clock (Phys.) · `T.AT.10.1` Atom Holonomy (Phys.) · `T.AT.10.2` Atom Closure (Phys.) · `D.AT.11.1` Atom Coverage (Phys.) · `T.AT.11.1` Atom Weak (Phys.) · `T.AT.11.2` Atom Cover (Phys.) · `T.AT.11.3` Atom Invariance (Phys.) · `D.AT.12.1` Atom Frame (Phys.) · `T.AT.12.1` Atom Chirality (Phys.) · `T.AT.12.2` Atom Square (Phys.) · `T.AT.12.3` Atom Spin (Math.) | crowded |
+| isotope | `D.IT.0.1` Isotope Floor (Phys.) · `T.IT.0.1` Isotope Invariance (Phys.) · `T.IT.0.2` Isotope Count (Phys.) · `T.IT.0.3` Isotope Weights (Phys.) · `D.IT.1.1` Isotope Nucleus (Phys.) · `T.IT.1.1` Isotope Decay (Phys.) · `T.IT.1.2` Isotope Splitting (Phys.) · `D.IT.2.1` Isotope Lattice (Phys.) · `T.IT.2.1` Isotope Glue (Phys.) · `T.IT.2.2` Isotope Correction (Phys.) · `D.IT.3.1` Isotope Matrix (Phys.) · `T.IT.3.1` Isotope Weight (Phys.) · `T.IT.3.2` Isotope Pairing (Phys.) · `T.IT.3.3` Isotope Ion (Phys.) · `D.IT.4.1` Isotope Rigidity (Phys.) · `T.IT.4.1` Isotope Algebra (Math.) · `T.IT.4.2` Isotope Interval (Phys.) · `T.IT.4.3` Isotope Threshold (Phys.) · `D.IT.5.1` Isotope Lock (Phys.) · `T.IT.5.1` Isotope Lock Law (Phys.) · `T.IT.5.2` Isotope Transform (Math.) · `T.IT.5.3` Isotope Lock Count (Phys.) · `D.IT.6.1` Isotope Dilution (Phys.) · `T.IT.6.2` Isotope Beta (Math.) | crowded |
 | mass | `T.BO.0.5` Mass Operator (Phys.) · `T.BO.3.2` Mass Matrix (Phys.) · `T.FR.0.4` Region Mass Operator (Phys.) · `T.FR.1.2` Pole Mass (Phys.) · `D.FR.2.2` Orbit Mass (Phys.) · `T.FR.3.3` Mass Bound (Phys.) · `T.HD.4.1` ADM Mass Shell (Phys.) · `T.HD.4.2` Mass Window (Phys.) · `T.HD.10.1` Mass Dimension (Phys.) | crowded |
 | entropy | `D.QB.2.1` Entropy and Thermal Map (Phys.) · `T.QB.2.1` Maximum Entropy (Phys.) · `T.QB.2.5` Quadratic Entropy (Phys.) · `T.BO.0.11` Boundary Entropy (Phys.) · `T.BO.4.3` Entropy Trio (Phys.) · `D.HD.6.1` Sector Entropy (Phys.) · `T.HD.9.3` Fibre Entropy (Phys.) | crowded |
 | field | `T.BT.1.1` Ordered Field (Math.) · `D.QB.1.5` Field Content (Phys.) · `D.BO.2.3` Electromagnetic Field (Phys.) · `D.BO.4.2` Field Bundle and Counts (Phys.) · `T.FR.6.2` External Field (Phys.) · `T.HD.7.1` Field Trace (Phys.) · `D.HD.11.2` Spectral Field (Math.) | crowded |
@@ -20,8 +20,8 @@ Same word doing work in more than one name. Each row is a candidate for qualific
 | space | `D.BT.2.2` Stone Space (Math.) · `D.BT.3.1` Qubit State Space (Math.) · `D.QB.0.6` Site Space (Math.) · `D.BO.0.4` Ledger Hilbert Space (Phys.) · `D.FR.0.3` Boundary Hilbert Space (Phys.) · `T.FR.2.4` Cycle Space (Math.) · `D.HD.14.1` Phase Space (Phys.) | crowded |
 | weight | `D.BT.3.4` Vacuum Weight (Phys.) · `D.FR.3.1` Cover Weight (Phys.) · `T.HD.0.2` Charge Weight (Phys.) · `D.HD.9.1` Matter Weight (Phys.) · `T.HD.10.3` Family Weight (Phys.) · `T.HD.11.1` Pair Weight (Phys.) · `T.IT.3.1` Isotope Weight (Phys.) | crowded |
 | charge | `D.QB.1.4` Flux and Charge (Phys.) · `D.BO.2.2` Core Charge (Phys.) · `T.BO.2.3` Charge Quantisation (Phys.) · `T.FR.0.3` Charge–Spin Split (Phys.) · `T.FR.4.2` Charge Multiplicity (Phys.) · `T.HD.0.2` Charge Weight (Phys.) | crowded |
-| spectrum | `T.FR.3.2` Transfer Spectrum (Math.) · `T.FR.4.1` Super Trace Spectrum (Phys.) · `T.FR.5.1` Cyclic Spectrum (Phys.) · `T.HD.3.1` Binding Spectrum (Phys.) · `T.AT.1.1` Atom Spectrum (Phys.) · `T.IT.6.1` Nucleus Spectrum (Phys.) | crowded |
-| algebra | `T.QB.0.8` Unitary Algebra (Math.) · `T.QB.0.9` Even Sector Algebra (Math.) · `D.BO.3.1` Electroweak Algebra (Phys.) · `T.FR.6.3` CPT Algebra (Phys.) · `T.IT.4.1` Isotope Algebra (Phys.) | crowded |
+| spectrum | `T.FR.3.2` Transfer Spectrum (Math.) · `T.FR.4.1` Super Trace Spectrum (Phys.) · `T.FR.5.1` Cyclic Spectrum (Phys.) · `T.HD.3.1` Binding Spectrum (Phys.) · `T.AT.1.1` Atom Spectrum (Phys.) · `T.IT.6.1` Nucleus Spectrum (Math.) | crowded |
+| algebra | `T.QB.0.8` Unitary Algebra (Math.) · `T.QB.0.9` Even Sector Algebra (Math.) · `D.BO.3.1` Electroweak Algebra (Phys.) · `T.FR.6.3` CPT Algebra (Phys.) · `T.IT.4.1` Isotope Algebra (Math.) | crowded |
 | bound | `T.QB.1.2` Energy Bound (Phys.) · `T.FR.0.1` Information Bound (Phys.) · `T.FR.2.5` Enumeration Bound (Math.) · `T.FR.2.6` Cover Bound (Math.) · `T.FR.3.3` Mass Bound (Phys.) | crowded |
 | colour | `D.BO.1.1` Colour Symmetry (Math.) · `T.BO.1.4` Colour Invariants (Phys.) · `T.BO.1.5` Colour Sealing (Phys.) · `T.FR.1.4` Colour Embedding (Math.) · `T.FR.3.1` Colour Roots (Math.) | crowded |
 | count | `T.BT.0.2` Tick Count (Math.) · `D.BT.1.6` Realisation Count (Math.) · `D.BO.1.3` Pairing Count (Math.) · `T.IT.0.2` Isotope Count (Phys.) · `T.IT.5.3` Isotope Lock Count (Phys.) | crowded |
@@ -38,7 +38,7 @@ Same word doing work in more than one name. Each row is a candidate for qualific
 | mean | `D.BT.1.2` Census Mean (Math.) · `T.BT.1.2` Mean Doubling (Math.) · `T.HD.3.2` Weighted Mean (Phys.) · `T.HD.15.1` Level Mean (Phys.) | crowded |
 | phase | `D.QB.0.5` Phase and Degree (Phys.) · `T.QB.0.13` One Phase Bit (Phys.) · `D.BO.0.5` Phase Winding (Phys.) · `D.HD.14.1` Phase Space (Phys.) | crowded |
 | scale | `T.BO.4.4` Scale Invariance (Phys.) · `D.HD.2.1` Floor Scale (Phys.) · `T.HD.2.2` Scale Ordering (Phys.) · `T.HD.11.4` Temperature Scale (Phys.) | crowded |
-| spin | `T.FR.0.3` Charge–Spin Split (Phys.) · `D.FR.1.1` Spin Holonomy (Phys.) · `T.HD.12.3` Spin Towers (Math.) · `T.AT.12.3` Atom Spin (Phys.) | crowded |
+| spin | `T.FR.0.3` Charge–Spin Split (Phys.) · `D.FR.1.1` Spin Holonomy (Phys.) · `T.HD.12.3` Spin Towers (Math.) · `T.AT.12.3` Atom Spin (Math.) | crowded |
 | split | `T.BT.0.1` Growth and Split (Phys.) · `T.QB.0.11` Exclusive Split (Phys.) · `T.FR.0.3` Charge–Spin Split (Phys.) · `T.FR.6.7` Weak Sector Split (Phys.) | crowded |
 | thermal | `D.QB.2.1` Entropy and Thermal Map (Phys.) · `T.QB.2.3` Thermal Contraction (Phys.) · `T.QB.2.7` Thermal Affine Map (Phys.) · `T.FR.0.5` Thermal Floor (Phys.) | crowded |
 | threshold | `T.QB.0.12` Threshold (Phys.) · `D.FR.2.1` Percolation Threshold (Phys.) · `T.HD.9.4` Pole Threshold (Phys.) · `T.IT.4.3` Isotope Threshold (Phys.) | crowded |
@@ -106,7 +106,7 @@ Same word doing work in more than one name. Each row is a candidate for qualific
 | matter | `D.HD.9.1` Matter Weight (Phys.) · `T.HD.9.2` Matter Distribution (Phys.) |  |
 | metric | `D.QB.1.1` Emergent Metric (Phys.) · `T.FR.6.5` Time Reversal Metric (Phys.) |  |
 | mixing | `D.QB.1.7` Boson Mixing (Phys.) · `T.AT.5.3` Atom Mixing (Phys.) |  |
-| nucleus | `D.IT.1.1` Isotope Nucleus (Phys.) · `T.IT.6.1` Nucleus Spectrum (Phys.) |  |
+| nucleus | `D.IT.1.1` Isotope Nucleus (Phys.) · `T.IT.6.1` Nucleus Spectrum (Math.) |  |
 | numbers | `D.BT.1.1` Numbers (Math.) · `D.BT.2.4` Complex Numbers (Math.) |  |
 | order | `T.BT.2.2` Complete Order (Math.) · `T.HD.8.4` Splitting Order (Phys.) |  |
 | overflow | `D.BT.3.5` Capacity and Overflow (Math.) · `T.BO.4.1` Overflow Onset (Phys.) |  |
@@ -118,7 +118,7 @@ Same word doing work in more than one name. Each row is a candidate for qualific
 | point | `T.BT.2.1` One-Point Compactification (Math.) · `T.HD.10.2` Fixed-Point Coupling (Phys.) |  |
 | rational | `T.BT.1.3` Rational Weights (Math.) · `T.FR.6.8` Rational Obstruction (Math.) |  |
 | region | `D.FR.0.4` Region Interfaces (Phys.) · `T.FR.0.4` Region Mass Operator (Phys.) |  |
-| resolvent | `T.HD.14.3` Resolvent Pole (Phys.) · `T.AT.9.2` Atom Resolvent (Phys.) |  |
+| resolvent | `T.HD.14.3` Resolvent Pole (Phys.) · `T.AT.9.2` Atom Resolvent (Math.) |  |
 | rigidity | `D.AT.9.1` Atom Rigidity (Phys.) · `D.IT.4.1` Isotope Rigidity (Phys.) |  |
 | shift | `T.QB.2.4` Logarithm Shift (Phys.) · `T.BO.0.2` Conformal Shift (Phys.) |  |
 | steps | `T.QB.1.1` Ladder Steps (Phys.) · `T.HD.8.2` Chebyshev Steps (Phys.) |  |
@@ -127,7 +127,7 @@ Same word doing work in more than one name. Each row is a candidate for qualific
 | trace | `T.FR.4.1` Super Trace Spectrum (Phys.) · `T.HD.7.1` Field Trace (Phys.) |  |
 | transfer | `T.FR.3.2` Transfer Spectrum (Math.) · `T.FR.4.3` Transfer Exponents (Math.) |  |
 | triplet | `T.QB.0.5` W Triplet (Math.) · `T.FR.6.1` Pauli Triplet (Math.) |  |
-| twirl | `T.HD.14.1` Twirl (Phys.) · `T.AT.6.1` Atom Twirl (Phys.) |  |
+| twirl | `T.HD.14.1` Twirl (Phys.) · `T.AT.6.1` Atom Twirl (Math.) |  |
 | twist | `T.BT.3.3` Swap and Twist Laws (Math.) · `T.QB.0.1` Twist Classes (Math.) |  |
 | weak | `T.FR.6.7` Weak Sector Split (Phys.) · `T.AT.11.1` Atom Weak (Phys.) |  |
 
@@ -140,7 +140,7 @@ Deliberate in a definition/theorem pair (the theorem refines the definition). A 
 | `$C_{\mathfrak{q}},O$` | `D.BT.3.5` Capacity and Overflow (Math.) · `T.BT.3.2` Capacity Sixteen (Math.) | no, D/T pair |
 | `$D_\tau$` | `D.BT.1.2` Census Mean (Math.) · `T.BT.1.2` Mean Doubling (Math.) | no, D/T pair |
 | `$E_n,\Delta E_{n\to m},a_{\mathrm{B}},\mathrm{cap},\mathrm{Cum}$` | `D.AT.1.1` Atom Tower (Phys.) · `T.AT.1.1` Atom Spectrum (Phys.) | no, D/T pair |
-| `$N_k,R_k,W_d,w_c$` | `D.AT.9.1` Atom Rigidity (Phys.) · `T.AT.9.2` Atom Resolvent (Phys.) | no, D/T pair |
+| `$N_k,R_k,W_d,w_c$` | `D.AT.9.1` Atom Rigidity (Phys.) · `T.AT.9.2` Atom Resolvent (Math.) | no, D/T pair |
 | `$S_\Xi$` | `D.BT.0.9` Degree Census (Math.) · `T.BT.0.4` Census Closed Form (Math.) | no, D/T pair |
 | `$V_{E_{\mathrm{int}}},G^{(3)}$` | `D.FR.0.5` Floor Volume (Phys.) · `T.FR.0.5` Thermal Floor (Phys.) | no, D/T pair |
 | `$\Omega_N$` | `D.BT.1.6` Realisation Count (Math.) · `T.BT.1.3` Rational Weights (Math.) | no, D/T pair |
@@ -170,7 +170,7 @@ Deliberate in a definition/theorem pair (the theorem refines the definition). A 
 | `T.BO.0.5` Mass Operator (Phys.) | `T.FR.0.4` Region Mass Operator (Phys.) |
 | `D.BO.2.4` CPT (Phys.) | `T.FR.6.3` CPT Algebra (Phys.) |
 | `D.FR.0.2` Hidden Energy (Phys.) | `T.FR.0.2` Hidden Energy Law (Phys.) |
-| `T.HD.14.1` Twirl (Phys.) | `T.AT.6.1` Atom Twirl (Phys.) |
+| `T.HD.14.1` Twirl (Phys.) | `T.AT.6.1` Atom Twirl (Math.) |
 | `T.AT.11.2` Atom Cover (Phys.) | `D.AT.11.1` Atom Coverage (Phys.) |
 | `T.IT.3.1` Isotope Weight (Phys.) | `T.IT.0.3` Isotope Weights (Phys.) |
 | `D.IT.5.1` Isotope Lock (Phys.) | `T.IT.5.1` Isotope Lock Law (Phys.) |

@@ -75,46 +75,23 @@ After any change: **rebuild → tests → commit.**
 1. **Wire `checks/` to the database.** The 116 checks name blocks in their own
    id strings but nothing enforces that link, so a renamed block would rot them
    silently. The intended shape is a `checker` table next to `block`.
-2. **Reconcile 17 annotation headers** whose symbol lists have drifted from the
-   blocks (HD and FR only; AT and IT are exact). Two are wrong names, not drift:
-   `T.HD.5.2` says `Q_{\mathrm{c}}` for `Q_{\mathrm{corr}}`, and `T.HD.14.3` says
-   `\sigma_{\mathrm{mat}}` for `\sigma_{\mathrm{ann}}`.
-3. **Resolve `T.BO.0.8–4.3`** — range-shaped, cited by `T.BO.4.4`, but it carries
+2. **Resolve `T.BO.0.8–4.3`** — range-shaped, cited by `T.BO.4.4`, but it carries
    no expansion and so contributes no DAG edge.
-4. Then the open threads listed in `COLLISIONS.md` section 5.
+3. Then the open threads listed in `COLLISIONS.md` section 5.
 
-**Open corpus defects the checks found** (reported, none silently fixed):
+**Aliases are not undefined symbols.** `D_{\mathrm{tick}}`, `C_{\mathrm{cap}}` and
+`L_{\mathrm{cap}}` are the AT and IT spellings of the tick count, the capacity and
+the census sum, and each is derived in BT: `D.BT.1.2` sets `D_\tau(n) := S_\Xi(n)/n`
+with `S_\Xi(n) = n2^{n+1}` from `T.BT.0.4`, so `T.BT.1.2` gives `D_\tau(n) = 2^{n+1}`;
+`D.BT.3.5` sets `C_{\mathfrak q} := \dim_{\mathbb R}\mathfrak h(\mathcal H_{pq})`,
+so `T.BT.3.2` gives `C_{\mathfrak q} = 16`; and `D.IT.5.1`'s `L_{\mathrm{cap}}` is
+`S_\Xi` verbatim. `T.AT.4.1`, `T.AT.7.1` and `D.IT.5.1` state the correspondence in
+their cards, but a search for either spelling in the tracked parts still returns
+uses and never a `:=`. Strata that climb re-spell their base symbols; before
+calling one undefined, check BT and the three spellings above.
 
-- **`D.AT.1.1` has its spacing operands swapped.** The Sema writes
-  `\Delta E_{n\to m} := E_m - E_n`, but `T.AT.1.1` and `T.AT.4.1` both use
-  `E_a - E_b` — origin minus destination — which is the positive quantity, since
-  `E_n = -\kappa/(2n^2)` rises with `n`. The two theorems agree with each other;
-  the definition is the one that disagrees, and with it every spacing in `T.AT.1.1`
-  is negative and the 5/27 ratio cannot exist.
-- **`T.IT.4.2` quotes the monic discriminant.** `\Delta(\gamma) = 27/4(2-\gamma^2)`
-  is `-4p^3 - 27q^2`, the monic formula the corpus uses at `T.FR.5.1`, applied to
-  `2x^3 - 3x - \gamma`, which is not monic. The discriminant of that cubic as
-  written is `108(2-\gamma^2)`, larger by `2^4`. The sign criterion `\gamma^2 < 2`
-  is unaffected.
-
-- **`D_{\mathrm{tick}}` and `C_{\mathrm{cap}}` are aliases, and nothing says so.** Both
-  are derived, but under other names and in the BT stratum: `D.BT.1.2` sets
-  `D_\tau(n) := S_\Xi(n)/n` with `S_\Xi(n) = n2^{n+1}` from `T.BT.0.4`, so
-  `T.BT.1.2` gives `D_\tau(n) = 2^{n+1}`; `D.BT.3.5` sets
-  `C_{\mathfrak q} := \dim_{\mathbb R}\mathfrak h(\mathcal H_{pq})`, so `T.BT.3.2`
-  gives `C_{\mathfrak q} = 16`, and `O(n) := \max(0, D_\tau(n) - C_{\mathfrak q})`.
-  The AT/IT blocks rename them without stating the correspondence, so a search
-  for either spelling in the tracked parts returns uses only. Reading that as
-  "undefined" is a trap — it caught this agent once.
-- **`T.AT.7.1` cites the wrong blocks.** Its first proof row derives
-  `D_{\mathrm{tick}}(n) = 2^{n+1} \le C_{\mathrm{cap}} = 16 \iff n \le 3` and closes
-  with `[D.QB.1.5, T.BT.1.1]`. `D.QB.1.5` defines the frame basis and `T.BT.1.1`
-  establishes `\mathbb{Q}`; neither contains the tick count or the capacity, and
-  `T.BT.3.2` already proves the cutoff `D_\tau(n) \le C_{\mathfrak q} \iff n \le 3`
-  outright. The row should cite `T.BT.1.2`, `T.BT.3.2` and `T.BT.0.4`.
-
-Two earlier readings that looked like defects and are not, recorded so they are
-not re-reported:
+**Readings that look like defects and are not**, recorded so they are not
+re-reported:
 
 - `T.AT.6.1`'s `End_{\mathrm{SU}(2)}(\mathbb{C}^4) = \mathrm{span}\{\Pi_{\mathcal R}, \Pi_{\mathcal V}\}`
   is correct: `D.QB.0.2` defines `W_i := \frac12(\sigma_0\otimes\sigma_i + \sigma_i\otimes\sigma_0)`,
