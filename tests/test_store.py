@@ -4,14 +4,13 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from qcorpus import db, store
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PARTS = sorted(__import__("glob").glob(os.path.join(HERE, "..", "data", "corpus", "parts", "*.md")))
 SRC = os.path.join(HERE, "..", "data", "corpus", "qubitick_source.md")
 ANN = os.path.join(HERE, "..", "data", "corpus", "qubitick_annotations.md")
 
 
 def build():
     conn = db.create()
-    store.ingest(conn, PARTS, ANN)
+    store.ingest(conn, [SRC], ANN)
     return conn
 
 

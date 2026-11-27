@@ -1,36 +1,43 @@
 #!/usr/bin/env python3
-"""Rebuild the aggregate markdown and the database from the part files."""
-import glob, os, sys
+"""Verify the corpus: ingest the aggregate, emit it, and print the DAG verdict.
+
+The aggregate markdown is both the source and the emitted artifact, so this
+asserts the database round-trips it byte for byte and then reports the
+dependency structure. It never writes the aggregate: if ingest and emit ever
+disagree, the file on disk is the one to trust.
+"""
+import collections
+import sys
+
 sys.path.insert(0, ".")
+import qcorpus.dag as dag
 from qcorpus import db, store
 from qcorpus.corpus import parse
-import qcorpus.dag as dag
-import collections
 
-PARTS = sorted(glob.glob("data/corpus/parts/*.md"))
-AGG = "data/corpus/qubitick_source.md"
+SRC = "data/corpus/qubitick_source.md"
 ANN = "data/corpus/qubitick_annotations.md"
 
+text = open(SRC, encoding="utf-8").read()
 conn = db.create()
-rep = store.ingest(conn, PARTS, ANN)
-print("parts:", [os.path.basename(p) for p in PARTS])
-print("ingest:", rep)
+print("source:", SRC)
+print("ingest:", store.ingest(conn, [SRC], ANN))
 
 aggregate = store.emit(conn)
-with open(AGG, "w", encoding="utf-8") as f:
-    f.write(aggregate if aggregate.endswith("\n") else aggregate + "\n")
-print(f"wrote {AGG} ({len(aggregate)/1024:.0f} KB)")
+if aggregate.rstrip("\n") != text.rstrip("\n"):
+    print("MISMATCH: emit(db) is not the tracked markdown")
+    sys.exit(1)
+print("fixed point: emit(db) is the tracked markdown")
 
-# DAG verdict on the combined corpus
 blocks = parse(aggregate)
 by_block = collections.defaultdict(list)
 for r in conn.execute("SELECT block_id, field, row, target FROM citation WHERE kind='block'"):
     by_block[r["block_id"]].append({"cited": r["target"], "row": r["row"]})
-dang, fwd = dag.violations(blocks, by_block)
+
+dangling, forward = dag.violations(blocks, by_block)
 try:
     topo = dag.topological(blocks, by_block)
     print(f"topological: {len(topo)} blocks, cycle-free")
 except ValueError as e:
     print("CYCLE:", e)
-print(f"dangling {len(dang)}: {dang[:12]}")
-print(f"forward  {len(fwd)}: {fwd[:8]}")
+print(f"dangling {len(dangling)}: {dangling[:12]}")
+print(f"forward  {len(forward)}: {forward[:8]}")
