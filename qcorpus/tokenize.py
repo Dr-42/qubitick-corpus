@@ -18,9 +18,10 @@ space on the way in.
 
 import re
 
-__all__ = ["Tok", "tokenize", "detokenize", "canonicalise", "KINDS"]
+__all__ = ["Tok", "tokenize", "detokenize", "canonicalise", "KINDS", "BASE_KINDS"]
 
-KINDS = ("cmd", "char", "text")
+KINDS = ("cmd", "char", "text", "cite", "tag")
+BASE_KINDS = ("cmd", "char", "text")   # what the tokeniser itself emits
 
 _CMD_NAME = re.compile(r"[A-Za-z]+")
 _ALNUM = re.compile(r"[A-Za-z]+|[0-9]+")
