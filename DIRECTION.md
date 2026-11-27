@@ -73,7 +73,8 @@ identities and existence/uniqueness over the abstract structure.
   kind and a paragraph; the debt pin in `tests/test_store.py` is at 0.
 - `checks/`: **116/116 pass** and they reach every stratum. `60_at.py` (27) and
   `70_it.py` (18) cover all 64 AT/IT blocks; every block id is named by at least
-  one check, definitions included.
+  one check, definitions included. `runner.py` exposes `corpus_generators()`,
+  which builds `E_0, \Sigma, W_i, J_i, K_i` exactly as `D.QB.0.2` defines them.
 
 ## Next
 

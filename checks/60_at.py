@@ -12,7 +12,7 @@ import numpy as np
 import sympy as sp
 import itertools, math
 from fractions import Fraction
-from runner import check
+from runner import check, corpus_generators
 
 h = sp.symbols('h', positive=True)          # \mathfrak{h}
 c = sp.symbols('c', nonnegative=True)       # decay constant
@@ -130,14 +130,20 @@ def chk_tower():
     ratio = sp.nsimplify((En(2) - En(3)) / (En(1) - En(2)))
     if ratio != sp.Rational(5, 27):
         return False, f"dE(3->2)/dE(2->1) = {ratio}"
-    # D.AT.1.1 writes dE(n->m) := E_m - E_n, but the asserted formula and the
-    # 5/27 ratio both use the magnitude |E_m - E_n|; check the magnitude.
+    # Both T.AT.1.1 and T.AT.4.1 use dE(a->b) = E_a - E_b, which is positive for
+    # a > b because E_n = -kappa/(2n^2) rises with n.  D.AT.1.1's Sema writes
+    # dE(n->m) := E_m - E_n, the opposite order; that is the slip, not the
+    # theorems, which agree with each other.
     vals = {eps: sp.Rational(1, 10), c: sp.Rational(1, 2), h: 1}
-    gap = lambda m_, n_: sp.Abs(En(m_) - En(n_))
-    if float(gap(1, 2).subs(vals)) <= 0:
-        return False, "spacings are not positive"
-    if sp.simplify(gap(1, 2) - eps ** 2 * mr / 2 * (1 - sp.Rational(1, 4))) != 0:
-        return False, "gap does not match eps^2 m_r/2 (1/m^2 - 1/n^2)"
+    gap = lambda a_, b_: sp.simplify(En(a_) - En(b_))
+    if float(gap(2, 1).subs(vals)) <= 0:
+        return False, "the spacing E_2 - E_1 is not positive"
+    if sp.simplify(gap(2, 1) - eps ** 2 * mr / 2 * (1 - sp.Rational(1, 4))) != 0:
+        return False, "the spacing does not match eps^2 m_r/2 (1/m^2 - 1/n^2)"
+    if sp.simplify(En(2) - En(1) + (En(1) - En(2))) != 0:
+        return False, "the two operand orders do not differ by a sign"
+    if float((En(1) - En(2)).subs(vals)) >= 0:
+        return False, "the Sema's order E_m - E_n is not the negative one"
     # Bohr radius ratios
     aB = 1 / (eps * mr)
     if sp.simplify(aB / h - 4 * sp.pi * (4 + 3 * c * eps) / (6 * (4 * sp.pi * eps) * ln2 * (1 + c * eps))) != 0:
@@ -329,16 +335,34 @@ def chk_registers():
         return False, f"S(rho_V||rc) = {SV}"
     if abs(SR - math.log(4 / 3)) > 1e-12:
         return False, f"S(rho_R||rc) = {SR}"
-    # Parity split.  The block puts {g_00, g_ij} in E_{++} and {g_0i} in E_{+-},
-    # so the symmetric components split 7 + 3 over the unordered pairs
-    # (time-time 1, space-space 6, time-space 3) and the antisymmetric six
-    # components make up the remaining 3 + 3 of the sixteen.
-    tt, ss, ts = 1, math.comb(3 + 1, 2), 3
-    dims = {'++': tt + ss, '+-': ts, '-+': 3, '--': 3}
-    if dims['++'] != 7 or dims['+-'] != 3:
-        return False, f"parity split {dims}"
-    if sum(dims.values()) != 16:
-        return False, f"the four sectors do not partition the sixteen components: {dims}"
+    # Sector split from the corpus's own operators: S(X) = Swap X Swap and
+    # T(X) = kappa X^T kappa with kappa = sigma_2 (x) sigma_2 (D.QB.0.2).
+    # They commute, are involutions, and their four joint eigenspaces on the
+    # sixteen Pauli products have dimensions 7, 3, 3, 3.
+    _, _, _, _, _ = corpus_generators()
+    sm = pauli()
+    Swap = 0.5 * (np.kron(sm[0], sm[0]) + sum(np.kron(sm[i], sm[i]) for i in (1, 2, 3)))
+    kappa = np.kron(sm[2], sm[2])
+    So = lambda X: Swap @ X @ Swap
+    To = lambda X: kappa @ X.T @ kappa
+    PauliP = [np.kron(sm[a], sm[b]) for a in range(4) for b in range(4)]
+    lin = lambda f: np.array([[np.trace(p.conj().T @ f(bb)) / 4 for bb in PauliP]
+                              for p in PauliP])
+    Ms, Mt = lin(So), lin(To)
+    if not np.allclose(Ms @ Mt, Mt @ Ms, atol=1e-9):
+        return False, "S and T do not commute, so there is no joint sector split"
+    for M in (Ms, Mt):
+        if not np.allclose(M @ M, np.eye(16), atol=1e-9):
+            return False, "a grading is not an involution"
+    dims = {}
+    for a, b in ((1, 1), (1, -1), (-1, 1), (-1, -1)):
+        Jp = ((np.eye(16) + a * Ms) / 2) @ ((np.eye(16) + b * Mt) / 2)
+        key = ('+' if a > 0 else '-') + ('+' if b > 0 else '-')
+        dims[key] = int(np.linalg.matrix_rank(Jp, tol=1e-9))
+    if dims != {'++': 7, '+-': 3, '-+': 3, '--': 3}:
+        return False, f"the sector dimensions {dims}"
+    if dims['++'] + dims['+-'] != 10:
+        return False, "the symmetric components are not ten"
     if dims['++'] + dims['+-'] != 10:
         return False, "the symmetric components are not ten"
     # the pentahedral angle
@@ -489,11 +513,9 @@ def chk_twirl():
     cols = np.array([W(B).ravel() for B in basis]).T
     if np.linalg.matrix_rank(cols, tol=1e-9) != 2:
         return False, "the twirl does not have rank two"
-    # The commutant, checked both ways.  T.AT.6.1 writes it as
-    # {X : [X, W_i] = 0} = span{Pi_R, Pi_V}, but with W_i = sigma_i/2 (x) I the
-    # commutant is I (x) M_2(C), of dimension four - which is what T.AT.10.2
-    # states correctly.  The dimension-two statement is true for the *doubled*
-    # action W_i (x) I + I (x) W_i, whose image is the twirl's.
+    # End_SU(2)(C^4) with W_i from D.QB.0.2: the diagonal action, whose
+    # commutant is spanned by the two projectors (dimension two).
+    E0, SigZ, Wc, J, K = corpus_generators()
     s = pauli()
     def commutant(gens):
         rows = []
@@ -502,22 +524,22 @@ def chk_twirl():
                 rows.append((B @ G - G @ B).ravel())
         A = np.array(rows)
         return A.shape[1] - np.linalg.matrix_rank(A, tol=1e-9)
-    single = [0.5 * np.kron(s[i], np.eye(2)) for i in (1, 2, 3)]
-    doubled = [0.5 * np.kron(s[i], np.eye(2)) + 0.5 * np.kron(np.eye(2), s[i]) for i in (1, 2, 3)]
-    if commutant(single) != 4:
-        return False, "the single-factor commutant is not four-dimensional"
-    # and it is exactly I (x) M_2(C)
-    b2 = [np.zeros((2, 2), dtype=complex) for _ in range(4)]
-    for i in range(2):
-        for j in range(2):
-            b2[2 * i + j][i, j] = 1
-    if any(not np.allclose(np.kron(np.eye(2), X) @ G - G @ np.kron(np.eye(2), X), 0, atol=1e-12)
-           for G in single for X in b2):
-        return False, "I (x) M_2(C) is not contained in the single-factor commutant"
-    if commutant(doubled) != 2:
-        return False, f"the doubled commutant is {commutant(doubled)}-dimensional"
+    if commutant(Wc) != 2:
+        return False, f"the commutant of the diagonal generators is {commutant(Wc)}-dimensional"
     if np.linalg.matrix_rank(np.array([PR.ravel(), PV.ravel()]).T, tol=1e-9) != 2:
         return False, "the two projectors are not independent"
+    # and it is exactly their span
+    for X in (PR, PV):
+        if any(not np.allclose(X @ G - G @ X, 0, atol=1e-12) for G in Wc):
+            return False, "a projector does not commute with the generators"
+    # W_i^ext of D.AT.10.1 is the single-factor generator, (W_i - K_i)/2; its
+    # commutant is I (x) M_2(C), four-dimensional, as T.AT.10.2 states.
+    for i in range(3):
+        if not np.allclose(0.5 * (Wc[i] - K[i]), 0.5 * np.kron(s[i + 1], np.eye(2))):
+            return False, "W_i^ext is not (W_i - K_i)/2"
+    Wext = [0.5 * np.kron(s[i + 1], np.eye(2)) for i in range(3)]
+    if commutant(Wext) != 4:
+        return False, "the single-factor commutant is not four-dimensional"
     # the complement relation and the resolution iff
     rng = np.random.default_rng(5)
     for _ in range(5):
@@ -898,17 +920,10 @@ check("T.AT.10.2 [chirality product, mass spectrum]", chk_frame)
 def chk_weak():
     """T.AT.11.1: the frame generators square to twice the pairing projector, and
     the electroweak mass matrix has the stated spectrum and kernel."""
-    # The identity holds for the *diagonal* generators 1/2 (sigma_i (x) I + I (x) sigma_i),
-    # which are the ones whose square sum is the Casimir 2 Pi_R; the single-factor
-    # 1/2 sigma_i (x) I that D.AT.10.1 calls W_i^ext gives 3/4 E_0 instead.
-    s = pauli(); I2 = np.eye(2)
-    single = [0.5 * np.kron(s[i], I2) for i in (1, 2, 3)]
-    if not np.allclose(sum(W @ W for W in single), 0.75 * np.eye(4)):
-        return False, "the single-factor square sum is not 3/4 E_0"
-    Wi = [0.5 * np.kron(s[i], I2) + 0.5 * np.kron(I2, s[i]) for i in (1, 2, 3)]
-    S = sum(W @ W for W in Wi)
-    if not np.allclose(S, 2 * proj_R()):
-        return False, "sum W_i^2 != 2 Pi_R for the diagonal generators"
+    # Sigma W_i^2 = 2 Pi_R with W_i from D.QB.0.2, and W_i kills the singlet.
+    E0, SigZ, Wi, J, K = corpus_generators()
+    if not np.allclose(sum(W @ W for W in Wi), 2 * proj_R()):
+        return False, "sum W_i^2 != 2 Pi_R"
     for W in Wi:
         if not np.allclose(W @ proj_V(), 0, atol=1e-12):
             return False, "W_i does not annihilate Pi_V"

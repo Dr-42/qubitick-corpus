@@ -41,6 +41,30 @@ def pauli():
 def T(A):  # corpus trace \mathfrak{T}
     return np.trace(A)
 
+def corpus_generators():
+    """E_0, Sigma, W_i, J_i, K_i exactly as D.QB.0.2 defines them.
+
+    W_i is the *diagonal* action (sigma_0 (x) sigma_i + sigma_i (x) sigma_0)/2,
+    not the single-factor sigma_i/2 (x) I that D.AT.10.1 calls W_i^ext.  Reading
+    the two as one symbol is the mistake to avoid here.
+    """
+    P = pauli()                       # [sigma_0, sigma_1, sigma_2, sigma_3]
+    s0 = P[0]
+    E0 = np.kron(s0, s0)
+    Sig = sum(np.kron(P[i], P[i]) for i in (1, 2, 3))
+    W = [0.5 * (np.kron(s0, P[i]) + np.kron(P[i], s0)) for i in (1, 2, 3)]
+    K = [0.5 * (np.kron(s0, P[i]) - np.kron(P[i], s0)) for i in (1, 2, 3)]
+    cyc = {(1, 2): (3, 1), (2, 1): (3, -1), (2, 3): (1, 1),
+           (3, 2): (1, -1), (3, 1): (2, 1), (1, 3): (2, -1)}
+    J = []
+    for i in (1, 2, 3):
+        M = np.zeros((4, 4), dtype=complex)
+        for (a, b), (c, sg) in cyc.items():
+            if c == i:
+                M = M + sg * 0.5 * np.kron(P[a], P[b])
+        J.append(M)
+    return E0, Sig, W, J, K
+
 MODULES = ["00_axioms", "05_bt0", "10_bt", "20_qb", "30_bo", "35_fr0", "40_fr", "40_fr_ext",
            "50_hd", "60_at", "70_it", "55_census"]
 

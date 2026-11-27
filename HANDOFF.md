@@ -83,24 +83,30 @@ After any change: **rebuild → tests → commit.**
    no expansion and so contributes no DAG edge.
 4. Then the open threads listed in `COLLISIONS.md` section 5.
 
-**Open corpus defects the checks found** (all reported, none silently fixed):
+**Open corpus defects the checks found** (reported, none silently fixed):
 
-- `T.AT.6.1` writes its commutant as `{X : [X, W_i] = 0} = span{Π_R, Π_V}`. With
-  `W_i = σ_i/2 ⊗ I` that commutant is `I ⊗ M_2(C)`, four-dimensional — which is
-  what `T.AT.10.2` correctly states for the same generators. The two-dimensional
-  claim is true for the doubled action `W_i ⊗ I + I ⊗ W_i`, whose image is the
-  twirl's.
-- `T.AT.11.1`'s `Σ W_i² = 2Π_R` likewise requires the diagonal generators; with
-  the single-factor ones the sum is `¾E_0`. `T.IT.5.1`'s `[Σ, W_i] = 0` is a third
-  instance.
-- `D.AT.1.1` defines `ΔE_{n→m} := E_m − E_n`, but `T.AT.1.1` asserts the magnitude
-  `ε²m_r(1/m² − 1/n²) > 0` and its 5/27 ratio both use `|E_m − E_n|`.
-- `T.IT.4.2` quotes `Δ(γ) = 27/4 (2 − γ²)` for the cubic `2x³ − 3x − γ`; that is
-  the discriminant of the *monic* cubic. As written it is `108(2 − γ²)`, larger by
-  `2⁴`. The sign criterion is unaffected.
-- `T.AT.5.1`'s parity split needs `η⁰η⁰ = +1` (mostly-minus), while `T.AT.5.2`
-  needs `η_{μν}u^μu^ν = −1` for timelike `u` (mostly-plus). The strata mix the two
-  conventions.
+- **`D.AT.1.1` has its spacing operands swapped.** The Sema writes
+  `\Delta E_{n\to m} := E_m - E_n`, but `T.AT.1.1` and `T.AT.4.1` both use
+  `E_a - E_b` — origin minus destination — which is the positive quantity, since
+  `E_n = -\kappa/(2n^2)` rises with `n`. The two theorems agree with each other;
+  the definition is the one that disagrees, and with it every spacing in `T.AT.1.1`
+  is negative and the 5/27 ratio cannot exist.
+- **`T.IT.4.2` quotes the monic discriminant.** `\Delta(\gamma) = 27/4(2-\gamma^2)`
+  is `-4p^3 - 27q^2`, the monic formula the corpus uses at `T.FR.5.1`, applied to
+  `2x^3 - 3x - \gamma`, which is not monic. The discriminant of that cubic as
+  written is `108(2-\gamma^2)`, larger by `2^4`. The sign criterion `\gamma^2 < 2`
+  is unaffected.
+
+Two earlier readings that looked like defects and are not, recorded so they are
+not re-reported:
+
+- `T.AT.6.1`'s `End_{\mathrm{SU}(2)}(\mathbb{C}^4) = \mathrm{span}\{\Pi_{\mathcal R}, \Pi_{\mathcal V}\}`
+  is correct: `D.QB.0.2` defines `W_i := \frac12(\sigma_0\otimes\sigma_i + \sigma_i\otimes\sigma_0)`,
+  the diagonal action, whose commutant is exactly those two projectors.
+- `T.AT.5.1`'s sector split needs no signature assumption. `S(X) = \mathbb{S}X\mathbb{S}`
+  and `T(X) = \varkappa X^{\mathrm T}\varkappa` commute and are involutions, and
+  their four joint eigenspaces on the sixteen Pauli products are `7, 3, 3, 3`,
+  as `60_at.py` now derives rather than asserts.
 
 ## How to annotate — the part that matters most
 
@@ -142,6 +148,12 @@ difference.
   repeated-field-name constraint is what caught it.
 - **`T.BO.1.11` is a systematic mis-transcription of `T.BO.4.1`.** Two independent
   parts made the same slip.
+- **`W_i` and `W_i^{\mathrm{ext}}` are different generators.** `D.QB.0.2` has
+  `W_i = \frac12(\sigma_0\otimes\sigma_i + \sigma_i\otimes\sigma_0)` (diagonal, the
+  spin-one generators); `D.AT.10.1` has `W_i^{\mathrm{ext}} = \frac12\sigma_i\otimes I_2`
+  (single factor, `= (W_i - K_i)/2`). Reading one as the other makes three correct
+  blocks look wrong: `T.AT.6.1`'s commutant, `T.AT.11.1`'s `\sum W_i^2 = 2\Pi_{\mathcal R}`,
+  and `T.IT.5.1`'s `[\Sigma, W_i] = 0`. Check `D.QB.0.2` before touching them.
 - **Long display math clips** in rendered output. Chunk at top-level `\wedge`;
   never chunk a `Proof`, those are aligned environments already.
 - `pdfinfo`/`pdftoppm` are absent; `chromium --headless=new --single-process` with

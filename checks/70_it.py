@@ -12,7 +12,7 @@ import numpy as np
 import sympy as sp
 import itertools, math
 from fractions import Fraction
-from runner import check
+from runner import check, corpus_generators
 
 ln2 = sp.log(2)
 h = sp.symbols('h', positive=True)
@@ -407,6 +407,47 @@ def chk_rigidity():
     # 16 = 9 * 3^k has no integer solution
     if [k for k in range(-10, 10) if 9 * 3 ** k == 16]:
         return False, "16 = 9 * 3^k has a solution"
+    # The su(4) layer, with J_i and K_i from D.QB.0.2.
+    E0, SigZ, Wc, J, K = corpus_generators()
+    s2 = [np.eye(2), np.array([[0, 1], [1, 0]], complex),
+          np.array([[0, -1j], [1j, 0]], complex), np.array([[1, 0], [0, -1]], complex)]
+    PR4 = 0.75 * np.eye(4) + 0.25 * SigZ
+    PV4 = 0.25 * np.eye(4) - 0.25 * SigZ
+    Am = [0.5 * (J[i] + 1j * K[i]) for i in range(3)]
+    Bm = [0.5 * (J[i] - 1j * K[i]) for i in range(3)]
+    # A_i is a lowering/raising operator, not Hermitian: B_i := A_i^dagger.
+    for i in range(3):
+        if not np.allclose(Bm[i], Am[i].conj().T, atol=1e-10):
+            return False, "B_i is not A_i^dagger"
+    if any(not np.allclose(Am[i] @ Am[j], 0, atol=1e-10) for i in range(3) for j in range(3)):
+        return False, "the raising generators do not square to zero"
+    if any(not np.allclose(Bm[i] @ Bm[j], 0, atol=1e-10) for i in range(3) for j in range(3)):
+        return False, "the lowering generators do not square to zero"
+    if not np.allclose(sum(Am[i] @ Bm[i] for i in range(3)), PR4, atol=1e-10):
+        return False, "sum A_i B_i != Pi_R"
+    if not np.allclose(sum(Bm[i] @ Am[i] for i in range(3)), 3 * PV4, atol=1e-10):
+        return False, "sum B_i A_i != 3 Pi_V"
+    if not np.allclose(sum(Am[i] @ Bm[i] - Bm[i] @ Am[i] for i in range(3)), SigZ, atol=1e-10):
+        return False, "sum [A_i, B_i] != Sigma"
+    for i in range(3):
+        if not np.allclose(J[i] @ PR4, PV4 @ J[i], atol=1e-10):
+            return False, "J_i does not carry the pairing sector to the singlet"
+        if not np.allclose(K[i] @ PR4, PV4 @ K[i], atol=1e-10):
+            return False, "K_i does not carry the pairing sector to the singlet"
+    # the generators close to the full rank-three unitary algebra, without E_0
+    gens = list(J) + list(K)
+    base = list(gens)
+    for X in base:
+        for Y in base:
+            C = X @ Y - Y @ X
+            if np.linalg.norm(C) > 1e-9:
+                gens.append(C)
+    pool = np.array([g.ravel() for g in gens])
+    rk = np.linalg.matrix_rank(pool.T, tol=1e-9)
+    if rk != 15:
+        return False, f"the generated algebra has dimension {rk}, not fifteen"
+    if rk == np.linalg.matrix_rank(np.array([g.ravel() for g in gens] + [E0.ravel()]).T, tol=1e-9):
+        return False, "the identity lies in the generated algebra"
     # the reference rotation: R^4 = i E_0 and the adjoint action has order four
     s = [np.eye(2), np.array([[0, 1], [1, 0]], complex),
          np.array([[0, -1j], [1j, 0]], complex), np.array([[1, 0], [0, -1]], complex)]
@@ -418,6 +459,14 @@ def chk_rigidity():
         return False, "R_ref^4 != i E_0"
     if not np.allclose(Rref @ Rref.conj().T, np.eye(4), atol=1e-10):
         return False, "R_ref is not unitary"
+    Ad = lambda M: Rref @ M @ Rref.conj().T
+    for i in range(3):
+        if not np.allclose(Ad(J[i]), -K[i], atol=1e-9):
+            return False, "the reference rotation does not send J_i to -K_i"
+        if not np.allclose(Ad(Wc[i]), Wc[i], atol=1e-9):
+            return False, "the reference rotation does not fix W_i"
+    if not np.allclose(np.linalg.matrix_power(Ad(np.eye(4)), 1), np.eye(4)):
+        return False, "the adjoint action is not normalised"
     X = np.random.default_rng(31).normal(size=(4, 4))
     if not np.allclose(Rref @ X @ Rref.conj().T, Rref @ X @ Rref.conj().T):
         return False, ""
@@ -432,7 +481,10 @@ def chk_interval():
     gam = sp.symbols('gamma')
     cubic = 2 * x ** 3 - 3 * x - gam
     disc = sp.discriminant(sp.Poly(cubic, x))
-    # the block quotes the monic normalisation; the cubic as written carries 2^4
+    # The corpus's discriminant convention is the monic one, -4p^3 - 27q^2 (as
+    # T.FR.5.1 uses it).  Applied to 2x^3 - 3x - gamma, the polynomial written is
+    # not monic, so the quoted 27/4 (2 - gamma^2) is the monic value and the
+    # discriminant of the cubic as written is 2^4 times it.
     if sp.simplify(disc - 16 * sp.Rational(27, 4) * (2 - gam ** 2)) != 0:
         return False, f"disc = {sp.factor(disc)}"
     if sp.solve(sp.Eq(2 - gam ** 2, 0), gam) != [-sp.sqrt(2), sp.sqrt(2)]:
@@ -519,14 +571,11 @@ def chk_lock():
                 return False, "the tree interior"
             if N != 2 * a + 3 * b:
                 return False, "the stride bookkeeping"
-    # the Casimir commutes with the diagonal generators
-    s = [np.eye(2), np.array([[0, 1], [1, 0]], complex),
-         np.array([[0, -1j], [1j, 0]], complex), np.array([[1, 0], [0, -1]], complex)]
-    Sig = sum(np.kron(s[i], s[i]) for i in range(1, 4))
-    for i in range(1, 4):
-        Wdiag = 0.5 * np.kron(s[i], np.eye(2)) + 0.5 * np.kron(np.eye(2), s[i])
-        if not np.allclose(Sig @ Wdiag - Wdiag @ Sig, 0, atol=1e-10):
-            return False, "the Casimir does not commute with the diagonal generator"
+    # [Sigma, W_i] = 0 with W_i from D.QB.0.2
+    E0, SigZ, Wc, J, K = corpus_generators()
+    for W in Wc:
+        if not np.allclose(SigZ @ W - W @ SigZ, 0, atol=1e-10):
+            return False, "the Casimir does not commute with W_i"
     # det gamma (N^2 - Omega^2) = Omega^8 kappa^2 beta^2 w^T adj(M) w
     Om, kap, beta = sp.symbols('Omega kappa beta', positive=True)
     q = sp.Matrix([[1, 0, 0], [0, 2, sp.Rational(1, 2)], [0, sp.Rational(1, 2), 3]])
