@@ -55,9 +55,32 @@ def _token_id(conn, cache, text, kind):
     return tid
 
 
+def load_parts(paths):
+    """Parse part files into one block list.
+
+    Ids are unique by construction: a repeat whose content matches is dropped as a
+    duplicate, and one whose content differs is reported as a conflict and the
+    first is kept. Returns (blocks, report).
+    """
+    seen, blocks = {}, []
+    stats = {"parts": list(paths), "duplicate_identical": 0, "conflicts": []}
+    for path in paths:
+        for b in parse(open(path, encoding="utf-8").read()):
+            prior = seen.get(b.id)
+            if prior is None:
+                seen[b.id] = b
+                blocks.append(b)
+            elif prior.fields == b.fields and prior.symbol == b.symbol:
+                stats["duplicate_identical"] += 1
+            else:
+                stats["conflicts"].append(b.id)
+    return blocks, stats
+
+
 def ingest(conn, markdown_path, annotations_path=None):
-    """Load a corpus file into the database. Returns a small report dict."""
-    blocks = parse(open(markdown_path, encoding="utf-8").read())
+    """Load one or more corpus files into the database."""
+    paths = [markdown_path] if isinstance(markdown_path, str) else list(markdown_path)
+    blocks, part_stats = load_parts(paths)
     ranked = sorted(blocks, key=lambda b: b.sort_key)
     ordered = [b.id for b in ranked]
     strata_of = {b.id: b.strata for b in blocks}
@@ -102,7 +125,9 @@ def ingest(conn, markdown_path, annotations_path=None):
                 ntag += 1
     conn.commit()
     return {"blocks": len(ranked), "tokens": ntok, "citations": ncite, "tags": ntag,
-            "annotated": len(ann)}
+            "annotated": len(ann), "parts": len(paths),
+            "duplicate_identical": part_stats["duplicate_identical"],
+            "conflicts": part_stats["conflicts"]}
 
 
 def emit(conn):

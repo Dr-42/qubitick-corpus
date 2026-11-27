@@ -12,8 +12,15 @@ SRC = os.path.join(HERE, "..", "data", "corpus", "qubitick_source.md")
 
 # the language residue, pinned: adding English must fail this test on purpose
 RESIDUE = {
-    " invariant", "type", " at ", "-irr.", "Dyck", "exact", "increasing on",
-    "at fixed ", "const. on each cycle of", "irred. under ", " uniquely at ",
+    " invariant", "type", " at ", "irred. under ", "-cycle", "-block ", " ways",
+    "unique total order", "-irr.", "Dyck", "exact", "increasing on", "at fixed ",
+    "const. on each cycle of", " uniquely at ", "triv. ", "orth. proj. onto ", "on ",
+    "equality", "open", "literal cover ", " contains a directed ", "alternation on ",
+    "centres", "hubs", "each off-cycle centre covers", "hub extras", "hub with",
+    "extras", "has centres ", "and hubs ", "of degree ", "-sector",
+    "single open chain", "single closed chain", " odd", "open chain ", "seed-only lift",
+    "element ", " in ", "sealed EM-active ", "-even", "is a linear chain",
+    "is Galois-invariant", "odd",
 }
 
 

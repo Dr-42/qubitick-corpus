@@ -14,8 +14,10 @@ FIELD_ORDER = ("Stmt", "Type", "Sema", "Proof")
 STRATA = ["BT", "QB", "BO", "FR", "HD", "AT", "IT", "MO", "AR", "ST", "HZ",
           "GL", "SY", "SG", "CR", "U"]
 
+# the symbol list may itself contain brackets -- e.g. [\mathfrak{m}_{[2]},...] --
+# so the capture runs to the last ']' on the line rather than the first
 _HDR = re.compile(r"^(?P<kind>[ADT])\.(?:(?P<strata>[A-Z]{2})\.(?P<tier>\d+)\.(?P<seq>\d+)|(?P<n>\d+))"
-                  r"\s*\[(?P<sym>[^\]]*)\]\s*$")
+                  r"\s*\[(?P<sym>.*)\]\s*$")
 _FIELD = re.compile(r"^(Stmt|Type|Sema|Proof):[ \t]?(?P<rest>.*)$")
 
 
