@@ -850,6 +850,10 @@ The floor's length falls below the tick scale once it carries at least two units
 
 The curvature radius is always shorter than the floor's own length, so a floor sits inside its own curvature horizon. The Schwarzschild radius exceeds that length from two units of energy upward with the ratio growing as the square of the energy, and the floor drops below the Planck length from three units on.
 
+**T.HD.2.3** $C_{\mathfrak q},D_\tau,N_{\mathrm{c}},\Delta x_{\mathrm{B}}$ — **Threefold Threshold** · Phys.
+
+Three ceilings that land on three are one ceiling read three ways: the vertex degree, the dimension of the Lie algebra that would have to fit, and the point where the floor drops below the Planck length. Each is the level count reaching the tick count that the capacity saturates at, which is why the number is the same in all three.
+
 **D.HD.3.1** $\mathcal{B},E_\pm$ — **Binding Functional** · Phys.
 
 The binding of one state against three compares its squared mass with the sum of theirs, and the two ladder operators raise and lower along the third axis.

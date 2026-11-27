@@ -28,8 +28,8 @@ class TestCollisions(unittest.TestCase):
     def test_every_card_is_counted(self):
         cards = open(ANN, encoding="utf-8").read()
         rows = tc.cards(cards)
-        self.assertEqual(len(rows), 325)
-        self.assertEqual(len({r["id"] for r in rows}), 325, "a card is parsed twice")
+        self.assertEqual(len(rows), 326)
+        self.assertEqual(len({r["id"] for r in rows}), 326, "a card is parsed twice")
         self.assertEqual(sum(1 for r in rows if r["sym"] is None), 6, "six axiom cards")
 
 

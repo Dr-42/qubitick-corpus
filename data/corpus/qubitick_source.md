@@ -1479,6 +1479,18 @@ r_s = 2\cdot\frac{\mathfrak{h}_0^2}{4\ln 2}\cdot\frac{E_{\mathrm{int}}\ln 2}{\ma
 E_{\mathrm{int}} = 6 &\implies (6^3, 6^4, 2\cdot 6^4, 6/2, 2\cdot 6^2) = (216, 1296, 2592, 3, 72) && [\text{T.HD.2.1}, \text{T.BT.1.1}] \quad \blacksquare
 \end{aligned}\]
 
+T.HD.2.3 [C_{\mathfrak q},D_\tau,N_{\mathrm{c}},\Delta x_{\mathrm{B}}]
+Stmt: \Bigl( D_\tau(3) = 2^4 = 16 = C_{\mathfrak q} \wedge \bigl(\forall n \in \tau_+ : D_\tau(n) \le C_{\mathfrak q} \iff n \le 3\bigr) \wedge N_{\mathrm{c}} = \lfloor\log_2 C_{\mathfrak q}\rfloor - 1 = 3 \Bigr) \wedge \Bigl( \bigl(\forall N \ge 4 : \dim\mathfrak{su}(N) = N^2 - 1 \ge 15 > 9\bigr) \wedge \bigl(\Delta x_{\mathrm{B}} < \ell_G \iff E_{\mathrm{int}} \ge 3\bigr) \Bigr)
+Proof:
+\[
+\begin{aligned}
+D_\tau(3) = 2^{3 + 1} = 16 = C_{\mathfrak q} \wedge \bigl(\forall n \in \tau_+ : D_\tau(n) \le C_{\mathfrak q} \iff n \le 3\bigr) && [\text{T.BT.1.2}, \text{T.BT.3.2}] \\
+N_{\mathrm{c}} = \lfloor\log_2 16\rfloor - 1 = 3 && [\text{D.BO.4.2}, \text{T.QB.0.15}] \\
+\forall N \ge 4 : \dim\mathfrak{su}(N) = N^2 - 1 \ge 15 > 9 \wedge \forall \varphi \in \mathrm{Hom}_{\mathrm{Lie}}\bigl(\mathfrak{su}(N), \mathcal{K}_{\mathrm{pair}}^{\mathrm{obs}} \oplus \mathcal{K}_{\mathrm{stack}}^{\mathrm{obs}}\bigr) : \varphi = 0 && [\text{T.FR.1.4}] \\
+E_{\mathrm{int}}^2 \ln 2 > 4 \iff E_{\mathrm{int}} \ge 3 \wedge \Bigl(\frac{\Delta x_{\mathrm{B}}}{\ell_G}\Bigr)^2 = \frac{4}{E_{\mathrm{int}}^2 \ln 2} \implies \bigl(\Delta x_{\mathrm{B}} < \ell_G \iff E_{\mathrm{int}} \ge 3\bigr) && [\text{T.HD.2.2}] \quad \blacksquare
+\end{aligned}
+\]
+
 D.HD.3.1 [\mathcal{B},E_\pm]
 Type: \mathcal{B} : \tau^4 \to \mathbb{Q} \wedge E_\pm \in M_2(\mathbb{C})
 Sema: \mathcal{B}(S_j; S_1, S_2, S_3) := m_B^2(0, S_j) - \sum_{i=1}^{3} m_B^2(0, S_i) \wedge E_\pm := \tfrac{1}{2}(\sigma_1 \pm i\sigma_2)
