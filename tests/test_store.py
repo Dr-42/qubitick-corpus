@@ -64,7 +64,7 @@ class TestParity(unittest.TestCase):
 
     def test_vocabulary_is_closed(self):
         n = self.conn.execute("SELECT count(*) FROM token").fetchone()[0]
-        self.assertEqual(n, 996)
+        self.assertEqual(n, 995)
 
 
 if __name__ == "__main__":

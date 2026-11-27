@@ -635,7 +635,7 @@ def chk_transform():
             return False, f"the lock capacity at n={n} is not the stride times D_tau"
         if L // n != 2 ** (n + 1):
             return False, f"the capacity over the stride at n={n}"
-    return True, "DFT inverts, Parseval, translation rule; L_cap(n) = n 2^(n+1) = n D_tick(n)"
+    return True, "DFT inverts, Parseval, translation rule; S_Xi(n) = n 2^(n+1) = n D_tau(n)"
 check("D.IT.5.1/T.IT.5.2 [discrete transform, lock capacity]", chk_transform)
 
 

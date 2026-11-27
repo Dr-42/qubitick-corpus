@@ -1123,7 +1123,7 @@ The deformation of a level is what the floor threshold exceeds its own capacity,
 
 **T.AT.4.1** $\mathfrak{d}_n,\kappa_{\mathrm{B}},m_\ell$ — **Atom Colouring** · Phys.
 
-The capacity is one of sixteen, and the deformation is non-negative from a floor of three onwards, falling as the shell narrows from one level to the next. The ratio of the ground energy to the electron mass and the ratio of the electron mass to the reduced mass are both fixed by the electromagnetic defect, and the binding coupling equals the defect squared times the reduced mass exactly on the shell of the electron mass squared. The capacity is the bound BT calls $C_{\mathfrak q}$, under the atomic stratum's own name.
+The capacity is one of sixteen, and the deformation is non-negative from a floor of three onwards, falling as the shell narrows from one level to the next. The ratio of the ground energy to the electron mass and the ratio of the electron mass to the reduced mass are both fixed by the electromagnetic defect, and the binding coupling equals the defect squared times the reduced mass exactly on the shell of the electron mass squared.
 
 **T.AT.4.2** $\eta,M,m_r^{(A,Z)}$ — **Atom Arithmetic** · Phys.
 
@@ -1161,9 +1161,9 @@ The pairing component and its complement decompose into the identity and the sig
 
 The capacity of an atom is the tensor square of its single-bit register, and the admissible fraction is the binomial sum over the first four occupation levels. The capacity is graded by the number of levels below it, so the floor of the graded ladder is the cap itself, and the admissible fraction never exceeds one.
 
-**T.AT.7.1** $C_{\mathrm{cap}},N_{\mathrm{col}},\Pi_k$ — **Atom Cutoff** · Phys.
+**T.AT.7.1** $C_{\mathfrak q},N_{\mathrm{col}},\Pi_k$ — **Atom Cutoff** · Phys.
 
-The capacity constraint cuts the shell number at the third level, at which the deficit still covers the level's dimension, while the colour count is one less than the capacity's binary logarithm. No level of three or more can appear in the colour channel, so the floor's Gram matrix is trace-free inside the cap, while the metric is the flat one plus a multiple of the identity, so a positive lapse forces the frame's shift to vanish. The tick count is the quantity BT calls $D_\tau$, under the atomic stratum's own name.
+The capacity constraint cuts the shell number at the third level, at which the deficit still covers the level's dimension, while the colour count is one less than the capacity's binary logarithm. No level of three or more can appear in the colour channel, so the floor's Gram matrix is trace-free inside the cap, while the metric is the flat one plus a multiple of the identity, so a positive lapse forces the frame's shift to vanish.
 
 **T.AT.7.2** $\mathcal{T}_{\mathcal{J}}^2,f_{\mathrm{adm}}$ — **Atom Interior** · Phys.
 
@@ -1316,15 +1316,15 @@ The discriminant of the cubic in the unfolding parameter is proportional to two 
 
 The minimum slot count is exactly the smallest count whose product with the step covers twice the interior energy. The counts of the fifteenth and eighteenth strides are fixed, with the closed triples taking a share that rises from one hundred forty-seven over one hundred fifty-five to fourteen thousand six hundred ninety-seven over fifteen thousand one hundred forty-five, and the weight split of the three-slot stride is exact only at the first stride.
 
-**D.IT.5.1** $E_{\mathrm{int}}^{\mathrm{tree}},D_m,P_{\min},L_{\mathrm{cap}},\mathcal{R}_{\mathrm{lock}}$ — **Isotope Lock** · Phys.
+**D.IT.5.1** $E_{\mathrm{int}}^{\mathrm{tree}},D_m,P_{\min},S_\Xi,\mathcal{R}_{\mathrm{lock}}$ — **Isotope Lock** · Phys.
 
-The lock's tree energy is the disjoint flow plus twice the excess of the block count over one, and the discrete transform of a length-$n$ sequence is evaluated at the roots of the cyclotomic polynomial. The minimum polynomial is the product over the non-vanishing transform values, the lock capacity sums the doubled loads over the levels, and the lock rigidity is the clerk count at twice the depth over the depth. The lock capacity is the census sum BT calls $S_\Xi$, under the isotopic stratum's own name.
+The lock's tree energy is the disjoint flow plus twice the excess of the block count over one, and the discrete transform of a length-$n$ sequence is evaluated at the roots of the cyclotomic polynomial. The minimum polynomial is the product over the non-vanishing transform values, the lock capacity sums the doubled loads over the levels, and the lock rigidity is the clerk count at twice the depth over the depth.
 
 **T.IT.5.1** $E_{\mathrm{int}}^{\mathrm{tree}},\Sigma,W_i,N^2$ — **Isotope Lock Law** · Phys.
 
 The disjoint interior energy is twice the stride less twice the two-block count, so the tree energy exceeds it by twice the block count less two — the gap still zero at the first block. The mass matrix commutes with the frame generators, the lapse deficit is fixed by the shift through the mass matrix's adjugate, and every even binomial sum to the stride is the half power — while the chain's transported phase reduces to the product of its parities.
 
-**T.IT.5.2** $D_m,P_{\min},L_{\mathrm{cap}}$ — **Isotope Transform** · Math.
+**T.IT.5.2** $D_m,P_{\min},S_\Xi$ — **Isotope Transform** · Math.
 
 The transform of a length-$n$ sequence is inverted by the same transform with the conjugate phase, and its squared modulus is preserved, so the sum of the transform's squared moduli is the sum of the sequence's. Translation of the sequence multiplies each transform value by the phase raised to its index, so the minimum polynomial absorbs every translation, and the lock capacity equals the clerk count of the stride times the stride itself.
 

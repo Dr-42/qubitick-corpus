@@ -11,14 +11,14 @@ DAG position: last — the census is an annex, nothing cites it.
 from runner import check
 
 
-def Dtick(n):
+def Dtau(n):
     """D_tau(n) = 2^(n+1)  [T.BT.1.2]"""
     return 2 ** (n + 1)
 
 
 def O(n):
     """O(n) = max(0, D_tau(n) - C_q) with C_q = 16  [T.BO.4.1]"""
-    return max(0, Dtick(n) - 16)
+    return max(0, Dtau(n) - 16)
 
 
 SOLIDS = [
@@ -34,13 +34,13 @@ SOLIDS = [
 def chk_rung_tables():
     for n, v in [(0, 2), (1, 4), (2, 8), (3, 16), (4, 32), (5, 64), (6, 128), (7, 256),
                  (8, 512), (9, 1024), (10, 2048), (11, 4096), (12, 8192)]:
-        if Dtick(n) != v:
+        if Dtau(n) != v:
             return False, f"D_tau({n}) != {v}"
     for n, v in [(0, 0), (1, 0), (2, 0), (3, 0), (4, 16), (5, 48), (6, 112), (7, 240),
                  (8, 496), (9, 1008), (10, 2032), (11, 4080), (12, 8176)]:
         if O(n) != v:
             return False, f"O({n}) != {v}"
-    if Dtick(3) != 16:
+    if Dtau(3) != 16:
         return False, "rung 3 is not the cap"
     return True, "D_tau = 2^(n+1), O = max(0, D_tau - 16), saturation at n = 3 (C_q = 16)"
 check("FT.42/T.BT.1.2,T.BO.4.1 [rung tables]", chk_rung_tables)

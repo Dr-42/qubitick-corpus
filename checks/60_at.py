@@ -55,9 +55,8 @@ def bt_capacity():
     D.BT.3.5  C_q := dim_R h(C^4) = 16                        (T.BT.3.2)
     D.BT.3.5  O(n) := max(0, D_tau(n) - C_q)
 
-    The AT/IT blocks write these as D_tick and C_cap.  Same quantities, three
-    names: C_q / C_cap, D_tau / D_tick.  Deriving them here means the atomic
-    cutoff is checked against the BT census, not against a restatement.
+    The AT and IT blocks use these same two symbols, one spelling each, so the
+    atomic cutoff is checked against the BT census rather than a restatement.
     """
     Sxi = lambda n: sum((k + 1) * 2 ** k for k in range(1, n + 1))
     Dtau = {}
@@ -620,7 +619,7 @@ def chk_cutoff():
     Dtau, Ccap, Ov = bt_capacity()
     for n in range(1, 9):
         if Dtau[n] != 2 ** (n + 1):
-            return False, f"D_tau({n}) != 2^(n+1), so D_tick != D_tau"
+            return False, f"D_tau({n}) != 2^(n+1)"
     if Ccap != 16:
         return False, f"C_q = {Ccap}"
     for n in range(0, 8):
@@ -961,7 +960,7 @@ def chk_weak():
             return False, "W_i does not annihilate Pi_V"
     # the dark sector opens exactly when the level dimension passes the cap
     if not all((2 ** (n + 1) > 16) == (n >= 4) for n in range(0, 9)):
-        return False, "2^(n+1) > C_cap is not equivalent to n >= 4"
+        return False, "2^(n+1) > C_q is not equivalent to n >= 4"
     # electroweak mass matrix
     g, gp = sp.symbols('g gprime', positive=True)
     N = sp.Matrix([[g, 0, 0, 0], [0, g, 0, 0], [0, 0, g, gp]])
