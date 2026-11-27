@@ -97,6 +97,15 @@ After any change: **rebuild → tests → commit.**
   written is `108(2-\gamma^2)`, larger by `2^4`. The sign criterion `\gamma^2 < 2`
   is unaffected.
 
+- **`D_{\mathrm{tick}}` and `C_{\mathrm{cap}}` are never defined.** Both appear only
+  in the AT/IT part (six and nine times) and neither carries a `:=` anywhere in
+  the tracked parts, though the AT blocks cite `D.QB.1.5` for them. Their values
+  are pinned only by assertions — `D_{\mathrm{tick}}(n) = 2^{n+1}` and
+  `C_{\mathrm{cap}} = 16` — and the whole capacity ladder rests on them: the
+  three-level cutoff, `N_{\mathrm{col}} = 3`, the dark-sector threshold
+  `2^{n+1} > C_{\mathrm{cap}}`, and `L_{\mathrm{cap}}(n)/n = D_{\mathrm{tick}}(n)`.
+  `60_at.py` pins the assertions, which is weaker than checking a definition.
+
 Two earlier readings that looked like defects and are not, recorded so they are
 not re-reported:
 
