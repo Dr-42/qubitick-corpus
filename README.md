@@ -39,7 +39,6 @@ honour both `sp` and `nl`, or every proof collapses onto one line.
 | `python3 -m unittest discover -s tests` | round-trip, parity, DAG, pinned counts |
 | `python3 tools/census_report.py` | token kinds and the language residue |
 | `python3 tools/dep_report.py` | citations, tags, fan-in/out, DAG verdict |
-| `python3 tools/track_collisions.py` | regenerates `COLLISIONS.md` |
 | `python3 tools/dag_ledger.py` | applies the capacity law to the corpus's own citation DAG |
 | `cd checks && /home/dsh/genspace/qubitick_formal/venv/bin/python runner.py` | 116 corpus checks |
 
@@ -73,6 +72,9 @@ restricted to ids and tags and eventually removed.
   stopped at the first `]` silently ate two blocks.
 - Several checkers verify arithmetic symbolically and never read the corpus text,
   so a defect in a block's sentence can pass 116/116.
+- `\Sigma^2 = 3E_0 - 2\Sigma` with its two invariant sign patterns is stated in
+  both `T.BO.3.1` and `T.FR.3.1`. Left by decision; single-source it if the two
+  ever disagree.
 - Annotation prose has twice flattened a conditional into a flat assertion
   (`T.BO.3.4`'s mass implication, `T.HD.7.3`'s action). Both were caught before the
   corpus took them; re-scan every card for an implication written as an equality.
