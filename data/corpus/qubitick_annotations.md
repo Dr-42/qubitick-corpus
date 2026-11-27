@@ -1237,7 +1237,7 @@ The level resolvent is a constant plus a sum of simple poles at the odd or even 
 
 The mass operator's expectation over any sector equals its tree-level value, so the shell's mass defect vanishes at this order. Reversing the chain's orientations flips the charge's sign and multiplies the weight by the negative of the length's parity, so the tree-level amplitude vanishes at zero source; the trace of the orientation product is the product over odd-coverage edges, giving the charges of an open chain and positive unity on a closed one, with the mean winding growing linearly with the chain's length.
 
-**D.AT.12.1** $\sigma^{\mu\nu},P_\pm,\mathsf{S}_i^\pm,\mathcal{D},\mathfrak{F}_{ab},\Sigma_{(ij)},\mathfrak{D}_{\mathrm{floor}}$ — **Atom Frame** · Phys.
+**D.AT.12.1** $\sigma^{\mu\nu},P_\pm,\mathsf{S}_i^\pm,\mathcal{D},\mathfrak{F}_{ab},\Sigma_{(ij)},\mathfrak{D}_{\mathrm{floor}},E_{vw}$ — **Atom Frame** · Phys.
 
 The commutators of the gamma factors are the spin generators, the chiral projectors are the halves of the identity less or plus the chirality, and the translation generators are their combinations with the dual. The floor connection is a sum over the complete graph's edges of the step operator with the twist, and the pair correlations are the sums of the Pauli matrices on the two sites.
 

@@ -65,10 +65,10 @@ class TestParity(unittest.TestCase):
 
     def test_vocabulary_is_closed(self):
         n = self.conn.execute("SELECT count(*) FROM token").fetchone()[0]
-        # a first-time citation label is a vocabulary token: T.FR.1.4, T.BT.0.5.
-        # Ten English spans left the fields when they became symbols, and their
-        # tokens left with them (997 -> 987).
-        self.assertEqual(n, 987)
+        # a first-time citation label is a vocabulary token (T.FR.1.4, T.BT.0.5).
+        # The fields now carry no English at all, so the vocabulary is symbols,
+        # ids and tags only: 953.
+        self.assertEqual(n, 953)
 
 
 if __name__ == "__main__":

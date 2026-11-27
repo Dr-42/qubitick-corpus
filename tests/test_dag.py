@@ -10,43 +10,8 @@ import qcorpus.dag as dag
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "..", "data", "corpus", "qubitick_source.md")
 
-# the language residue, pinned: adding English must fail this test on purpose
-RESIDUE = {
-    ' at ',
-    ' contains a directed ',
-    ' in ',
-    ' invariant',
-    ' ways',
-    '-block ',
-    '-cycle',
-    '-irr.',
-    '-sector',
-    'Dyck',
-    'alternation on ',
-    'and hubs ',
-    'centres',
-    'each off-cycle centre covers',
-    'element ',
-    'exact',
-    'extras',
-    'has centres ',
-    'hub extras',
-    'hub with',
-    'hubs',
-    'increasing on',
-    'irred. under ',
-    'is Galois-invariant',
-    'literal cover ',
-    'of degree ',
-    'open',
-    'open chain ',
-    'orth. proj. onto ',
-    'sealed EM-active ',
-    'seed-only lift',
-    'single closed chain',
-    'single open chain',
-    'triv. ',
-}
+# the language residue, pinned at empty: any English inside a field fails this test
+RESIDUE = set()   # empty: no English remains inside a field; only ids and tags do
 
 
 class TestDependencies(unittest.TestCase):
