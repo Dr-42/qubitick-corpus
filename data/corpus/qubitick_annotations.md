@@ -630,7 +630,7 @@ The restricted mass operator is Hermitian and splits over the interfaces the reg
 
 At the maximal read-off the floor volume is nine sixteenths to the interior energy, and the coupling at degree three equals the one at degree two, the generators remaining independent.
 
-**D.FR.1.1** $\tilde{\omega},\mathcal{U}^{\mathrm{spin}},m_{\mathrm{pole}}$ — **Spin Holonomy** · Phys.
+**D.FR.1.1** $\tilde{\omega},\mathcal{U}^{\mathrm{spin}},m_{\mathrm{pole}}^2$ — **Spin Holonomy** · Phys.
 
 The frame field fixes a spin connection, projected onto the Pauli generators, and a closed path carries its holonomy through the ordered exponential. The holonomy's trace is twice the cosine of half the rotation angle, a path's length is the tick scale times its summed root-lengths, and the pole mass squared takes the same sine-squared form as the floor cards.
 
@@ -750,7 +750,7 @@ The commutants shrink as the group grows — dimension nine for the trivial subg
 
 Each carrier carries a spacing of two over its dimension: two ninths for the family sector, two twenty-sevenths for its colour extension, one eighth for the mass sector. The three are locked to a common value — sixteen times the last, nine times the first and twenty-seven times the middle all equal two — with the middle spacing sitting between the other two.
 
-**D.FR.6.1** $\mathcal{H}_\omega,\hat{\chi},\hat{\kappa},\mathcal{H}_{\mathrm{ext}}$ — **External Doublet** · Phys.
+**D.FR.6.1** $\mathcal{H}_\omega,\hat{\chi},\hat{\kappa},\mathcal{H}_{\mathrm{ext}},\mathbf{F}_{\mathrm{ext}}$ — **External Doublet** · Phys.
 
 A chain and its image under the pair reversal span a two-dimensional space, and three involutions act on it — the swap, the imaginary antisymmetric combination, and the difference of their projections. Left and right are its two circular combinations, and the external carrier tensors the vacuum space with this doublet.
 
@@ -854,7 +854,7 @@ The curvature radius is always shorter than the floor's own length, so a floor s
 
 The binding of one state against three compares its squared mass with the sum of theirs, and the two ladder operators raise and lower along the third axis.
 
-**T.HD.3.1** $RV,\mathcal{B},E_\pm,x_+x_-$ — **Binding Spectrum** · Phys.
+**T.HD.3.1** $RV,\mathcal{B},E_\pm,x_+ x_-$ — **Binding Spectrum** · Phys.
 
 The trace equation ties curvature to mass density. The four sectors order by squared mass, every one of them is bound against the unit triple, and the unit state's binding is fixed at minus twice its mass — an exact rational. The ladder operators shift along the third axis, and the two read-off fractions multiply to at most a quarter.
 
@@ -894,7 +894,7 @@ The read-off transform maps the equilibrium fraction into the thermal coefficien
 
 A static weak field in the standard gauge has only the time-time component of the linearised Einstein tensor, which is twice the Laplacian of the potential, so the field equation is Poisson's. A radial point source solves it with the Coulomb form, and at the floor's own length the potential equals a quarter of the interior entropy. The transform rises from zero to a third at the midpoint and never exceeds a third, so its reciprocal is at least three.
 
-**T.HD.5.2** $E_{\mathrm{EM}}^{\mathrm{self}},\Delta m_{\mathrm{EM}},Q_{\mathrm{c}}$ — **Shell Energy** · Phys.
+**T.HD.5.2** $E_{\mathrm{EM}}^{\mathrm{self}},\Delta m_{\mathrm{EM}},Q_{\mathrm{corr}}$ — **Shell Energy** · Phys.
 
 Integrating the field energy outside a shell gives the Coulomb difference of two inverse lengths, while a uniformly charged ball gives a finite fifth of the surface value. Either way the self-energy is the coupling times the charge squared against the hidden mass, so the mass shift between unit and zero charge is a fixed multiple of the coupling.
 
@@ -934,7 +934,7 @@ Compositions of a winding into three strictly positive parts number as a binomia
 
 The charge restricted to the vacuum space is a projector onto its upper component, and the raising step carries the lower component to the upper. The vertex operator squares to zero with rank one, its kernel is everything but a single direction, it annihilates the right chirality while the left fixes it, and the third spin operator raises it.
 
-**D.HD.8.1** $\Delta T,Q_\beta^{\mathrm{spec}},\mathsf{c},D_S(m),r_{\mathrm{intra}},z_i^{(\mathrm{ch})},\gamma_{\mathrm{ch}},\mathcal{R}_s$ — **Spectral Temperature** · Phys.
+**D.HD.8.1** $\Delta T,Q_\beta^{\mathrm{spec}},\mathsf{c},D(m),r_{\mathrm{intra}},z_i,\gamma_{\mathrm{ch}},\mathcal{R}_s,\sigma_\ell,\sigma_\nu$ — **Spectral Temperature** · Phys.
 
 The temperature gap is five times the neutral squared mass, and the spectral charge is what remains after subtracting the lepton and neutrino densities against their Gram factors. The dodecahedral cosine fixes the reference angle, the step measure is a shifted cosine of the accumulated defect, and the intra-generational spread is the root of the largest value over the smallest non-zero one; the channel variables and the scaling ratio complete the data.
 
@@ -958,11 +958,11 @@ The three gaps order strictly and positively. One ratio is exactly the reciproca
 
 The ratio of the two logarithms is irrational for every rational offset and never equals four thirds for any real offset. It is positive and decreasing, bounded by its zero-offset value, which itself lies between twenty-six twenty-fifths and twenty-one twentieths.
 
-**D.HD.9.1** $G_E,e_{\mathrm{run}},D_p,w_{\mathrm{mat}},P_{\mathrm{mat}},H_Q,\Delta$ — **Matter Weight** · Phys.
+**D.HD.9.1** $G_E,e_{\mathrm{run}},D_p,w_{\mathrm{mat}},P_{\mathrm{mat}},H_Q,\Delta_g^{\mathrm{crit}},\mathcal{R}_{\mathrm{mat}},\varepsilon_\ast,P_{\mathsf{g}}$ — **Matter Weight** · Phys.
 
 The gravitational parameter is the floor's length squared against the curvature of its own density, which evaluates to twice pi times the interior energy squared. The effective coupling screens by the distance ratio and that parameter together, and the matter weight is the reciprocal of a quadratic in the read-off, distributed over energies by a reweighted binomial.
 
-**T.HD.9.1** $e_{\mathrm{run}},E_{\mathrm{EM}}^{\mathrm{path}},\mathrm{var}$ — **Running Coupling** · Phys.
+**T.HD.9.1** $e_{\mathrm{run}},E_{\mathrm{EM}}^{\mathrm{path}},\varepsilon^{\mathrm{crit}}$ — **Running Coupling** · Phys.
 
 Screening outside the floor's own length weights the shell integral by one half, giving exactly half the self-energy with no logarithm in it. The running coupling vanishes at the floor's length, so the coupling at that scale is the bare one scaled away entirely.
 
@@ -974,7 +974,7 @@ The weights normalise, the mean energy is six times the matter weight and lies b
 
 The logarithm of the charge weight splits into an entropy of the fibre distribution plus its mean log-multiplicity, and that entropy has closed values at zero and at unit charge. The neutral-to-unit log gap then separates into a positive part and a fifth of a log two.
 
-**T.HD.9.4** $\Delta_g^{\mathrm{crit}},\mathcal{R}_{\mathrm{mat}}$ — **Pole Threshold** · Phys.
+**T.HD.9.4** $\Delta_g^{\mathrm{crit}},\mathcal{R}_{\mathrm{mat}},G^{\mathrm{eff}}$ — **Pole Threshold** · Phys.
 
 The pole Q-value is the shifted root minus the masses that have to be paid, and its sign is decided by comparing the gap against a threshold — twice the parent mass plus the sum, times that sum. The emitted neutral lepton is the antineutrino, whose mass equals the neutrino's, so the sum is the charged lepton plus that mass; with the gap fixed by the spectrum and therefore independent of it, the decay is allowed exactly while those masses stay under the window edge, and raising the antineutrino mass shuts it off rather than easing it.
 
@@ -998,19 +998,19 @@ The correction parameter times the gravitational one is fixed by the charge and 
 
 A subset weight averages to between a third and one, and its mean energy is six times it. The family weight exceeds a third, reaches one exactly when every kept fraction is one, and collapses to the reciprocal of the quadratic in the symmetric case; the winding then fixes the spin at a half or at one according to its value.
 
-**D.HD.11.1** $\mathrm{CP},\mu_{\mathrm{CP}},\mathcal{W}_{\mathrm{pair}},\mathcal{H}_2,\mathcal{H}_{\mathrm{mes}},\hat{P}_{12}$ — **Pair CP** · Phys.
+**D.HD.11.1** $\mathrm{CP},\mu_{\mathrm{CP}},\mathcal{W}_{\mathrm{pair}},\mathcal{H}_2,\hat{P}_{12},\varepsilon$ — **Pair CP** · Phys.
 
 Charge-parity is the product of the two reversals, and a chain's CP image carries the phase of its winding. The pair weight is the product of the kept and discarded fractions; the two-chain carrier tensors the external doublet with the winding multiplet on each side, the meson carrier pairs a chain with its CP image, and the exchange operator composes that phase with the swap.
 
-**D.HD.11.2** $\mathfrak{u},\mathbb{M},\lambda^{(n)},W_n,\mathcal{T}_0,\mathcal{T},N_{\mathrm{ch}}$ — **Spectral Field** · Math.
+**D.HD.11.2** $\mathfrak{u},\mathbb{M},\lambda^{(n)},W_n,\mathcal{T}_0,\Gamma_{\mathrm{res}}$ — **Spectral Field** · Math.
 
 The dodecahedral angle generates a field of degree sixteen together with the two square roots. A configuration carries the sum of its step measures, the charge weight is a trinomial coefficient, and the temperature is the hidden mass over the density, with a channel count over the equivalence class.
 
-**T.HD.11.1** $\mathrm{CP},\mu_{\mathrm{CP}},\mathcal{W}_{\mathrm{pair}}$ — **Pair Weight** · Phys.
+**T.HD.11.1** $\mathrm{CP},\mu_{\mathrm{CP}},\mathcal{W}_{\mathrm{pair}},W_2$ — **Pair Weight** · Phys.
 
 Charge-parity is an involution preserving the phase's magnitude, trivial on even windings, and it reverses the charge. The pair weight completes the square about one eighth — peaking at a quarter there and vanishing at both ends of the read-off.
 
-**T.HD.11.2** $\hat{P}_{12},\hat{P}_{12}^{\mathrm{orient}},\varpi$ — **Exchange Operator** · Math.
+**T.HD.11.2** $\hat{P}_{12},\hat{P}_{12}^{\mathrm{orient}},\varepsilon$ — **Exchange Operator** · Math.
 
 The two-chain carrier's dimension is four times the product of the multiplet lengths. The exchange squares to the identity with spectrum in the two signs, and on the winding sector its trace is the multiplet length times the CP phase; the orientation-restricted version acts on the external doublet with a three-dimensional fixed space.
 
@@ -1022,7 +1022,7 @@ The trinomial power rewrites as a shifted even power, so its coefficients are bi
 
 The temperature is the square root of the gravitational parameter times a log two over two pi, in units of the tick — equivalently twice the horizon radius against the squared tick scale — so it carries dimension one half. The energies above it form a ray starting at the reduced temperature, and the admissible interior energies are the five Platonic integers.
 
-**D.HD.12.1** $\mathcal{J},\hat{J}_\pm,\mathcal{T}_{\mathcal{J}},\mathcal{W}_{\mathrm{ch}}$ — **Vacuum Ladder** · Math.
+**D.HD.12.1** $\mathcal{J},\hat{J}_\pm,\mathcal{T}_{\mathcal{J}},\mathcal{W}_{\mathrm{ch}},\mathcal{W}_{\mathrm{ann}},\Delta(m)$ — **Vacuum Ladder** · Math.
 
 The two-dimensional space spanned by the vacuum and real directions carries the two nilpotent ladder steps, whose products are the sector projectors. A chain's carrier tensors that space with its external doublet and its winding multiplet, and the channel weight is the kept fraction squared, restricted to energies above the temperature.
 
@@ -1030,7 +1030,7 @@ The two-dimensional space spanned by the vacuum and real directions carries the 
 
 The velocity deficit is the squared mass over the energy times energy plus momentum, so it stays positive for any mass. The ladder steps are nilpotent and their products onto the two directions are the projectors, which anticommute into the identity; the flow operator built from them has a two-point spectrum, zero and minus the sum of the fractions.
 
-**T.HD.12.2** $\hat{U}_{\mathrm{pair}},\mathcal{W}_{\mathrm{ch}},\mathrm{m}$ — **Return Amplitude** · Phys.
+**T.HD.12.2** $\hat{U}_{\mathrm{pair}},\mathcal{W}_{\mathrm{ch}},\mathcal{W}_{\mathrm{ann}}$ — **Return Amplitude** · Phys.
 
 Only even numbers of steps return the vacuum to itself, and each pair of steps contributes the product of the two fractions, so the amplitude is bounded by a quarter to the number of pairs and the geometric series has radius at least two. The ratio of annihilation weight to channel weight is a fixed function of the read-off.
 
@@ -1050,7 +1050,7 @@ The carrier's dimension is the product of the multiplet lengths times two per si
 
 A meson's level is twice its winding plus the pair offset, so its intrinsic parity is the sign of that offset — positive when the offset vanishes, where the spin equals the winding. A baryon's parity is negative exactly when an odd number of its three windings are odd, so the triple of unit windings is odd overall.
 
-**D.HD.14.1** $\mathrm{tw},\mathcal{N}_{k,E},R_{\mathrm{mom}},\Phi_2,F_{\gamma\gamma},F_{\mathrm{pair}}$ — **Phase Space** · Phys.
+**D.HD.14.1** $\mathrm{tw},\mathcal{N}_{k,E},R_{\mathrm{mom}},\Phi_2,\widehat{\mathcal{V}}_{\mathrm{sup}},\mathcal{M}_{\mathrm{pair}},\sigma_{\mathrm{pair}},\sigma_{\mathrm{ann}}$ — **Phase Space** · Phys.
 
 The twirl averages a state over the rotation group. The normalisation factor is the square root of one minus the gravitational parameter over four pi times the level, the momentum resolvent inverts the mass-shell operator, and the two-body phase space is the relativistic volume element against the cubed normalisation; two form factors complete the set.
 
@@ -1062,7 +1062,7 @@ The logarithmic step is the difference between the thermal map and the identity 
 
 The fixed-point map is a decreasing rational function, and its positive fixed point lies strictly below the uncorrected value. The derivative's magnitude there is a number in the open unit interval, so the fixed point is attracting and the iteration converges to it.
 
-**T.HD.14.3** $R_{\mathrm{mom}},\sigma_{\mathrm{pair}},\sigma_{\mathrm{mat}}$ — **Resolvent Pole** · Phys.
+**T.HD.14.3** $R_{\mathrm{mom}},\sigma_{\mathrm{pair}},\sigma_{\mathrm{ann}}$ — **Resolvent Pole** · Phys.
 
 The momentum resolvent's pole is exactly the mass-shell condition, and any linear combination vanishing identically on shell is the mass-shell operator up to scale — at unit lapse and zero shift the coefficients normalise to one, minus one and zero. The cross-section follows from the squared coupling, and the supremum vertex is nilpotent.
 
@@ -1070,7 +1070,7 @@ The momentum resolvent's pole is exactly the mass-shell condition, and any linea
 
 The geometric sum over $n$ terms normalises the $n$-level matter weight, and the ensemble binding is twice the level count times the difference between that weight and one. The two fluctuation ratios measure how far the mean energy times the mean inverse energy exceeds one, and the critical energy, entropy and level count are thresholds scaling linearly with the radius.
 
-**T.HD.15.1** $w_{\mathrm{mat}}^{(n)},\mathcal{B}_{\mathrm{ens}}^{(n)}$ — **Level Mean** · Phys.
+**T.HD.15.1** $w_{\mathrm{mat}}^{(n)},\mathcal{B}_{\mathrm{ens}}^{(n)},m_2^2,J_3,J_2$ — **Level Mean** · Phys.
 
 The mean energy runs from just above two up to twice the level count, and the variance is a closed rational expression in the read-off. The ensemble binding is negative throughout, with the two-level case simplifying to a single ratio.
 
@@ -1123,7 +1123,7 @@ The deformation of a level is what the floor threshold exceeds its own capacity,
 
 **T.AT.4.1** $\mathfrak{d}_n,\kappa_{\mathrm{B}},m_\ell$ — **Atom Colouring** · Phys.
 
-The capacity is one of sixteen, and the deformation is non-negative from a floor of three onwards, falling as the shell narrows from one level to the next. The ratio of the ground energy to the electron mass and the ratio of the electron mass to the reduced mass are both fixed by the electromagnetic defect, and the binding coupling equals the defect squared times the reduced mass exactly on the shell of the electron mass squared.
+The capacity is one of sixteen, and the deformation is non-negative from a floor of three onwards, falling as the shell narrows from one level to the next. The ratio of the ground energy to the electron mass and the ratio of the electron mass to the reduced mass are both fixed by the electromagnetic defect, and the binding coupling equals the defect squared times the reduced mass exactly on the shell of the electron mass squared. The capacity is the bound BT calls $C_{\mathfrak q}$, under the atomic stratum's own name.
 
 **T.AT.4.2** $\eta,M,m_r^{(A,Z)}$ — **Atom Arithmetic** · Phys.
 
@@ -1163,7 +1163,7 @@ The capacity of an atom is the tensor square of its single-bit register, and the
 
 **T.AT.7.1** $C_{\mathrm{cap}},N_{\mathrm{col}},\Pi_k$ — **Atom Cutoff** · Phys.
 
-The capacity constraint cuts the shell number at the third level, at which the deficit still covers the level's dimension, while the colour count is one less than the capacity's binary logarithm. No level of three or more can appear in the colour channel, so the floor's Gram matrix is trace-free inside the cap, while the metric is the flat one plus a multiple of the identity, so a positive lapse forces the frame's shift to vanish.
+The capacity constraint cuts the shell number at the third level, at which the deficit still covers the level's dimension, while the colour count is one less than the capacity's binary logarithm. No level of three or more can appear in the colour channel, so the floor's Gram matrix is trace-free inside the cap, while the metric is the flat one plus a multiple of the identity, so a positive lapse forces the frame's shift to vanish. The tick count is the quantity BT calls $D_\tau$, under the atomic stratum's own name.
 
 **T.AT.7.2** $\mathcal{T}_{\mathcal{J}}^2,f_{\mathrm{adm}}$ — **Atom Interior** · Phys.
 
@@ -1318,7 +1318,7 @@ The minimum slot count is exactly the smallest count whose product with the step
 
 **D.IT.5.1** $E_{\mathrm{int}}^{\mathrm{tree}},D_m,P_{\min},L_{\mathrm{cap}},\mathcal{R}_{\mathrm{lock}}$ — **Isotope Lock** · Phys.
 
-The lock's tree energy is the disjoint flow plus twice the excess of the block count over one, and the discrete transform of a length-$n$ sequence is evaluated at the roots of the cyclotomic polynomial. The minimum polynomial is the product over the non-vanishing transform values, the lock capacity sums the doubled loads over the levels, and the lock rigidity is the clerk count at twice the depth over the depth.
+The lock's tree energy is the disjoint flow plus twice the excess of the block count over one, and the discrete transform of a length-$n$ sequence is evaluated at the roots of the cyclotomic polynomial. The minimum polynomial is the product over the non-vanishing transform values, the lock capacity sums the doubled loads over the levels, and the lock rigidity is the clerk count at twice the depth over the depth. The lock capacity is the census sum BT calls $S_\Xi$, under the isotopic stratum's own name.
 
 **T.IT.5.1** $E_{\mathrm{int}}^{\mathrm{tree}},\Sigma,W_i,N^2$ — **Isotope Lock Law** · Phys.
 
