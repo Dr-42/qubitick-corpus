@@ -97,7 +97,7 @@ def classify(toks):
             out.append(t)
             continue
         kind, ids, bad = _expand(t.inner)
-        out.append(type(t)(t.text, kind, t.sp))
+        out.append(type(t)(t.text, kind, t.sp, t.nl))
         if kind == CITE:
             if not ids:
                 cites.append({"pos": pos, "row": row, "ord": 0, "cited": None,

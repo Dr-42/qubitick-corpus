@@ -60,7 +60,7 @@ def parse(text):
     def flush_field():
         nonlocal field, buf
         if cur is not None and field is not None:
-            cur.fields.append((field, "\n".join(buf).rstrip("\n")))
+            cur.fields.append((field, "\n".join(buf).strip("\n")))
         field = None
         buf = []
 

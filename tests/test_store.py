@@ -1,0 +1,66 @@
+"""Database parity: the markdown and the database must be the same data."""
+import os, sys, unittest
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+from qcorpus import db, store
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SRC = os.path.join(HERE, "..", "data", "corpus", "qubitick_source.md")
+ANN = os.path.join(HERE, "..", "data", "corpus", "qubitick_annotations.md")
+
+
+def build():
+    conn = db.create()
+    store.ingest(conn, SRC, ANN)
+    return conn
+
+
+def fingerprint(conn):
+    out = {}
+    for t in ("block", "field", "token", "field_token", "citation"):
+        rows = conn.execute(f"SELECT * FROM {t}").fetchall()
+        out[t] = sorted(tuple(r) for r in rows)
+    return out
+
+
+class TestParity(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.conn = build()
+        cls.tracked = open(SRC, encoding="utf-8").read()
+
+    def test_emit_is_byte_identical_to_tracked(self):
+        self.assertEqual(store.emit(self.conn), self.tracked)
+
+    def test_reingesting_the_emitted_text_reproduces_every_table(self):
+        again = db.create()
+        path = os.path.join(HERE, "roundtrip.md")
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(store.emit(self.conn))
+        try:
+            store.ingest(again, path, ANN)
+            self.assertEqual(fingerprint(self.conn), fingerprint(again))
+        finally:
+            os.unlink(path)
+
+    def test_every_block_is_annotated(self):
+        n = self.conn.execute("SELECT count(*) FROM block WHERE name IS NULL").fetchone()[0]
+        self.assertEqual(n, 0)
+
+    def test_citation_kinds(self):
+        q = ("SELECT kind, count(*) FROM citation GROUP BY kind")
+        got = {r[0]: r[1] for r in self.conn.execute(q)}
+        self.assertEqual(got["block"], 974)
+        self.assertEqual(got["tag"], 381)
+
+    def test_tokens_are_the_only_field_storage(self):
+        # no text column anywhere on field: emit must come from field_token alone
+        cols = [r[1] for r in self.conn.execute("PRAGMA table_info(field)")]
+        self.assertNotIn("text", cols)
+
+    def test_vocabulary_is_closed(self):
+        n = self.conn.execute("SELECT count(*) FROM token").fetchone()[0]
+        self.assertEqual(n, 810)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
