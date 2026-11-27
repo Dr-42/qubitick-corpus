@@ -71,14 +71,15 @@ identities and existence/uniqueness over the abstract structure.
   540 external tag rows over 18 labels, all described in `qcorpus/tags.py`.
 - Annotations: **325 named, 0 outstanding.** Every block carries a name, a field
   kind and a paragraph; the debt pin in `tests/test_store.py` is at 0.
-- `checks/`: 71/71 pass, but they describe the 261-block core only — AT and IT
-  have no checks yet.
+- `checks/`: **116/116 pass** and they reach every stratum. `60_at.py` (27) and
+  `70_it.py` (18) cover all 64 AT/IT blocks; every block id is named by at least
+  one check, definitions included.
 
 ## Next
 
-1. **Extend `checks/` to AT and IT** (64 blocks, no checks). Prefer a derivation
-   over a self-check, and wire them to the db so each block carries its own
-   verification (`checker` table, not yet created).
+1. **Wire `checks/` to the db** so each block carries its own verification
+   (`checker` table, not yet created). The checks currently record only a name,
+   not a block id, so that link is by convention and could rot.
 2. **17 annotation headers list the wrong symbols** (HD and FR only; AT and IT
    are exact). Most are drift, some are wrong names — `T.HD.5.2` says
    `Q_{\mathrm{c}}` where the block declares `Q_{\mathrm{corr}}`. Harmless to the

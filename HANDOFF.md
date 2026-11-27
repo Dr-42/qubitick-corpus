@@ -57,7 +57,7 @@ data/corpus/qubitick_source.md   ← GENERATED. NEVER HAND-EDIT.
 | `python3 tools/census_report.py` | token kinds, the language residue |
 | `python3 tools/dep_report.py` | citations, tags, fan-in/out, DAG verdict |
 | `python3 tools/track_collisions.py` | regenerates `COLLISIONS.md` |
-| `cd checks && /home/dsh/genspace/qubitick_formal/venv/bin/python runner.py` | 71 corpus checks |
+| `cd checks && /home/dsh/genspace/qubitick_formal/venv/bin/python runner.py` | 116 corpus checks |
 
 After any change: **rebuild → tests → commit.**
 
@@ -72,14 +72,35 @@ After any change: **rebuild → tests → commit.**
 
 ## Your task, in order
 
-1. **Annotate the 64 unannotated blocks** — Atomic (39), then Isotopic (25).
-   Work one tier at a time: read the blocks, propose a name and a short paragraph
-   for each, append to `data/corpus/qubitick_annotations.md`, then run
-   `tools/track_collisions.py`.
-2. **Extend `checks/` to Atomic and Isotopic.** The 71 existing checks cover the
-   261-block core only. Prefer deriving a claim from first principles over
-   re-checking the corpus against itself.
-3. Then the open threads listed in `COLLISIONS.md` section 5.
+1. **Wire `checks/` to the database.** The 116 checks name blocks in their own
+   id strings but nothing enforces that link, so a renamed block would rot them
+   silently. The intended shape is a `checker` table next to `block`.
+2. **Reconcile 17 annotation headers** whose symbol lists have drifted from the
+   blocks (HD and FR only; AT and IT are exact). Two are wrong names, not drift:
+   `T.HD.5.2` says `Q_{\mathrm{c}}` for `Q_{\mathrm{corr}}`, and `T.HD.14.3` says
+   `\sigma_{\mathrm{mat}}` for `\sigma_{\mathrm{ann}}`.
+3. **Resolve `T.BO.0.8–4.3`** — range-shaped, cited by `T.BO.4.4`, but it carries
+   no expansion and so contributes no DAG edge.
+4. Then the open threads listed in `COLLISIONS.md` section 5.
+
+**Open corpus defects the checks found** (all reported, none silently fixed):
+
+- `T.AT.6.1` writes its commutant as `{X : [X, W_i] = 0} = span{Π_R, Π_V}`. With
+  `W_i = σ_i/2 ⊗ I` that commutant is `I ⊗ M_2(C)`, four-dimensional — which is
+  what `T.AT.10.2` correctly states for the same generators. The two-dimensional
+  claim is true for the doubled action `W_i ⊗ I + I ⊗ W_i`, whose image is the
+  twirl's.
+- `T.AT.11.1`'s `Σ W_i² = 2Π_R` likewise requires the diagonal generators; with
+  the single-factor ones the sum is `¾E_0`. `T.IT.5.1`'s `[Σ, W_i] = 0` is a third
+  instance.
+- `D.AT.1.1` defines `ΔE_{n→m} := E_m − E_n`, but `T.AT.1.1` asserts the magnitude
+  `ε²m_r(1/m² − 1/n²) > 0` and its 5/27 ratio both use `|E_m − E_n|`.
+- `T.IT.4.2` quotes `Δ(γ) = 27/4 (2 − γ²)` for the cubic `2x³ − 3x − γ`; that is
+  the discriminant of the *monic* cubic. As written it is `108(2 − γ²)`, larger by
+  `2⁴`. The sign criterion is unaffected.
+- `T.AT.5.1`'s parity split needs `η⁰η⁰ = +1` (mostly-minus), while `T.AT.5.2`
+  needs `η_{μν}u^μu^ν = −1` for timelike `u` (mostly-plus). The strata mix the two
+  conventions.
 
 ## How to annotate — the part that matters most
 

@@ -2,7 +2,7 @@
 """Checker suite for the qubitick formal corpus, organized by the corpus DAG.
 
 DAG order (each stratum depends only on earlier ones):
-  00_axioms → 10_bt → 20_qb → 30_bo → 40_fr → 50_hd
+  00_axioms → 10_bt → 20_qb → 30_bo → 40_fr → 50_hd → 60_at → 70_it
 
 Each checkers/<era>.py module registers checks via check(name, fn) from this
 runner. Run:  venv/bin/python run_checks.py
@@ -41,7 +41,8 @@ def pauli():
 def T(A):  # corpus trace \mathfrak{T}
     return np.trace(A)
 
-MODULES = ["00_axioms", "05_bt0", "10_bt", "20_qb", "30_bo", "35_fr0", "40_fr", "40_fr_ext", "50_hd", "55_census"]
+MODULES = ["00_axioms", "05_bt0", "10_bt", "20_qb", "30_bo", "35_fr0", "40_fr", "40_fr_ext",
+           "50_hd", "60_at", "70_it", "55_census"]
 
 if __name__ == "__main__":
     here = os.path.dirname(os.path.abspath(__file__))
