@@ -26,3 +26,8 @@ be restricted to ids and tags and eventually removed.
 
 Round-trip parity between markdown and tokens, and an emit/parse fixed point.
 Keep these green while the database is introduced.
+
+## Where to look
+
+`DIRECTION.md` is the compass: pipeline, invariants, state, next steps, and the
+traps already encountered. Read it after any context loss before touching files.

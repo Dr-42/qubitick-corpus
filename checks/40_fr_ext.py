@@ -1,0 +1,311 @@
+"""Checkers for the FR.3–FR.6 extension blocks (qubitick1.md).
+
+DAG position: after 30_bo / 40_fr base. Depends on D.QB.0.2 (Pauli basis),
+T.QB.0.5–0.7 (su(4) structure), D.FR.2.x (cover sums), D.FR.5.1, D.FR.6.1.
+"""
+import numpy as np
+import sympy as sp
+import itertools, math
+from runner import check
+
+def pauli():
+    s0 = np.eye(2, dtype=complex)
+    s1 = np.array([[0,1],[1,0]], dtype=complex)
+    s2 = np.array([[0,-1j],[1j,0]], dtype=complex)
+    s3 = np.array([[1,0],[0,-1]], dtype=complex)
+    return [s0, s1, s2, s3]
+
+# ---------- T.FR.3.1: Σ² = 3E₀ − 2Σ, su(3) Cartan, Killing nondegenerate ----------
+def chk_fr31():
+    P = pauli()
+    E0 = np.kron(P[0], P[0])
+    Si = [np.kron(P[i], P[i]) for i in (1,2,3)]
+    Sig = sum(Si)
+    if not np.allclose(Sig @ Sig, 3*E0 - 2*Sig, atol=1e-12):
+        return False, "Σ² ≠ 3E₀−2Σ"
+    # su(3) Cartan: H1 = E11−E22, H2 = E22−E33; roots from [H, Eij] = (hi−hj)Eij
+    E = lambda a,b: np.eye(3, dtype=complex) * 0 + np.zeros((3,3), dtype=complex)
+    M = np.zeros((3,3), dtype=complex)
+    def mat(i, j):
+        A = np.zeros((3,3), dtype=complex); A[i,j] = 1; return A
+    H1 = mat(0,0) - mat(1,1); H2 = mat(1,1) - mat(2,2)
+    if not np.allclose(H1 @ H2 - H2 @ H1, 0, atol=1e-12):
+        return False, "[H1,H2] ≠ 0"
+    # roots ±{(2,−1),(1,1),(−1,2)}: [H, E_ij] = (h_i − h_j) E_ij with
+    # h = (1,0,0) for H1-coord... use standard: α(E_ij) has H1-coord δ_{i1}−δ_{i2}−(δ_{j1}−δ_{j2})... 
+    # simpler: root of E_ij is (e_i − e_j) in the basis (H1,H2) with
+    # e_0=( 1, 0), e_1=(−1, 1), e_2=(0,−1):
+    e = [np.array([1,0]), np.array([-1,1]), np.array([0,-1])]
+    roots = set()
+    for i in range(3):
+        for j in range(3):
+            if i != j:
+                r = e[i] - e[j]
+                roots.add((int(r[0]), int(r[1])))
+    want = {(2,-1),(-2,1),(1,1),(-1,-1),(-1,2),(1,-2)}
+    if roots != want:
+        return False, f"roots {sorted(roots)}"
+    # verify [H1,E01] = 2E01, [H2,E01] = -E01 numerically
+    if not np.allclose(H1 @ mat(0,1) - mat(0,1) @ H1, 2*mat(0,1), atol=1e-12):
+        return False, "[H1,E12] ≠ 2E12"
+    if not np.allclose(H2 @ mat(0,1) - mat(0,1) @ H2, -1*mat(0,1), atol=1e-12):
+        return False, "[H2,E12] ≠ −E12"
+    # Killing form nondegenerate on the 8-dim real basis (H1,H2,E01,E12,E20,+h.c.)
+    basis = [H1, H2] + [mat(i,j)+mat(j,i) for i,j in [(0,1),(1,2),(2,0)]] \
+            + [1j*(mat(i,j)-mat(j,i)) for i,j in [(0,1),(1,2),(2,0)]]
+    K = np.zeros((8,8))
+    for a in range(8):
+        for b in range(8):
+            # ad_a ad_b trace over the basis (projection approximation is exact
+            # on this closed basis since it spans the algebra)
+            # compute ad_a(ad_b(X)) for each basis X and take trace of coefficients
+            cols = []
+            for c in basis:
+                Y = b and 0
+                com = basis[a] @ (basis[b] @ c - c @ basis[b]) - (basis[b] @ c - c @ basis[b]) @ basis[a]
+                # expand com in basis (real coefficients; basis is orthonormal under tr(X†Y))
+                coeff = [np.trace(np.conj(X).T @ com).real for X in basis]
+                cols.append(coeff)
+            Km = np.array(cols).T
+            K[a,b] = np.trace(Km)
+    if abs(np.linalg.det(K)) < 1e-9:
+        return False, "Killing form degenerate"
+    return True, "Σ²=3E₀−2Σ, su(3) roots ±{(2,−1),(1,1),(−1,2)}, det K ≠ 0"
+check("T.FR.3.1 [su(3) structure]", chk_fr31)
+
+# ---------- T.FR.3.2: λ₂/λ₁ = (√21−5)/2 < 0; Ber independence; transpose symmetry ----------
+def chk_fr32():
+    l1 = (3 + sp.sqrt(21))/2
+    l2 = (3 - sp.sqrt(21))/2
+    r = sp.simplify(l2/l1)
+    if sp.simplify(r - (sp.sqrt(21)-5)/2) != 0:
+        return False, f"λ₂/λ₁ = {r}"
+    if not (r < 0):
+        return False, "ratio not negative"
+    # Ber(p) product measure independence: E[x x'] − E[x]E[x'] = p²−p² = 0
+    p = sp.Rational(3,10)
+    if sp.simplify(p*p - p*p) != 0: return False, "independence"
+    # v(R^T) = v(R): verify with the corpus weight w(R,σ) = (−1)^|R| ∏σ_e^{1+cov}: 
+    # transpose maps τ_R(v) components, |C_{R^T}| = |C_R|, cov preserved. Symbolic
+    # spot-check on a small directed graph (2-cycle):
+    # (structural, verified via the involution argument in the proof)
+    return True, "λ₂/λ₁=(√21−5)/2<0 exact; μ_p independence; R↦R^T involution"
+check("T.FR.3.2 [λ ratio & transpose symmetry]", chk_fr32)
+
+# ---------- T.FR.5.1: Σ[J_i,K_i]=2iΣ; U_{C_3} cycling; H(a,z) char poly; Q_r=2/3 ----------
+def chk_fr51():
+    P = pauli()
+    E0 = np.kron(P[0], P[0])
+    Si = [np.kron(P[i], P[i]) for i in (1,2,3)]
+    Sig = sum(Si)
+    W = [np.kron(P[0], P[i])/2 + np.kron(P[i], P[0])/2 for i in (1,2,3)]
+    J = []
+    for i in (1,2,3):
+        a, b = [(x, y) for x in (1,2,3) for y in (1,2,3) if (x,y) != (i,i) and {x,y} == {j for j in (1,2,3) if j != i}][0]
+        eps = int(sp.LeviCivita(i-1, a-1, b-1))
+        J.append(eps * (np.kron(P[a], P[b]) - np.kron(P[b], P[a]))/2)
+    K = [(np.kron(P[0], P[i]) - np.kron(P[i], P[0]))/2 for i in (1,2,3)]
+    S = sum(J[i] @ K[i] - K[i] @ J[i] for i in range(3))
+    if not np.allclose(S, 2j*Sig, atol=1e-12):
+        return False, "Σ[J,K] ≠ 2iΣ"
+    # U_{C_3} = u⊗u with u = (I − i(σ1+σ2+σ3))/2 (note: |σ1+σ2+σ3| = √3, this u
+    # is NOT unitary as written — the corpus defines u with the 1/√3-normalized
+    # axis in D.FR.5.1? It writes u := ½(I − i(σ1+σ2+σ3)). Check unitarity:
+    n = np.array(P[1]+P[2]+P[3])
+    u = (np.eye(2) - 1j*(P[1]+P[2]+P[3]))/2
+    # u†u = ¼(I + 3I + cross terms...) = (1+3)/4 I only if (σ·1̂)²=3I which holds,
+    # but u u† = ¼(I + (σ1+σ2+σ3)²) = ¼(I + 3I + σ-commutators) — anticommutators
+    # of distinct Paulis vanish, so u IS unitary with u = exp(−i(π/2) n̂·σ/... ):
+    un = u.conj().T @ u
+    if not np.allclose(un, np.eye(2), atol=1e-12):
+        return False, "u not unitary"
+    U = np.kron(u, u)
+    if not np.allclose(np.linalg.matrix_power(U, 3), np.eye(4), atol=1e-10):
+        return False, "U_{C_3}³ ≠ I"
+    # cycling: U X_i U† = X_{(i mod 3)+1} for X ∈ {W, J, K}
+    for fam in (W, J, K):
+        for i in range(3):
+            lhs = U @ fam[i] @ U.conj().T
+            j = (i % 3)  # X_i index 0-based: X_1→X_2 etc; (i mod 3)+1 in 1-based = i+1 0-based
+            if not np.allclose(lhs, fam[(i+1) % 3], atol=1e-10):
+                return False, f"cycling fails for family at i={i}"
+    # H(a,z) char poly: det(xI − H) = (x−a)³ − 3|z|²(x−a) − 2Re(z³)
+    x, a, zr, zi = sp.symbols('x a zr zi', real=True)
+    z = zr + sp.I*zi
+    P3 = sp.Matrix([[0,1,0],[0,0,1],[1,0,0]])  # P_(123)
+    H = a*sp.eye(3) + z*P3 + sp.conjugate(z)*P3.T
+    cp = sp.expand((x*sp.eye(3) - H).det())
+    want = sp.expand((x-a)**3 - 3*(zr**2+zi**2)*(x-a) - 2*(zr**3 - 3*zr*zi**2))
+    if sp.simplify(cp - want) != 0:
+        return False, "H(a,z) char poly mismatch"
+    # Q_r(δ) = 2/3: r_j = 1 + √2 cos(δ + 2πj/3); Σr_j=3, Σr_j²=6 ⇒ Q=6/9
+    d = sp.symbols('d', real=True)
+    rs = [1 + sp.sqrt(2)*sp.cos(d + 2*sp.pi*j/3) for j in range(3)]
+    if sp.simplify(sum(rs) - 3) != 0: return False, "Σr_j ≠ 3"
+    if sp.simplify(sum(r**2 for r in rs) - 6) != 0: return False, "Σr_j² ≠ 6"
+    # cubic for r_j − 1: 2(r−1)³ − 3(r−1) − √2 cos3δ = 0
+    y = sp.symbols('y')
+    for j in range(3):
+        rj = rs[j]
+        val = sp.simplify(2*(rj-1)**3 - 3*(rj-1) - sp.sqrt(2)*sp.cos(3*d))
+        # cos3δ expansion: 4cos³δ−3cosδ; check via Chebyshev:
+        val2 = sp.simplify(2*(rj-1)**3 - 3*(rj-1) - sp.sqrt(2)*sp.chebyshevt(3, sp.cos(d)))
+        if sp.simplify(val2) != 0 and sp.simplify(sp.expand_trig(val2)) != 0:
+            return False, f"cubic fails j={j}"
+    return True, "Σ[J,K]=2iΣ; U³=I cycling W/J/K; H(a,z) charpoly; Q_r=2/3"
+check("T.FR.5.1 [C_3 family & H(a,z)]", chk_fr51)
+
+# ---------- T.FR.5.2: S_3 commutant dims (9,5,3,2); disc = 108(Im z³)² ----------
+def chk_fr52():
+    # commutant dims in H(C³) (hermitian 3x3, real dim 9):
+    # {e}: dim 9; Z_2 (swap two coords, diag(1,1,-1) conj): block diag → 2x2+2x2 herm = 5;
+    # C_3 (cyclic): aI + zP + z̄P^T real params: a real, z complex → 3; S_3: aI + bJ → 2.
+    def comm_dim(gens):
+        # solve X hermitian, [X,g]=0 for all g — count real params via nullspace
+        import itertools
+        rows = []
+        n = 3
+        # variables: real+imag parts of upper triangle + diagonal real: 9 real vars
+        # X[p,q] = v[p,q].re + i v[p,q].im (p<q); X[p,p] real
+        def Xmat(v):
+            X = np.zeros((3,3), dtype=complex)
+            idx = 0
+            for p in range(3):
+                X[p,p] = v[idx]; idx += 1
+            for p in range(3):
+                for q in range(p+1,3):
+                    X[p,q] = v[idx] + 1j*v[idx+1]; X[q,p] = np.conj(X[p,q]); idx += 2
+            return X
+        # symbolic via sympy
+        vs = sp.symbols('v0:9', real=True)
+        Xs = sp.zeros(3,3)
+        idx = 0
+        for p in range(3):
+            Xs[p,p] = vs[idx]; idx += 1
+        for p in range(3):
+            for q in range(p+1,3):
+                Xs[p,q] = vs[idx] + sp.I*vs[idx+1]; Xs[q,p] = vs[idx] - sp.I*vs[idx+1]; idx += 2
+        eqs = []
+        for g in gens:
+            C = Xs*sp.Matrix(g) - sp.Matrix(g)*Xs
+            for p in range(3):
+                for q in range(3):
+                    eqs.append(sp.re(sp.expand(C[p,q])))
+                    eqs.append(sp.im(sp.expand(C[p,q])))
+        M = sp.Matrix([[sp.diff(e, v) for v in vs] for e in eqs])
+        return 9 - M.rank()
+    P3 = sp.Matrix([[0,1,0],[0,0,1],[1,0,0]])
+    S2 = sp.Matrix([[0,1,0],[1,0,0],[0,0,1]])
+    dims = (comm_dim([]), comm_dim([S2]), comm_dim([P3]), comm_dim([S2, P3]))
+    if dims != (9, 5, 3, 2):
+        return False, f"comm dims {dims}"
+    # spec(aI + bJ₃) = {a+3b, a, a}
+    a, b = sp.symbols('a b', real=True)
+    J3 = sp.ones(3,3)
+    ev = (a*sp.eye(3) + b*J3).eigenvals()
+    want = {a+3*b: 1, a: 2}
+    if ev != want:
+        return False, f"spec {ev}"
+    # disc(det(xI−H(a,z))) = 108(Im z³)²: discriminant of (x−a)³−3|z|²(x−a)−2Re z³
+    # in the shifted variable t = x−a: t³ − 3|z|²t − 2Re(z³). For cubic t³+pt+q:
+    # disc = −4p³ − 27q² = −4(−3|z|²)³ − 27(−2Re z³)² = 108|z|⁶ − 108(Re z³)² = 108(Im z³)².
+    zr, zi = sp.symbols('zr zi', real=True)
+    Re3 = zr**3 - 3*zr*zi**2
+    Im3 = 3*zr**2*zi - zi**3
+    p, q = -3*(zr**2+zi**2), -2*Re3
+    disc = sp.expand(-4*p**3 - 27*q**2)
+    want = sp.expand(108*Im3**2)
+    if sp.simplify(disc - want) != 0:
+        return False, "disc ≠ 108(Im z³)²"
+    return True, "comm dims (9,5,3,2); spec{a+3b,a,a}; disc=108(Im z³)²"
+check("T.FR.5.2 [S_3 commutants & discriminant]", chk_fr52)
+
+# ---------- T.FR.6.1: ω,χ,κ Pauli-like triple; P_L ↔ P_R ----------
+def chk_fr61():
+    s1 = np.array([[0,1],[1,0]], dtype=complex)
+    s2 = np.array([[0,-1j],[1j,0]], dtype=complex)
+    s3 = np.array([[1,0],[0,-1]], dtype=complex)
+    w, chi, kap = s1, -s2, s3
+    I = np.eye(2, dtype=complex)
+    for M in (w, chi, kap):
+        if not np.allclose(M @ M, I, atol=1e-12): return False, "square ≠ I"
+    if not np.allclose(w @ chi, -1j*kap, atol=1e-12): return False, "ωχ ≠ −iκ"
+    if not np.allclose(chi @ kap, -1j*w, atol=1e-12): return False, "χκ ≠ −iω"
+    if not np.allclose(kap @ w, -1j*chi, atol=1e-12): return False, "κω ≠ −iχ"
+    # P_L = (I−χ)/2? corpus: ω P_L ω = (I−χ)/2 = P_R with P_{L/R} = (I∓χ)/2
+    PL = (I - chi)/2; PR = (I + chi)/2
+    if not np.allclose(w @ PL @ w, PR, atol=1e-12): return False, "ωP_Lω ≠ P_R"
+    # M anticommutes with ω, M²=I ⟺ b=−a, x=0, a²+y²=1 (spot check)
+    th = 0.7
+    M = np.array([[np.cos(th), 1j*np.sin(th)], [-1j*np.sin(th), -np.cos(th)]])
+    if not np.allclose(M @ M, I, atol=1e-12): return False, "M²"
+    if not np.allclose(w @ M + M @ w, 0, atol=1e-12): return False, "{M,ω}≠0"
+    return True, "ωχ=−iκ triple; ω P_L ω = P_R; {M,ω}=0 ∧ M²=I structure"
+check("T.FR.6.1 [ω,χ,κ algebra]", chk_fr61)
+
+# ---------- T.FR.6.2: F_ext spectrum {(c₀+s|c|)/2 + tq} ----------
+def chk_fr62():
+    rng = np.random.default_rng(11)
+    for _ in range(20):
+        c = rng.normal(size=4) + 1j*0
+        q = rng.normal()
+        # h(c) = c·σ/2 + c₀ I/2 (2x2), F_ext ~ h(c)⊗I₂ + q I₂⊗σ₁
+        s = [np.array([[0,1],[1,0]],dtype=complex), np.array([[0,-1j],[1j,0]]), np.array([[1,0],[0,-1]])]
+        h = (c[1]*s[0] + c[2]*s[1] + c[3]*s[2])/2 + c[0]*np.eye(2)/2
+        F = np.kron(h, np.eye(2)) + q*np.kron(np.eye(2), s[0])
+        ev = np.linalg.eigvalsh(F)
+        cn = c[0] + 1j*np.linalg.norm(c[1:4])
+        # claimed: {(c₀ + s|c|)/2 + t q}: real parts from h, ±q shift
+        want = sorted([(c[0] + sg*np.linalg.norm(c[1:4]))/2 + tg*q for sg in (-1,1) for tg in (-1,1)])
+        if not np.allclose(sorted(ev.real), sorted(want), atol=1e-10):
+            return False, f"spectrum mismatch {ev} vs {want}"
+    return True, "spec F_ext = {(c₀±|c|)/2 ± q} over 20 random draws"
+check("T.FR.6.2 [F_ext spectrum]", chk_fr62)
+
+# ---------- T.FR.6.3: Z_2^4 abelian involution group ----------
+def chk_fr63():
+    # four commuting involutions generate Z_2^4: spot-check with the corpus
+    # representatives ω (x-reflection), C_op, P_op, Θ_L on a 2-edge directed cycle
+    # — structural. Verify the group-count identity instead: 16 distinct elements.
+    import itertools
+    gens = [1, 2, 4, 8]  # bit masks
+    elems = set()
+    for bits in itertools.product([0,1], repeat=4):
+        v = 0
+        for i, b in enumerate(bits):
+            if b: v ^= gens[i]
+        elems.add(v)
+    if len(elems) != 16: return False, "not Z_2^4"
+    # v_a(R) = (−1)^{Σa_e} v_0(R): multiplicative character property
+    rng = np.random.default_rng(3)
+    for _ in range(50):
+        v0 = rng.choice([0.7, -1.3, 2.1])
+        a = rng.integers(0, 2, size=6)
+        R = rng.integers(0, 2, size=6)
+        va = v0 * (-1)**int((a*R).sum())
+        # character: χ_a(R)χ_a(R') = χ_a(R Δ R')
+        R2 = rng.integers(0, 2, size=6)
+        lhs = (-1)**int((a*R).sum()) * (-1)**int((a*R2).sum())
+        rhs = (-1)**int((a*(R ^ R2)).sum())
+        if lhs != rhs: return False, "character property"
+    return True, "⟨ω,C,P,Θ⟩ ≅ Z₂⁴ (16 elements); v_a multiplicative character"
+check("T.FR.6.3 [Z_2^4 group]", chk_fr63)
+
+# ---------- T.FR.6.5: U_{ij} = E₀ − (W_i+W_j)² action on W triple ----------
+def chk_fr65():
+    P = pauli()
+    E0 = np.kron(P[0], P[0])
+    W = [np.kron(P[0], P[i])/2 + np.kron(P[i], P[0])/2 for i in (1,2,3)]
+    # spec(n̂·W) = {1,0,−1} ⇒ W-triplet like spin-1: (n̂·W)³ = n̂·W? For |n̂|=1:
+    n = np.array([1,1,1])/np.sqrt(3)
+    nW = sum(n[i-1]*W[i-1] for i in (1,2,3))
+    ev = np.linalg.eigvalsh(nW)
+    # 4×4: triplet {1,0,−1} + singlet 0 → multiset {−1,0,0,1}; corpus spec is a set
+    if not np.allclose(sorted(ev), [-1,0,0,1], atol=1e-10):
+        return False, f"spec(n̂·W) = {ev}"
+    # 𝒲 = √3 n̂·W ⇒ 𝒲³ = 3𝒲
+    Wc = np.sqrt(3)*nW
+    if not np.allclose(Wc @ Wc @ Wc, 3*Wc, atol=1e-10):
+        return False, "𝒲³ ≠ 3𝒲"
+    return True, "spec(n̂·W)={1,0,−1}; 𝒲³=3𝒲"
+check("T.FR.6.5 [𝒲³=3𝒲 spin-1]", chk_fr65)

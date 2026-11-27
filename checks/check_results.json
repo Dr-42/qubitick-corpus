@@ -1,0 +1,428 @@
+[
+ {
+  "id": "A.1 [Boolean ring model]",
+  "module": "00_axioms",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.BT.0.1 [ring + ledger growth]",
+  "module": "05_bt0",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "D.BT.0.1-0.4 [derived operations]",
+  "module": "05_bt0",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "D.BT.0.5 [tick arithmetic]",
+  "module": "05_bt0",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "D.BT.0.8/0.9, T.BT.0.4 [S_Xi = n*2^(n+1)]",
+  "module": "05_bt0",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.BT.0.2 [count laws]",
+  "module": "05_bt0",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.BT.0.3 [six-edge identities]",
+  "module": "05_bt0",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.BT.3.2 [C_q=16]",
+  "module": "10_bt",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.BT.1.2 [D_\u03c4]",
+  "module": "10_bt",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "D.BT.1.3-1.7, T.BT.1.3 [flow condition]",
+  "module": "10_bt",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.BT.1.4 [join laws]",
+  "module": "10_bt",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.QB.0.5-0.7 [su(4) structure]",
+  "module": "20_qb",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.QB.0.8 [u(4)/su(4) dims]",
+  "module": "20_qb",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.QB.2.2 [\u03c6_\u03b3 identity & convexity]",
+  "module": "20_qb",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.QB.2.2 [thermal map V-monotone]",
+  "module": "20_qb",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.QB.1.2 [entropy/\u03c4 bound]",
+  "module": "20_qb",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.QB.2.1 [S0 max at I4/4]",
+  "module": "20_qb",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "D.BO.1.2 [Gell-Mann/f_abc]",
+  "module": "30_bo",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "D.BO.1.3 [g(N) partition count]",
+  "module": "30_bo",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.BO.3.3-3.4 [EW mass matrix]",
+  "module": "30_bo",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.BO.4.1 [O(n) sequence]",
+  "module": "30_bo",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "D.BO.4.1 [f_adm recursion]",
+  "module": "30_bo",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.BO.4.2 [Platonic \u27e8\u03c1_D\u207b\u27e9]",
+  "module": "30_bo",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.BO.0.12 [phase quantization]",
+  "module": "30_bo",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.BO.2.3 [q_EM/telescoping]",
+  "module": "30_bo",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.BO.0.12 [symmetric metric length]",
+  "module": "30_bo",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.FR.0.1 [information and flux bounds]",
+  "module": "35_fr0",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.FR.0.2 [hidden energy & floor mass]",
+  "module": "35_fr0",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.FR.0.3 [charge/spin split]",
+  "module": "35_fr0",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.FR.0.4 [mask ceiling]",
+  "module": "35_fr0",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.FR.0.5 [floor volume at gamma = 1]",
+  "module": "35_fr0",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.FR.1.2 [cyclotomic identity]",
+  "module": "40_fr",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.FR.1.3 [Sym^k Casimir]",
+  "module": "40_fr",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.FR.1.5 [index form]",
+  "module": "40_fr",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.FR.2.2 [K4 sums]",
+  "module": "40_fr",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.FR.2.3 [phase boundary & polygon limit]",
+  "module": "40_fr",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.FR.2.5 [\u03a32^|R|=3^E]",
+  "module": "40_fr",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.FR.1.1 [Cauchy\u2013Schwarz]",
+  "module": "40_fr",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.FR.2.6 [C_R bound]",
+  "module": "40_fr",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.FR.4.1 [supertrace 10 - 6 = 4]",
+  "module": "40_fr",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.FR.3.1 [su(3) structure]",
+  "module": "40_fr_ext",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.FR.3.2 [\u03bb ratio & transpose symmetry]",
+  "module": "40_fr_ext",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.FR.5.1 [C_3 family & H(a,z)]",
+  "module": "40_fr_ext",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.FR.5.2 [S_3 commutants & discriminant]",
+  "module": "40_fr_ext",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.FR.6.1 [\u03c9,\u03c7,\u03ba algebra]",
+  "module": "40_fr_ext",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.FR.6.2 [F_ext spectrum]",
+  "module": "40_fr_ext",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.FR.6.3 [Z_2^4 group]",
+  "module": "40_fr_ext",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.FR.6.5 [\ud835\udcb2\u00b3=3\ud835\udcb2 spin-1]",
+  "module": "40_fr_ext",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.HD.0.2/10.1 [W_k = C(2k,k+Q)]",
+  "module": "50_hd",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "D.HD.0.1 [g_\u03b4/g_\u03b5 split]",
+  "module": "50_hd",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.HD.3.1 [ladder & \ud835\udd05]",
+  "module": "50_hd",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.HD.4.1 [ADM identities]",
+  "module": "50_hd",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.HD.8.1 [\u0394T & \u03c1^crit]",
+  "module": "50_hd",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.HD.8.2 [Chebyshev/dodecahedral]",
+  "module": "50_hd",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.HD.10.2 [g_fp fixed point]",
+  "module": "50_hd",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.HD.9.2 [w_mat distribution]",
+  "module": "50_hd",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.HD.10.3 [w_mat^fam]",
+  "module": "50_hd",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.HD.4.4 [SU(2) Clebsch\u2013Gordan]",
+  "module": "50_hd",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.HD.15.3 [state expectations bounded]",
+  "module": "50_hd",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.HD.6.2 [vertex defect & Descartes sum]",
+  "module": "50_hd",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.HD.3.2 [read-out ratios distinct]",
+  "module": "50_hd",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.HD.7.1/7.3/7.4 [field trace, census, vertex]",
+  "module": "50_hd",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.HD.9.4 [neutrino threshold]",
+  "module": "50_hd",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T.HD.0.3 [reversal mass invariance]",
+  "module": "50_hd",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "FT.42/T.BT.1.2,T.BO.4.1 [rung tables]",
+  "module": "55_census",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "FT.28,FT.32,FT.35,FT.49,FT.50 [floor cards]",
+  "module": "55_census",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "FT.42,FT.44 [Platonic rungs and lock grades]",
+  "module": "55_census",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "FT.45 [polygon floors]",
+  "module": "55_census",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "FT.43,FT.44 [duality splitting]",
+  "module": "55_census",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "FT.63 [spin table]",
+  "module": "55_census",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "FT.42,FT.44 [taxonomy law]",
+  "module": "55_census",
+  "ok": true,
+  "detail": ""
+ }
+]
