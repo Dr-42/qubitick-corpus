@@ -1,0 +1,1088 @@
+# $\langle qu(b(i(t|t)ick)) \rangle$ — Names & Prose
+
+One `Name:` and one `Phys.`/`Math.` line per block. 
+
+
+| block | name | field |
+|---|---|---|
+| A.1 $\mathfrak{E}$ | Realm | Phys. |
+| A.2 $\Phi_0$ | Capacity | Math. |
+| A.3 $\tau,\mathfrak{L}$ | Registration | Phys. |
+| A.4 $\|\cdot\|$ | Counting | Math. |
+| A.5 $\infty_{\mathfrak{E}}$ | Completion | Math. |
+| A.6 $\mathcal{U}_\odot$ | Realisation | Phys. |
+
+---
+
+## BT — Bitic Strata: Strata 0 at Era 0
+
+**A.1 — Realm** · Phys.
+
+Events form a Boolean ring under $\cap$ and $\Delta$, with $\emptyset$ empty and
+$\mathcal{K}$ the top. Edges are countably many pairwise disjoint atoms, each a directed pair of distinct vertices.
+
+**A.2 — Capacity** · Math.
+
+Every pair of distinct vertices carries one unit of capacity, one qubit. The phase alphabet is $\{0, \pi\}$ with signs $+1$ and $-1$, the two phases mutually exclusive, and the capacity
+unit is a scalar rather than the event top.
+
+**A.3 — Registration** · Phys.
+
+Time is a pointed successor structure: $\tau_0$ has no predecessor, ${}^+$ is injective, and $\tau$ is generated from $\tau_0$. Each tick registers a finite event, the ledger keeps the registered part, and every finite event is registered at some tick.
+
+**A.4 — Counting** · Math.
+
+The count of a finite event is the tick at which it is first completely registered. Each
+registered event has exactly one count.
+
+**A.5 — Completion** · Math.
+
+The complement of the ledger in the top is non-empty, so the ledger never exhausts
+$\mathcal{K}$. Every real edge is either registered whole or not at all.
+
+**A.6 — Realisation** · Phys.
+
+The observed universe is the ledger and a valid solution of the laws. At least two distinct solutions exist, and an unregistered or degenerate universe refutes the axioms.
+
+**D.BT.0.1** $\leftrightarrow$ — **Equivalence** · Phys.
+
+The equivalence $\leftrightarrow$ holds where two events agree: the complement of their symmetric difference.
+
+**D.BT.0.2** $\neg$ — **Complement** · Phys.
+
+$\neg$ is the complement in the top, the event of everything $a$ is not.
+
+**D.BT.0.3** $\wedge$ — **Conjunction** · Phys.
+
+$\wedge$ is the ring product: the event where both $a$ and $b$ hold.
+
+**D.BT.0.4** $\subseteq,\cup$ — **Containment and Union** · Phys.
+
+$\subseteq$ is containment through the ring product, $\subset$ its strict form, and $\cup$ the join of two events.
+
+**D.BT.0.5** $+,\cdot,\le,\tau_+$ — **Tick Arithmetic** · Math.
+
+Addition and multiplication on ticks are defined by recursion from $\tau_0$, $\le$ is the order they induce, and $\tau_+$ is $\tau$ without $\tau_0$.
+
+**D.BT.0.6** $|\cdot|$ — **Size** · Math.
+
+The size of a finite event is the number of distinct edges it is the sum of, and the empty event has size $\tau_0$.
+
+**D.BT.0.7** $\Gamma,\nu_{\mathcal{R}}$ — **Tick Graph** · Phys.
+
+Each tick carries the graph of its vertices and the edges already registered, and $\nu_{\mathcal{R}}(t)$ counts the edges that tick adds.
+
+**D.BT.0.8** $\Xi_k$ — **Degrees** · Phys.
+
+$\partial^{\leftarrow}_E$ and $\partial^{\rightarrow}_E$ count a vertex's incoming and outgoing edges, $n_E$ their sum, and $\Xi_k$ collects the tick pairs that sum to $k$.
+
+**D.BT.0.9** $S_\Xi$ — **Degree Census** · Math.
+
+The census sums the degree-sums up to $n$, each weighted by one factor of $|\Phi_0|$ per unit of $k$.
+
+**T.BT.0.1** $\mathfrak{E}$ — **Growth and Split** · Phys.
+
+Events commute and absorb the empty event. The ledger at the next tick is the previous ledger united with what that tick registers, it grows by exactly the new edges, and it is disjoint from the complement while together they make the top.
+
+**T.BT.0.2** $\tau,\|\cdot\|$ — **Tick Count** · Math.
+
+Ticks are the naturals with their order. Ledger size is the running sum of new edges, each registered event has exactly one count, only the empty event counts at $\tau_0$, and counts add by maximum over unions.
+
+**T.BT.0.3** $\Gamma_6$ — **Six Edges** · Phys.
+
+Any six distinct edges satisfy the four ring identities of intersection and symmetric difference.
+
+**T.BT.0.4** $S_\Xi$ — **Census Closed Form** · Math.
+
+The weighted census of degree sums evaluates in closed form to $n \cdot 2^{n+1}$.
+
+---
+
+**D.BT.1.1** $\mathbb{Z},\mathbb{Q}$ — **Numbers** · Math.
+
+Every integer is a difference of ticks, and every rational a ratio of integers; the rational shares $\Delta_{m-1}(\mathbb{Q})$ are the non-negative $m$-tuples summing to one.
+
+**D.BT.1.2** $D_\tau$ — **Census Mean** · Math.
+
+The census mean $D_\tau(n)$ is the weighted degree census divided by the tick.
+
+**D.BT.1.3** $\mathfrak{G}_{<\omega}$ — **Acyclic Graphs** · Math.
+
+Finite directed graphs on the vertex set, without self-loops and without directed cycles.
+
+**D.BT.1.4** $\partial_s,\mathcal{F}$ — **Flow** · Math.
+
+A weighted acyclic graph carries a displacement in the vertex module; the vertices where it is non-zero are the boundary, the rest interior, and $\mathcal{F}$ is the balance condition on the interior.
+
+**D.BT.1.5** $\sim_\partial,\Delta|\mathfrak{L}|$ — **Flow Equivalence** · Math.
+
+Two weighted graphs are flow-equivalent when both balance and carry the same displacement; their ledger difference is the difference of edge counts.
+
+**D.BT.1.6** $\Omega_N$ — **Realisation Count** · Math.
+
+$\mathcal{C}_N(\beta)$ collects the acyclic graphs with at most $N$ edges that realise the displacement $\beta$, and $\Omega_N(\beta)$ counts them.
+
+**D.BT.1.7** $\circ,\Omega^\perp$ — **Flow Join** · Math.
+
+Two flows compose when their interiors and edges are disjoint, the join concatenating them through the meeting point, and $\Omega^\perp$ counts the compatible pairs.
+
+**T.BT.1.1** $\mathbb{Q}$ — **Ordered Field** · Math.
+
+Ticks embed in the integers and the integers in the rationals, and the rationals are an ordered field: every non-zero element is invertible, order survives translation, and a product of non-negatives is non-negative.
+
+**T.BT.1.2** $D_\tau$ — **Mean Doubling** · Math.
+
+The census mean is exponential in the tick, $2^{n+1}$.
+
+**T.BT.1.3** $\Omega_N$ — **Rational Weights** · Math.
+
+A graph whose displacement is unreachable with integer edge weights is reachable with rational ones, a second acyclic graph realises the same displacement at three fewer edges, and the realisation count stays at least two.
+
+**T.BT.1.4** $\circ$ — **Join Laws** · Math.
+
+Composition of flows is balanced, additive in displacement and in edge count, respected by flow equivalence, and the realisation count of a sum is at least the count of compatible pairs.
+
+**D.BT.2.1** $\mathfrak{B}_\omega$ — **Bounded Events** · Math.
+
+A bounded event is one inside the ledger that is finite, or whose difference from the ledger is finite; $\mathbb{E}_{\mathfrak{L}}$ is the set of edges the ledger has registered.
+
+**D.BT.2.2** $\widehat{\mathfrak{L}}$ — **Stone Space** · Math.
+
+The points are the ultrafilters on the bounded events: $\mathfrak{u}_e$ is generated by the edge $e$, $\mathfrak{u}_\infty$ collects the events co-finite in the ledger, and the sets $U_a$ of points containing $a$ generate the Stone topology.
+
+**D.BT.2.3** $\mathbb{R},S_N$ — **Dedekind Reals** · Math.
+
+The reals are the Dedekind cuts of the rationals — non-empty, not all of $\mathbb{Q}$, downward closed, without greatest element — the simplex over $\mathbb{R}$ is the real shares, and $S_N$ is the logarithm of the realisation count.
+
+**D.BT.2.4** $\mathbb{C}$ — **Complex Numbers** · Math.
+
+The complex numbers are the reals adjoined a square root of minus one; $i$ is the class of $X$ with argument $\pi/2$, conjugation flips the sign of the imaginary part, and the squared modulus is a number times its conjugate.
+
+**T.BT.2.1** $\widehat{\mathfrak{L}}$ — **One-Point Compactification** · Math.
+
+With infinitely many registered edges the space is one point per edge together with a single point at infinity, the limit of the edge points, and the bounded events are exactly its clopen subsets.
+
+**T.BT.2.2** $\mathbb{R},S_N$ — **Complete Order** · Math.
+
+The reals are order-complete, so every non-empty set bounded above has a least upper bound and the rational simplex closes to the real one. The log-count is at least $\ln 2$ from six edges on, and is subadditive across a composition.
+
+**T.BT.2.3** $\mathbb{C}$ — **Algebraic Closure** · Math.
+
+The complex numbers are algebraically closed, conjugation is their only automorphism over the reals, and each binary phase exponentiates to a real sign fixed by conjugation.
+
+**D.BT.3.1** $\mathcal{H}_q,\mathcal{D}_1$ — **Qubit State Space** · Math.
+
+Each site carries the two-dimensional space spanned by the two orthonormal phases, and a pair of sites their tensor product. $\mathcal{D}_1$ is the unit-trace positive operators, $\mathcal{D}_1^+$ the strictly positive ones, and a projection $\Pi$ reads an operator by trace.
+
+**D.BT.3.2** $\sigma_\mu,S,T$ — **Pauli Basis and Swap** · Math.
+
+The four Pauli matrices with the identity span the single-site Hermitian operators; $\mathbb{S}$ swaps the two sites and $S$ conjugates by it, $\vartheta$ twists an operator by the antisymmetric form and $T$ applies that twist to both sites, with $\eta$ the Lorentzian signature.
+
+**D.BT.3.3** $\mathrm{SU}(2),\mu_\star,\mathcal{T}$ — **Unitary Action** · Math.
+
+$\mathrm{SU}(2)$ acts on a site's state space by unitary conjugation; $\mu_\star$ is its Haar measure, and a unitary drawn from that measure and not itself registered acts through $\mathcal{T}_U$.
+
+**D.BT.3.4** $\Pi_{\mathcal{V}},p_{\mathcal{V}}$ — **Vacuum Weight** · Phys.
+
+The pair's space splits into the symmetric and antisymmetric parts under the swap; $p_{\mathcal{V}}$ is the weight a state carries in the antisymmetric part.
+
+**D.BT.3.5** $C_{\mathfrak{q}},O$ — **Capacity and Overflow** · Math.
+
+The capacity is the real dimension of the pair's Hermitian operators, and the overflow is how far the rung count at a tick exceeds it.
+
+**T.BT.3.1** $\mathcal{H}_q$ — **Site Dimensions** · Math.
+
+Each site's space is two-dimensional and a pair's is four; the pair's state space is non-empty, and its diagonal is the three-simplex — rational shares closing to real ones.
+
+**T.BT.3.2** $C_{\mathfrak{q}},O$ — **Capacity Sixteen** · Math.
+
+The capacity is sixteen; the rung count stays within it only up to tick three, and the overflow is zero there and jumps to sixteen at tick four.
+
+**T.BT.3.3** $S,T$ — **Swap and Twist Laws** · Math.
+
+The pair's space splits into symmetric and antisymmetric parts of dimensions three and one. Swap and twist are involutions that commute, the twist reverses products, it commutes with every $\mathrm{SU}(2)$ conjugation, and the signature gives three space directions to one time.
+
+**T.BT.3.4** $\rho_\circ,\mathcal{T}$ — **Maximally Mixed** · Phys.
+
+The Haar measure on $\mathrm{SU}(2)$ is unique, its conjugation action is invertible and trace-preserving and is almost never an involution, and averaging any pair state over both sites leaves the maximally mixed state. The tick structure admits no reversal.
+
+**T.BT.3.5** $p_{\mathcal{V}}$ — **Vacuum Extremes** · Phys.
+
+The only operators commuting with every $\mathrm{SU}(2)$ conjugation are the two sector projections; the vacuum weight lies in the unit interval, is a quarter at the maximally mixed state, and reaches both zero and one.
+
+---
+
+## QB — Qubitic Strata: Strata 1 at Era 0
+
+**D.QB.0.1** $\mathcal{E}_{st},f_{AB}{}^C$ — **Signed Eigenspaces** · Math.
+
+$\mathcal{E}_{st}$ is the part of the pair's Hermitian operators that the swap multiplies by $s$ and the twist by $t$, and $f$ holds the structure constants of the resulting algebra.
+
+**D.QB.0.2** $E_0,\Sigma,W_i,J_i,K_i,E^{ij}$ — **Sixteen Generators** · Math.
+
+The pair's operators are generated by the identity, $\Sigma$, the three triples $W$, $J$, $K$, the symmetric $E^{ij}$ and its traceless part.
+
+**D.QB.0.3** $\mathfrak{P}_4,\mathfrak{F}_4,\gamma_{\mathcal{F}}$ — **Clifford Frames** · Math.
+
+The fifteen Pauli products other than the identity; a frame is four of them anticommuting pairwise, its product is a chirality element that squares to the identity and is traceless, and the two projections are its halves.
+
+**D.QB.0.4** $\mathcal{R},\mathcal{V},\alpha$ — **Real and Virtual Pairs** · Phys.
+
+A pair is real when its vacuum weight lies within $\varepsilon_q$ of either end of the unit interval, and virtual otherwise; the registered count is kept per site and in total, and the phase is $0$ at the lower end and $\pi$ at the upper.
+
+**D.QB.0.5** $\Phi,\sigma_e,V_n,\mathcal{G}_n$ — **Phase and Degree** · Phys.
+
+Each real edge carries a binary phase and its sign; $V_n$ collects the sites of degree $n$, and $\mathcal{R}_\to(p)$ the real edges leaving $p$.
+
+**D.QB.0.6** $\mathcal{H}_{\mathfrak{s}}^{(n)}$ — **Site Space** · Math.
+
+At degree $n$ a site carries an $n$-dimensional complex space.
+
+**T.QB.0.1** $\eta,\mathfrak{o}$ — **Twist Classes** · Math.
+
+A signature with one distinguished axis gives a twist that is unchanged by an overall sign flip and commutes with the swap; the three spatial choices form one orbit and the timelike choice forms its own.
+
+**T.QB.0.2** $\mathcal{E}_{st}$ — **Four Sectors** · Math.
+
+The pair's Hermitian operators split into the four signed sectors, of dimensions seven, three, three and three.
+
+**T.QB.0.3** $\mathfrak{B}_{16}$ — **Sector Membership** · Math.
+
+The identity, $\Sigma$ and the traceless $\hat{E}$ sit in the doubly-even sector, each of $W$, $J$, $K$ in one mixed sector, and the sixteen of them span the Hermitian operators.
+
+**T.QB.0.4** $\mathbb{S},\Pi_{\mathcal{R}},\Pi_{\mathcal{V}}$ — **Sector Projections** · Math.
+
+The swap is the average of the identity and $\Sigma$; the sector projections have traces three and one, and an operator is swap-invariant exactly when it commutes with the swap.
+
+**T.QB.0.5** $E_0,W_i$ — **W Triplet** · Math.
+
+The identity commutes with everything, and the three $W$ close on themselves with the antisymmetric structure constants, forming a copy of $\mathfrak{su}(2)$.
+
+**T.QB.0.6** $\Sigma$ — **Sigma Brackets** · Math.
+
+Bracketing with $\Sigma$ rotates $J$ into $K$ and back at equal rate, and annihilates the $W$.
+
+**T.QB.0.7** $J_i,K_j$ — **Bracket Table** · Math.
+
+$J$ and $K$ each close as an $\mathfrak{su}(2)$ on the same structure constants as $W$, their mixed bracket mixes $\Sigma$ with $E$, and $W$ rotates both.
+
+**T.QB.0.8** $\mathfrak{u}(4)$ — **Unitary Algebra** · Math.
+
+Under the bracket $-i[\cdot,\cdot]$ the Hermitian operators are $\mathfrak{u}(4)$, with the identity as centre; the traceless part is $\mathfrak{su}(4)$, of dimension fifteen.
+
+**T.QB.0.9** $\mathcal{E}_{++}$ — **Even Sector Algebra** · Math.
+
+The doubly-even sector is a singlet, a five-dimensional part and another singlet, and the $W$ rotate the five.
+
+**T.QB.0.10** $\mathfrak{F}_4$ — **Thirty Frames** · Math.
+
+There are thirty frames. Each gives a chirality element that is Hermitian, involutive and traceless, anticommutes with its frame, and whose frame generates a real Clifford algebra of signature four-zero.
+
+**T.QB.0.11** $\mathcal{R}\sqcup\mathcal{V}$ — **Exclusive Split** · Phys.
+
+Every ordered pair of distinct sites is real or virtual, never both, and both outcomes occur.
+
+**T.QB.0.12** $\varepsilon_q$ — **Threshold** · Phys.
+
+With nothing yet registered every pair sits at the maximally mixed state and is virtual. The threshold lies in the lower quarter with the two windows disjoint, and a zero threshold admits only the two exact extremes.
+
+**T.QB.0.13** $\Phi$ — **One Phase Bit** · Phys.
+
+The edge phase exponentiates into a sign and nothing more: its values are exactly the two phases, and the alphabet carries one bit.
+
+**T.QB.0.14** $\mathcal{R}_\to$ — **Edge Routing** · Phys.
+
+An edge leaves a site exactly when it is routed by the degree of its target together with its phase.
+
+**T.QB.0.15** $n_{\max},N_{\mathrm{c}}$ — **Degree Ceiling** · Phys.
+
+A site's degree stays within the capacity exactly while it is at most three, the largest internal dimension is three, and the degree is at least twice the number of distinct neighbours — so a site shared by two pairs overflows.
+
+**D.QB.1.1** $g_{\mu\nu},\Upsilon,\mathfrak{h}$ — **Emergent Metric** · Phys.
+
+The eight model parameters are collected in $\theta_{\mathrm{P4}}$, and a pair's two sector components supply the volume and the shape from which the lapse, the shift and the spatial metric are read off. Newton's constant is fixed by the tick scale, dimension is carried by $\mathfrak{h}$ alone with $c$, $\hbar$ and $k_B$ at one, and $\Upsilon$ is the logarithm of the lapse.
+
+**D.QB.1.2** $\delta h,J^\pm,\mathfrak{C}(\mathcal{R})$ — **Chains** · Phys.
+
+An edge runs from its source to its target, and a path's step count is the number of real edges it uses; the two transitions add or remove an edge. A chain is a finite edge set with signs, junction labels and times, balanced when those labels occur equally often with both signs, and the global time is the running tick total.
+
+**D.QB.1.3** $\mathcal{P}_{\mathcal{R}},ds^2,\mathrm{Hol}$ — **Paths and Holonomy** · Phys.
+
+A path is a finite chain of real edges with matching endpoints, closed when it returns to its source and balanced when its junctions balance; each edge carries a length from the metric, in units of $\mathfrak{h}$. A path accumulates that length as its winding and the edge angles against it as a spatial phase, whose exponential is the holonomy; the zero-length paths then split by the degree of the vertices they meet.
+
+**D.QB.1.4** $f_v,\aleph,q_{\mathrm{EM}},G,\mathcal{J}$ — **Flux and Charge** · Phys.
+
+A vertex carries a flux, the difference of its outgoing and incoming signs, and a magnitude taken from it; a chain's charge is the flux difference between its endpoints. Each edge carries a phase factor from its sign and its winding, and the chain product weights the two junction orientations differently.
+
+**D.QB.1.5** $\mathbf{F},\mathcal{K}_n,\mathcal{P}_M^{(n)}$ — **Field Content** · Phys.
+
+The nine interfaces are assembled into four signed sectors together with a vacuum part, and $\mathbf{F}$ bundles them; the projectors select the part available at each degree.
+
+**D.QB.1.6** $w,Z,\mathfrak{U}_\star$ — **Weights and Poles** · Phys.
+
+A chain's weight multiplies its edge factors against the junction signs, and summing over all chains gives the partition function. The poles of its resolvent are read as squared masses, and $\mathfrak{U}_\star$ keeps the closed balanced chains that survive the projector.
+
+**D.QB.1.7** $W^\pm,Z,A,B,M,\Pi_{\mathcal{C}}$ — **Boson Mixing** · Phys.
+
+The charged bosons are the two combinations of $W_1$ with $W_2$, and the neutral pair is the Weinberg rotation of $W_3$ against hypercharge. On a colour triple the antisymmetric combination is the baryon and the trace the meson, and a chain seals a region when its colour boundary is empty.
+
+**D.QB.1.8** $\omega,\Theta_{\mathfrak{L}},\mathfrak{M}$ — **Parity and Time Reversal** · Phys.
+
+Parity reverses each pair, flips the charge and exchanges the two charged bosons; ledger reversal reverses chains, exchanges the transitions and conjugates the weights. The graded matrix is Hermitian exactly when its diagonal blocks are, and it carries a supertrace.
+
+**T.QB.1.1** $J^\pm$ — **Ladder Steps** · Phys.
+
+Adding an edge raises the registered count, the step count and the tick count together by one each; removing one lowers all three.
+
+**T.QB.1.2** $\delta h,\delta\tau$ — **Energy Bound** · Phys.
+
+A path of distinct real edges carries one bit per edge and at most four steps per tick, so its energy is bounded by whichever of the two is the smaller.
+
+**T.QB.1.3** $P,\pi$ — **Sign Independence** · Phys.
+
+The product of edge signs and the junction parity are independent: chains occur with equal parity and opposite product, and the other way round, and from four edges on every combination is attained.
+
+**T.QB.1.4** $C_{\mathfrak{q}},\mathbf{F}$ — **Sector Dimensions** · Phys.
+
+The four signed sector bundles are the four signed eigenspaces, their interfaces of dimensions three, three, five, three, one and one summing to the capacity of sixteen.
+
+**T.QB.1.5** $\mathcal{A}(n),\mathcal{K}_n$ — **Interface Ladder** · Phys.
+
+The interfaces available at a site grow with its degree: the two transitions first, then gauge, weak, Higgs and one chirality, then the electromagnetic interaction at two and the strong at three, with the second chirality from four onward — nested all the way.
+
+**T.QB.1.6** $\omega,\Theta_{\mathfrak{L}}$ — **Four Involutions** · Math.
+
+The swap and the twist generate a four-element group, and the twist reverses the order of products so it is not itself multiplicative. Parity and ledger reversal are commuting involutions that generate another four-element group.
+
+**T.QB.1.7** $\mathcal{U}_\odot$ — **Ledger Solution** · Phys.
+
+The observed universe is a valid ledger of the law ring generated by the field content and the mass operator; were it not, the axioms together with the real/virtual split and the weight rules would fail.
+
+**D.QB.2.1** $S_0,K,\tilde{\mathcal{T}}_\gamma,V$ — **Entropy and Thermal Map** · Phys.
+
+Entropy is the von Neumann entropy of a state and $K$ its negative logarithm, centred so as to be traceless. The thermal map rescales a state by its own exponential weight normalised over the trace, with $\gamma$ the read-off $1 - 4\varepsilon_q$; $V$ is the squared length and $\mathbb{V}_\rho$ the variance in a state.
+
+**D.QB.2.2** $\delta\rho,S(\cdot\|\cdot),\Delta S_2,\Delta S,V_\Sigma,\phi_\gamma$ — **Splitting Functional** · Phys.
+
+A state's deviation from the maximally mixed one has a squared length, and the relative entropy measures it at second order by twice that length. A site sums the relative entropies to its virtual partners into a splitting that serves as a squared mass, with $\phi_\gamma$ the potential whose curvature drives it.
+
+**T.QB.2.1** $\rho_\circ,S_0$ — **Maximum Entropy** · Phys.
+
+With nothing yet registered every pair is virtual and maximally mixed, and the maximally mixed state is the unique state of greatest entropy.
+
+**T.QB.2.2** $V,\phi_\gamma$ — **Variance Vanishes** · Phys.
+
+The variance of the centred logarithm vanishes exactly at the maximally mixed state, is unchanged by every $\mathrm{SU}(2)$ conjugation, and never increases under a thermal step; the decrease is measured by the sum of $\phi_\gamma$ over the deviation's spectrum.
+
+**T.QB.2.3** $V'$ — **Thermal Contraction** · Phys.
+
+One thermal step contracts the variance by the square of $1 - \gamma/4$ to the stated order — at unit $\gamma$, a factor of nine sixteenths.
+
+**T.QB.2.4** $K',Z_\gamma,\mathfrak{L}$ — **Logarithm Shift** · Phys.
+
+A thermal step shifts the negative logarithm by a linear term and a normalisation, the normalisation bounded above and equal to one only at the maximally mixed state. Iterating the step over the ledger's own registration count contracts the variance by that same factor to the power of the tick total.
+
+**T.QB.2.5** $\Delta S_2$ — **Quadratic Entropy** · Phys.
+
+Expanded in the fifteen frame directions, the second-order entropy is half the squared coefficient vector, and to that order it agrees with the relative entropy and with an eighth of the variance.
+
+**T.QB.2.6** $\Delta S(q),V_\Sigma$ — **Site Summation** · Phys.
+
+A site's splitting is the sum over its virtual partners of their second-order entropies, so with at least one partner it is their count times their mean, and with none it vanishes. The variance sum follows the same pattern and drops by a fixed fraction of the splitting under a thermal step.
+
+**T.QB.2.7** $\delta\rho',\mathcal{E}_{++}$ — **Thermal Affine Map** · Phys.
+
+To second order a thermal step is affine in the deviation: it scales by $1 - \gamma/4$ and subtracts a traceless quadratic correction. That correction is positive semidefinite, and it lands in the doubly-even sector whenever the deviation lies in one sector.
+
+---
+
+## BO — Bosonic Strata: Strata 2 at Era 1
+
+**D.BO.0.1** $\Gamma,R,G$ — **Curvature** · Phys.
+
+The connection is the one built from the metric, and its defect against the reference connection carries the conformal factor. Curvature is that connection's Riemann tensor, contracted to Ricci and to the scalar curvature, and the Einstein tensor is its trace-reversed form.
+
+**D.BO.0.2** $\bar{G}^{(1)}$ — **Linearised Einstein Tensor** · Phys.
+
+On a flat background the Einstein tensor is expanded to first order in the perturbation, which is taken transverse and traceless, and the expansion is the linearised operator acting on that perturbation.
+
+**D.BO.0.3** $S_{\mathrm{eff}},T_{\mu\nu}$ — **Effective Action** · Phys.
+
+Summing the weights over the chains that produce a given metric gives the partition function, whose logarithm is the effective action; the stress tensor is what the metric variation of the matter part returns.
+
+**D.BO.0.4** $\mathcal{H}_{\mathfrak{L}},|\Psi\rangle$ — **Ledger Hilbert Space** · Phys.
+
+Chains are given an inner product through the reversal, the null combinations are quotiented out, and the resulting space carries the state that sums the chain amplitudes against their metric labels.
+
+**D.BO.0.5** $\mathcal{P},\Theta_{\mathcal{P}},\bar{\kappa}$ — **Phase Winding** · Phys.
+
+The edges of phase $\pi$ are collected, the winding taken over those alone is a chain's phase winding, the per-edge length is its step, the mean is taken over the chain, and the area is the winding against the tick scale.
+
+**D.BO.0.6** $\mathfrak{H}_M,\Theta_{\mathcal{P}}^\circ,\mathcal{W}_\circ$ — **Continuum Limit** · Phys.
+
+The metric is the limit of a family of ledgers: registered edges grow without bound as the tick scale vanishes, the pair data stay uniformly bounded with a small conformal factor, and the interior winding and holonomy are taken over the edges away from the boundary.
+
+**T.BO.0.1** $g_{\mu\nu}$ — **Lorentzian Signature** · Phys.
+
+The shape is traceless with a positive lapse, so the spatial metric is positive definite exactly when each of its three eigenvalues stays above the bound, and the signature is one time and three space.
+
+**T.BO.0.2** $\Gamma,R^\rho{}_{\sigma\mu\nu}$ — **Conformal Shift** · Phys.
+
+Under a conformal rescaling the connection defect is assembled from the gradient of the lapse potential, and the Riemann tensor shifts by covariant derivatives of that defect together with its squares.
+
+**T.BO.0.3** $R_{\mu\nu},R,G_{\mu\nu}$ — **Conformal Ricci** · Phys.
+
+In $D$ dimensions the Ricci tensor and the scalar curvature pick up second derivatives of the lapse potential and its gradient squared, the dimension entering the coefficients, and the Einstein tensor follows from them.
+
+**T.BO.0.4** $\bar{G}^{(1)}$ — **Gauge Invariance** · Phys.
+
+To first order in the perturbation the Einstein tensor is exactly the linearised operator, and it is unchanged by the linearised diffeomorphism.
+
+**T.BO.0.5** $\mathbf{F}_M^{(n)},Z_n$ — **Mass Operator** · Phys.
+
+The mass operator annihilates everything outside the sector at degree $n$ and maps into it, is Hermitian whenever $\mathbf{F}$ is, and splits as a direct sum over the interfaces available at that degree.
+
+**T.BO.0.6** $\mathcal{H}_{\mathfrak{L}},\operatorname{Str}$ — **Inner Product** · Phys.
+
+Reversal conjugates a chain's weight and weights multiply across a left-right split, so the inner product is a sum of squared magnitudes — non-negative, and vanishing exactly on the null combinations.
+
+**T.BO.0.7** $M,\int g$ — **Four-Dimensional Limit** · Phys.
+
+Under the continuum hypothesis the ledger produces a four-dimensional smooth metric; a path's length is the metric integral along it up to a correction of the tick scale, and its proper length vanishes exactly when every step is null.
+
+**T.BO.0.8** $S_{\mathrm{g}},G_{\mu\nu}$ — **Einstein–Hilbert Action** · Phys.
+
+The gravitational action is the Einstein–Hilbert one with a cosmological term; the Gauss–Bonnet combination is a total derivative and so contributes nothing to the variation, and the stress splits into its closed and open path parts.
+
+**T.BO.0.9** $\nabla^\mu T_{\mu\nu},w_{D^+}$ — **Conservation** · Phys.
+
+The field equation with a cosmological term forces the stress to be conserved through the contracted Bianchi identity, and invariance of the partition function under diffeomorphisms forces it independently. The cosmological term carries its own stress component, whose weight fixes the remaining sector weight.
+
+**T.BO.0.10** $|\Psi\rangle,\kappa_{\mathrm{ind}}$ — **Boundary Amplitude** · Phys.
+
+A boundary condition reads the state as its overlap with that boundary, the state's norm is the sum of squared amplitudes, and the induced curvature at a vertex is bounded whenever its degree stays within the three-site ceiling.
+
+**T.BO.0.11** $S_{\partial\mathcal{B}},G_N,\kappa$ — **Boundary Entropy** · Phys.
+
+A boundary's dimension count is exponential in its registered edges, and its entropy is one bit per edge — the area in units of the tick scale. Matching the Bekenstein–Hawking form then fixes the tick scale against Newton's constant.
+
+**T.BO.0.12** $\Theta_{\mathcal{P}},\mathrm{Hol}^\circ,\bar{\kappa}$ — **Quantised Winding** · Phys.
+
+A closed path whose holonomy is trivial has a phase winding of whole turns, so its winding is an even integer; and the metric length of an edge is symmetric in its two endpoints.
+
+**D.BO.1.1** $S_3,U(3),\mathfrak{u}(3),\mathfrak{su}(3)$ — **Colour Symmetry** · Math.
+
+The three sites of a colour triple carry the symmetric group acting by permutations, together with the unitary group on the same space, its Hermitian algebra and the traceless part of that algebra.
+
+**D.BO.1.2** $\lambda_a,T_a,f_{abc}$ — **Gell-Mann Generators** · Math.
+
+The eight Gell-Mann matrices span the traceless Hermitian operators; halved they become orthonormal generators, and the structure constants are read off their brackets.
+
+**D.BO.1.3** $g(N),F_{\mathrm{S}}^\Sigma$ — **Pairing Count** · Math.
+
+The count enumerates the ways of splitting $N$ half-edges into groupings of two and three, and the strong operator is the one restricted to a surface and sandwiched between its colour projectors.
+
+**T.BO.1.1** $S_3,U(3),\mathfrak{u}(3)$ — **Unitary Dimensions** · Math.
+
+The symmetric group has six elements, acting by unitary matrices in a faithful and order-respecting way, and the unitary group is exactly the set of length-preserving maps. The Hermitian algebra splits as the traceless algebra plus the identity, giving dimensions nine and eight.
+
+**T.BO.1.2** $T_a,f_{abc}$ — **Structure Constants** · Math.
+
+The generators are Hermitian, traceless and orthonormal, and they span the traceless algebra. The structure constants are totally antisymmetric, change sign under an odd permutation of the colour labels, and take the standard values.
+
+**T.BO.1.3** $\mathfrak{su}(3),\mathrm{Ad}$ — **Adjoint Action** · Math.
+
+The traceless algebra is the quotient of the Hermitian algebra by the identity, the eight generators are linearly independent, and two explicit rotations in the colour group move a generator out of its own span — no generator is invariant.
+
+**T.BO.1.4** $B,M,g(N)$ — **Colour Invariants** · Phys.
+
+The baryon and meson combinations are invariant under the colour group, the antisymmetric triple surviving because the determinant is one. The pairing count begins $0, 1, 1, 3, 10, 25, 105$.
+
+**T.BO.1.5** $\Pi_{\mathcal{C}},F_{\mathrm{S}}^\Sigma$ — **Colour Sealing** · Phys.
+
+A lone colour charge leaves the boundary non-empty, so the sealing indicator is zero and the strong operator with it; a sealed region keeps the restriction, which vanishes exactly when there is no strong charge or no colour charge at all. A colour-singlet state is annihilated by every generator and has zero strong expectation, and chains outside the projector have zero norm.
+
+**D.BO.2.1** $Y,\alpha_{\mathrm{EM}}^{(n)}$ — **Hypercharge** · Phys.
+
+The electromagnetic interface carries a parity operator and a hypercharge fixed at one half. The mass operator acts on that sector as a scalar multiple of the identity, and that scalar is the electromagnetic coupling at the degree.
+
+**D.BO.2.2** $q_{\mathrm{core}},Q_{\mathrm{EM}}$ — **Core Charge** · Phys.
+
+A closed path based at a vertex carries a core charge — half the difference between the signs of its first and last edges — and a set of paths carries the total electromagnetic charge, the sum over its members.
+
+**D.BO.2.3** $A_\mu,F_{\mu\nu},S_{\mathrm{EM}}$ — **Electromagnetic Field** · Phys.
+
+The potential is a one-form, its antisymmetrised covariant derivative is the field strength, the action is the square of that strength integrated over the manifold, and the stress tensor is the metric variation of the action.
+
+**D.BO.2.4** $M_\Sigma,C_{\mathrm{op}},P_{\mathrm{op}},\mathrm{CPT}$ — **CPT** · Phys.
+
+A region carries its boundary edges and the measure induced on them; charge conjugation flips the edge signs, parity reflects the edge angles, and CPT composes the two with ledger reversal.
+
+**T.BO.2.1** $Y_{\mathrm{A}},\alpha_{\mathrm{EM}}^{(n)}$ — **Electromagnetic Centre** · Phys.
+
+The electromagnetic interface enters only at degree two, never at zero or one. Its parity operator has rank and trace one and commutes with the mass operator, the hypercharge commutes with every spin operator, and together they span a one-dimensional abelian algebra.
+
+**T.BO.2.2** $\Gamma_\gamma,\Gamma_g,\mathsf{E}_\to$ — **Zero-Length Paths** · Phys.
+
+A path of zero length carries no winding, no phase and trivial holonomy. The degree-two and degree-three vertices are disjoint, and the zero-length closed paths there are purely open in energy — one bit per edge, with no closed part.
+
+**T.BO.2.3** $q_{\mathrm{EM}},q_{\mathrm{core}},Q_{\mathrm{EM}}$ — **Charge Quantisation** · Phys.
+
+Every path's charge lies in the three values minus one, zero and one, and all three occur. Along a chain of unit-degree vertices the fluxes telescope to the charge, so the charge is a sum of local contributions.
+
+**T.BO.2.4** $F_{\mu\nu},T^{(\mathrm{EM})}_{\mu\nu}$ — **Maxwell Stress** · Phys.
+
+The junction count vanishes exactly when every vertex has equal incoming and outgoing signs; the field strength is unchanged by a gauge gradient; and in four dimensions the electromagnetic stress is traceless.
+
+**T.BO.2.5** $\alpha_e,\mathcal{P},\mathrm{CPT}$ — **Edge Angle** · Phys.
+
+The edge angle is the derivative of the logarithm of the edge factor against its length, and it is dimensionless. The induced measure preserves the phase-$\pi$ edge set, and that set coincides with its complement only when the region has no registered edges.
+
+**D.BO.3.1** $\mathfrak{g}_{\mathrm{EW}},H$ — **Electroweak Algebra** · Phys.
+
+The electroweak algebra is spanned by the three $W$ together with the hypercharge parity operator. The Higgs is a multiple of $\Sigma$, and the stabiliser of an element is what commutes with it.
+
+**D.BO.3.2** $\mathsf{v},\mathcal{G},M^2$ — **Vacuum Expectation** · Phys.
+
+The vacuum direction is a unit vector annihilated by every colour generator; the gauge generators scaled by their couplings act on it, and the mass matrix is their Gram matrix against it. The charge, the coupling sum, the Weinberg angle and the elementary charge are then read off from the same data.
+
+**T.BO.3.1** $\mathrm{Ad}_{\mathbb{S}},H$ — **Electroweak Decomposition** · Phys.
+
+The mixed brackets regenerate the rotations, and $J$ with $K$ does not commute into $W$ alone. The quadratic relation for $\Sigma$ admits exactly two invariant sign patterns, a two-element group; the electroweak algebra is four-dimensional and splits as an $\mathfrak{su}(2)$ with a $\mathfrak{u}(1)$, and the Higgs direction is stabilised by all of it.
+
+**T.BO.3.2** $\mathcal{W}_\circ,\mathsf{v},M^2$ — **Mass Matrix** · Phys.
+
+Every chain in the class meets a vertex of degree at least three, and the largest such degree within capacity is three. The unscaled gauge generators are orthonormal, the mass matrix is symmetric and positive semidefinite with a kernel given by the combinations annihilating the vacuum, and it vanishes when the Higgs scale does.
+
+**T.BO.3.3** $m_W,m_Z,\theta_W,m_A,m_g$ — **Gauge Masses** · Phys.
+
+With the vacuum aligned along the third direction the mass matrix takes its block form: two equal charged masses, one neutral massive state, and a massless direction that the matrix annihilates — the photon. The eight colour directions remain massless.
+
+**T.BO.3.4** $\rho,e,Q,N_{\mathrm{pol}},m_H$ — **Weinberg Relation** · Phys.
+
+The mass ratio is one, so the charged and neutral masses differ only through the angle. The $W_1$ to $W_3$ ratio is $1/2j$, equal to one only for the doublet, so only the doublet couples. The elementary charge is the angle-weighted coupling with the reciprocal-square sum, the charge spectrum is minus one, zero and one, and a null momentum leaves two polarisations. The Higgs mass is the curvature of the action at its stationary point, positive there when that curvature is.
+
+**D.BO.4.1** $f_{\mathrm{adm}},\langle\rho_{D^-}\rangle_\Gamma$ — **Admissible Fraction** · Phys.
+
+The admissible fraction is the part of a degree distribution whose occupancy stays within three, and the expected dark density of a graph weights each vertex's overflow against the probability of exceeding it.
+
+**D.BO.4.2** $\mathbf{F}_\oplus,M_\oplus,N_{\mathrm{c}},N_{\mathrm{g}}$ — **Field Bundle and Counts** · Phys.
+
+The field content is bundled over all nine interfaces, and the mass operator is assembled from the degree projectors. The colour count is the largest internal dimension within capacity — three — and $N_{\mathrm{g}}$ is the dimension of the colour algebra, eight gluons.
+
+**T.BO.4.1** $F_{D^-},\iota_n,w$ — **Overflow Onset** · Phys.
+
+The overflow is zero up to degree three and positive from four onwards, where at the cap it equals the capacity; at the Platonic rungs it reads sixteen, one hundred twelve, four hundred ninety-six, two thousand thirty-two and eight thousand one hundred seventy-six. The $D^-$ sector is projected out below degree four.
+
+**T.BO.4.2** $T^{(D^-)},w_{D^-},\langle\rho_{D^-}\rangle$ — **Dark Stress** · Phys.
+
+The $D^-$ stress is pressureless dust, its weight is zero, and its density vanishes exactly when no vertex reaches degree four. Under edge independence its expectation is the graph's admissible-weighted sum.
+
+**T.BO.4.3** $S_0,S_{\mathfrak{L}},S_{\mathrm{acc}}$ — **Entropy Trio** · Phys.
+
+The two dark sectors are distinct because their weights differ. The extremal entropy pairs are $\ln 4$ against zero, zero against zero, and at most $\ln 3$ against more than $3\ln 2$; a region with no registered edges carries no entropy, no ledger entropy and no dark density.
+
+**T.BO.4.4** $\mathfrak{S},\mathfrak{h}$ — **Scale Invariance** · Phys.
+
+The law ring admits at least one valid ledger. Rescaling the tick scale by a positive factor rescales every charge by a fixed power while leaving the capacity, the counts, the mass ratio and the two dark weights untouched — and any one of the listed failures refutes the axioms jointly with the real/virtual split and the weights.
+
+---
+
+## FR — Fermionic Strata: Strata 3 at Era 1
+
+**D.FR.0.1** $\gamma(o,\Sigma),I_{o\leftarrow\Sigma},\mathcal{F},\mathcal{F}_\rho$ — **Observation Path** · Phys.
+
+An observer outside a region is joined to it by the registered edges crossing the boundary together with the paths that stay outside. Along that path the length and the time are the lapse-weighted integrals, the information carried is the largest open-path energy among its sub-paths, the flux is that information per tick, and the density divides the flux by the transverse area in ticks squared.
+
+**D.FR.0.2** $\mathfrak{F}_\circ,\Pi_v,m_{\mathrm{hid}},\Theta_{\mathrm{int}}$ — **Hidden Energy** · Phys.
+
+The floor set collects the vertices carrying a closed path of at least two steps. A region's total energy is one bit per registered edge, what the observer sees is one bit per boundary edge, and the difference is the hidden energy, whose quotient by the tick scale is the hidden mass; the interior winding, its holonomy and the triple of charge, spin and hidden mass complete the observables.
+
+**D.FR.0.3** $\mathcal{H}_{\mathfrak{s}}(\Sigma),\iota_\Sigma,\mathcal{H}_{\mathfrak{s}}^\circ(\Sigma)$ — **Boundary Hilbert Space** · Phys.
+
+A region's boundary carries one basis vector per boundary edge, so its space has dimension the boundary count. The interior contributes the sector sum over its non-boundary edges, and each boundary vector embeds by tensoring the pair with its degree part.
+
+**D.FR.0.4** $\mathcal{A}(\Sigma;C),\mathcal{K}_\Sigma,\mathcal{P}_M^{(\Sigma)},Z_\Sigma$ — **Region Interfaces** · Phys.
+
+A region carries only the interfaces its own data support: electromagnetism when some vertex has flux, gauge and Higgs exactly when the hidden energy is non-zero, weak when the interior winding is, and strong when it has a sealed colour charge — never the transitions or the two dark sectors. The projector onto that sector restricts the mass operator, and its resolvent gives the region's partition function.
+
+**D.FR.0.5** $V_{E_{\mathrm{int}}},G^{(3)}$ — **Floor Volume** · Phys.
+
+The floor volume decays by the square of $1 - \gamma/4$ for each unit of interior energy, and the degree-three edge factor is the degree-two one tensored with the third-site factor.
+
+**T.FR.0.1** $I_{o\leftarrow\Sigma},\mathcal{F},\mathcal{F}_\rho$ — **Information Bound** · Phys.
+
+The information carried is at most one bit per step and four per tick, and the bound is attained when a sub-path saturates it. Written in length and time it becomes a minimum of the two; the flux per tick is capped at four bits, and the density is bounded by one bit per tick squared — or, measured in Newton's constant, by one over four times it.
+
+**T.FR.0.2** $I_{\mathrm{hid}}$ — **Hidden Energy Law** · Phys.
+
+When the observer's path reaches the boundary and the boundary fits within the tick budget, what is seen is exactly the boundary, so the hidden energy is one bit per interior edge; for a single vertex it is one bit per incident edge less one. The information depends on the path only through its step and tick counts.
+
+**T.FR.0.3** $N_{\mathrm{spin}},\Pi_v,N(\Sigma)$ — **Charge–Spin Split** · Phys.
+
+A closed path has at least two steps, of which two carry the charge and the rest the spin; as the tick scale vanishes the charge share of the steps goes to zero while the spin share goes to one. The observable triple is determined by step count, tick count, charge and winding, and the boundary algebra exceeds its diagonal by $N(N-1)$ in dimension.
+
+**T.FR.0.4** $\mathbf{F}_M^{(\Sigma)},\mathcal{K}_\Sigma$ — **Region Mass Operator** · Phys.
+
+The restricted mass operator is Hermitian and splits over the interfaces the region supports, so its sector has dimension at most eighteen. For a single vertex the interior is empty, so weak and strong drop out and gauge survives exactly when the vertex has two registered edges.
+
+**T.FR.0.5** $V_{E_{\mathrm{int}}},G^{(3)}$ — **Thermal Floor** · Phys.
+
+At the maximal read-off the floor volume is nine sixteenths to the interior energy, and the coupling at degree three equals the one at degree two, the generators remaining independent.
+
+**D.FR.1.1** $\tilde{\omega},\mathcal{U}^{\mathrm{spin}},m_{\mathrm{pole}}$ — **Spin Holonomy** · Phys.
+
+The frame field fixes a spin connection, projected onto the Pauli generators, and a closed path carries its holonomy through the ordered exponential. The holonomy's trace is twice the cosine of half the rotation angle, a path's length is the tick scale times its summed root-lengths, and the pole mass squared takes the same sine-squared form as the floor cards.
+
+**D.FR.1.2** $\Psi,\mathcal{U}^{(k)}$ — **Winding Multiplet** · Phys.
+
+The winding fixes a rung, the state space is the symmetric power of the two-dimensional vacuum space at that rung, and the path's holonomy acts on it. The three spin generators act on the same multiplet one site at a time.
+
+**D.FR.1.3** $Q_\gamma,\operatorname{ind}_B,\operatorname{nul},P_\gamma$ — **Index Form** · Math.
+
+The index form integrates the squared covariant derivative of a variation against its curvature term; the index is the largest subspace on which that form is negative definite, and the nullity is its kernel.
+
+**T.FR.1.1** $\Gamma,d_{12},\kappa_0$ — **Chain Composition** · Phys.
+
+A composite of two cycles joined by a connector has trivial holonomy, the connector's winding is an integer, and the composite's rung is the sum of the two cycles' rungs plus that winding. With positive integer steps the connector's squared length is bounded by its winding against the tick scale.
+
+**T.FR.1.2** $m_{\mathrm{pole}}^2,\mathbb{Q}(\sqrt{2},\sqrt{3},\cos\tfrac{\pi}{10})$ — **Pole Mass** · Phys.
+
+A unitary's action on a unit vector sits at squared distance twice one minus the cosine of its angle from the identity, which is again the sine-squared form; exponentiated, that distance is the norm of the generator to leading order. The pole mass is the coupling times the squared length times the edge factor, and it lives in the field extension generated by the square roots of two and three together with the cosine of a tenth of a turn.
+
+**T.FR.1.3** $\Psi,W_i^{(k)},m_{\mathrm{pole}}^2(m)$ — **Rung Ladder** · Math.
+
+A half-integer-valued additive function of the integers is fixed by its value at one, so the rung advances by one half per unit. The symmetric power at rung $k$ has dimension $k+1$, and the spin generators satisfy the Casimir relation on it.
+
+**T.FR.1.4** $\iota_\Sigma^{\mathrm{cor}},\iota_\Sigma^{\mathrm{sep}}$ — **Colour Embedding** · Math.
+
+There is no Lie algebra homomorphism from $\mathfrak{su}(N)$ into the observable masks once $N$ reaches four, so the colour algebra embeds only at three. At degree three the raising generator lands on the corresponding matrix unit.
+
+**T.FR.1.5** $\operatorname{ind}_B,P_\gamma$ — **Index Contrast** · Math.
+
+On the product of a sphere with a circle, two closed paths of equal length are compared: the one winding around the sphere has index three and nullity four, the one along the circle has index zero and nullity three — equal length, unequal index.
+
+**D.FR.2.1** $\Gamma_S,Z_\Gamma,B_\Gamma,F_\Gamma,p^*_\Gamma$ — **Percolation Threshold** · Phys.
+
+A vertex is covered when exactly one registered edge leaves it and one arrives. The signed sum over edge subsets with their phase parities gives the graph's amplitude, the binomial part collects the subsets whose covered degree stays within three, and the critical density is where that part meets the full monomial.
+
+**D.FR.2.2** $Z_\Gamma^{E1},Z_\Gamma^{E2},\Omega_{\mathcal{O}},m_A,m_B$ — **Orbit Mass** · Phys.
+
+The first enumeration counts decompositions of a subset into two-step cycles; the second keeps only the edges off covered vertices and forbids a covered pair from closing on itself. Both are summed with two choices per edge, the orbit size is the automorphism group times the subset, and the two masses are the bit counts of the subset and of its head-to-head part.
+
+**T.FR.2.1** $\Sigma_{P_n},\bar{K}A$ — **Polygon Floor** · Phys.
+
+The polygon floor carries two bits per edge and its first Betti number exceeds the side count by one. The interior angles sum to the flat total plus the integrated curvature, and each being less than a straight angle forces that total below a full turn; the admissible fraction obeys a one-step recursion peeling off the degree-three term.
+
+**T.FR.2.2** $Z_\Gamma,\operatorname{cov}_R$ — **Cover Parity** · Math.
+
+At a covered vertex the junction parity is the product of the incoming and outgoing signs. The signed sum then collapses to four to the number of covered vertices when every edge is covered exactly once, and vanishes as soon as an edge is covered zero times or twice.
+
+**T.FR.2.3** $p^*_\Gamma,p^*_\infty$ — **Critical Density** · Math.
+
+A vertex of degree four or more forces a unique critical density in the unit interval. The transfer operator's determinant factors as a squared factor times a quadratic, and along the polygon family the critical density approaches the square root of two thirds.
+
+**T.FR.2.4** $\partial_2,Z_1,\mathrm{Cut}$ — **Cycle Space** · Math.
+
+The boundary maps make the cycle space exactly the image of the face map, with a two-dimensional kernel generated by the sum of all faces, and every cycle has exactly two preimages. Under independent edges the probability that a subset is a cycle is a sum over cuts, weighted two to the minus one less than the vertex count.
+
+**T.FR.2.5** $N_{E1},N_{E2}$ — **Enumeration Bound** · Math.
+
+The guarded enumeration never exceeds the plain one and coincides with it when no vertex is covered. On the polygon family it alternates between four and zero with the parity of the side count, and summing two to the subset size over all subsets gives three to the edge count.
+
+**T.FR.2.6** $m_A,|\mathcal{C}_R|$ — **Cover Bound** · Math.
+
+When every edge is covered exactly once the subset has twice as many edges as covered vertices, and the covered set never exceeds the vertex count. Bounding the degree by three tightens that to three quarters of the vertices, and the mass ratio between two orbits is bounded by the vertex count.
+
+**D.FR.3.1** $S_w,M_w,\iota_\Phi,\mathrm{Cov}$ — **Cover Weight** · Phys.
+
+A cover is a subset in which every edge is covered exactly once. Its weight sums each vertex's local weight against its outgoing count, the graph's mass averages that over all covers with sixteen to the covered-vertex count for multiplicity, and the phase involution reflects an angle about the half-turn.
+
+**T.FR.3.1** $\mathrm{Ad}_{\mathbb{S}},\mathfrak{su}(3)$ — **Colour Roots** · Math.
+
+The quadratic relation for $\Sigma$ admits exactly two invariant sign patterns, so the symmetry preserving it is a two-element group. The two Cartan generators commute and produce the three positive roots of the colour algebra, whose Killing form is non-degenerate.
+
+**T.FR.3.2** $\lambda_2/\lambda_1,v(R^{\mathrm{T}})$ — **Transfer Spectrum** · Math.
+
+Distinct edges are independent under the product measure. The two eigenvalues of the transfer operator have a ratio of $(\sqrt{21}-5)/2$, which is negative — the operator carries a sign-alternating mode — and the weight is invariant under reversing every edge, so any odd function summed against it vanishes.
+
+**T.FR.3.3** $M_w,c_w$ — **Mass Bound** · Phys.
+
+On a cover the constant weight returns the edge count, and the indicator of unit degrees returns the covered-vertex count, which is half of it. The graph's mass is bounded by the best vertex weight against the vertex count, and the hidden mass does not depend on the phase assignment.
+
+**T.FR.3.4** $\Pi_{\mathcal{R}},\Pi_{\mathcal{V}},\iota_\Phi$ — **Sector Orthogonality** · Math.
+
+The three $W$ act faithfully on the symmetric sector and annihilate the antisymmetric one, and their squares sum to the swap, so the algebra itself separates the two sectors. The phase involution is its own inverse, and no similarity transformation carries one sector projection onto the other.
+
+**D.FR.4.1** $\mathbb{F},W_\Gamma,\bar{\rho}_\Gamma,\Delta_\Gamma^{-1},V_{\mathrm{eff}}$ — **Effective Potential** · Phys.
+
+Three skeletons carry the potential: the tetrahedron, the cube and the octahedron. The read-off splits into a kept fraction and a discarded one whose squared ratio fixes the density, the cover sum weights each cover by sixteen per covered vertex, and the mean covered fraction mixes the two sector projections into a state. The obstacle to the floor is the difference between the admissible sum and the full monomial, and the effective potential averages a volume term with a one-loop term across the three skeletons, weighted by their cover sums.
+
+**D.FR.4.2** $\mathcal{G}_B,Z_B^{\mathrm{A}},Z_B^{\mathrm{N}},m_B^2,\hat{U},Q_J$ — **Skeleton Ensemble** · Phys.
+
+The ensemble runs over connected skeletons up to a vertex bound. Each configuration carries a weight counting its locked vertices and its steps, the two variants differing in whether the cover weight or the two-per-edge count is used; the induced entropy is three halves of the unregistered edges, and the mass is the weighted mean over the ensemble.
+
+**T.FR.4.1** $\operatorname{Str}_{\mathbb{S}},V_{\mathrm{eff}},\chi_\Gamma$ — **Super Trace Spectrum** · Phys.
+
+The supertrace of the identity is four: the swap's symmetric sector contributes ten and its antisymmetric sector six with the opposite sign. The inverse fluctuation operator has a spectrum in four blocks — nine copies of three over the covered fraction, one of the reciprocal defect, and three each of the kept and discarded edge terms — and the one-loop volume is half the supertrace of its logarithm.
+
+**T.FR.4.2** $Z_B^{\mathrm{N}},m_B^2$ — **Charge Multiplicity** · Phys.
+
+A charge's multiplicity is two at zero and one at unit magnitude, so the summed weight over sign assignments is that count times two to the subset size less two. The ensemble is symmetric under flipping the charge, and the two sector states sit at fixed squared distances from the maximally mixed one — three quarters for the vacuum projection, one twelfth for a third of the symmetric one.
+
+**T.FR.4.3** $Q_J,\hat{U},\Phi_{\Gamma_0}$ — **Transfer Exponents** · Math.
+
+Every monomial in the transfer amplitude carries exponents that reproduce the change in subset size, vertex count and edge count. The junction operator has rank one with both coordinates in its kernel, the read-off is the ratio of the two variables, and the vacuum-to-vacuum series sums to a single geometric term.
+
+**D.FR.5.1** $U_{C_3},H(a,z),r_j(\delta),Q_r,\mathcal{H}_c,\mathcal{H}_c^{(q)}$ — **Threefold Rotation** · Phys.
+
+The threefold rotation is the unitary cycling the three colour directions, applied to both sites of a pair; it fixes a three-cycle permutation, and the operators commuting with that permutation form the two-parameter family generated by the identity, the cycle and its transpose. Three real levels sit at equal spacing on a circle about their mean, with a participation ratio measuring how evenly they spread, and the family carrier tensors with the colour space to twenty-seven.
+
+**T.FR.5.1** $\Sigma,H(a,z),Q_r$ — **Cyclic Spectrum** · Phys.
+
+The three rotations and boosts bracket to twice the $\Sigma$ generator, the transfer operator's trace is three, and the carrier is nine-dimensional. The rotation is a third-order unitary cycling each of the three triples; the matrices commuting with the cycle are exactly the two-parameter family, whose characteristic polynomial is the sine-squared form displaced from that mean. The levels are an equally spaced triplet about it, and the participation ratio is two thirds.
+
+**T.FR.5.2** $S_3,A_3,\varepsilon,C$ — **Permutation Commutants** · Math.
+
+The commutants shrink as the group grows — dimension nine for the trivial subgroup, five for the two-element one, three for the threefold one, two for the full symmetric group. The all-ones direction gives the three-level spectrum, the discriminant vanishes exactly when the phase is a multiple of a sixth turn, and the antisymmetric tensor is stabilised by precisely the even permutations, which are the special unitary ones. A single symmetric combination then satisfies a cubic with roots zero, three and six.
+
+**T.FR.5.3** $\delta_\ell,\delta_q,\delta_\nu$ — **Level Spacings** · Phys.
+
+Each carrier carries a spacing of two over its dimension: two ninths for the family sector, two twenty-sevenths for its colour extension, one eighth for the mass sector. The three are locked to a common value — sixteen times the last, nine times the first and twenty-seven times the middle all equal two — with the middle spacing sitting between the other two.
+
+**D.FR.6.1** $\mathcal{H}_\omega,\hat{\chi},\hat{\kappa},\mathcal{H}_{\mathrm{ext}}$ — **External Doublet** · Phys.
+
+A chain and its image under the pair reversal span a two-dimensional space, and three involutions act on it — the swap, the imaginary antisymmetric combination, and the difference of their projections. Left and right are its two circular combinations, and the external carrier tensors the vacuum space with this doublet.
+
+**T.FR.6.1** $\hat{\omega},\hat{\chi},\hat{\kappa},H^1$ — **Pauli Triplet** · Math.
+
+The three involutions square to the identity, anticommute pairwise, and multiply into each other up to a factor of minus $i$ — the Pauli algebra in another guise — so the left and right projections split the doublet cleanly.
+
+**T.FR.6.2** $\mathbf{F}_{\mathrm{ext}},F_{LR}$ — **External Field** · Phys.
+
+The spin operators act only on the vacuum factor and commute with the left-right projections, and the algebra commuting with all three of them is everything on the new doublet. In the basis diagonalising the chirality the field splits into a vacuum part and a mixing part, the left-right amplitudes are equal, and the spectrum is the vacuum levels shifted symmetrically, with a pair gap of twice the mixing strength.
+
+**T.FR.6.3** $\mathbb{Z}_2^4,\mathrm{CPT}|_{\mathcal{H}_\omega}$ — **CPT Algebra** · Phys.
+
+The four reversals generate a sixteen-element abelian group. Charge conjugation multiplies a chain's weight by the parity of its edge count, ledger reversal conjugates it, and parity conjugation conjugates it with the winding phase, so the combined CPT multiplies by a single scalar — one the supertrace sees and the two involutions alone do not.
+
+**T.FR.6.4** $\mathrm{Ad}_{\mathbb{S}},J^+J^-$ — **Adjoint Grading** · Math.
+
+The adjoint action of the swap has graded trace four, and exactly forty-five of the interface subsets mix a bosonic interface with a transition. A word of alternating transitions then lands in the even-graded carrier at twice its length.
+
+**T.FR.6.5** $J_\eta,\mathcal{W},U_{ij}$ — **Time Reversal Metric** · Phys.
+
+Flipping the shift's sign is a reflection preserving the metric's signature. The sum of the three $W$ is a spin-one operator whose cube is three times itself, which makes the threefold rotation an explicit exponential of it, and the same construction gives the transpositions.
+
+**T.FR.6.6** $T_{ab}(\mathbf{F}_{\mathrm{ext}})$ — **Bloch Decomposition** · Math.
+
+Expanding a pair operator against the sixteen Pauli products gives its coefficients, and the external field is of rank one exactly when its vacuum vector is non-zero; the supertraces of the pieces then follow from those coefficients.
+
+**T.FR.6.7** $F_W,g_{0i},\Pi_{\mathcal{R}},\Pi_{\mathcal{V}}$ — **Weak Sector Split** · Phys.
+
+The weak sector is exactly the three-dimensional mixed eigenspace spanned by the $W$, and the shift's spatial components are the wedge parameters scaled by the squared lapse. The symmetric sector's dimension counts the positive signature entries and the antisymmetric one's the negative — three against one.
+
+**T.FR.6.8** $\delta_\ell,\tfrac{2}{3}$ — **Rational Obstruction** · Math.
+
+The traceless diagonal generators give only two independent directions. The three-cycle restricted to the sum-zero plane has the cyclotomic cubic as its characteristic polynomial, which has no rational root, so the eigenvalue ratios are irrational; the tetrahedron's defect ratio, two thirds, coincides with the square of the polygon critical density.
+
+**T.FR.6.9** $x^0,\Theta_{\mathfrak{L}}$ — **Ledger Time** · Phys.
+
+The time coordinate is the tick itself, so the lapse enters the metric through the squared proper time of a purely temporal step. The shift reflection preserves the metric, ledger reversal conjugates the weights, and the inner product is the sum of squared magnitudes.
+
+---
+
+## HD — Hadronic Strata: Strata 4 at Era 1
+
+**D.HD.0.1** $B,M,Q_k,W_k,g_\delta,g_\varepsilon$ — **Baryon and Meson** · Phys.
+
+A baryon is the antisymmetric triple of colour vectors and a meson their trace against a dual one, the charge of a sealed chain being the sum of its parts' core charges. The charge weight is a coefficient of the $k$th power of a three-term Laurent polynomial, and the pairings split into those whose half-edges fall into triples and the remainder.
+
+**D.HD.0.2** $\mathcal{E}_\varepsilon,\mathcal{E}_\delta$ — **Particle Sets** · Phys.
+
+The external domains collect registered sets by their chain type. The charge sectors are then read off by charge: the neutral and unit-charge baryon sets, the reversal of the latter for its antiparticle, and the neutral and charged meson sets.
+
+**T.HD.0.1** $B,M,\Pi_{\mathcal{C}}$ — **Antisymmetric Invariant** · Math.
+
+A sealed region's strong operator is just the restriction to it. The two invariants of the colour algebra are the antisymmetric triple and the trace — one each in the triple tensor power and in the space of operators — and the baryon and meson are built from exactly those.
+
+**T.HD.0.2** $Q_k,W_k,g_\delta,g_\varepsilon$ — **Charge Weight** · Phys.
+
+Charge is additive over chains and its image is the integers from minus $k$ to $k$ with no thirds among them; the weights are the binomial rows, symmetric, with the centre four thirds of its neighbours. The pairings begin one, zero, three, ten, fifteen, one hundred five for the non-triple part, while the triple part vanishes off the multiples of three.
+
+**T.HD.0.3** $\omega,\Sigma_{\bar{A}},m_{\mathrm{hid}}$ — **Reversal Invariance** · Phys.
+
+The reversal reverses each edge without moving either endpoint, so a region keeps its vertices and only the incidences swap — which is why the boundary and the registered counts come out the same. The metric length is symmetric in the two endpoints, so the interior winding and the spin are unchanged too, and the only thing the reversal flips is the charge. Every antiparticle therefore carries its particle's mass, and the antineutrino is defined as the reversed neutrino set.
+
+**D.HD.1.1** $T_\ell,D_\ell,\mathcal{L}_\phi,T^{\mathrm{H}},T^{\mathrm{C}},Z_N,X_N,\hat{L}_z$ — **Lattice Operators** · Phys.
+
+Translation and the difference quotient are the two operators on the lattice; the scalar field's Lagrangian yields both the metric stress and the canonical one, and the finite clock and shift operators generate the residue lattice with a shift by one. The angular derivative completes the set.
+
+**T.HD.1.1** $\mathrm{Cat}_m,j(e),\mathrm{Hom}(\mathbb{Q}/\mathbb{Z},S_3)$ — **Dyck Words** · Math.
+
+Words of alternating transitions that never go negative and return to zero are counted by the Catalan numbers. Each edge contributes half the sign difference of its endpoints, these junctions telescope to the chain's charge, a closed chain carries none, and the boundary operator squares to zero. The rational circle admits no non-trivial homomorphism into the symmetric group.
+
+**T.HD.1.2** $D_\ell,u(\theta)$ — **Lattice Commutator** · Math.
+
+The commutator of position with the difference quotient is minus the translation, and the continuum limit recovers the canonical commutator. On the threefold generator the exponential is an explicit quadratic expression that composes by adding angles and returns the colour rotation at a third of a turn; the thermal coefficient stays positive throughout the read-off range.
+
+**T.HD.1.3** $T^{\mathrm{H}},T^{\mathrm{C}},\kappa^2\rho$ — **Stress Comparison** · Phys.
+
+The canonical and metric stress tensors are negatives of each other, and the metric one is conserved exactly when the field satisfies its own equation. Its trace measures the violation of conformal invariance by the mass, and a comoving frame with no pressure gives the dust form.
+
+**T.HD.1.4** $\mathfrak{T},Z_N,X_N,\Delta x\Delta p,\Delta L_z$ — **Uncertainty Lattice** · Phys.
+
+No finite-dimensional pair of matrices realises the canonical commutator as the identity, so the lattice regulators commute only up to a phase; the clock and shift operators satisfy that twisted relation and each has order $N$. The oscillator levels give equal spreads in position and momentum, saturating the bound, and the two-level case shows the same trade-off at a half-unit commutator.
+
+**T.HD.1.5** $D_\ell,g_{\mathrm{pp}}$ — **Telescoping Sum** · Math.
+
+The stepped difference quotients telescope to the total change, matching the derivative's integral exactly. The plane-fronted wave metric has unit determinant and vanishing scalar curvature, with its Ricci tensor concentrated in the one null direction, and its conservation law reduces to a single time derivative of the density.
+
+**D.HD.2.1** $\Delta x_{\mathrm{B}},V_{\mathrm{eff}},\rho_{\mathrm{B}},\ell_R,r_s,\ell_G$ — **Floor Scale** · Phys.
+
+The floor's length is the reciprocal of its hidden mass, its volume the cube of that length, and its density the mass over the volume. From those follow the curvature radius of that density, the Schwarzschild radius of the mass, and the Planck length fixed by Newton's constant.
+
+**T.HD.2.1** $\Delta x_{\mathrm{B}},\rho_{\mathrm{B}},R$ — **Floor Curvature** · Phys.
+
+The floor's length falls below the tick scale once it carries at least two units of interior energy, and its volume and density follow in closed form. A flat metric with a perfect-fluid stress has scalar curvature built from the trace and the cosmological term, and a pressureless floor gives the time-time component of the Einstein tensor directly.
+
+**T.HD.2.2** $\Delta x_{\mathrm{B}}^2\kappa^2\rho_{\mathrm{B}},r_s,\ell_G$ — **Scale Ordering** · Phys.
+
+The curvature radius is always shorter than the floor's own length, so a floor sits inside its own curvature horizon. The Schwarzschild radius exceeds that length from two units of energy upward with the ratio growing as the square of the energy, and the floor drops below the Planck length from three units on.
+
+**D.HD.3.1** $\mathcal{B},E_\pm$ — **Binding Functional** · Phys.
+
+The binding of one state against three compares its squared mass with the sum of theirs, and the two ladder operators raise and lower along the third axis.
+
+**T.HD.3.1** $RV,\mathcal{B},E_\pm,x_+x_-$ — **Binding Spectrum** · Phys.
+
+The trace equation ties curvature to mass density. The four sectors order by squared mass, every one of them is bound against the unit triple, and the unit state's binding is fixed at minus twice its mass — an exact rational. The ladder operators shift along the third axis, and the two read-off fractions multiply to at most a quarter.
+
+**T.HD.3.2** $\Theta_{\mathfrak{L}},Z_B^{\mathrm{N}},T_q$ — **Weighted Mean** · Phys.
+
+Reversal fixes every alternating word, and an integral winding reduces the CPT scalar to a sign. The neutral sector's weight is twice either charged one's, the two charges agreeing with each other, and a weighted mean is unchanged by rescaling every weight — so the thermal read-out ratio is four thirds, distinct from the other ratios on offer.
+
+**D.HD.4.1** $\gamma_{ij},\mathcal{N},\mathcal{N}_i,E,\mathrm{KE},\Delta S_{\mathfrak{L}}$ — **ADM Variables** · Phys.
+
+The spatial part of the metric and its inverse define the three-geometry, the off-diagonal components are the shift, and the lapse squared is the conformal factor plus the shift contracted with the inverse. Energy is the negative time component of momentum, the kinetic energy is what remains after the rest term, and the rest mass is the tick-scale entropy over the tick.
+
+**D.HD.4.2** $c(i),A_0,B_0,M^{\mu\nu\lambda},L_{ij}$ — **Family Direction** · Phys.
+
+The family direction is a four-component object whose three parts are cosines evenly spaced around a circle, carried around by the colour cycle. Two combinations of the gauge couplings built from those cosines give the mass formula, and the antisymmetric moment and the angular momenta follow from position against stress and against momentum.
+
+**T.HD.4.1** $\mathcal{N},E,\mathrm{KE},\Delta S_{\mathfrak{L}}$ — **ADM Mass Shell** · Phys.
+
+The lapse squared times the spatial determinant is minus the determinant of the four-metric, and the inverse metric takes its block form. The mass-shell condition is equivalent to a relation between energy, the shift contraction and the spatial momentum, and the positive branch gives the energy as the lapse times the relativistic factor less the shift term.
+
+**T.HD.4.2** $m_i^2,A_0,B_0$ — **Mass Window** · Phys.
+
+Both combinations of the couplings are sums of squares plus a positive remainder, so they bound the masses from either side and every mass is positive. The three squared masses average to three times the mean combination, and their differences are fixed by the phase of the family direction.
+
+**T.HD.4.3** $E_p,Q,E_\ell^{\max}$ — **Decay Kinematics** · Phys.
+
+Energy conservation together with the mass-shell conditions fixes the proton and lepton energies in closed form. If the parent and daughter masses coincide the proton recoil is negative, and if the masses are degenerate the Q-value is negative outright — so a degenerate spectrum forbids the decay.
+
+**T.HD.4.4** $M^{\mu\nu\lambda},L^2,\chi_\ell$ — **Angular Moment** · Phys.
+
+The divergence of the antisymmetric moment is the antisymmetry of the stress plus the two transport terms, so a symmetric conserved stress makes the moment conserved. The squared angular momentum splits the total moment into a radial part and the orbital term, which gives the radial equation.
+
+**D.HD.5.1** $\Gamma_{\mathrm{tr}},\varepsilon_{\mathrm{EM}},E_{\mathrm{EM}}^{\mathrm{self}},m_{\mathrm{eff}},f_{\mathrm{EM}},V_{\mathrm{EM}}$ — **Electromagnetic Self-Energy** · Phys.
+
+The read-off transform maps the equilibrium fraction into the thermal coefficient. The coupling is the elementary charge squared over four pi, the self-energy of a charge is the Coulomb form at the floor's own length, and the effective mass adds that to the hidden mass; a screening factor and the two-body potential complete the set.
+
+**T.HD.5.1** $\Phi,\Gamma_{\mathrm{tr}}$ — **Newtonian Limit** · Phys.
+
+A static weak field in the standard gauge has only the time-time component of the linearised Einstein tensor, which is twice the Laplacian of the potential, so the field equation is Poisson's. A radial point source solves it with the Coulomb form, and at the floor's own length the potential equals a quarter of the interior entropy. The transform rises from zero to a third at the midpoint and never exceeds a third, so its reciprocal is at least three.
+
+**T.HD.5.2** $E_{\mathrm{EM}}^{\mathrm{self}},\Delta m_{\mathrm{EM}},Q_{\mathrm{c}}$ — **Shell Energy** · Phys.
+
+Integrating the field energy outside a shell gives the Coulomb difference of two inverse lengths, while a uniformly charged ball gives a finite fifth of the surface value. Either way the self-energy is the coupling times the charge squared against the hidden mass, so the mass shift between unit and zero charge is a fixed multiple of the coupling.
+
+**D.HD.6.1** $\Sigma_{\mathrm{cl}},\Sigma_{\mathrm{B}},m_{\mathrm{rest}}^{\mathrm{ref}},\varepsilon_{\mathrm{crit}},\Delta_g$ — **Sector Entropy** · Phys.
+
+A charge sector carries an entropy, the logarithm of its weight, and the neutral-to-unit gap is the difference of two of them. The reference rest mass adds that entropy to the interior energy along with the self-energy term, the critical coupling is the gap over six times the normalisation, and the spectral gap is the difference of the two step measures against the coupling scale.
+
+**T.HD.6.1** $G(c),\aleph_v,\Sigma_{\mathrm{B}}$ — **Gram Form** · Phys.
+
+The Gram form of the family direction completes the square, so it is a sum of two non-negative pieces, and its complement against the coupling sum is another such sum. Along a chain the fluxes telescope to the charge with matching parity and magnitude, and the logarithmic gap between the neutral and unit sectors is the logarithm of four thirds, positive.
+
+**T.HD.6.2** $D_S,\Delta_g$ — **Defect Ladder** · Phys.
+
+The five Platonic solids each have a vertex defect summing to the full turn over their vertices, and the sine-squared of a quarter of that defect takes five distinct algebraic values. The dodecahedral one satisfies a quartic, the five order strictly, and the three gaps between consecutive values are positive multiples of one common scale.
+
+**T.HD.6.3** $\Delta m,\varepsilon_{\mathrm{crit}},Q_\beta$ — **Critical Coupling** · Phys.
+
+At six units of interior energy the reference rest masses are the logarithms of one thousand two hundred eighty and of nine hundred sixty plus the self-energy term, so the mass difference is the gap less six times the coupling. That difference changes sign exactly at a critical coupling — the gap over six times the normalisation — and the critical values at the two normalisations bracket an eighth.
+
+**D.HD.7.1** $I_F,U(\gamma),\rho_{\mathrm{B}},\widehat{V}$ — **Interaction Strength** · Phys.
+
+The interaction strength is the difference of squared field magnitudes between the charged and neutral configurations. The word observable multiplies the edge signs along a chain, the density scale is the coupling squared against the tick scale, and the vertex operator is the product of a raising step with a chirality projection.
+
+**T.HD.7.1** $I_F,\mathbf{F}_{\mathrm{ext}}$ — **Field Trace** · Phys.
+
+The trace of the external field is twice its vacuum component, and the trace of its square adds the vector's norm and four times the charge squared. So the interaction strength is four times the charge squared, and multiplying it by a quarter of the interior entropy reproduces the self-energy against the tick scale exactly.
+
+**T.HD.7.2** $U(\gamma),D_S(m)$ — **Word Observable** · Phys.
+
+On closed paths the word observable is a sign, multiplicative under concatenation and unchanged by reversal. If the individual charges sum to $Q$, the total junction magnitude over the chains has the parity of $|Q|$ and is at least $|Q|$. Integer combinations of a full turn with a half turn close up to just the two phases, and the step measure lands on one of the three extreme values zero, two or four exactly when the step count times the defect is a whole number of half turns.
+
+**T.HD.7.3** $\Omega_{\mathrm{geom}},\rho_{\mathrm{B}}$ — **Face Census** · Math.
+
+Compositions of a winding into three strictly positive parts number as a binomial of one less, and the unordered ones are that count plus the self-paired cases, halved. Allowing zero parts shifts the count to the second binomial, with the same halving.
+
+**T.HD.7.4** $\widehat{V},Q|_{\mathcal{H}_{\mathsf{v}}}$ — **Nilpotent Vertex** · Math.
+
+The charge restricted to the vacuum space is a projector onto its upper component, and the raising step carries the lower component to the upper. The vertex operator squares to zero with rank one, its kernel is everything but a single direction, it annihilates the right chirality while the left fixes it, and the third spin operator raises it.
+
+**D.HD.8.1** $\Delta T,Q_\beta^{\mathrm{spec}},\mathsf{c},D_S(m),r_{\mathrm{intra}},z_i^{(\mathrm{ch})},\gamma_{\mathrm{ch}},\mathcal{R}_s$ — **Spectral Temperature** · Phys.
+
+The temperature gap is five times the neutral squared mass, and the spectral charge is what remains after subtracting the lepton and neutrino densities against their Gram factors. The dodecahedral cosine fixes the reference angle, the step measure is a shifted cosine of the accumulated defect, and the intra-generational spread is the root of the largest value over the smallest non-zero one; the channel variables and the scaling ratio complete the data.
+
+**T.HD.8.1** $\Delta T,Q_\beta^{\mathrm{spec}},\rho^{\mathrm{crit}}$ — **Temperature Gaps** · Phys.
+
+The four sector gaps are fixed rationals, bracketed between the smallest and the largest. Every Gram factor lies between the two coupling combinations, so placing the densities at the upper bound makes the spectral charge positive and at the lower bound makes it negative, with the critical density between them pinned inside eleven to fifty-four.
+
+**T.HD.8.2** $D_S(m),T_m(\mathsf{c}),r_{\mathrm{intra}}$ — **Chebyshev Steps** · Phys.
+
+The step measure is a Chebyshev polynomial in the cosine of half the defect, so it stays within the range of that image. The fifth Chebyshev polynomial vanishes at the dodecahedral cosine and the corresponding step values are golden-ratio surds; the two intra-generational rows are exact algebraic numbers, the largest satisfying a quartic.
+
+**T.HD.8.3** $z_i^{(\mathrm{ch})},\gamma_{\mathrm{ch}}$ — **Channel Cubic** · Math.
+
+Each channel's three squared ratios are the roots of a cubic whose coefficients are their elementary symmetric functions, with the sum fixed at six and the pair sum set by the channel parameter.
+
+**T.HD.8.4** $\Delta_g,\mathcal{R}_s$ — **Splitting Order** · Phys.
+
+The three gaps order strictly and positively. One ratio is exactly the reciprocal of the square root of two, the middle generation's down-to-up ratio is exactly two, and the others sit strictly below and above it — with no single scale relating the ladders.
+
+**T.HD.8.5** $\ln 1280,\ln 960,Q_\beta$ — **Log Ratio Bounds** · Math.
+
+The ratio of the two logarithms is irrational for every rational offset and never equals four thirds for any real offset. It is positive and decreasing, bounded by its zero-offset value, which itself lies between twenty-six twenty-fifths and twenty-one twentieths.
+
+**D.HD.9.1** $G_E,e_{\mathrm{run}},D_p,w_{\mathrm{mat}},P_{\mathrm{mat}},H_Q,\Delta$ — **Matter Weight** · Phys.
+
+The gravitational parameter is the floor's length squared against the curvature of its own density, which evaluates to twice pi times the interior energy squared. The effective coupling screens by the distance ratio and that parameter together, and the matter weight is the reciprocal of a quadratic in the read-off, distributed over energies by a reweighted binomial.
+
+**T.HD.9.1** $e_{\mathrm{run}},E_{\mathrm{EM}}^{\mathrm{path}},\mathrm{var}$ — **Running Coupling** · Phys.
+
+Screening outside the floor's own length weights the shell integral by one half, giving exactly half the self-energy with no logarithm in it. The running coupling vanishes at the floor's length, so the coupling at that scale is the bare one scaled away entirely.
+
+**T.HD.9.2** $D_p,w_{\mathrm{mat}},P_{\mathrm{mat}}$ — **Matter Distribution** · Phys.
+
+The weights normalise, the mean energy is six times the matter weight and lies between two and six, and the weight itself sits strictly above a third and at most one. The variance is a fixed rational function of the read-off, and its ratio to the squared mean is bounded by a surd below a fifth.
+
+**T.HD.9.3** $H_Q,P_{\mathrm{fib}},G(c(i))$ — **Fibre Entropy** · Phys.
+
+The logarithm of the charge weight splits into an entropy of the fibre distribution plus its mean log-multiplicity, and that entropy has closed values at zero and at unit charge. The neutral-to-unit log gap then separates into a positive part and a fifth of a log two.
+
+**T.HD.9.4** $\Delta_g^{\mathrm{crit}},\mathcal{R}_{\mathrm{mat}}$ — **Pole Threshold** · Phys.
+
+The pole Q-value is the shifted root minus the masses that have to be paid, and its sign is decided by comparing the gap against a threshold — twice the parent mass plus the sum, times that sum. The emitted neutral lepton is the antineutrino, whose mass equals the neutrino's, so the sum is the charged lepton plus that mass; with the gap fixed by the spectrum and therefore independent of it, the decay is allowed exactly while those masses stay under the window edge, and raising the antineutrino mass shuts it off rather than easing it.
+
+**T.HD.9.5** $\varepsilon_\ast,P_{\mathsf{g}}$ — **Screening Thresholds** · Phys.
+
+The sign of the mass difference is decided by the product of site count, screening factor and coupling: below an eighth the difference is positive, above five twelfths it is negative. When positive, the neutron-to-proton ratio is trapped between one and a ratio of two logarithms that itself sits between sixteen fifteenths and fifteen fourteenths.
+
+**D.HD.10.1** $G_{\mathrm{corr}},w_{\mathrm{mat}}^{\mathrm{fam}}$ — **Corrected Coupling** · Phys.
+
+The correction parameter is half the site count times the screening factor and the coupling against the charge squared, and it rescales the gravitational parameter. Each of the three families carries a kept fraction and a discarded one; their product and their sum give the family matter weight — the sum over three times one minus the product.
+
+**T.HD.10.1** $\rho_{\mathrm{B}},J_Q^\nu,W_3$ — **Mass Dimension** · Phys.
+
+The tick scale carries dimension minus one half while the density is dimensionless, and the electromagnetic field and current then take the dimensions their own equation forces, the potential times the current being a half. The trinomial cube rewrites as a shifted sixth power, so the charge weight is the binomial row and the weights sum to sixty-four.
+
+**T.HD.10.2** $\mathsf{g}_{\mathrm{fp}},a G_E$ — **Fixed-Point Coupling** · Phys.
+
+The correction parameter times the gravitational one is fixed by the charge and the interior energy, and it reaches one only at a single special coupling. The self-consistent coupling solves a linear equation — equivalently a quadratic in the other form — with a closed positive root whose small-parameter limit is the uncorrected value.
+
+**T.HD.10.3** $w_{\mathrm{mat}},w_{\mathrm{mat}}^{\mathrm{fam}},j$ — **Family Weight** · Phys.
+
+A subset weight averages to between a third and one, and its mean energy is six times it. The family weight exceeds a third, reaches one exactly when every kept fraction is one, and collapses to the reciprocal of the quadratic in the symmetric case; the winding then fixes the spin at a half or at one according to its value.
+
+**D.HD.11.1** $\mathrm{CP},\mu_{\mathrm{CP}},\mathcal{W}_{\mathrm{pair}},\mathcal{H}_2,\mathcal{H}_{\mathrm{mes}},\hat{P}_{12}$ — **Pair CP** · Phys.
+
+Charge-parity is the product of the two reversals, and a chain's CP image carries the phase of its winding. The pair weight is the product of the kept and discarded fractions; the two-chain carrier tensors the external doublet with the winding multiplet on each side, the meson carrier pairs a chain with its CP image, and the exchange operator composes that phase with the swap.
+
+**D.HD.11.2** $\mathfrak{u},\mathbb{M},\lambda^{(n)},W_n,\mathcal{T}_0,\mathcal{T},N_{\mathrm{ch}}$ — **Spectral Field** · Math.
+
+The dodecahedral angle generates a field of degree sixteen together with the two square roots. A configuration carries the sum of its step measures, the charge weight is a trinomial coefficient, and the temperature is the hidden mass over the density, with a channel count over the equivalence class.
+
+**T.HD.11.1** $\mathrm{CP},\mu_{\mathrm{CP}},\mathcal{W}_{\mathrm{pair}}$ — **Pair Weight** · Phys.
+
+Charge-parity is an involution preserving the phase's magnitude, trivial on even windings, and it reverses the charge. The pair weight completes the square about one eighth — peaking at a quarter there and vanishing at both ends of the read-off.
+
+**T.HD.11.2** $\hat{P}_{12},\hat{P}_{12}^{\mathrm{orient}},\varpi$ — **Exchange Operator** · Math.
+
+The two-chain carrier's dimension is four times the product of the multiplet lengths. The exchange squares to the identity with spectrum in the two signs, and on the winding sector its trace is the multiplet length times the CP phase; the orientation-restricted version acts on the external doublet with a three-dimensional fixed space.
+
+**T.HD.11.3** $W_n,\mathbb{M},\lambda^{(n)}$ — **Trinomial Identities** · Math.
+
+The trinomial power rewrites as a shifted even power, so its coefficients are binomial and sum to four to the $n$. The dodecahedral angle satisfies a quartic whose square gives the square root of five, the field extension has degree sixteen, and the symmetric power's orbit count is a binomial in three consecutive cases.
+
+**T.HD.11.4** $\mathcal{T}_0,\Gamma_{\mathrm{res}}$ — **Temperature Scale** · Phys.
+
+The temperature is the square root of the gravitational parameter times a log two over two pi, in units of the tick — equivalently twice the horizon radius against the squared tick scale — so it carries dimension one half. The energies above it form a ray starting at the reduced temperature, and the admissible interior energies are the five Platonic integers.
+
+**D.HD.12.1** $\mathcal{J},\hat{J}_\pm,\mathcal{T}_{\mathcal{J}},\mathcal{W}_{\mathrm{ch}}$ — **Vacuum Ladder** · Math.
+
+The two-dimensional space spanned by the vacuum and real directions carries the two nilpotent ladder steps, whose products are the sector projectors. A chain's carrier tensors that space with its external doublet and its winding multiplet, and the channel weight is the kept fraction squared, restricted to energies above the temperature.
+
+**T.HD.12.1** $v,Q_J,\hat{J}_\pm$ — **Spectral Flow** · Phys.
+
+The velocity deficit is the squared mass over the energy times energy plus momentum, so it stays positive for any mass. The ladder steps are nilpotent and their products onto the two directions are the projectors, which anticommute into the identity; the flow operator built from them has a two-point spectrum, zero and minus the sum of the fractions.
+
+**T.HD.12.2** $\hat{U}_{\mathrm{pair}},\mathcal{W}_{\mathrm{ch}},\mathrm{m}$ — **Return Amplitude** · Phys.
+
+Only even numbers of steps return the vacuum to itself, and each pair of steps contributes the product of the two fractions, so the amplitude is bounded by a quarter to the number of pairs and the geometric series has radius at least two. The ratio of annihilation weight to channel weight is a fixed function of the read-off.
+
+**T.HD.12.3** $\Theta,\Delta(m),m_{\mathrm{pole}}^2$ — **Spin Towers** · Math.
+
+The winding is twice the level and four times the spin, so the multiplet holds an odd number of levels. The squared mass gap at each level is a Chebyshev expression of the rotation angle, lying in the closed range from nothing to twice the coupling scale, and it vanishes at the middle level exactly when the winding is even — which is also when the chain carries positive intrinsic parity.
+
+**D.HD.13.1** $\mathcal{H}_n,\hat{P}_\sigma,\Pi_k$ — **Permutation Carrier** · Math.
+
+The $n$-fold carrier tensors the external doublet with the winding multiplet at each site, the permutation operator reorders the factors, and the symmetriser averages over the whole symmetric group.
+
+**T.HD.13.1** $\mathcal{H}_n,\hat{P}_\sigma,\varepsilon$ — **Symmetriser Traces** · Math.
+
+The carrier's dimension is the product of the multiplet lengths times two per site. The permutations compose as they should, and a permutation's trace on the $n$-fold power is the dimension to the power of its cycle number, so the traces see only the cycle type. The antisymmetric cube vanishes on two dimensions and is one-dimensional on three, while the fourth tensor power of three dimensions carries no invariant at all.
+
+**T.HD.13.2** $\varepsilon_M,\varepsilon_B,\Pi_k$ — **Parity Composition** · Phys.
+
+A meson's level is twice its winding plus the pair offset, so its intrinsic parity is the sign of that offset — positive when the offset vanishes, where the spin equals the winding. A baryon's parity is negative exactly when an odd number of its three windings are odd, so the triple of unit windings is odd overall.
+
+**D.HD.14.1** $\mathrm{tw},\mathcal{N}_{k,E},R_{\mathrm{mom}},\Phi_2,F_{\gamma\gamma},F_{\mathrm{pair}}$ — **Phase Space** · Phys.
+
+The twirl averages a state over the rotation group. The normalisation factor is the square root of one minus the gravitational parameter over four pi times the level, the momentum resolvent inverts the mass-shell operator, and the two-body phase space is the relativistic volume element against the cubed normalisation; two form factors complete the set.
+
+**T.HD.14.1** $\mathrm{tw},\delta K,\mathcal{N}_{k,E}$ — **Twirl** · Phys.
+
+The logarithmic step is the difference between the thermal map and the identity — the linear term plus the normalisation — and it vanishes only at the maximally mixed state. The twirl of any state is the mixture of the two sector projections weighted by their occupations, which takes the maximally mixed form exactly when those weights agree.
+
+**T.HD.14.2** $F_{(\mathrm{iii})},\mathsf{g}$ — **Attractor** · Phys.
+
+The fixed-point map is a decreasing rational function, and its positive fixed point lies strictly below the uncorrected value. The derivative's magnitude there is a number in the open unit interval, so the fixed point is attracting and the iteration converges to it.
+
+**T.HD.14.3** $R_{\mathrm{mom}},\sigma_{\mathrm{pair}},\sigma_{\mathrm{mat}}$ — **Resolvent Pole** · Phys.
+
+The momentum resolvent's pole is exactly the mass-shell condition, and any linear combination vanishing identically on shell is the mass-shell operator up to scale — at unit lapse and zero shift the coefficients normalise to one, minus one and zero. The cross-section follows from the squared coupling, and the supremum vertex is nilpotent.
+
+**D.HD.15.1** $D_n,w_{\mathrm{mat}}^{(n)},\mathcal{B}_{\mathrm{ens}}^{(n)},J_3,J_2,E_{\mathrm{crit}},S_{\mathrm{crit}},k_{\mathrm{crit}}$ — **Fluctuation Ratios** · Phys.
+
+The geometric sum over $n$ terms normalises the $n$-level matter weight, and the ensemble binding is twice the level count times the difference between that weight and one. The two fluctuation ratios measure how far the mean energy times the mean inverse energy exceeds one, and the critical energy, entropy and level count are thresholds scaling linearly with the radius.
+
+**T.HD.15.1** $w_{\mathrm{mat}}^{(n)},\mathcal{B}_{\mathrm{ens}}^{(n)}$ — **Level Mean** · Phys.
+
+The mean energy runs from just above two up to twice the level count, and the variance is a closed rational expression in the read-off. The ensemble binding is negative throughout, with the two-level case simplifying to a single ratio.
+
+**T.HD.15.2** $\delta_v^{\mathrm{dod}},E_{\mathrm{crit}},\rho_{D^-}$ — **Dodecahedral Defect** · Phys.
+
+Exactly five pairs of integers at least three satisfy the Platonic inequality, and among them the minimum of two minus the product over the first is one fifth, uniquely at the pair five and three — the dodecahedron. The dodecahedral angle's scaled reciprocal satisfies a quartic whose square root stays below seven, and the lock-ledger sums over the five solids are read off from the overflow.
+
+**T.HD.15.3** $\Sigma_L,r_a$ — **Continuum Divergence** · Phys.
+
+A cycle floor carries one unit of interior energy per edge, and the mass built from it diverges as the tick scale vanishes — for any positive strength. A deviation from the maximally mixed state expands over the fifteen frame directions with its spectrum confined to the quarter-width interval, and every two-site expectation of a state stays within the unit bound.
+
+---
+
+**Composing.** `parse_corpus.py` needs `Name` in the field regex; `build_html.js` prints
+`Phys`/`Math` rows already and needs the name beside the id.
