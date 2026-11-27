@@ -1969,4 +1969,3 @@ Proof:
 \mathfrak{T}(G_a G_b) = 4\delta_{ab} \implies |r|^2 = 4\mathfrak{T}(\delta\rho^2) \le 4\cdot\tfrac{3}{4} = 3 &\implies \forall a : |r_a| \le |r| \le \sqrt{3} \implies |r_a(\rho) - r_a(\rho')| \le 2\sqrt{3} && [\text{T.QB.0.2}, \text{T.QB.2.6}, \text{LA}] \\
 \|\sigma_\mu \otimes \sigma_\nu\|_{\mathrm{op}} = 1 \wedge \rho \succeq 0 \wedge \mathfrak{T}(\rho) = 1 &\implies \bigl|\mathfrak{T}\bigl(\rho(\sigma_\mu \otimes \sigma_\nu)\bigr)\bigr| \le 1 && [\text{LA}] \quad \blacksquare
 \end{aligned}\]
-
