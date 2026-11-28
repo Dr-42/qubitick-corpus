@@ -38,7 +38,7 @@ honour both `sp` and `nl`, or every proof collapses onto one line.
 | `python3 tools/reemit.py` | asserts emit(db) is the tracked markdown |
 | `python3 -m unittest discover -s tests` | round-trip, parity, DAG, pinned counts |
 | `python3 tools/census_report.py` | token kinds and the language residue |
-| `python3 tools/dep_report.py` | citations, tags, fan-in/out, DAG verdict |
+| `python3 tools/dep_report.py` | citations, the 18 method blocks, fan-in/out, DAG verdict |
 | `python3 tools/dag_ledger.py` | applies the capacity law to the corpus's own citation DAG |
 | `cd checks && /home/dsh/genspace/qubitick_formal/venv/bin/python runner.py` | 116 corpus checks |
 
@@ -54,15 +54,15 @@ workspace; nothing else does.
 5. The English residue inside `\text{...}` is pinned; adding English fails.
 6. The annotation debt is pinned at zero, so an unannotated block fails.
 
-Pinned counts live in `tests/test_store.py`: 1178 internal citation rows, 540
-tag rows, 995 vocabulary tokens. Change them deliberately, with the corpus.
+Pinned counts live in `tests/test_store.py`: 1736 internal citation rows, 0 tag
+rows, 996 vocabulary tokens. Change them deliberately, with the corpus.
 
 ## The `text` kind
 
-`\text{...}` is the only place language lives. Most of it is block ids and
-judgement tags (LA, AN, AL, CM, GT, DG), which are labels rather than prose. The
-goal is to drive the remaining English to zero, at which point the kind can be
-restricted to ids and tags and eventually removed.
+`\text{...}` is the only place language lives, and it now holds block ids only:
+no English, no judgement tags. Every borrowed method is a block of its own (kind
+`M`, with a `DOI`), so what used to read `[LA]` reads `[M.BT.3.1]` and is a real
+edge in the DAG. The kind can be narrowed to ids and eventually removed.
 
 ## Traps that have cost time
 

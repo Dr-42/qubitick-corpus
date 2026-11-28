@@ -1,17 +1,16 @@
 #!/usr/bin/env python3
-"""Dependency census: internal citations, external tags, and the DAG verdict."""
+"""Dependency census: internal citations, the borrowed-method blocks, and the DAG verdict."""
 import sys, collections
 sys.path.insert(0, ".")
 from qcorpus.corpus import parse
 from qcorpus.citations import collect, block_edges
-from qcorpus.tags import describe
 import qcorpus.dag as dag
 
 blocks = parse(open("data/corpus/qubitick_source.md", encoding="utf-8").read())
 rows, ordered = collect(blocks)
 
 internal = [r for r in rows if r["kind"] == "block"]
-external = [r for r in rows if r["kind"] == "tag"]
+external = [r for r in rows if r["kind"] == "tag"]   # none: every tag is now an M block
 
 print(f"blocks {len(blocks)}   ordering {len(ordered)}")
 print(f"internal citation rows {len(internal)} over {len({r['src'] for r in internal})} citing blocks")
@@ -19,11 +18,10 @@ print(f"distinct cited blocks  {len({r['target'] for r in internal})}")
 print(f"external tag rows      {len(external)} over {len({r['src'] for r in external})} blocks")
 print(f"distinct tags          {len({r['target'] for r in external})}")
 
-print("\nexternal-methods register:")
-cnt = collections.Counter(r["target"] for r in external)
-for tag, c in cnt.most_common():
-    d = describe(tag)
-    print(f"  {c:5d}  {tag:5s}  {d if d else '(meaning not established)'}")
+methods = [b for b in blocks if b.kind == "M"]
+print(f"method blocks          {len(methods)}")
+for b in methods:
+    print(f"  {b.id:11s} {b.symbol:16s} {b.field('DOI')}")
 
 # DAG verdict from internal rows only
 by_block = collections.defaultdict(list)

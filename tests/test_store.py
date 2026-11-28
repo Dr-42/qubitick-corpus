@@ -55,8 +55,10 @@ class TestParity(unittest.TestCase):
         # (T.BT.0.4, T.BT.1.2, T.BT.3.2); T.HD.11.3's degree row cites T.BT.3.2
         # for [M:Q] = C_q; T.HD.2.3 cites the four blocks behind the three ceilings;
         # T.BT.0.6 cites the two laws it builds on.
-        self.assertEqual(got["block"], 1196)
-        self.assertEqual(got["tag"], 540)
+        # every judgement tag is now an M block, so the tag rows are gone and the
+        # citation rows carry the 540 they used to occupy.
+        self.assertEqual(got["block"], 1736)
+        self.assertEqual(got.get("tag", 0), 0)
 
     def test_tokens_are_the_only_field_storage(self):
         # no text column anywhere on field: emit must come from field_token alone
