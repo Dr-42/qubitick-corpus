@@ -35,6 +35,8 @@ from qcorpus import db, store
 
 TECTONIC = os.path.join(HERE, "tools", "tectonic.sh")
 MEASURE_PT = 450.0        # the text measure is 470pt: 12pt of indent, 8pt of glue
+AUTHOR = "Dr. Spandan Roy"
+BOOK_TITLE = "The formal corpus"
 
 # A proof is set in two columns: its derivation on the left, and its citations in a
 # block on the right that every row is aligned to and whose right edge is the margin.
@@ -739,12 +741,17 @@ def build_tex(conn, widths):
             if doi in refs and doi not in ref_number:
                 ref_number[doi] = len(ref_number) + 1
 
-    out = [PREAMBLE, r"\begin{document}", r"\frontmatter", r"\thispagestyle{empty}",
+    out = [PREAMBLE,
+           r"\hypersetup{pdfauthor={%s}, pdftitle={qu(b(i(t|t)ick)) — %s}}"
+           % (AUTHOR, BOOK_TITLE),
+           r"\begin{document}", r"\frontmatter", r"\thispagestyle{empty}",
            r"\begin{center}", r"\vspace*{28mm}",
            r"{\sffamily\Huge\bfseries $\langle$qu(b(i(t|t)ick))$\rangle$}\par",
-           r"\vspace{4mm}{\sffamily\large The formal corpus}\par",
+           r"\vspace{4mm}{\sffamily\large %s}\par" % BOOK_TITLE,
            r"\vspace{2mm}{\small\itshape Every block, its statement, and its proof,"
-           r" set from the database}\par", r"\vspace{18mm}", r"{\small",
+           r" set from the database}\par",
+           r"\vspace{10mm}{\sffamily\large %s}\par" % tex_escape(AUTHOR),
+           r"\vspace{14mm}", r"{\small",
            r"%d blocks \textperiodcentered{} %d axioms, %d methods, %d definitions, %d theorems\par"
            % (len(blocks), counts["A"], counts["M"], counts["D"], counts["T"]),
            r"\vspace{1mm}",
