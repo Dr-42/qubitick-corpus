@@ -22,7 +22,7 @@ sys.path.insert(0, ROOT)
 
 from qcorpus.corpus import census_cells, parse
 
-MODULES = ["00_axioms", "03_methods", "05_bt0", "10_bt", "20_qb", "30_bo", "35_fr0",
+MODULES = ["00_axioms", "03_methods", "04_import_proofs", "05_bt0", "10_bt", "20_qb", "30_bo", "35_fr0",
            "40_fr", "40_fr_ext", "50_hd", "60_at", "70_it", "55_census"]
 
 

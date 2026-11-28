@@ -3,7 +3,8 @@
 The formal corpus as data. `data/corpus/qubitick_source.md` is the corpus: **346**
 blocks of pure LaTeX symbols, one English paragraph each — six axioms, 322
 definitions and theorems over the strata BT, QB, BO, FR, HD, AT, IT, and 18 method
-blocks (kind `M`) stating the standard mathematics a tier leans on. It is both the
+blocks (kind `M`) stating the standard mathematics a tier leans on, each with the
+source's proof and its DOI. It is both the
 source and the emitted artifact — ingest reads it, emit must reproduce it byte for
 byte, and SQLite is created on demand and thrown away. Git tracks the markdown.
 
@@ -44,8 +45,9 @@ honour both `sp` and `nl`, or every proof collapses onto one line.
 | `python3 tools/dep_report.py` | citations, the 18 method blocks, fan-in/out, DAG verdict |
 | `python3 tools/dag_ledger.py` | applies the capacity law to the corpus's own citation DAG |
 | `python3 tools/check_table.py` | the check-to-id table, and how much of the corpus a check names |
-| `cd checks && /home/dsh/genspace/qubitick_formal/venv/bin/python runner.py` | 136 corpus checks |
+| `cd checks && /home/dsh/genspace/qubitick_formal/venv/bin/python runner.py` | 151 corpus checks |
 | `python3 tools/emit_pdf.py` | the corpus as LaTeX, compiled to `build/corpus.pdf` |
+| `python3 tools/add_m_proofs.py` | writes the `Proof` of every import through the database (idempotent) |
 
 The checks runner needs the sympy venv of the retired `qubitick_formal`
 workspace; the PDF build needs tectonic, which is neither in that venv nor on the
@@ -85,8 +87,8 @@ copy the closure out of a store that has the packages:
 7. Every check names the id it verifies, and every id it names is one the corpus
    or the annex defines.
 
-Pinned counts live in `tests/test_store.py`: 1736 internal citation rows, 0 tag
-rows, 996 vocabulary tokens. Change them deliberately, with the corpus.
+Pinned counts live in `tests/test_store.py`: 1789 internal citation rows, 0 tag
+rows, 998 vocabulary tokens. Change them deliberately, with the corpus.
 
 ## Checks name the id they verify
 
@@ -94,6 +96,10 @@ rows, 996 vocabulary tokens. Change them deliberately, with the corpus.
 verifies. The name has always been written as `<id> [what it verifies]`; `blocks`
 is what makes the id a link rather than a convention, so renaming a block fails
 the suite instead of leaving a checker that passes while pointing at nothing.
+An import is checked twice: `checks/03_methods.py` holds that it states what
+standard mathematics states, and `checks/04_import_proofs.py` re-runs the step each
+row of its proof makes.
+
 `tests/test_checkers.py` reads every registration out of the checker sources with
 `ast` — the checker modules need numpy and sympy, this suite does not — and
 asserts each check names at least one id and that every named id exists.
@@ -105,6 +111,14 @@ asserts each check names at least one id and that every named id exists.
 English, no judgement tags. A borrowed method is a block of its own — kind `M`,
 with a `DOI` — so `[M.BT.3.1]` is a real edge in the DAG rather than a label. The
 kind can be narrowed to ids and removed.
+
+An import carries a `Proof:` like any theorem, and the reading order constrains
+what it may say: an M block reads before the definitions and theorems of its tier,
+so its proof can cite only the axioms, the blocks of earlier strata and tiers, an
+earlier import — and itself, which is how the source's own step is recorded
+(`dag.py` marks a citation forward only when the target reads later, and skips a
+self edge in the topological walk). A proof that needs the tier's definitions
+cannot be written here, which is the price of importing the method ahead of them.
 
 ## Traps that have cost time
 

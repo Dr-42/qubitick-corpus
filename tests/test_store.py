@@ -55,9 +55,9 @@ class TestParity(unittest.TestCase):
         # (T.BT.0.4, T.BT.1.2, T.BT.3.2); T.HD.11.3's degree row cites T.BT.3.2
         # for [M:Q] = C_q; T.HD.2.3 cites the four blocks behind the three ceilings;
         # T.BT.0.6 cites the two laws it builds on.
-        # every judgement tag is now an M block, so the tag rows are gone and the
-        # citation rows carry the 540 they used to occupy.
-        self.assertEqual(got["block"], 1736)
+        # every judgement tag is an M block, so there are no tag rows; the eighteen
+        # imports each carry a Proof, whose 53 citation rows are in the count.
+        self.assertEqual(got["block"], 1789)
         self.assertEqual(got.get("tag", 0), 0)
 
     def test_tokens_are_the_only_field_storage(self):
@@ -69,8 +69,8 @@ class TestParity(unittest.TestCase):
         n = self.conn.execute("SELECT count(*) FROM token").fetchone()[0]
         # a first-time citation label is a vocabulary token (T.FR.1.4, T.BT.0.5).
         # The fields carry no English; the eighteen M blocks add their own symbols
-        # and DOI strings: 996.
-        self.assertEqual(n, 996)
+        # and DOI strings, and two letter runs only their proofs write: gH, gx.
+        self.assertEqual(n, 998)
 
 
 if __name__ == "__main__":
