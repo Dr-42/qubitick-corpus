@@ -19,7 +19,7 @@ from qcorpus.citations import resolve_span
 
 __all__ = ["ingest", "emit", "read_annotations"]
 
-_ANN = re.compile(r"^\*\*([ADT]\.(?:[A-Z]{2}\.)?\d+\.\d+)\*\*\s*\$([^$]+)\$\s*—\s*\*\*([^*]+)\*\*\s*·\s*(Phys|Math)\.",
+_ANN = re.compile(r"^\*\*([ADTM]\.(?:[A-Z]{2}\.)?\d+\.\d+)\*\*\s*\$([^$]+)\$\s*—\s*\*\*([^*]+)\*\*\s*·\s*(Phys|Math)\.",
                   re.M)
 _ANN_AXIOM = re.compile(r"^\*\*(A\.\d+) — ([^*]+)\*\*\s*·\s*(Phys|Math)\.", re.M)
 

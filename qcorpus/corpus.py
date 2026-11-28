@@ -9,16 +9,16 @@ import re
 
 __all__ = ["Block", "parse", "emit", "FIELD_ORDER", "STRATA"]
 
-FIELD_ORDER = ("Stmt", "Type", "Sema", "Proof")
+FIELD_ORDER = ("Stmt", "Type", "Sema", "Proof", "DOI")
 
 STRATA = ["BT", "QB", "BO", "FR", "HD", "AT", "IT", "MO", "AR", "ST", "HZ",
           "GL", "SY", "SG", "CR", "U"]
 
 # the symbol list may itself contain brackets -- e.g. [\mathfrak{m}_{[2]},...] --
 # so the capture runs to the last ']' on the line rather than the first
-_HDR = re.compile(r"^(?P<kind>[ADT])\.(?:(?P<strata>[A-Z]{2})\.(?P<tier>\d+)\.(?P<seq>\d+)|(?P<n>\d+))"
+_HDR = re.compile(r"^(?P<kind>[ADTM])\.(?:(?P<strata>[A-Z]{2})\.(?P<tier>\d+)\.(?P<seq>\d+)|(?P<n>\d+))"
                   r"\s*\[(?P<sym>.*)\]\s*$")
-_FIELD = re.compile(r"^(Stmt|Type|Sema|Proof):[ \t]?(?P<rest>.*)$")
+_FIELD = re.compile(r"^(Stmt|Type|Sema|Proof|DOI):[ \t]?(?P<rest>.*)$")
 
 
 class Block:
@@ -40,7 +40,10 @@ class Block:
         if self.kind == "A":
             return (0, 0, 0, 0, self.seq)
         si = STRATA.index(self.strata) if self.strata in STRATA else 99
-        return (1, si, self.tier, 0 if self.kind == "D" else 1, self.seq)
+        # an M block states the standard mathematics its tier leans on, so it
+        # reads before the definitions and theorems of that tier.
+        rank = {"M": 0, "D": 1, "T": 2}[self.kind]
+        return (1, si, self.tier, rank, self.seq)
 
     def field(self, name):
         for k, v in self.fields:

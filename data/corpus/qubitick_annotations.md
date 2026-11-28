@@ -15,6 +15,34 @@ One `Name:` and one `Phys.`/`Math.` line per block.
 ---
 
 ## BT — Bitic Strata: Strata 0 at Era 0
+**M.BT.0.1** $\mathrm{PA}$ — **Recursion** · Math.
+
+A function out of the tick ledger is fixed once its value at the zero tick and one step from each value are fixed, and nothing else is.
+
+**M.BT.1.1** $\mathrm{ZFC}$ — **Separation** · Math.
+
+A subset of a set may be specified by any condition on its elements, and the result is a set.
+
+**M.BT.2.1** $\mathrm{ST}$ — **Stone Representation** · Math.
+
+Every Boolean algebra is a field of sets: some set has enough points to separate its elements, and the algebra embeds in that set's power set preserving the operations and both bounds.
+
+**M.BT.2.2** $\mathrm{FTA}$ — **Fundamental Theorem** · Math.
+
+Every non-constant complex polynomial has a root, which closes the complex numbers algebraically.
+
+**M.BT.3.1** $\mathrm{LA}$ — **Rank and Nullity** · Math.
+
+For a finite-dimensional domain the kernel and the image share the dimension between them, leaving nothing over.
+
+**M.BT.3.2** $\mathrm{HR}$ — **Haar Measure** · Math.
+
+A group carries exactly one probability measure invariant under its own action, and on an infinite group its points weigh nothing.
+
+**M.BT.3.3** $\mathrm{SC}$ — **Schur Scalar** · Math.
+
+An operator commuting with an irreducible action is a scalar, which is what makes the commutant of an irreducible representation one-dimensional.
+
 
 **A.1 — Realm** · Phys.
 

@@ -16,6 +16,10 @@ Stmt: \infty_{\mathfrak{E}} := \mathcal{K} \Delta \mathfrak{L} \wedge \neg(\math
 A.6 [\mathcal{U}_\odot]
 Stmt: \mathcal{U}_\odot = \mathfrak{L}_\odot \wedge \mathcal{U}_\odot \in \mathfrak{S}(\mathfrak{L}) \wedge \exists l,m \in \mathfrak{S}(\mathfrak{L}) : l \neq m \wedge \Bigl[ \bigl( \mathcal{U}_\odot \notin \mathfrak{S}(\mathfrak{L}) \vee \neg \exists l,m \in \mathfrak{S}(\mathfrak{L}) : l \neq m \bigr) \implies \neg \bigwedge_{k=1}^{6} \mathrm{A}.k \Bigr]
 
+M.BT.0.1 [\mathrm{PA}]
+Stmt: \forall X, \forall a \in X, \forall f : X \to X : \exists!\, g : \tau \to X : \bigl( g(\tau_0) = a \wedge \forall t \in \tau : g({}^+t) = f(g(t)) \bigr)
+DOI: 10.1017/cbo9781139237314
+
 D.BT.0.1 [\leftrightarrow]
 Type: (\leftrightarrow) : \mathfrak{E} \times \mathfrak{E} \to \mathfrak{E}
 Sema: a \leftrightarrow b := \mathcal{K} \Delta (a \Delta b)
@@ -85,6 +89,10 @@ t + \tau_0 = t = \tau_0 + t \wedge \bigl( t + s = s + t \implies t + {}^+s = {}^
 &\implies \forall s \in \tau : t + s = s + t && [\text{A.3}] \quad \blacksquare
 \end{aligned}\]
 
+M.BT.1.1 [\mathrm{ZFC}]
+Stmt: \forall X, \forall \varphi : \exists Y : \forall z : \bigl( z \in Y \iff (z \in X \wedge \varphi(z)) \bigr)
+DOI: 10.1007/bf01449999
+
 D.BT.1.1 [\mathbb{Z},\mathbb{Q}]
 Type: \mathbb{Z}, \mathbb{Q} : \mathbf{Set} \wedge \Delta_{m-1}(\mathbb{Q}) \subset \mathbb{Q}^m
 Sema: \bigl( (a,b) \sim_{\mathbb{Z}} (c,d) :\iff a + d = b + c \bigr) \wedge \mathbb{Z} := (\tau \times \tau) / {\sim_{\mathbb{Z}}} \wedge \bigl( (p,q) \sim_{\mathbb{Q}} (r,s) :\iff p \cdot s = q \cdot r \bigr) \wedge \mathbb{Q} := (\mathbb{Z} \times (\mathbb{Z} \setminus \{0\})) / {\sim_{\mathbb{Q}}} \wedge \Delta_{m-1}(\mathbb{Q}) := \Bigl\{ s \in \mathbb{Q}_{\ge 0}^m : \sum_{j=1}^{m} s_j = 1 \Bigr\}
@@ -151,6 +159,14 @@ V_{G_1 \cup G_2}^\circ &= V_{G_1}^\circ \cup V_{G_2}^\circ \cup \operatorname{su
 (|E_{G_1}| \le N_1 \wedge |E_{G_2}| \le N_2) &\implies |E_{G_1} \sqcup E_{G_2}| \le N_1 + N_2 \implies \Omega_{N_1 + N_2}(B - A) \ge \Omega_{N_1, N_2}^{\perp}(M - A, B - M) && [\text{D.BT.1.6}, \text{D.BT.1.7}] \quad \blacksquare
 \end{aligned}\]
 
+M.BT.2.1 [\mathrm{ST}]
+Stmt: \forall \mathfrak{B} : \exists S, \exists \iota : \mathfrak{B} \hookrightarrow \mathcal{P}(S) : \bigl( \iota(a \Delta b) = \iota(a) \Delta \iota(b) \wedge \iota(a \cap b) = \iota(a) \cap \iota(b) \wedge \iota(\mathcal{K}) = S \bigr)
+DOI: 10.1090/s0002-9947-1936-1501865-8
+
+M.BT.2.2 [\mathrm{FTA}]
+Stmt: \forall P \in \mathbb{C}[X] : \bigl( \deg P \ge 1 \implies \exists z \in \mathbb{C} : P(z) = 0 \bigr)
+DOI: 10.1007/978-1-4612-1928-6
+
 D.BT.2.1 [\mathfrak{B}_\omega]
 Type: \mathbb{E}_{\mathfrak{L}} \subseteq \mathbb{E} \wedge \mathfrak{B}_\omega(\mathfrak{L}) \subseteq \mathfrak{E}
 Sema: \mathbb{E}_{\mathfrak{L}} := \{ e \in \mathbb{E} : e \subseteq \mathfrak{L} \} \wedge \mathfrak{B}_\omega(\mathfrak{L}) := \{ a \in \mathfrak{E} : a \subseteq \mathfrak{L} \wedge (a \in \mathfrak{E}_{<\omega} \vee (\mathfrak{L} \Delta a) \in \mathfrak{E}_{<\omega}) \}
@@ -196,6 +212,18 @@ Proof:
 X^2 + 1 = (X - i)(X + i) &\implies \mathrm{Gal}(\mathbb{C}/\mathbb{R}) = \{ \mathrm{id}, (\cdot)^* \} \cong \mathbb{Z}_2 && [\text{D.BT.2.4}] \\
 e^{i \cdot 0} = +1 = \sigma(0) \wedge e^{i\pi} = -1 = \sigma(\pi) &\implies \forall \phi \in \Phi_0 : (e^{i\phi} = \sigma(\phi) \wedge (e^{i\phi})^* = e^{i\phi}) && [\text{A.2}, \text{D.BT.2.4}] \quad \blacksquare
 \end{aligned}\]
+
+M.BT.3.1 [\mathrm{LA}]
+Stmt: \forall V, W, \forall T \in \mathrm{Hom}(V, W) : \bigl( \dim V < \aleph_0 \implies \dim \ker T + \dim \operatorname{im} T = \dim V \bigr)
+DOI: 10.1017/cbo9781139020411
+
+M.BT.3.2 [\mathrm{HR}]
+Stmt: \forall G, \exists!\, \mu_\star : \mathcal{B}(G) \to [0, 1] : \bigl( \mu_\star(G) = 1 \wedge \forall g \in G, \forall A \in \mathcal{B}(G) : \mu_\star(gA) = \mu_\star(A) \bigr) \wedge \bigl( |G| = \aleph_0 \implies \forall x \in G : \mu_\star(\{x\}) = 0 \bigr)
+DOI: 10.2307/1968346
+
+M.BT.3.3 [\mathrm{SC}]
+Stmt: \forall V, \forall T \in \mathrm{End}(V) : \Bigl[ \bigl( \forall W : (U W \subseteq W \implies W \in \{0, V\}) \wedge \forall U \in \mathrm{Aut}(V) : [T, U] = 0 \bigr) \implies \exists \lambda \in \mathbb{C} : T = \lambda \mathrm{id}_V \Bigr]
+DOI: 10.1090/s0002-9947-1909-1500832-1
 
 D.BT.3.1 [\mathcal{H}_q,\mathcal{D}_1]
 Type: \mathcal{Q} : \mathbf{Set} \wedge \mathcal{H}_q, \mathcal{H}_{pq} : \mathbf{Set} \wedge \mathfrak{H}(\mathcal{H}_{pq}) \subset \mathrm{End}(\mathcal{H}_{pq}) \wedge \mathcal{D}_1^+(\mathcal{H}_{pq}) \subset \mathcal{D}_1(\mathcal{H}_{pq}) \subset \mathfrak{H}(\mathcal{H}_{pq})

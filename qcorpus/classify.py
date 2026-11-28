@@ -27,13 +27,13 @@ __all__ = ["classify", "citations", "unresolved", "CITE", "TAG", "TEXT"]
 CITE, TAG, TEXT = "cite", "tag", "text"
 
 ROW_BREAK = "\\\\"
-BLOCK_ID = re.compile(r"^([ADT])\.(\d+)$|^([ADT])\.([A-Z]{2})\.(\d+)\.(\d+)$")
+BLOCK_ID = re.compile(r"^([ADTM])\.(\d+)$|^([ADTM])\.([A-Z]{2})\.(\d+)\.(\d+)$")
 RANGE_SEP = re.compile(r"\s*[\u2013\u2014-]\s*")
 TAG_SHAPE = re.compile(r"^[A-Z][A-Z0-9]{1,5}$")
 
 _ATOM = re.compile(r"^([ADT]\.(?:[A-Z]{2}\.)?\d+\.)(\d+)$")     # X.S.N.seq or X.N.seq
 # a single id, including the dotted axiom form A.1
-_SINGLE = re.compile(r"^[ADT]\.(?:\d+|[A-Z]{2}\.\d+\.\d+)$")
+_SINGLE = re.compile(r"^[ADTM]\.(?:\d+|[A-Z]{2}\.\d+\.\d+)$")
 
 
 def _atom(s):
@@ -76,7 +76,7 @@ def _expand(inner):
         if lo and h and lo[0] == h[0]:
             step = 1 if h[1] >= lo[1] else -1
             return CITE, [lo[0] + str(k) for k in range(lo[1], h[1] + step, step)], False
-        if re.match(r"^[ADT]\.", parts[0]) or re.match(r"^[ADT]\.", parts[1]):
+        if re.match(r"^[ADTM]\.", parts[0]) or re.match(r"^[ADTM]\.", parts[1]):
             return CITE, [], True          # range-shaped but not resolvable
         return TEXT, [], False
 

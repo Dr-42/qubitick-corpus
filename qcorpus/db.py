@@ -24,7 +24,7 @@ PRAGMA foreign_keys = ON;
 
 CREATE TABLE block (
     id          TEXT PRIMARY KEY,
-    kind        TEXT NOT NULL CHECK (kind IN ('A','D','T')),
+    kind        TEXT NOT NULL CHECK (kind IN ('A','D','T','M')),
     strata      TEXT,
     tier        INTEGER,
     seq         INTEGER NOT NULL,
@@ -37,7 +37,7 @@ CREATE TABLE block (
 
 CREATE TABLE field (
     block_id    TEXT NOT NULL REFERENCES block(id) ON DELETE CASCADE,
-    name        TEXT NOT NULL CHECK (name IN ('Stmt','Type','Sema','Proof')),
+    name        TEXT NOT NULL CHECK (name IN ('Stmt','Type','Sema','Proof','DOI')),
     pos         INTEGER NOT NULL,
     ntok        INTEGER NOT NULL,
     PRIMARY KEY (block_id, name)
