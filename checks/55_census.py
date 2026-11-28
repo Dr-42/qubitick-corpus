@@ -43,7 +43,7 @@ def chk_rung_tables():
     if Dtau(3) != 16:
         return False, "rung 3 is not the cap"
     return True, "D_tau = 2^(n+1), O = max(0, D_tau - 16), saturation at n = 3 (C_q = 16)"
-check("FT.42/T.BT.1.2,T.BO.4.1 [rung tables]", chk_rung_tables)
+check("FT.42/T.BT.1.2,T.BO.4.1 [rung tables]", chk_rung_tables, blocks=['T.BT.1.2', 'T.BO.4.1', 'FT.42'])
 
 
 def chk_floor_cards():
@@ -69,7 +69,7 @@ def chk_floor_cards():
     if not (3 * 2 == 6 and 2 * 2 == 4):
         return False, "patch rungs"
     return True, "sigma_min 3/2, sigma_L 3/2, sigma_12 junction 4 locked, face floor 6 (O=112), bowtie 8/4 (O=496)"
-check("FT.28,FT.32,FT.35,FT.49,FT.50 [floor cards]", chk_floor_cards)
+check("FT.28,FT.32,FT.35,FT.49,FT.50 [floor cards]", chk_floor_cards, blocks=['FT.28', 'FT.32', 'FT.35', 'FT.49', 'FT.50'])
 
 
 def chk_platonic_rungs():
@@ -91,7 +91,7 @@ def chk_platonic_rungs():
     if grades["dodecahedron"] != 112 or grades["icosahedron"] != 2032:
         return False, f"lock grades {grades}"
     return True, "all five saturated; lock grades 112/112/496/112/2032 as FT.44 states"
-check("FT.42,FT.44 [Platonic rungs and lock grades]", chk_platonic_rungs)
+check("FT.42,FT.44 [Platonic rungs and lock grades]", chk_platonic_rungs, blocks=['FT.42', 'FT.44'])
 
 
 def chk_polygon_floor():
@@ -105,7 +105,7 @@ def chk_polygon_floor():
     if any(2 * 2 != 4 for n in (3, 4, 5, 6, 7, 12, 20)):
         return False, "polygon dark rung depends on n"
     return True, "P_n dark 4 (O=16), contact 5 (O=48), independent of n"
-check("FT.45 [polygon floors]", chk_polygon_floor)
+check("FT.45 [polygon floors]", chk_polygon_floor, blocks=['FT.45'])
 
 
 def chk_duality():
@@ -126,7 +126,7 @@ def chk_duality():
         if (a[3] - 1) == (b[3] - 1):
             return False, f"{a[0]}/{b[0]} share F - 1"
     return True, "dual pairs share E, split on F-1, lattice index and lock grade"
-check("FT.43,FT.44 [duality splitting]", chk_duality)
+check("FT.43,FT.44 [duality splitting]", chk_duality, blocks=['FT.43', 'FT.44'])
 
 
 def chk_spin_table():
@@ -145,7 +145,7 @@ def chk_spin_table():
         if 2 * kf[name] != 2 * d and name != "dodecahedron":
             pass  # table values are independent data, not derived here
     return True, "K_S,min = E*kappa_0 = 12/12/24/60/60; every j_max integral"
-check("FT.63 [spin table]", chk_spin_table)
+check("FT.63 [spin table]", chk_spin_table, blocks=['FT.63'])
 
 
 def chk_census_taxonomy():
@@ -161,4 +161,4 @@ def chk_census_taxonomy():
     if not (3 * 2 == 6):
         return False, "face-floor E_int"
     return True, "E_int = 2E on every bidirectional floor; sigma_12 and the face floor at 6"
-check("FT.42,FT.44 [taxonomy law]", chk_census_taxonomy)
+check("FT.42,FT.44 [taxonomy law]", chk_census_taxonomy, blocks=['FT.42', 'FT.44'])

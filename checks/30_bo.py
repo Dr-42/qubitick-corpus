@@ -49,7 +49,7 @@ def chk_gm():
         if sp.simplify(f(a,b,c) - v) != 0:
             ok=False; det.append(f"f_{a}{b}{c}={f(a,b,c)} ≠ {v}")
     return ok, "; ".join(det[:5]) if det else "GM basis + f_abc values verified"
-check("D.BO.1.2 [Gell-Mann/f_abc]", chk_gm)
+check("D.BO.1.2 [Gell-Mann/f_abc]", chk_gm, blocks=['D.BO.1.2'])
 
 # ---------- D.BO.1.3 / T.BO.4.x: g(N) counting formula ----------
 def chk_gN():
@@ -85,7 +85,7 @@ def chk_gN():
     # even/odd support
     if g(1) != 0 or g(5) == 0: return False, "parity support wrong"
     return True, f"g(2..7)={[int(g(n)) for n in range(2,8)]} = pair/triple partitions"
-check("D.BO.1.3 [g(N) partition count]", chk_gN)
+check("D.BO.1.3 [g(N) partition count]", chk_gN, blocks=['D.BO.1.3'])
 
 # ---------- T.BO.3.2/3.3: EW mass matrix ----------
 def chk_ew():
@@ -124,7 +124,7 @@ def chk_ew():
     if sp.simplify(1/e**2 - (1/g**2 + 1/gp**2)) != 0:
         return False, "1/e² identity fails"
     return True, "M², eigenvalues, ρ=1, e-coupling all verified"
-check("T.BO.3.3-3.4 [EW mass matrix]", chk_ew)
+check("T.BO.3.3-3.4 [EW mass matrix]", chk_ew, blocks=['T.BO.3.3', 'T.BO.3.4'])
 
 # ---------- T.BO.4.1: O(n) = 2^{n+1} - 16 sequence ----------
 def chk_On():
@@ -135,7 +135,7 @@ def chk_On():
         return False, f"{seq} ≠ {want}"
     if O(4) != 16: return False, "O(4)≠16"
     return True, f"O(2d)_2..6 = {seq}"
-check("T.BO.4.1 [O(n) sequence]", chk_On)
+check("T.BO.4.1 [O(n) sequence]", chk_On, blocks=['T.BO.4.1'])
 
 # ---------- D.BO.4.1: f_adm binomial CDF identity (T.FR.2.1) ----------
 def chk_fadm():
@@ -155,7 +155,7 @@ def chk_fadm():
                 - math.comb(Nv,3)*pv**4*(1-pv)**(Nv-3)
             if abs(l - r) > 1e-12: ok_num = False
     return ok_num, f"binomial tail recursion verified numerically N=3..13"
-check("D.BO.4.1 [f_adm recursion]", chk_fadm)
+check("D.BO.4.1 [f_adm recursion]", chk_fadm, blocks=['D.BO.4.1'])
 
 # ---------- T.BO.4.2: Platonic ⟨ρ⟩ values ----------
 def chk_platonic():
@@ -184,7 +184,7 @@ def chk_platonic():
     def rhoPm(m, pv): return 16*m*pv**4
     okP = all(abs(rhoPm(m, pv) - 16*m*pv**4) < 1e-15 for m in (3,4,7) for pv in (0.2,0.5,0.9))
     return (ok1 and okh and okP), f"Platonic p=1:{got1} p=½:{goth}"
-check("T.BO.4.2 [Platonic ⟨ρ_D⁻⟩]", chk_platonic)
+check("T.BO.4.2 [Platonic ⟨ρ_D⁻⟩]", chk_platonic, blocks=['T.BO.4.2'])
 
 # ---------- T.BO.0.12: phase quantization e^{iπκ}=−1 for κ=1 ----------
 def chk_phase():
@@ -199,7 +199,7 @@ def chk_phase():
         if abs(abs(np.exp(1j*np.pi*Th)) - 1) > 1e-12:
             return False, "|Hol|≠1"
     return True, "Hol quantization: Θ∈2ℤ ⇒ Hol=1"
-check("T.BO.0.12 [phase quantization]", chk_phase)
+check("T.BO.0.12 [phase quantization]", chk_phase, blocks=['T.BO.0.12'])
 
 # ---------- T.QB.0.15/T.BO.2.3: q_EM ∈ {−1,0,+1} from σ ∈ {±1} ----------
 def chk_qem():
@@ -219,7 +219,7 @@ def chk_qem():
         if abs(lhs - rhs) > 1e-12:
             return False, "telescoping failed"
     return True, "q_EM values + telescoping charge sum"
-check("T.BO.2.3 [q_EM/telescoping]", chk_qem)
+check("T.BO.2.3 [q_EM/telescoping]", chk_qem, blocks=['T.BO.2.3'])
 
 # ---------- T.BO.0.12: the metric length is symmetric in the endpoints ----------
 def chk_ds_symmetry():
@@ -252,4 +252,4 @@ def chk_ds_symmetry():
     return True, ("200 draws: length invariant under reversal given symmetric g and odd "
                   "displacement; antisymmetric g contributes nothing; a non-odd "
                   "displacement would break the invariance")
-check("T.BO.0.12 [symmetric metric length]", chk_ds_symmetry)
+check("T.BO.0.12 [symmetric metric length]", chk_ds_symmetry, blocks=['T.BO.0.12'])

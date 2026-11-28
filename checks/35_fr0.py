@@ -24,7 +24,7 @@ def chk_fr01():
     if sp.simplify(sp.Min(4, 4)*ln2 - 4*ln2) != 0:
         return False, "cap"
     return True, "F_rho <= ln2/h^2 = 1/(4G_N) via h^2 = 4G_N ln2; dh/dtau = 4 iff dl/dt = 4h"
-check("T.FR.0.1 [information and flux bounds]", chk_fr01)
+check("T.FR.0.1 [information and flux bounds]", chk_fr01, blocks=['T.FR.0.1'])
 
 # ---------- T.FR.0.2: the hidden energy and the mass law ----------
 def chk_fr02():
@@ -44,7 +44,7 @@ def chk_fr02():
     if sp.simplify((2*ln2)/h - sp.Rational(2, 1)*ln2/h) != 0:
         return False, "mass law"
     return True, "I_hid = (|E_R| - |boundary|)ln2; single-vertex (n-1)ln2; m_hid = I_hid/h"
-check("T.FR.0.2 [hidden energy & floor mass]", chk_fr02)
+check("T.FR.0.2 [hidden energy & floor mass]", chk_fr02, blocks=['T.FR.0.2'])
 
 # ---------- T.FR.0.3: charge/spin split and the mask dimension ----------
 def chk_fr03():
@@ -62,7 +62,7 @@ def chk_fr03():
         if N*N - N != N*(N - 1):
             return False, "mask dimension"
     return True, "ratio limits 0 and 1; dh >= 2 gives N_spin >= 0; dim u(N) - N = N(N-1)"
-check("T.FR.0.3 [charge/spin split]", chk_fr03)
+check("T.FR.0.3 [charge/spin split]", chk_fr03, blocks=['T.FR.0.3'])
 
 # ---------- T.FR.0.4: the mask dimension ceiling ----------
 def chk_fr04():
@@ -81,7 +81,7 @@ def chk_fr04():
         if (n >= 2) != bool(n >= 2):
             return False, "G availability"
     return True, "1+5+1+3+8 = 18; single-vertex floor keeps at most 7; G iff degree >= 2"
-check("T.FR.0.4 [mask ceiling]", chk_fr04)
+check("T.FR.0.4 [mask ceiling]", chk_fr04, blocks=['T.FR.0.4'])
 
 # ---------- T.FR.0.5: the thermal floor volume and the degree-3 lift ----------
 def chk_fr05():
@@ -93,4 +93,4 @@ def chk_fr05():
     if sp.simplify((1 - sp.Rational(1, 4))**(2*E) - sp.Rational(9, 16)**E) != 0:
         return False, "symbolic"
     return True, "(3/4)^(2E) = (9/16)^E at gamma = 1, every E"
-check("T.FR.0.5 [floor volume at gamma = 1]", chk_fr05)
+check("T.FR.0.5 [floor volume at gamma = 1]", chk_fr05, blocks=['T.FR.0.5'])

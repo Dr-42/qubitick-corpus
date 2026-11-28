@@ -30,7 +30,7 @@ def c_qubit():
 def chk_Cq():
     c = c_qubit()
     return c == 16, f"C_q={c}"
-check("T.BT.3.2 [C_q=16]", chk_Cq)
+check("T.BT.3.2 [C_q=16]", chk_Cq, blocks=['T.BT.3.2'])
 
 
 # ---------- T.BT.1.2 / D.BT.1.2: D_τ(n) = 2^{n+1} ----------
@@ -42,7 +42,7 @@ def chk_Dtau():
         if cnt != 2**(n+1):
             return False, f"n={n}: {cnt}"
     return True, "D_τ(n) = 2^{n+1} consistent with oriented bit-vectors"
-check("T.BT.1.2 [D_τ]", chk_Dtau)
+check("T.BT.1.2 [D_τ]", chk_Dtau, blocks=['T.BT.1.2'])
 
 # ---------- D.BT.1.3-1.7: acyclicity, flow condition, realisation counts ----------
 def chk_flow():
@@ -114,7 +114,7 @@ def chk_flow():
     if len(E1) - len(E2) != 3:
         return False, "ledger difference"
     return True, "F non-vacuous (all-ones fails, support 4); s1 at 4 rational p and s2 both flow to f-a; dL = 3"
-check("D.BT.1.3-1.7, T.BT.1.3 [flow condition]", chk_flow)
+check("D.BT.1.3-1.7, T.BT.1.3 [flow condition]", chk_flow, blocks=['D.BT.1.3', 'T.BT.1.3', 'D.BT.1.4', 'D.BT.1.5', 'D.BT.1.6', 'D.BT.1.7'])
 
 
 def chk_join():
@@ -155,4 +155,4 @@ def chk_join():
     if flow(d3):
         return False, "mismatched magnitudes unexpectedly cancel"
     return True, "matched legs join to A->B with M cancelling; unit legs are M-A and B-M; mismatch leaves M uncancelled"
-check("T.BT.1.4 [join laws]", chk_join)
+check("T.BT.1.4 [join laws]", chk_join, blocks=['T.BT.1.4'])

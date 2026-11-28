@@ -58,7 +58,7 @@ def chk_invariant_entropy():
     if sp.factorint(1280) != {2: 8, 5: 1} or sp.factorint(960) != {2: 6, 3: 1, 5: 1}:
         return False, "the factorisations are not as stated"
     return True, "S peaks at 3/4 with ln4; N_4 = N_2 (4^(m-1)+1); two flat chains per length"
-check("T.IT.0.1 [invariant entropy, four-strand ratio]", chk_invariant_entropy)
+check("T.IT.0.1 [invariant entropy, four-strand ratio]", chk_invariant_entropy, blocks=['T.IT.0.1'])
 
 
 def chk_isotope_count():
@@ -90,7 +90,7 @@ def chk_isotope_count():
     if row != [Fraction(0), Fraction(3, 5), Fraction(9, 11), Fraction(387, 427)]:
         return False, f"the sharing-defect row {row}"
     return True, "g recursion and row; g_eps > 0 iff 3 | N; defect (0, 3/5, 9/11, 387/427)"
-check("D.IT.0.1/T.IT.0.2 [stride count, closed triples, sharing defect]", chk_isotope_count)
+check("D.IT.0.1/T.IT.0.2 [stride count, closed triples, sharing defect]", chk_isotope_count, blocks=['D.IT.0.1', 'T.IT.0.2'])
 
 
 def chk_weights():
@@ -123,7 +123,7 @@ def chk_weights():
     if Dtau[3] != Ccap or not (Dtau[3] <= Ccap < Dtau[4]):
         return False, "the cap does not sit exactly at the third tick"
     return True, "W_5(0)=252, W_6(0)=924; sum 4^n; recurrence and growth; dim in {9,10,17,18}"
-check("T.IT.0.3 [central weights, frame dimension]", chk_weights)
+check("T.IT.0.3 [central weights, frame dimension]", chk_weights, blocks=['T.IT.0.3'])
 
 
 # ---------- T.IT.1.1 / T.IT.1.2: the nucleus ----------
@@ -174,7 +174,7 @@ def chk_nucleus_decay():
     if sp.simplify(got - ml ** 2 * (ml ** 2 - 4 * mT ** 2)) != 0:
         return False, f"the Kalman factorisation: {got}"
     return True, "W_9 row and ratio; nucleus share < 1/2; Q_beta < 0; Kalman factorisation"
-check("D.IT.1.1/T.IT.1.1 [nine-strand weights, nucleus share, decay sign]", chk_nucleus_decay)
+check("D.IT.1.1/T.IT.1.1 [nine-strand weights, nucleus share, decay sign]", chk_nucleus_decay, blocks=['D.IT.1.1', 'T.IT.1.1'])
 
 
 def chk_splitting():
@@ -195,7 +195,7 @@ def chk_splitting():
     if 2 * (k := 0) + 6 != 6:
         return False, "the disjoint interior at the base stride"
     return True, "paired charges cancel; gap = 2k ln2/h > 0 for k >= 1"
-check("T.IT.1.2 [paired charge cancellation, tree gap]", chk_splitting)
+check("T.IT.1.2 [paired charge cancellation, tree gap]", chk_splitting, blocks=['T.IT.1.2'])
 
 
 # ---------- T.IT.2.1 / T.IT.2.2 ----------
@@ -226,7 +226,7 @@ def chk_glue():
     if glue(6, 6, 0) != 12 or glue(6, 6, 2) != 10:
         return False, "the glue energies"
     return True, "T_3 = (1,3,6,7,6,3,1) sum 27; strides 4,5,6 split as stated; glue 12 and 10"
-check("D.IT.2.1/T.IT.2.1 [triple lattice, stride splits, glue]", chk_glue)
+check("D.IT.2.1/T.IT.2.1 [triple lattice, stride splits, glue]", chk_glue, blocks=['D.IT.2.1', 'T.IT.2.1'])
 
 
 def chk_correction():
@@ -253,7 +253,7 @@ def chk_correction():
     if 8 - 6 != 2 or a.get(5, 0) - b.get(5, 0) != 0:
         return False, "the exponent bookkeeping"
     return True, "Q_corr < -(m_l + m_nu); extent times radius = h^2/(2 ln 2); ln ratio irrational"
-check("T.IT.2.2 [corrected momentum, extent-radius product]", chk_correction)
+check("T.IT.2.2 [corrected momentum, extent-radius product]", chk_correction, blocks=['T.IT.2.2'])
 
 
 # ---------- T.IT.3.1 / T.IT.3.2 / T.IT.3.3: isotope matrices ----------
@@ -300,7 +300,7 @@ def chk_isotope_matrix():
         if 2 ** L != sum(1 for _ in itertools.product((1, -1), repeat=L)):
             return False, "the configuration count"
     return True, "v(M_H) = (m_L+m_S, 2a, -2b, m_L-m_S); C_uv = v_u v_v; C_03, C_12 exact"
-check("D.IT.3.1/T.IT.3.1 [mixing coefficients, second-order products]", chk_isotope_matrix)
+check("D.IT.3.1/T.IT.3.1 [mixing coefficients, second-order products]", chk_isotope_matrix, blocks=['D.IT.3.1', 'T.IT.3.1'])
 
 
 def chk_pairing():
@@ -336,7 +336,7 @@ def chk_pairing():
     if sp.simplify(v1 - (rho + eq)) != 0 or sp.simplify(v2 - sp.I * (rho - eq)) != 0:
         return False, "v_1, v_2 of the pairing matrix"
     return True, "diagonals dimensionful; swap = transpose; S preserved, T negated; C_11+C_22 = 4 rho eps"
-check("T.IT.3.2 [pairing dimensions, symmetric/antisymmetric split]", chk_pairing)
+check("T.IT.3.2 [pairing dimensions, symmetric/antisymmetric split]", chk_pairing, blocks=['T.IT.3.2'])
 
 
 def chk_ion():
@@ -374,7 +374,7 @@ def chk_ion():
     if sp.simplify(sp.diff(T14, Dlt, 2)) != 0:
         return False, "the second derivative of the antisymmetric entry"
     return True, "M_ion(N,0)^2 = 0; trace and determinant; pair entries and their curvatures"
-check("T.IT.3.3 [ion nilpotency, pair decomposition]", chk_ion)
+check("T.IT.3.3 [ion nilpotency, pair decomposition]", chk_ion, blocks=['T.IT.3.3'])
 
 
 # ---------- T.IT.4.1 / T.IT.4.2 / T.IT.4.3 ----------
@@ -476,7 +476,7 @@ def chk_rigidity():
     if not np.allclose(Rref @ X @ Rref.conj().T, Rref @ X @ Rref.conj().T):
         return False, ""
     return True, "K(N) = 2/N; R_W(n) = (n+1)/n; untwisting 2 only at k=3; R_ref^4 = i E_0"
-check("D.IT.4.1/T.IT.4.1 [folding rigidity, weight ratio, reference rotation]", chk_rigidity)
+check("D.IT.4.1/T.IT.4.1 [folding rigidity, weight ratio, reference rotation]", chk_rigidity, blocks=['D.IT.4.1', 'T.IT.4.1'])
 
 
 def chk_interval():
@@ -519,7 +519,7 @@ def chk_interval():
     if len(perms) != 1:
         return False, f"the ordering count is {len(perms)}"
     return True, "disc = 108 (2-gamma^2); factorisation; dtau; odd moments vanish; one ordering"
-check("T.IT.4.2 [cubic discriminant, proper times, odd moments]", chk_interval)
+check("T.IT.4.2 [cubic discriminant, proper times, odd moments]", chk_interval, blocks=['T.IT.4.2'])
 
 
 def chk_threshold():
@@ -556,7 +556,7 @@ def chk_threshold():
         if math.comb(6 * m, 3 * m) == 20 ** m:
             return False, f"the weights coincide at m={m}"
     return True, "N_min = ceiling(2E/xi); g(15), g(18) and the defects; 35^m; the split only at m=1"
-check("T.IT.4.3 [minimum count, large-stride defects]", chk_threshold)
+check("T.IT.4.3 [minimum count, large-stride defects]", chk_threshold, blocks=['T.IT.4.3'])
 
 
 # ---------- T.IT.5.1 / T.IT.5.2 / T.IT.5.3: the lock ----------
@@ -607,7 +607,7 @@ def chk_lock():
     if not (9 < 10):
         return False, "nine is not below ten"
     return True, "tree interior; Casimir commutes; lapse deficit via the adjugate; even binomial sum; 9 < 10"
-check("T.IT.5.1 [tree interior, lapse deficit, chain phase]", chk_lock)
+check("T.IT.5.1 [tree interior, lapse deficit, chain phase]", chk_lock, blocks=['T.IT.5.1'])
 
 
 def chk_transform():
@@ -636,7 +636,7 @@ def chk_transform():
         if L // n != 2 ** (n + 1):
             return False, f"the capacity over the stride at n={n}"
     return True, "DFT inverts, Parseval, translation rule; S_Xi(n) = n 2^(n+1) = n D_tau(n)"
-check("D.IT.5.1/T.IT.5.2 [discrete transform, lock capacity]", chk_transform)
+check("D.IT.5.1/T.IT.5.2 [discrete transform, lock capacity]", chk_transform, blocks=['D.IT.5.1', 'T.IT.5.2'])
 
 
 def chk_lock_count():
@@ -675,7 +675,7 @@ def chk_lock_count():
     if row != [Fraction(0), Fraction(8), Fraction(112, 3), Fraction(124), Fraction(2032, 5)]:
         return False, f"the lock rigidity {row}"
     return True, "handshake parity; block parity; eighth splits (4,0),(1,2); g(8)=385; rigidity row"
-check("T.IT.5.3 [degree parity, eighth stride, lock rigidity]", chk_lock_count)
+check("T.IT.5.3 [degree parity, eighth stride, lock rigidity]", chk_lock_count, blocks=['T.IT.5.3'])
 
 
 # ---------- T.IT.6.1 / T.IT.6.2: the nuclear matrix ----------
@@ -714,7 +714,7 @@ def chk_nucleus():
     if math.comb(4 + 1, 2) != 10:
         return False, "the number of independent entries"
     return True, "tr = N+1, det = N-|Z|^2, disc = (N-1)^2+4|Z|^2; det = 0 iff N = Z^2; rank(T_p) <= 1"
-check("D.IT.6.1/T.IT.6.1 [nuclear matrix spectrum, degeneracy]", chk_nucleus)
+check("D.IT.6.1/T.IT.6.1 [nuclear matrix spectrum, degeneracy]", chk_nucleus, blocks=['D.IT.6.1', 'T.IT.6.1'])
 
 
 def chk_beta():
@@ -771,4 +771,4 @@ def chk_beta():
     if sp.limit(rdil, Bv, sp.oo) != 1:
         return False, "the dilution factor does not approach one"
     return True, "unit/chargeless nuclei; kernel split 1/3, 2/3; trace 1; norm invariant; dilution monotone to one"
-check("T.IT.6.2 [nuclei, beta kernel, dilution factor]", chk_beta)
+check("T.IT.6.2 [nuclei, beta kernel, dilution factor]", chk_beta, blocks=['T.IT.6.2'])

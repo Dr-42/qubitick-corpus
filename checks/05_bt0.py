@@ -50,7 +50,7 @@ def chk_tbt01():
         if cup(L, inf) != K:
             return False, "L u infty != K"
     return True, "ring identities exhaustive; growth = union, monotone, +nu_R; L u infty = K"
-check("T.BT.0.1 [ring + ledger growth]", chk_tbt01)
+check("T.BT.0.1 [ring + ledger growth]", chk_tbt01, blocks=['T.BT.0.1'])
 
 # ---------- D.BT.0.1-0.4: derived operations ----------
 def chk_dbt01_04():
@@ -67,7 +67,7 @@ def chk_dbt01_04():
             if sub(a, b) != (a <= b):
                 return False, "subset"
     return True, "equivalence/complement/conjunction/union/subset agree with xnor/neg/cap/cup/sub"
-check("D.BT.0.1-0.4 [derived operations]", chk_dbt01_04)
+check("D.BT.0.1-0.4 [derived operations]", chk_dbt01_04, blocks=['D.BT.0.1', 'D.BT.0.2', 'D.BT.0.3', 'D.BT.0.4'])
 
 # ---------- T.BT.0.5 / T.BT.0.6: the first laws of tick addition ----------
 def chk_tick_laws():
@@ -88,7 +88,7 @@ def chk_tick_laws():
             if add(add(t, s), 1) != add(t, s + 1):
                 return False, f"recursion at {t} + {s}"
     return True, "0 + t = t; ^+t + s = ^+(t + s); t + s = s + t for t, s < 40 (exact integers)"
-check("T.BT.0.5/T.BT.0.6 [tick addition: left identity, successor shift, commutativity]", chk_tick_laws)
+check("T.BT.0.5/T.BT.0.6 [tick addition: left identity, successor shift, commutativity]", chk_tick_laws, blocks=['T.BT.0.5', 'T.BT.0.6'])
 
 # ---------- D.BT.0.5: tick arithmetic is N ----------
 def chk_dbt05():
@@ -108,7 +108,7 @@ def chk_dbt05():
     if not all(le(t, s) == (t <= s) for t in range(15) for s in range(15)):
         return False, "order"
     return True, "recursion gives N with +, *, <=; tau_+ = tau minus tau_0"
-check("D.BT.0.5 [tick arithmetic]", chk_dbt05)
+check("D.BT.0.5 [tick arithmetic]", chk_dbt05, blocks=['D.BT.0.5'])
 
 # ---------- D.BT.0.8 / D.BT.0.9 / T.BT.0.4: |Xi_k| and S_Xi ----------
 def chk_Sxi():
@@ -124,7 +124,7 @@ def chk_Sxi():
                for m in range(1, 41)):
         return False, "numeric"
     return True, "|Xi_k| = k+1; S_Xi(n) = sum (k+1)2^k = n*2^(n+1)"
-check("D.BT.0.8/0.9, T.BT.0.4 [S_Xi = n*2^(n+1)]", chk_Sxi)
+check("D.BT.0.8/0.9, T.BT.0.4 [S_Xi = n*2^(n+1)]", chk_Sxi, blocks=['D.BT.0.8', 'T.BT.0.4', 'D.BT.0.9'])
 
 # ---------- T.BT.0.2: cumulative ledger size, unique count, max law ----------
 def chk_tbt02():
@@ -149,7 +149,7 @@ def chk_tbt02():
             if bar(cup(x, y)) != max(bx, by):
                 return False, "||x u y|| != max(||x||,||y||)"
     return True, "|L(t)| = sum_{k<t} nu_R(k); ||x|| unique; ||x u y|| = max (2000 trials)"
-check("T.BT.0.2 [count laws]", chk_tbt02)
+check("T.BT.0.2 [count laws]", chk_tbt02, blocks=['T.BT.0.2'])
 
 # ---------- T.BT.0.3: six distinct edges ----------
 def chk_tbt03():
@@ -163,4 +163,4 @@ def chk_tbt03():
     if not (cap(sym(a, c), sym(b, c)) == c == cap(sym(c, d), sym(c, e))):
         return False, "shared c"
     return True, "four six-edge identities hold"
-check("T.BT.0.3 [six-edge identities]", chk_tbt03)
+check("T.BT.0.3 [six-edge identities]", chk_tbt03, blocks=['T.BT.0.3'])

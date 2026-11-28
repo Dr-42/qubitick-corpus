@@ -19,10 +19,11 @@ CURRENT = {"module": None}
 def check(name, fn, blocks=None):
     """Register a checker.
 
-    `blocks` names the corpus blocks the check verifies. It is what turns the id
-    inside a check's name from a convention into a link: tools/check_table.py
-    builds the checker table from it, and tests/test_checkers.py fails if a check
-    names no block or names one the corpus does not have.
+    `blocks` names the ids the check verifies -- corpus blocks, or census annex
+    cells where the check covers the annex. It is what turns the id inside a
+    check's name from a convention into a link: tools/check_table.py builds the
+    checker table from it, and tests/test_checkers.py fails if a check names no id
+    or names one that neither the corpus nor the annex defines.
     """
     try:
         ok, detail = fn()

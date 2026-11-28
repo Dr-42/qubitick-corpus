@@ -40,7 +40,7 @@ def chk_fieldext():
     if deg != 16:
         return False, f"compositum degree = {deg} ≠ 16"
     return True, "tower [Q(√2,√3):Q]=4, [Q(y):Q]=4, ∩=Q (√5∉Q(√2,√3), C4-unique Q(√5)) ⇒ 16 verified"
-check("T.FR.1.2 [cyclotomic identity]", chk_fieldext)
+check("T.FR.1.2 [cyclotomic identity]", chk_fieldext, blocks=['T.FR.1.2'])
 
 # ---------- T.FR.1.3: SU(2) rep identities ----------
 def chk_su2rep():
@@ -83,7 +83,7 @@ def chk_su2rep():
         if len(ms) != d or len(set(ms)) != d:
             return False, f"m-spectrum degenerate k={k}"
     return True, "Casimir Σ W_i²=(k/2)(k/2+1)I, su(2) relations, hermiticity verified k=1..5"
-check("T.FR.1.3 [Sym^k Casimir]", chk_su2rep)
+check("T.FR.1.3 [Sym^k Casimir]", chk_su2rep, blocks=['T.FR.1.3'])
 
 # ---------- T.FR.1.5: geodesic index form on S²×S¹ ----------
 def chk_index():
@@ -100,7 +100,7 @@ def chk_index():
     if sp.simplify(P - want) != sp.zeros(2):
         return False, "P mismatch"
     return True, "ind_B(γ_A)=3, P_{γ_B}=[[1,4πR],[0,1]]"
-check("T.FR.1.5 [index form]", chk_index)
+check("T.FR.1.5 [index form]", chk_index, blocks=['T.FR.1.5'])
 
 # ---------- T.FR.2.2: Z_byp/Z_lock for K4 ----------
 def chk_k4():
@@ -122,7 +122,7 @@ def chk_k4():
     if not (1 + 96 + 960 == 1057 and 192 + 256 == 448):
         return False, "arithmetic"
     return True, "K4 chromatic polynomial consistent; stated sums check out"
-check("T.FR.2.2 [K4 sums]", chk_k4)
+check("T.FR.2.2 [K4 sums]", chk_k4, blocks=['T.FR.2.2'])
 
 # ---------- T.FR.2.3: p*_∞ = sqrt(2/3) ----------
 def chk_pstar():
@@ -191,7 +191,7 @@ def chk_pstar():
     return True, ("8 documented polygon crossovers reproduced from B_Gamma = F_Gamma; "
                   "(p*_n)^2 interlaces 2/3 (odd below, even above); s = 2+sqrt6 gives "
                   "p*_inf = sqrt6/3 exactly")
-check("T.FR.2.3 [phase boundary & polygon limit]", chk_pstar)
+check("T.FR.2.3 [phase boundary & polygon limit]", chk_pstar, blocks=['T.FR.2.3'])
 
 # ---------- T.FR.2.5: binomial sum = 3^E ----------
 def chk_bins():
@@ -200,7 +200,7 @@ def chk_bins():
     if tot != 3**E:
         return False, f"{tot} ≠ {3**E}"
     return True, "Σ_R 2^|R| = 3^|E| verified"
-check("T.FR.2.5 [Σ2^|R|=3^E]", chk_bins)
+check("T.FR.2.5 [Σ2^|R|=3^E]", chk_bins, blocks=['T.FR.2.5'])
 
 
 
@@ -218,7 +218,7 @@ def chk_cs():
     if abs(np.sum(np.sqrt(ks))**2 - 5*ks.sum()) > 1e-12:
         return False, "equality case fails"
     return True, "ℓ(P)² ≤ m·d₁₂·𝔥² (Cauchy–Schwarz) + equality case"
-check("T.FR.1.1 [Cauchy–Schwarz]", chk_cs)
+check("T.FR.1.1 [Cauchy–Schwarz]", chk_cs, blocks=['T.FR.1.1'])
 
 # ---------- T.FR.2.6: |C_R| ≤ 3|V|/4 ----------
 def chk_cr():
@@ -234,7 +234,7 @@ def chk_cr():
         if CR is not None and CR > 3*V/4 + 1e-12:
             return False, f"CR={CR} > 3V/4={3*V/4}"
     return True, "|C_R| ≤ 3|V|/4 under k_v≤3 constraint"
-check("T.FR.2.6 [C_R bound]", chk_cr)
+check("T.FR.2.6 [C_R bound]", chk_cr, blocks=['T.FR.2.6'])
 
 # ---------- T.FR.4.1: the supertrace is the graded trace over the swap sectors ----------
 def chk_str16():
@@ -267,4 +267,4 @@ def chk_str16():
     if dim_plus - dim_minus != 4:
         return False, "supertrace"
     return True, "dim ker(S-1) = 7+3 = 10, dim ker(S+1) = 3+3 = 6, Str_S(I_16) = 4"
-check("T.FR.4.1 [supertrace 10 - 6 = 4]", chk_str16)
+check("T.FR.4.1 [supertrace 10 - 6 = 4]", chk_str16, blocks=['T.FR.4.1'])

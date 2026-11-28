@@ -71,7 +71,7 @@ def chk_fr31():
     if abs(np.linalg.det(K)) < 1e-9:
         return False, "Killing form degenerate"
     return True, "Σ²=3E₀−2Σ, su(3) roots ±{(2,−1),(1,1),(−1,2)}, det K ≠ 0"
-check("T.FR.3.1 [su(3) structure]", chk_fr31)
+check("T.FR.3.1 [su(3) structure]", chk_fr31, blocks=['T.FR.3.1'])
 
 # ---------- T.FR.3.2: λ₂/λ₁ = (√21−5)/2 < 0; Ber independence; transpose symmetry ----------
 def chk_fr32():
@@ -90,7 +90,7 @@ def chk_fr32():
     # spot-check on a small directed graph (2-cycle):
     # (structural, verified via the involution argument in the proof)
     return True, "λ₂/λ₁=(√21−5)/2<0 exact; μ_p independence; R↦R^T involution"
-check("T.FR.3.2 [λ ratio & transpose symmetry]", chk_fr32)
+check("T.FR.3.2 [λ ratio & transpose symmetry]", chk_fr32, blocks=['T.FR.3.2'])
 
 # ---------- T.FR.5.1: Σ[J_i,K_i]=2iΣ; U_{C_3} cycling; H(a,z) char poly; Q_r=2/3 ----------
 def chk_fr51():
@@ -153,7 +153,7 @@ def chk_fr51():
         if sp.simplify(val2) != 0 and sp.simplify(sp.expand_trig(val2)) != 0:
             return False, f"cubic fails j={j}"
     return True, "Σ[J,K]=2iΣ; U³=I cycling W/J/K; H(a,z) charpoly; Q_r=2/3"
-check("T.FR.5.1 [C_3 family & H(a,z)]", chk_fr51)
+check("T.FR.5.1 [C_3 family & H(a,z)]", chk_fr51, blocks=['T.FR.5.1'])
 
 # ---------- T.FR.5.2: S_3 commutant dims (9,5,3,2); disc = 108(Im z³)² ----------
 def chk_fr52():
@@ -218,7 +218,7 @@ def chk_fr52():
     if sp.simplify(disc - want) != 0:
         return False, "disc ≠ 108(Im z³)²"
     return True, "comm dims (9,5,3,2); spec{a+3b,a,a}; disc=108(Im z³)²"
-check("T.FR.5.2 [S_3 commutants & discriminant]", chk_fr52)
+check("T.FR.5.2 [S_3 commutants & discriminant]", chk_fr52, blocks=['T.FR.5.2'])
 
 # ---------- T.FR.6.1: ω,χ,κ Pauli-like triple; P_L ↔ P_R ----------
 def chk_fr61():
@@ -241,7 +241,7 @@ def chk_fr61():
     if not np.allclose(M @ M, I, atol=1e-12): return False, "M²"
     if not np.allclose(w @ M + M @ w, 0, atol=1e-12): return False, "{M,ω}≠0"
     return True, "ωχ=−iκ triple; ω P_L ω = P_R; {M,ω}=0 ∧ M²=I structure"
-check("T.FR.6.1 [ω,χ,κ algebra]", chk_fr61)
+check("T.FR.6.1 [ω,χ,κ algebra]", chk_fr61, blocks=['T.FR.6.1'])
 
 # ---------- T.FR.6.2: F_ext spectrum {(c₀+s|c|)/2 + tq} ----------
 def chk_fr62():
@@ -260,7 +260,7 @@ def chk_fr62():
         if not np.allclose(sorted(ev.real), sorted(want), atol=1e-10):
             return False, f"spectrum mismatch {ev} vs {want}"
     return True, "spec F_ext = {(c₀±|c|)/2 ± q} over 20 random draws"
-check("T.FR.6.2 [F_ext spectrum]", chk_fr62)
+check("T.FR.6.2 [F_ext spectrum]", chk_fr62, blocks=['T.FR.6.2'])
 
 # ---------- T.FR.6.3: Z_2^4 abelian involution group ----------
 def chk_fr63():
@@ -289,7 +289,7 @@ def chk_fr63():
         rhs = (-1)**int((a*(R ^ R2)).sum())
         if lhs != rhs: return False, "character property"
     return True, "⟨ω,C,P,Θ⟩ ≅ Z₂⁴ (16 elements); v_a multiplicative character"
-check("T.FR.6.3 [Z_2^4 group]", chk_fr63)
+check("T.FR.6.3 [Z_2^4 group]", chk_fr63, blocks=['T.FR.6.3'])
 
 # ---------- T.FR.6.5: U_{ij} = E₀ − (W_i+W_j)² action on W triple ----------
 def chk_fr65():
@@ -308,4 +308,4 @@ def chk_fr65():
     if not np.allclose(Wc @ Wc @ Wc, 3*Wc, atol=1e-10):
         return False, "𝒲³ ≠ 3𝒲"
     return True, "spec(n̂·W)={1,0,−1}; 𝒲³=3𝒲"
-check("T.FR.6.5 [𝒲³=3𝒲 spin-1]", chk_fr65)
+check("T.FR.6.5 [𝒲³=3𝒲 spin-1]", chk_fr65, blocks=['T.FR.6.5'])

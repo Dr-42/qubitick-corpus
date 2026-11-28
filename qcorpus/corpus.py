@@ -7,7 +7,7 @@ function of the block list alone.
 
 import re
 
-__all__ = ["Block", "parse", "emit", "FIELD_ORDER", "STRATA"]
+__all__ = ["Block", "parse", "emit", "census_cells", "FIELD_ORDER", "STRATA"]
 
 FIELD_ORDER = ("Stmt", "Type", "Sema", "Proof", "DOI")
 
@@ -19,6 +19,8 @@ STRATA = ["BT", "QB", "BO", "FR", "HD", "AT", "IT", "MO", "AR", "ST", "HZ",
 _HDR = re.compile(r"^(?P<kind>[ADTM])\.(?:(?P<strata>[A-Z]{2})\.(?P<tier>\d+)\.(?P<seq>\d+)|(?P<n>\d+))"
                   r"\s*\[(?P<sym>.*)\]\s*$")
 _FIELD = re.compile(r"^(Stmt|Type|Sema|Proof|DOI):[ \t]?(?P<rest>.*)$")
+# the annex writes its cells as second-level headings carrying an FT id
+_CELL = re.compile(r"^#{2,4}[ \t]+(?P<id>FT\.\d+)\b", re.M)
 
 
 class Block:
@@ -96,6 +98,16 @@ def parse(text):
     if cur is not None:
         blocks.append(cur)
     return blocks
+
+
+def census_cells(text):
+    """The census annex's cell ids, in document order.
+
+    The annex is a separate document with its own heading shape, so it has its
+    own reader. With `parse` it makes up the whole id universe an id may come
+    from: a checker names a block or an annex cell, and nothing else.
+    """
+    return [m.group("id") for m in _CELL.finditer(text)]
 
 
 def emit(blocks):

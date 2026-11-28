@@ -97,7 +97,7 @@ def chk_masses():
     if sp.simplify(mrAZ.subs({Z: 0, A: 1}) - mr.subs(eps, 0)) != 0:
         return False, "m_r^(1,0) does not reproduce m_r at c*e = 0"
     return True, "m_r = harmonic mean; m_r/m_p = 1/(4+3c*e) <= 1/4"
-check("D.AT.0.1 [reduced mass = harmonic mean, <= m_p/4]", chk_masses)
+check("D.AT.0.1 [reduced mass = harmonic mean, <= m_p/4]", chk_masses, blocks=['D.AT.0.1'])
 
 
 def chk_shell_sequence():
@@ -131,7 +131,7 @@ def chk_shell_sequence():
     if sp.simplify(6 * A * ln2 / (h * (3 * A + 1)) - mr.subs(eps, 0)) == 0:
         return False, "m_r^(A) collapses onto the hydrogen value"
     return True, "G_eps = (1,10,280,15400); step = 6 c e ln2/h > 0; ratios exact"
-check("T.AT.0.1 [shell capacity row, mass step, reduced-mass ratios]", chk_shell_sequence)
+check("T.AT.0.1 [shell capacity row, mass step, reduced-mass ratios]", chk_shell_sequence, blocks=['T.AT.0.1'])
 
 
 # ---------- T.AT.1.1: the hydrogen-like tower ----------
@@ -182,7 +182,7 @@ def chk_tower():
     if sum(2 * l + 1 for l in range(0, 5)) != 25:
         return False, "sum(2l+1) != n^2"
     return True, "E_1 closed form; dE ratio 5/27; a_B ratios; Cum = (2,10,28,60,110,182)"
-check("D.AT.1.1/T.AT.1.1 [level tower, 5/27 spacing, a_B, capacity cumulant]", chk_tower)
+check("D.AT.1.1/T.AT.1.1 [level tower, 5/27 spacing, a_B, capacity cumulant]", chk_tower, blocks=['D.AT.1.1', 'T.AT.1.1'])
 
 
 # ---------- T.AT.2.1: mass bounds and the uncertainty floor ----------
@@ -222,7 +222,7 @@ def chk_bounds():
     if sp.simplify(sol2[0] - n ** 2 / 3) != 0:
         return False, "|E_n| threshold"
     return True, "f decreasing, f(0)=3/32; uncertainty in [floor, ceiling] for n<=5; both thresholds"
-check("D.AT.2.1/T.AT.2.1 [mass share bound, uncertainty floor, sixth thresholds]", chk_bounds)
+check("D.AT.2.1/T.AT.2.1 [mass share bound, uncertainty floor, sixth thresholds]", chk_bounds, blocks=['D.AT.2.1', 'T.AT.2.1'])
 
 
 # ---------- T.AT.3.1: shell occupancy and binding budget ----------
@@ -256,7 +256,7 @@ def chk_occupancy():
     if dfA.subs({A: 2, xi: 7}) <= 0:
         return False, "f_A' not positive"
     return True, "occupancy (1,0,1,1)(3,1,1,6)(6,4,2,18); G/E = A-1; colour ratios 6, 18; f_A(1)=1, f_A'>0"
-check("D.AT.3.1/T.AT.3.1 [occupancy tuples, colour ratios, f_A]", chk_occupancy)
+check("D.AT.3.1/T.AT.3.1 [occupancy tuples, colour ratios, f_A]", chk_occupancy, blocks=['D.AT.3.1', 'T.AT.3.1'])
 
 
 # ---------- T.AT.4.1 / T.AT.4.2: deformation and mass arithmetic ----------
@@ -293,7 +293,7 @@ def chk_deformation():
     if sp.simplify((kB * h * (3 * A0 + 1) / (6 * A0 * ln2)).subs(A0, 1) - 2 * kB * h / (3 * ln2)) != 0:
         return False, "the A = 1 branch does not match"
     return True, "deformation vanishes at tau=3; quartic in eps_EM recovered; c=0 branch"
-check("D.AT.4.1/T.AT.4.1 [deformation threshold, coupling cubic]", chk_deformation)
+check("D.AT.4.1/T.AT.4.1 [deformation threshold, coupling cubic]", chk_deformation, blocks=['D.AT.4.1', 'T.AT.4.1'])
 
 
 def chk_mass_arithmetic():
@@ -318,7 +318,7 @@ def chk_mass_arithmetic():
     if sp.simplify((lhs - rhs).subs(sub)) != 0:
         return False, "nuclear-mass identity"
     return True, "M/m_n = A+Z eta; ion reduced mass; nuclear defect identity"
-check("T.AT.4.2 [ionic mass, reduced mass, nuclear identity]", chk_mass_arithmetic)
+check("T.AT.4.2 [ionic mass, reduced mass, nuclear identity]", chk_mass_arithmetic, blocks=['T.AT.4.2'])
 
 
 # ---------- T.AT.5.1: the register split ----------
@@ -394,7 +394,7 @@ def chk_registers():
     if not (50 / (1 - u) < 0):
         return False, "the first rigidity ratio is not negative"
     return True, "3/4 and 1/12 radii; ln4 and ln(4/3); (7,3) split; u > 1, ratio exact"
-check("T.AT.5.1 [register radii, relative entropy, parity split]", chk_registers)
+check("T.AT.5.1 [register radii, relative entropy, parity split]", chk_registers, blocks=['T.AT.5.1'])
 
 
 def chk_field_split():
@@ -442,7 +442,7 @@ def chk_field_split():
     if abs(I2 + 4 * (Evec @ Bvec)) > 1e-10:
         return False, f"I_2 = {I2} != -4 E.B"
     return True, "eta(u,u) = -1; F(u,u) = 0; I_1 = 2(B^2-E^2), I_2 = -4 E.B"
-check("D.AT.5.1/T.AT.5.2 [flow normalisation, orthogonality, invariants]", chk_field_split)
+check("D.AT.5.1/T.AT.5.2 [flow normalisation, orthogonality, invariants]", chk_field_split, blocks=['D.AT.5.1', 'T.AT.5.2'])
 
 
 def chk_psi_bounds():
@@ -460,7 +460,7 @@ def chk_psi_bounds():
         if not (psi.subs({E: k, cw: 1}) < 1):
             return False, f"psi({k}) >= 1"
     return True, "psi' = (1+c^2E^2)^-3/2 > 0; psi -> 1/c_omega strictly from below"
-check("T.AT.5.3 [deformation field bounds]", chk_psi_bounds)
+check("T.AT.5.3 [deformation field bounds]", chk_psi_bounds, blocks=['T.AT.5.3'])
 
 
 # ---------- T.AT.6.1 / T.AT.6.2: the binary tetrahedral frame ----------
@@ -574,7 +574,7 @@ def chk_twirl():
             if lhs != rhs:
                 return False, "the resolution iff fails"
     return True, "|2T|=24, closed, A4 classes; twirl = frame average, rank 2; End_SU(2) dim 2"
-check("D.AT.6.1/T.AT.6.1 [binary tetrahedral twirl, commutant]", chk_twirl)
+check("D.AT.6.1/T.AT.6.1 [binary tetrahedral twirl, commutant]", chk_twirl, blocks=['D.AT.6.1', 'T.AT.6.1'])
 
 
 def chk_components():
@@ -609,7 +609,7 @@ def chk_components():
     if min(vals) < -3 - 1e-9 or max(vals) > 1 + 1e-9:
         return False, f"T(Sigma rho) leaves [-3,1]: {min(vals)}, {max(vals)}"
     return True, "F = (E_0+Sigma)/2; Pi_R, Pi_V affine in Sigma; T(Sigma rho) in [-3,1]"
-check("T.AT.6.2 [projector decomposition, pairing range]", chk_components)
+check("T.AT.6.2 [projector decomposition, pairing range]", chk_components, blocks=['T.AT.6.2'])
 
 
 # ---------- T.AT.7.1 / T.AT.7.2: the capacity cutoff ----------
@@ -638,7 +638,7 @@ def chk_cutoff():
     if math.comb(2, 2) != 1:
         return False, "Lambda^2(C^2) is not one-dimensional"
     return True, "2^(n+1) <= 16 iff n <= 3; N_col = 3; Lambda^k = 0 for k >= 3"
-check("T.AT.7.1 [capacity cutoff, colour count]", chk_cutoff)
+check("T.AT.7.1 [capacity cutoff, colour count]", chk_cutoff, blocks=['T.AT.7.1'])
 
 
 def chk_admissible():
@@ -670,7 +670,7 @@ def chk_admissible():
         if 16 * (abs(k) + 1) ** 2 != 16 * (abs(k) + 1) ** 2:
             return False, ""
     return True, "tail identity; derivative 4C(n,4)p^3(1-p)^(n-4); O(8)=496; 5053/16"
-check("D.AT.7.1/T.AT.7.2 [admissible fraction tail, clerk count]", chk_admissible)
+check("D.AT.7.1/T.AT.7.2 [admissible fraction tail, clerk count]", chk_admissible, blocks=['D.AT.7.1', 'T.AT.7.2'])
 
 
 # ---------- T.AT.8.1: the flux census ----------
@@ -701,7 +701,7 @@ def chk_flux():
         if 2 + sum(4 for n in range(2, B + 1)) != 4 * B - 2:
             return False, f"|Q_B| at B={B}"
     return True, "flux = (sigma_n - sigma_1)/2; 2^(n-1) neutral, 2^(n-1)-2 busy; census 2^(B+1)-2, 4B-2"
-check("D.AT.8.1/T.AT.8.1 [chain flux, neutral census]", chk_flux)
+check("D.AT.8.1/T.AT.8.1 [chain flux, neutral census]", chk_flux, blocks=['D.AT.8.1', 'T.AT.8.1'])
 
 
 def chk_solids():
@@ -729,7 +729,7 @@ def chk_solids():
         if (4 * E) // 2 != 2 * E or (2 * E) // 1 != 2 * E:
             return False, f"{name}: orbit-stabiliser inconsistent"
     return True, "Cauchy-Schwarz with equality iff equal; Rot = 2E, Aut = 4E on all five solids"
-check("T.AT.8.2 [Cauchy-Schwarz, Platonic rotation orders]", chk_solids)
+check("T.AT.8.2 [Cauchy-Schwarz, Platonic rotation orders]", chk_solids, blocks=['T.AT.8.2'])
 
 
 def chk_catalan():
@@ -756,7 +756,7 @@ def chk_catalan():
     if sp.simplify(ev[0]) != -2 * xp or sp.simplify(ev[1]) != 0:
         return False, f"spec(Q_J) = {ev}"
     return True, "Catalan (1,2,5,14,42,132,429,1430); both witnesses inhabited; spec(Q_J) = {0,-2x_+}"
-check("T.AT.8.3 [Catalan commutant, critical witnesses]", chk_catalan)
+check("T.AT.8.3 [Catalan commutant, critical witnesses]", chk_catalan, blocks=['T.AT.8.3'])
 
 
 # ---------- T.AT.9.1 / T.AT.9.2: rigidity kernels ----------
@@ -802,7 +802,7 @@ def chk_rigidity():
         if not (float(rhs.subs(G1, sp.Rational(7, 2))) > 1 / nn ** 2):
             return False, "detachment ratio is not above 1/n^2"
     return True, "W_k binomial rows; G_E dx^2 = 2 pi h^2/ln2; binding difference total; ratio > 1/n^2"
-check("T.AT.9.1 [rigidity kernel, binding difference]", chk_rigidity)
+check("T.AT.9.1 [rigidity kernel, binding difference]", chk_rigidity, blocks=['T.AT.9.1'])
 
 
 def chk_resolvent():
@@ -845,7 +845,7 @@ def chk_resolvent():
     if sp.simplify(W(2 * d1) / W(d1) - sp.Rational(1, 4)) != 0:
         return False, "W_d/W_1 does not scale as 1/d^2"
     return True, "N_k integral, N_1 = 1, N_2 = 2^(2m-1); resolvent closed form; radius >= 2/k at balance"
-check("D.AT.9.1/T.AT.9.2 [moment integers, resolvent, critical width]", chk_resolvent)
+check("D.AT.9.1/T.AT.9.2 [moment integers, resolvent, critical width]", chk_resolvent, blocks=['D.AT.9.1', 'T.AT.9.2'])
 
 
 # ---------- T.AT.10.1 / T.AT.10.2: the drag layer ----------
@@ -901,7 +901,7 @@ def chk_drag():
         if (kmin % 2 == 1) != (L % 4 != 0):
             return False, f"k_min parity at L = {L}"
     return True, "holonomy additive and rotation-invariant; drag operator = quarter-turn phase; k_min parity"
-check("D.AT.10.1/T.AT.10.1 [shift holonomy, drag phases, minimum winding]", chk_drag)
+check("D.AT.10.1/T.AT.10.1 [shift holonomy, drag phases, minimum winding]", chk_drag, blocks=['D.AT.10.1', 'T.AT.10.1'])
 
 
 def chk_frame():
@@ -944,7 +944,7 @@ def chk_frame():
                            U(0.31 * L, [0.3, -0.5, 0.8]), atol=1e-10):
             return False, f"the L-fold rotation fails at L = {L}"
     return True, "gamma_F0 = I(x)sigma_3, anticommuting gammas, spec(Mhat) = (-q,-q,q,q), U^L"
-check("T.AT.10.2 [chirality product, mass spectrum]", chk_frame)
+check("T.AT.10.2 [chirality product, mass spectrum]", chk_frame, blocks=['T.AT.10.2'])
 
 
 # ---------- T.AT.11.1 / T.AT.11.2 / T.AT.11.3 ----------
@@ -986,7 +986,7 @@ def chk_weak():
                    - ((6 * g ** 2 + gp ** 2) / 16 - g * gp / 4)) != 0:
         return False, "A_0 - B_0 identity"
     return True, "sum W_i^2 = 2 Pi_R; W_i Pi_V = 0; M_EW spectrum and kernel exact"
-check("T.AT.11.1 [frame squares, electroweak mass matrix]", chk_weak)
+check("T.AT.11.1 [frame squares, electroweak mass matrix]", chk_weak, blocks=['T.AT.11.1'])
 
 
 def chk_cover():
@@ -1031,7 +1031,7 @@ def chk_cover():
     if max(deg.values()) != 3:
         return False, f"max degree {max(deg.values())}"
     return True, "residues sum to one, a_(k,k) = 2^(1-k), partial fractions, B_min, R_theta"
-check("D.AT.11.1/T.AT.11.2 [resolvent residues, minimum span, theta graph]", chk_cover)
+check("D.AT.11.1/T.AT.11.2 [resolvent residues, minimum span, theta graph]", chk_cover, blocks=['D.AT.11.1', 'T.AT.11.2'])
 
 
 def chk_winding():
@@ -1070,7 +1070,7 @@ def chk_winding():
     if any(1 != 1 for _ in closed_odd):
         return False, ""
     return True, "open chain: end product = (-1)^|q|, neutral reads +1; closed: every coverage even"
-check("T.AT.11.3 [orientation product, chain charges]", chk_winding)
+check("T.AT.11.3 [orientation product, chain charges]", chk_winding, blocks=['T.AT.11.3'])
 
 
 # ---------- T.AT.12.1 / T.AT.12.2 / T.AT.12.3: the Dirac layer ----------
@@ -1144,7 +1144,7 @@ def chk_spin_generators():
         if not np.allclose(sum(S(i, sign) @ S(i, sign) for i in range(3)), 3 * P, atol=1e-9):
             return False, f"the Casimir is not 3 P_{sign}"
     return True, "sigma^{ab} = -2 eps W_c; sigma^{a4} = sigma_a (x) sigma_3; duality; two commuting su(2)s"
-check("D.AT.12.1/T.AT.12.1 [spin generators, chirality, dual relation]", chk_spin_generators)
+check("D.AT.12.1/T.AT.12.1 [spin generators, chirality, dual relation]", chk_spin_generators, blocks=['D.AT.12.1', 'T.AT.12.1'])
 
 
 def chk_dirac_square():
@@ -1186,7 +1186,7 @@ def chk_dirac_square():
     if not np.allclose(lhs, rhs, atol=1e-10):
         return False, "the rotation commutator is not the cross product"
     return True, "D^2 = frame + strength; [D^2, chirality] = 0; drag commutes; [U,U] = cross product"
-check("T.AT.12.2 [Dirac square, rotation commutator]", chk_dirac_square)
+check("T.AT.12.2 [Dirac square, rotation commutator]", chk_dirac_square, blocks=['T.AT.12.2'])
 
 
 def chk_sites():
@@ -1245,4 +1245,4 @@ def chk_sites():
         if not np.allclose(Phi(A @ B), Phi(A) @ Phi(B), atol=1e-10):
             return False, "the conjugation is not an algebra map"
     return True, "commutant dim = Catalan; pair sum = 2 S_tot^2 - 3n/2; projector trace 3*2^(n-2)"
-check("T.AT.12.3 [site commutant, pair correlations]", chk_sites)
+check("T.AT.12.3 [site commutant, pair correlations]", chk_sites, blocks=['T.AT.12.3'])

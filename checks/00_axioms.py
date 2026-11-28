@@ -24,4 +24,4 @@ def chk_boolean_ring():
         assert a & sym(b, c) == sym(a & b, a & c)
         assert sym(a, b) & c == (a & c) ^ (b & c)
     return True, "300 random triples: assoc/comm/idem/distrib all hold (Δ,∩,∅,K model)"
-check("A.1 [Boolean ring model]", chk_boolean_ring)
+check("A.1 [Boolean ring model]", chk_boolean_ring, blocks=['A.1'])

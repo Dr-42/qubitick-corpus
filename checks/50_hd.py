@@ -39,7 +39,7 @@ def chk_threefold():
         if (float(4 / (E ** 2 * ln2)) < 1.0) != (E >= 3):
             return False, f"the Planck threshold fails at E_int={E}"
     return True, "D_tau(3)=C_q=16; cutoff iff n<=3; N_c=3; dim su(N)>=15>9 for N>=4; x_B<l_G iff E_int>=3"
-check("T.HD.2.3 [three ceilings, one capacity bound]", chk_threefold)
+check("T.HD.2.3 [three ceilings, one capacity bound]", chk_threefold, blocks=['T.HD.2.3'])
 
 # ---------- D.HD.0.1 / T.HD.0.2: W_k(Q) = [z^Q](2+z+z⁻¹)^k; g_δ/g_ε ----------
 def chk_Wk():
@@ -67,7 +67,7 @@ def chk_Wk():
     if sum(w3) != 64:
         return False, "ΣW_3 ≠ 64"
     return True, "W_k rows exact; W_3 = C(6,Q+3), Σ=64; symmetric; 20/15=4/3"
-check("T.HD.0.2/10.1 [W_k = C(2k,k+Q)]", chk_Wk)
+check("T.HD.0.2/10.1 [W_k = C(2k,k+Q)]", chk_Wk, blocks=['T.HD.0.2', 'T.HD.10.1'])
 
 # ---------- D.HD.0.1: g_ε(N) = Σ_{3b=N} N!/(b!6^b), g_δ = g − g_ε ----------
 def chk_gdel():
@@ -104,7 +104,7 @@ def chk_gdel():
     if gdel != [1, 0, 3, 10, 15, 105]:
         return False, f"g_δ = {gdel}"
     return True, "g_ε formula exact; g_ε≠0 ⟺ 3|N; g_δ row (1,0,3,10,15,105)"
-check("D.HD.0.1 [g_δ/g_ε split]", chk_gdel)
+check("D.HD.0.1 [g_δ/g_ε split]", chk_gdel, blocks=['D.HD.0.1'])
 
 # ---------- T.HD.3.1: E_± ladder; x₊x₋ ≤ 1/4; 𝔅 ratios ----------
 def chk_hd31():
@@ -139,7 +139,7 @@ def chk_hd31():
     if B != sp.Rational(-3843324, 393679):
         return False, f"𝔅(1;1,1,1) = {B}"
     return True, "[E±,σ₃] ladder; x₊x₋≤1/4; mass ordering; 𝔅(1)=−3843324/393679"
-check("T.HD.3.1 [ladder & 𝔅]", chk_hd31)
+check("T.HD.3.1 [ladder & 𝔅]", chk_hd31, blocks=['T.HD.3.1'])
 
 # ---------- T.HD.4.1: ADM decomposition identities ----------
 def chk_adm():
@@ -178,7 +178,7 @@ def chk_adm():
         if abs(-Nsq*(lhs + m**2) - rhs_expr) > 1e-8:
             return False, "mass shell identity"
     return True, "ADM inverse-metric identities over 25 random draws"
-check("T.HD.4.1 [ADM identities]", chk_adm)
+check("T.HD.4.1 [ADM identities]", chk_adm, blocks=['T.HD.4.1'])
 
 # ---------- T.HD.8.1: ΔT values; A₀±B₀ = (11/16, 3/16); ρ^crit range ----------
 def chk_hd81():
@@ -215,7 +215,7 @@ def chk_hd81():
     if not (sp.Rational(273,23) > 11 and sp.Rational(42197850,791648) < 54):
         return False, "⊂ (11,54)"
     return True, "ΔT=5m² exact; A₀±B₀=(11/16,3/16); ρ^crit bounds"
-check("T.HD.8.1 [ΔT & ρ^crit]", chk_hd81)
+check("T.HD.8.1 [ΔT & ρ^crit]", chk_hd81, blocks=['T.HD.8.1'])
 
 # ---------- T.HD.8.2: Chebyshev D_S(m); dodecahedral D values; r poly ----------
 def chk_hd82():
@@ -259,7 +259,7 @@ def chk_hd82():
     if sp.nsimplify((2+sp.sqrt(3))/(2-sp.sqrt(3))) != sp.expand((2+sp.sqrt(3))**2):
         return False, "(2+√3)/(2−√3) ≠ (2+√3)²"
     return True, "T_5(𝖼)=0; D_dod exact; r octic; r_intra perfect squares"
-check("T.HD.8.2 [Chebyshev/dodecahedral]", chk_hd82)
+check("T.HD.8.2 [Chebyshev/dodecahedral]", chk_hd82, blocks=['T.HD.8.2'])
 
 # ---------- T.HD.10.2: fixed-point g_fp quadratic & limits ----------
 def chk_hd102():
@@ -283,7 +283,7 @@ def chk_hd102():
     if sp.simplify(sp.Rational(1,2)*2*sp.pi - sp.pi) != 0:
         return False, "aG_E product"
     return True, "g_fp fixed point, quadratic, rationalized root, lim_{a→0}=1/(1+G_E)"
-check("T.HD.10.2 [g_fp fixed point]", chk_hd102)
+check("T.HD.10.2 [g_fp fixed point]", chk_hd102, blocks=['T.HD.10.2'])
 
 # ---------- T.HD.9.2 / T.HD.10.3: w_mat moments; w_mat^fam bounds ----------
 def chk_hd92():
@@ -328,7 +328,7 @@ def chk_hd92():
     if min(vals) < 1 - 1e-9 or max(vals) >= 1.2:
         return False, f"range [{min(vals):.4f},{max(vals):.4f}]"
     return True, "P_mat normalization, moments, Var ratio ≤ (10+7√7)/162, ⟨E⟩⟨E⁻¹⟩∈[1,6/5)"
-check("T.HD.9.2 [w_mat distribution]", chk_hd92)
+check("T.HD.9.2 [w_mat distribution]", chk_hd92, blocks=['T.HD.9.2'])
 
 # ---------- T.HD.10.3: w_mat^fam = S_p/(3(1−R_u)) ∈ (1/3, 1] ----------
 def chk_hd103():
@@ -363,7 +363,7 @@ def chk_hd103():
     if sp.simplify(wsym - p/(1-(1-p)**3)) != 0:
         return False, "symmetric family"
     return True, "w_mat^fam ∈ (1/3,1] over 20000 draws; AM–GM bound; w=1 ⟺ u=0"
-check("T.HD.10.3 [w_mat^fam]", chk_hd103)
+check("T.HD.10.3 [w_mat^fam]", chk_hd103, blocks=['T.HD.10.3'])
 
 # ---------- T.FR.6.4/HD.15.x: (J⁺J⁻)^m ∈ 𝒜_{2m} structural — skip (algebra-def) ----------
 # ---------- T.HD.4.4: ½⊗½ = 0⊕1: det(xI−J²) = x(x−2)³ ----------
@@ -397,7 +397,7 @@ def chk_hd44():
     if spin_decomp(4) != {4: 1, 2: 3, 0: 2}:  # j=2 ×1 (dim 5), j=1 ×3 (dim 3), j=0 ×2 (dim 1)
         return False, f"2^⊗4 = {spin_decomp(4)}"
     return True, "½⊗½: x(x−2)³; 2^⊗3 = 4⊕2⊕2; 2^⊗4 = 2·1⊕3·3⊕5"
-check("T.HD.4.4 [SU(2) Clebsch–Gordan]", chk_hd44)
+check("T.HD.4.4 [SU(2) Clebsch–Gordan]", chk_hd44, blocks=['T.HD.4.4'])
 
 # ---------- T.HD.15.3: |𝔗(ρ(σ⊗σ))| ≤ 1 for states ρ ----------
 def chk_hd153():
@@ -417,7 +417,7 @@ def chk_hd153():
                 if abs(v) > 1 + 1e-9:
                     return False, f"|⟨σ⊗σ⟩| = {abs(v)} > 1"
     return True, "|𝔗(ρ(σ_μ⊗σ_ν))| ≤ 1 for 200 random two-qubit states"
-check("T.HD.15.3 [state expectations bounded]", chk_hd153)
+check("T.HD.15.3 [state expectations bounded]", chk_hd153, blocks=['T.HD.15.3'])
 
 # ---------- T.HD.6.2: the Platonic vertex defect and the Descartes sum ----------
 def chk_hd62():
@@ -445,7 +445,7 @@ def chk_hd62():
         if V - E + F != 2:
             return False, f"{name}: V - E + F = {V - E + F} != 2"
     return True, "delta_v/pi = (1, 1/2, 2/3, 1/5, 1/3) as T.HD.6.2 states; V*delta_v = 4pi; 2E = dV; V-E+F = 2"
-check("T.HD.6.2 [vertex defect & Descartes sum]", chk_hd62)
+check("T.HD.6.2 [vertex defect & Descartes sum]", chk_hd62, blocks=['T.HD.6.2'])
 
 # ---------- T.HD.3.2: the read-out ratios are distinct exact rationals ----------
 def chk_hd32():
@@ -470,7 +470,7 @@ def chk_hd32():
     if not (vals[0] < vals[1] < vals[2] < vals[3]):
         return False, f"ordering {vals}"
     return True, "W_3(0)/W_3(±1) = 4/3; 5336/1196 = 58/13; 4796/802 = 2398/401; 1 < 4/3 < 58/13 < 2398/401"
-check("T.HD.3.2 [read-out ratios distinct]", chk_hd32)
+check("T.HD.3.2 [read-out ratios distinct]", chk_hd32, blocks=['T.HD.3.2'])
 
 # ---------- T.HD.7.1/7.3/7.4: interaction strength, face census, nilpotent vertex ----------
 def chk_hd7():
@@ -528,7 +528,7 @@ def chk_hd7():
     if not np.allclose(W3 @ V - V @ W3, V):
         return False, "[W_3 (x) I, Vhat] != Vhat"
     return True, "I_F = 4Q^2 over 20 draws; face counts and Z_2 Burnside for K=2..13; Vhat rank-1 nilpotent, kernel 3, chiral"
-check("T.HD.7.1/7.3/7.4 [field trace, census, vertex]", chk_hd7)
+check("T.HD.7.1/7.3/7.4 [field trace, census, vertex]", chk_hd7, blocks=['T.HD.7.1', 'T.HD.7.3', 'T.HD.7.4'])
 
 # ---------- T.HD.9.4: the neutrino raises the threshold exactly ----------
 def chk_hd94():
@@ -564,7 +564,7 @@ def chk_hd94():
         return False, "Q not decreasing across the sample"
     return True, ("threshold gap = 2M0 m_nu + 2m_l m_nu + m_nu^2 exactly; window edge "
                   "sqrt(M0^2+G) - M0; Q strictly decreasing in m_nu, crossing once")
-check("T.HD.9.4 [neutrino threshold]", chk_hd94)
+check("T.HD.9.4 [neutrino threshold]", chk_hd94, blocks=['T.HD.9.4'])
 
 # ---------- T.HD.0.3: reversal preserves the mass spectrum ----------
 def chk_hd03():
@@ -606,4 +606,4 @@ def chk_hd03():
         if qv * qv != (-qv) * (-qv):
             return False, "mass not even in charge"
     return True, "omega fixes endpoints; counts and boundary invariant over all vertex regions; length symmetric; charge flips; m even in q"
-check("T.HD.0.3 [reversal mass invariance]", chk_hd03)
+check("T.HD.0.3 [reversal mass invariance]", chk_hd03, blocks=['T.HD.0.3'])

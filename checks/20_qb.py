@@ -96,7 +96,7 @@ def chk_qb02():
     if r != 5:
         ok=False; det.append(f"rank span{{Ê}} = {r} ≠ 5")
     return ok, "; ".join(det[:6])
-check("T.QB.0.5-0.7 [su(4) structure]", chk_qb02)
+check("T.QB.0.5-0.7 [su(4) structure]", chk_qb02, blocks=['T.QB.0.5', 'T.QB.0.6', 'T.QB.0.7'])
 
 # ---------- T.QB.0.8: dim su(4)=15, tr orthogonality ----------
 def chk_su4():
@@ -125,7 +125,7 @@ def chk_su4():
         if not np.allclose(X, X.conj().T, atol=1e-12):
             return False, "non-hermitian generator"
     return True, "dim span{Σ,Ê,W,J,K} = 15 = dim su(4); E0 ⊥ su(4), dim u(4)=16"
-check("T.QB.0.8 [u(4)/su(4) dims]", chk_su4)
+check("T.QB.0.8 [u(4)/su(4) dims]", chk_su4, blocks=['T.QB.0.8'])
 
 # ---------- D.QB.2.1/2.2 + T.QB.2.2: entropy potential phi_gamma ----------
 def chk_phi():
@@ -144,7 +144,7 @@ def chk_phi():
         if vals.min() < -1e-12:
             return False, f"φ''<0 at γ={gv}"
     return ok, "φ'' formula + φ''≥0 on domain, γ∈(0,1]"
-check("T.QB.2.2 [φ_γ identity & convexity]", chk_phi)
+check("T.QB.2.2 [φ_γ identity & convexity]", chk_phi, blocks=['T.QB.2.2'])
 
 # ---------- T.QB.2.2 thermal map: V decreases ----------
 def chk_thermal():
@@ -169,7 +169,7 @@ def chk_thermal():
         if V1 > V0 + 1e-15:
             return False, f"V increased: {V1} > {V0}"
     return True, "V(T_γ(ρ)) ≤ V(ρ) over random ρ"
-check("T.QB.2.2 [thermal map V-monotone]", chk_thermal)
+check("T.QB.2.2 [thermal map V-monotone]", chk_thermal, blocks=['T.QB.2.2'])
 
 
 # ---------- T.QB.1.2: E(γ) = δh ln2, δh ≤ 4 δτ ----------
@@ -185,7 +185,7 @@ def chk_entropy_bounds():
         if E > min(dh, 4*dtau)*math.log(2) + 1e-12 and dh <= 4*dtau:
             return False, "bound violated"
     return True, "E ≤ min(δh, 4δτ)·ln2 (2^4=16 gate)"
-check("T.QB.1.2 [entropy/τ bound]", chk_entropy_bounds)
+check("T.QB.1.2 [entropy/τ bound]", chk_entropy_bounds, blocks=['T.QB.1.2'])
 
 # ---------- T.BT.3.5 / D.BT.3.5: p_V, rho_circ = I4/4 ----------
 def chk_rho():
@@ -207,4 +207,4 @@ def chk_rho():
         S2 = -sum(l*math.log(l) for l in ev if l > 0)
         if S2 > math.log(4) + 1e-9: return False, f"S={S2} > ln4"
     return ok, f"S0(rho_circ)={S:.12f} ln4={math.log(4):.12f}"
-check("T.QB.2.1 [S0 max at I4/4]", chk_rho)
+check("T.QB.2.1 [S0 max at I4/4]", chk_rho, blocks=['T.QB.2.1'])
