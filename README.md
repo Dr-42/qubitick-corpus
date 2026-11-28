@@ -54,12 +54,13 @@ system.
 ## Building the PDF
 
 `tools/emit_pdf.py` writes `build/corpus.tex` from the database and compiles it
-with tectonic: one entry per block, in corpus order, and the build reports the page
-count it writes. Math does not wrap, so each display is broken at its own
-top-level operators — and the measure is not guessed, it is measured. A first pass typesets every candidate
-segment with `\settowidth` and reports its width; the second packs lines from those
-widths. That pass is cached in `build/widths.json` and re-measured only for
-segments it has not seen, so the second run of an unchanged corpus is quick.
+with tectonic: one entry per block, in corpus order, and it reports the page count
+it writes. Math does not wrap, so each display is broken at its own top-level
+operators — and the measure is not guessed, it is measured. A first pass typesets
+every candidate segment with `\settowidth` and reports its width; the second packs
+lines from those widths. That pass is cached in `build/widths.json` and re-measured
+only for segments it has not seen, so a second run of an unchanged corpus is quick.
+A citation in a proof is a link to the entry it names.
 
 There is no system TeX and no `/nix` on this machine. tectonic comes from a nix
 store that `tools/tectonic.sh` mounts at `/nix` with proot; the store lives at

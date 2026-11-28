@@ -63,7 +63,7 @@ ERA = {
 FIELD_LABEL = {"Stmt": "Statement", "Type": "Type", "Sema": "Semantics",
                "Proof": "Proof", "DOI": "DOI"}
 
-PREAMBLE = r"""\documentclass[10pt,twoside,fleqn]{book}
+PREAMBLE = r"""\documentclass[10pt,twoside,fleqn,openany]{book}
 \usepackage[a4paper,top=20mm,bottom=22mm,left=21mm,right=21mm,headheight=14pt]{geometry}
 \usepackage{amsmath,amssymb,mathtools}
 \usepackage{xcolor}
@@ -237,7 +237,9 @@ def _sanitize(seg):
     """For measuring: an unpaired \\left will not typeset, so set sizes instead.
 
     The match must stop at a control-word boundary: `\\leftarrow` is not `\\left`."""
-    return _RIGHT_WORD.sub(r"\\bigr", _LEFT_WORD.sub(r"\\bigl", seg))
+    seg = _RIGHT_WORD.sub(r"\\bigr", _LEFT_WORD.sub(r"\\bigl", seg))
+    # a link has no width of its own, and hyperref is not loaded to measure it
+    return re.sub(r"\\hyperlink\{[^}]*\}", "", seg)
 
 
 def _estimate(seg):
@@ -330,6 +332,23 @@ def tex_escape(s):
     return "".join(out)
 
 
+# a citation in a field is written [\text{A.1}] or [\text{A.2, D.BT.3.1}]; the ids
+# are what the DAG records, so they are what the page links to
+_CITE = re.compile(r"\[\s*\\text\{([^{}]*)\}\s*\]")
+_ID = re.compile(r"^[ADTM]\.(?:\d+|[A-Z]{2}\.\d+\.\d+)$")
+
+
+def link_citations(text):
+    """Point every citation at the entry it names."""
+    def repl(m):
+        parts = [p.strip() for p in m.group(1).split(",") if p.strip()]
+        if not parts or not all(_ID.match(p) for p in parts):
+            return m.group(0)
+        linked = ", ".join(r"\hyperlink{blk:%s}{%s}" % (p, p) for p in parts)
+        return "[\\text{%s}]" % linked
+    return _CITE.sub(repl, text)
+
+
 def tex_prose(s):
     out, i = [], 0
     while i < len(s):
@@ -419,21 +438,40 @@ def field_text(conn, bid, name):
         "SELECT t.text AS text, ft.sp AS sp, ft.nl AS nl FROM field_token ft"
         " JOIN token t ON t.id = ft.token_id"
         " WHERE ft.block_id = ? AND ft.field = ? ORDER BY ft.pos", (bid, name)).fetchall()
-    return "".join(("\n" if r["nl"] and k else " " if r["sp"] and k else "") + r["text"]
-                   for k, r in enumerate(toks))
+    joined = "".join(("\n" if r["nl"] and k else " " if r["sp"] and k else "") + r["text"]
+                     for k, r in enumerate(toks))
+    return link_citations(joined)
 
 
-def render_display(math, cite, widths):
+def display_lines(math, cite, widths):
+    """The lines one display is set as, packed to the measured width."""
     scan = Scan(math)
     cut_width = [widths.get(_md5(scan.text(0, c)), _estimate(scan.text(0, c)))
                  for c in scan.cuts()]
     full = scan.text(0, scan.n)
     full_width = widths.get(_md5(full), _estimate(full))
     cite_width = (widths.get(_md5(cite), _estimate(cite)) + 18) if cite else 0.0
-    lines = plan_lines(scan, cut_width, full_width, cite, cite_width, MEASURE_PT)
+    return plan_lines(scan, cut_width, full_width, cite, cite_width, MEASURE_PT)
+
+
+def render_display(math, cite, widths):
+    lines = display_lines(math, cite, widths)
     if len(lines) == 1:
         return "\\[\n  " + lines[0] + "\n\\]\n"
     return "\\begin{gather*}\n  " + " \\\\\n  ".join(lines) + "\n\\end{gather*}\n"
+
+
+def render_proof(displays, widths):
+    """A proof as one derivation: its rows share a display, spaced apart."""
+    rows = [display_lines(math, cite, widths) for math, cite in displays]
+    if all(len(r) == 1 for r in rows) and len(rows) == 1:
+        return "\\[\n  " + rows[0][0] + "\n\\]\n"
+    chunks = []
+    for i, row in enumerate(rows):
+        sep = " \\\\\n  " if i == 0 else " \\\\[2.2mm]\n  "
+        chunks.append((sep if i else "") + " \\\\\n  ".join(row))
+    return ("\\begin{gather*}\n  " + "".join(chunks) +
+            "\n\\end{gather*}\n")
 
 
 def build_tex(conn, widths):
@@ -483,8 +521,12 @@ def build_tex(conn, widths):
                 body.append("\\doi{%s}" % text.strip())
                 continue
             body.append("\\fldlabel{%s}" % FIELD_LABEL.get(f["name"], f["name"]))
-            for math, cite in display_source(text, f["name"]):
-                body.append(render_display(math, cite, widths))
+            displays = display_source(text, f["name"])
+            if f["name"] == "Proof":
+                body.append(render_proof(displays, widths))
+            else:
+                for math, cite in displays:
+                    body.append(render_display(math, cite, widths))
         head_extra = kind_name + ((" · " + b["field_kind"]) if b["field_kind"] else "")
         out.append("\\entry{%s}{%s}{%s}{%s}\n%%\n%s\n"
                    % (colour, b["id"], tex_escape(b["name"] or ""),
