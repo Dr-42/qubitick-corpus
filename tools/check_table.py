@@ -7,47 +7,17 @@ the corpus's blocks are named by at least one checker, and which are not.
 
 Run from the repo root: python3 tools/check_table.py [--uncovered]
 """
-import ast
 import os
-import re
 import sys
 from collections import Counter, defaultdict
 
 sys.path.insert(0, ".")
+from qcorpus.checkers import modules, registrations
 from qcorpus.corpus import census_cells, parse
 
-CHECKS = "checks"
+CHECKS = os.path.join("checks")
 SRC = "data/corpus/qubitick_source.md"
 CENSUS = "data/corpus/qubitick_census.md"
-# the runner lists its modules; reading that list keeps this tool from owning a
-# second copy of it that can drift
-RUNNER = os.path.join(CHECKS, "runner.py")
-
-
-def modules():
-    src = open(RUNNER, encoding="utf-8").read()
-    m = re.search(r"^MODULES\s*=\s*\[(.*?)\]", src, re.M | re.S)
-    return re.findall(r'"([^"]+)"', m.group(1))
-
-
-def registrations():
-    """Every `check(...)` registration as (module, name, ids), read statically."""
-    out = []
-    for mod in modules():
-        path = os.path.join(CHECKS, mod + ".py")
-        with open(path, encoding="utf-8") as f:
-            tree = ast.parse(f.read(), filename=path)
-        for node in ast.walk(tree):
-            if not (isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
-                    and node.func.id == "check"):
-                continue
-            name = node.args[0].value
-            ids = []
-            for kw in node.keywords:
-                if kw.arg == "blocks" and isinstance(kw.value, (ast.List, ast.Tuple)):
-                    ids = [e.value for e in kw.value.elts if isinstance(e, ast.Constant)]
-            out.append((mod, name, ids))
-    return out
 
 
 def main():

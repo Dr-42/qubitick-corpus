@@ -21,6 +21,9 @@ byte, and SQLite is created on demand and thrown away. Git tracks the markdown.
   `census_cells` for the annex's ids.
 - `qcorpus/store.py` — `ingest` is the only reader of markdown, `emit` the only
   writer.
+- `qcorpus/dag.py` — edges, forward and dangling violations, topological walk.
+- `qcorpus/ledger.py` — the corpus's own capacity law applied to its citation DAG.
+- `qcorpus/checkers.py` — which check names which id, read out of `checks/` with `ast`.
 
 ## Pipeline — one direction
 
@@ -48,6 +51,7 @@ honour both `sp` and `nl`, or every proof collapses onto one line.
 | `cd checks && /home/dsh/genspace/qubitick_formal/venv/bin/python runner.py` | 151 corpus checks |
 | `python3 tools/emit_pdf.py` | the corpus as LaTeX, compiled to `build/corpus.pdf` |
 | `python3 tools/doi_resolve.py` | resolves every cited DOI through Crossref into `tools/references.json` |
+| `python3 tools/mcp_dag.py` | the citation DAG as an MCP server on stdio; `--list`, `--call TOOL` |
 
 The checks runner needs the sympy venv that `qubitick_formal` left behind; the PDF
 build needs tectonic, which is neither in that venv nor on the system.
@@ -96,6 +100,48 @@ and listed once more as *References* at the back. A citation that names more tha
 eight blocks — `T.BO.4.4` names twenty-three — is set as continuation lines inside
 its column rather than run past the margin, and `\allowdisplaybreaks` lets a long
 display break between rows instead of pushing a blank page.
+
+## The graph over MCP
+
+The corpus is a graph before it is a document. `citation` holds one row per edge, and
+the edge is typed by the field and the aligned row it sits on: not "`T.BO.4.4` rests on
+`T.BO.4.3`" but "*row 2 of its proof* rests on `T.BO.4.3`". `tools/mcp_dag.py` puts
+that graph behind the Model Context Protocol, so a model walks the corpus instead of
+grepping it:
+
+| tool | answers |
+|---|---|
+| `qbit_block(id)` | the block: fields verbatim, prose, DOI record |
+| `qbit_uses(id, row?)` | what it uses, row by row, with each row's own math |
+| `qbit_usedby(id)` | every row that cites it |
+| `qbit_closure(id, direction)` | everything it rests on / everything resting on it |
+| `qbit_path(from, to)` | a shortest citation chain, naming the row per step |
+| `qbit_impact(id)` | reverse closure, its strata, the checks to re-run |
+| `qbit_search(q)` | ids, symbols, names, prose, fields, DOIs |
+| `qbit_checks(id)` | the checks that name it, or the whole table |
+| `qbit_ledger(id?, stratum?)` | capacity law per site, overflows, `log2 G` |
+| `qbit_validate()` | fixed point, dangling, forward, cycles, pinned counts |
+
+Transport is stdio, one JSON-RPC message per line, implemented here because no MCP SDK
+is installed in either interpreter in this workspace. Loading the corpus is the same
+5s `store.ingest`; the server does it once and answers from memory. Register it:
+
+    {
+      "mcpServers": {
+        "qubitick-dag": {
+          "command": "python3",
+          "args": ["/home/dsh/genspace/qubitick_db/tools/mcp_dag.py"]
+        }
+      }
+    }
+
+Without a client, `--list` prints the tools and `--call qbit_validate` runs one:
+
+    python3 tools/mcp_dag.py --call qbit_uses --json '{"id":"T.BO.4.4","row":2}'
+
+The server is read-only. The corpus is edited in the database -- ingest, change the
+rows, emit, run the tests -- and an edit over the wire would skip the gate that keeps
+`emit(db)` byte-identical to the tracked markdown.
 
 ## Invariants — each enforced by a test
 
