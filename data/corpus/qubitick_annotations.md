@@ -658,6 +658,18 @@ The two dark sectors are distinct because their weights differ. The extremal ent
 
 The law ring admits at least one valid ledger. Rescaling the tick scale by a positive factor rescales every charge by a fixed power while leaving the capacity, the counts, the mass ratio and the two dark weights untouched — and any one of the listed failures refutes the axioms jointly with the real/virtual split and the weights.
 
+**D.BO.5.1** $E_{\mathrm{crit}},S_{\mathrm{crit}},k_{\mathrm{crit}}$ — **Continuum Yardsticks** · Phys.
+
+The three thresholds that decide whether an interior mode is resolved: a critical energy and a critical entropy, both linear in the radius and inversely proportional to the tick scale, and a critical level count that is the interior energy squared times half the logarithm of two.
+
+**T.BO.5.1** $E_{\mathrm{crit}},S_{\mathrm{crit}},k_{\mathrm{crit}},\mathfrak{h}_0$ — **Universal Continuum** · Phys.
+
+The tick scale is the corpus's only dimensionful input, and its dimensionless content does not see it: rescaling the tick scale inverts the two critical thresholds while the critical level count and every count, ratio and dark weight in the list stay fixed. Both thresholds diverge as the tick scale goes to zero, so the limit is reached from inside the structure rather than imported; nothing beyond the six axioms and the two definitions is asked for.
+
+**T.BO.5.2** $F_{D^-},\mathcal{K}^{(A)},\mathcal{K}^{(D^-)},w_{D^-}$ — **Locked Sector Algebra** · Phys.
+
+The dark sector carries no gauge structure. Below the capacity it projects to zero on every accessible level and its kernel is orthogonal to the accessible algebras; above the capacity a Lie homomorphism from the special unitary algebra into any accessible algebra must vanish; an abelian algebra meets the dark kernel only at zero; and its weight is zero in every admissible ledger, so it generates no direction of any accessible algebra.
+
 ---
 
 ## FR — Fermionic Strata: Strata 3 at Era 1
@@ -1150,9 +1162,9 @@ The fixed-point map is a decreasing rational function, and its positive fixed po
 
 The momentum resolvent's pole is exactly the mass-shell condition, and any linear combination vanishing identically on shell is the mass-shell operator up to scale — at unit lapse and zero shift the coefficients normalise to one, minus one and zero. The cross-section follows from the squared coupling, and the supremum vertex is nilpotent.
 
-**D.HD.15.1** $D_n,w_{\mathrm{mat}}^{(n)},\mathcal{B}_{\mathrm{ens}}^{(n)},J_3,J_2,E_{\mathrm{crit}},S_{\mathrm{crit}},k_{\mathrm{crit}}$ — **Fluctuation Ratios** · Phys.
+**D.HD.15.1** $D_n,w_{\mathrm{mat}}^{(n)},\mathcal{B}_{\mathrm{ens}}^{(n)},J_3,J_2$ — **Fluctuation Ratios** · Phys.
 
-The geometric sum over $n$ terms normalises the $n$-level matter weight, and the ensemble binding is twice the level count times the difference between that weight and one. The two fluctuation ratios measure how far the mean energy times the mean inverse energy exceeds one, and the critical energy, entropy and level count are thresholds scaling linearly with the radius.
+The geometric sum over $n$ terms normalises the $n$-level matter weight, and the ensemble binding is twice the level count times the difference between that weight and one. The two fluctuation ratios measure how far the mean energy times the mean inverse energy exceeds one.
 
 **T.HD.15.1** $w_{\mathrm{mat}}^{(n)},\mathcal{B}_{\mathrm{ens}}^{(n)},m_2^2,J_3,J_2$ — **Level Mean** · Phys.
 
@@ -1160,12 +1172,14 @@ The mean energy runs from just above two up to twice the level count, and the va
 
 **T.HD.15.2** $\delta_v^{\mathrm{dod}},E_{\mathrm{crit}},\rho_{D^-}$ — **Dodecahedral Defect** · Phys.
 
-Exactly five pairs of integers at least three satisfy the Platonic inequality, and among them the minimum of two minus the product over the first is one fifth, uniquely at the pair five and three — the dodecahedron. The dodecahedral angle's scaled reciprocal satisfies a quartic whose square root stays below seven, and the lock-ledger sums over the five solids are read off from the overflow.
+Exactly five pairs of integers at least three satisfy the Platonic inequality, and among them the minimum of two minus the product over the first is one fifth, uniquely at the pair five and three — the dodecahedron. The dodecahedral angle's scaled reciprocal satisfies a quartic whose square root stays below seven, at a radius of one tick the critical energy is two, and the lock-ledger sums over the five solids are read off from the overflow.
 
-**T.HD.15.3** $\Sigma_L,r_a$ — **Continuum Divergence** · Phys.
+**T.HD.15.3** $\Sigma_L,r_a$ — **Cycle Floor Bounds** · Phys.
 
-A cycle floor carries one unit of interior energy per edge, and the mass built from it diverges as the tick scale vanishes — for any positive strength. A deviation from the maximally mixed state expands over the fifteen frame directions with its spectrum confined to the quarter-width interval, and every two-site expectation of a state stays within the unit bound.
+A cycle floor carries one unit of interior energy per edge. A deviation from the maximally mixed state expands over the fifteen frame directions with its spectrum confined to the quarter-width interval, and every two-site expectation of a state stays within the unit bound.
 
+
+---
 
 ## AT — Atomic Strata: Strata 5 at Era 2
 
@@ -1325,6 +1339,8 @@ The square of the connection splits into the sum of the factor matrices' squares
 
 The commutant of the spin algebra on the tensor power is spanned by the permutation operators, and the projections sit at the weight fixed by the level; the pair correlations commute with the total spin, each projecting onto a three-dimensional space of the same size. Their sum over all pairs is twice the total spin squared minus a term proportional to the number of sites, and the change of basis in the second factor carries the connection across without change; the floor connection is Hermitian and anticommutes with the lifted chirality.
 
+
+---
 
 ## IT — Isotopic Strata: Strata 6 at Era 2
 
