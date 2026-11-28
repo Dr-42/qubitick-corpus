@@ -10,9 +10,11 @@ A citation row is:
     target  a block id, or a tag name
     literal the span as written, so ranges and oddities stay visible
 
-Ranges expand against the block list in **reading order**, which is what makes
-`T.BO.0.8-4.3` resolvable: its tail names a tier, so the right endpoint is
-completed from the left one's stratum.
+A span literal expands against the block list in **reading order**, so its tail may
+name only a tier: `T.BO.0.8-4.3` is completed from the left endpoint's stratum. The
+corpus writes none of these — `tests/test_dag.py` refuses a span and every member is
+named — but `resolve_span` stays: it is what `tools/discretise_ranges.py` used to
+write the members out, and what reading a span still means.
 """
 
 import re

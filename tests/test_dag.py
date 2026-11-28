@@ -43,15 +43,29 @@ class TestDependencies(unittest.TestCase):
         topo = dag.topological(self.blocks, by_block)
         self.assertEqual(len(topo), len(self.blocks))
 
-    def test_cross_tier_range_expands(self):
-        span = {r["target"] for r in self.internal
-                if r["src"] == "T.BO.4.4" and r["literal"] == "T.BO.0.8\u20134.3"}
-        self.assertIn("T.BO.0.8", span)
-        self.assertIn("T.BO.4.3", span)
-        self.assertIn("T.BO.2.5", span)
-        # a range means every block between its endpoints in reading order, so the
-        # four M blocks that sit inside the span are swept in with the theorems
-        self.assertEqual(len(span), 37)
+    def test_no_citation_is_a_span(self):
+        """A citation names its members one by one.
+
+        A span literal expands against reading order, so a block inserted between
+        its endpoints joins the citation without anyone writing it down -- the
+        count moves and no diff shows it. The corpus states every member instead.
+        """
+        for r in self.rows:
+            self.assertNotIn("\u2013", r["literal"], r)
+            self.assertNotIn("\u2014", r["literal"], r)
+
+    def test_the_whole_cited_unit_is_written_out(self):
+        """T.BO.4.4's closure cites the eleven tiers of BT..BO one block at a time."""
+        by_row = {}
+        for r in self.internal:
+            if r["src"] == "T.BO.4.4":
+                by_row.setdefault(r["row"], []).append(r["target"])
+        longest = max(by_row.values(), key=len)
+        for bid in ("T.BO.0.8", "T.BO.0.12", "M.BO.1.1", "D.BO.2.4", "T.BO.3.4",
+                    "M.BO.4.2", "T.BO.4.3"):
+            self.assertIn(bid, longest)
+        # 37 members of the span it used to name, plus T.QB.0.15 carrying an operand
+        self.assertEqual(len(longest), 38)
 
     def test_tags_are_not_block_citations(self):
         self.assertTrue(all(r["target"].count(".") >= 1 for r in self.internal))

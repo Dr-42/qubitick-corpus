@@ -70,7 +70,9 @@ class TestParity(unittest.TestCase):
         # a first-time citation label is a vocabulary token (T.FR.1.4, T.BT.0.5).
         # The fields carry no English; the eighteen M blocks add their own symbols
         # and DOI strings, and two letter runs only their proofs write: gH, gx.
-        self.assertEqual(n, 998)
+        # Discrete citations cost no literal of their own: the three span literals
+        # are gone and two ids are named for the first time.
+        self.assertEqual(n, 997)
 
 
 if __name__ == "__main__":

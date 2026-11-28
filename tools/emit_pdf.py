@@ -71,6 +71,7 @@ PREAMBLE = r"""\documentclass[10pt,twoside,fleqn,openany]{book}
 \usepackage{needspace}
 \usepackage[hidelinks,bookmarks=true,bookmarksnumbered=false]{hyperref}
 \allowdisplaybreaks[2]
+\allowdisplaybreaks[2]
 
 \definecolor{axmc}{HTML}{B3455E}
 \definecolor{mthc}{HTML}{8163A8}
@@ -109,6 +110,14 @@ PREAMBLE = r"""\documentclass[10pt,twoside,fleqn,openany]{book}
   {\small\ttfamily\href{https://doi.org/#1}{#1}}\par%
 }
 \newcommand{\annot}[1]{\par{\small\itshape\color{black!72}#1}\par\vspace{0.4mm}}
+\newcommand{\refentry}[2]{%
+  \par\vspace{0.6mm}{\sffamily\scriptsize\color{black!55}REFERENCE}\hspace{1.6mm}%
+  {\scriptsize\raggedright\hypertarget{ref#1}{}[#1]\hspace{2.2mm}#2\par}%
+}
+\newcommand{\bibentry}[2]{%
+  \par\vspace{1.6mm}\noindent{\small[#1]}\hspace{2.6mm}%
+  \parbox[t]{\dimexpr\linewidth-9mm\relax}{\small\raggedright #2\par}%
+}
 \newcommand{\entry}[4]{%
   \colorlet{blkc}{#1}%
   \blockhead{#2}{#3}{#4}%
@@ -414,6 +423,130 @@ def display_source(text, name):
     return [(" ".join(text.split()), "")]
 
 
+# ---------------------------------------------------------------- references
+# The corpus field holds a DOI and nothing else, so what a reader sees beside an
+# import is built here, from the record `tools/doi_resolve.py` took off Crossref.
+# The style is the one mathematics and physics use -- author, italic title, journal
+# abbreviated, volume in bold, year in parentheses, pages, then the DOI -- and the
+# numbered list at the back is the same record once more.
+
+JOURNAL = {
+    "Mathematische Annalen": "Math. Ann.",
+    "Transactions of the American Mathematical Society": "Trans. Amer. Math. Soc.",
+    "The Annals of Mathematics": "Ann. of Math.",
+    "Zeitschrift für Physik": "Z. Phys.",
+    "Acta Mathematica": "Acta Math.",
+    "Journal of Mathematical Physics": "J. Math. Phys.",
+    "An Introduction To The Theory Of Numbers": "An Introduction to the Theory of Numbers",
+}
+
+_GREEK = {"\u00e4": r'\"a', "\u00f6": r'\"o', "\u00fc": r'\"u', "\u00c4": r'\"A',
+          "\u00d6": r'\"O', "\u00dc": r'\"U', "\u00df": r"\ss{}",
+          "\u00e9": r"\'e", "\u00e8": r"\`e", "\u00ea": r"\^e", "\u00e0": r"\`a",
+          "\u00e7": r"\c{c}", "\u00f1": r"\~n", "\u00f8": r"\o{}", "\u00e5": r"\aa{}"}
+
+
+def tex_ref(s):
+    """Reference text: corpus escaping, plus the accented letters a title may carry."""
+    out = []
+    for ch in s:
+        if ch in _GREEK:
+            out.append(_GREEK[ch])
+        elif ch == "\ufffd":
+            out.append("")
+        else:
+            out.append(tex_escape(ch))
+    return "".join(out)
+
+
+def load_references():
+    path = os.path.join(HERE, "tools", "references.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def _undoubled(name):
+    """`Oxford University PressOxford` -> `Oxford University Press`.
+
+    Some Crossref records repeat the front of the publisher at the end, so the tail
+    is dropped while it still matches the head. Nothing is guessed: the test is that
+    the trailing characters are literally the leading ones."""
+    while len(name) > 3:
+        hit = False
+        for n in range(len(name) // 2, 3, -1):
+            if name[-n:] == name[:n]:
+                name = name[:-n]
+                hit = True
+                break
+        if not hit:
+            break
+    return name
+
+
+def _pages(page):
+    return tex_ref(page.replace("-", "\u2013").replace("\u2013\u2013", "\u2013"))
+
+
+def format_reference(rec):
+    """One record as a citation: mathematician's order, DOI last, always present."""
+    authors = rec.get("authors") or []
+    if len(authors) == 1:
+        who = tex_ref(authors[0])
+    elif len(authors) == 2:
+        who = "%s and %s" % (tex_ref(authors[0]), tex_ref(authors[1]))
+    elif authors:
+        who = "%s, and %s" % (", ".join(tex_ref(a) for a in authors[:-1]),
+                              tex_ref(authors[-1]))
+    else:
+        who = ""
+    title = tex_ref(rec.get("title", ""))
+    container = JOURNAL.get(rec.get("container", ""), tex_ref(rec.get("container", "")))
+    year = tex_ref(rec.get("year", ""))
+    volume = tex_ref(rec.get("volume", ""))
+    issue = tex_ref(rec.get("issue", ""))
+    pages = _pages(rec.get("page", ""))
+    publisher = tex_ref(_undoubled(rec.get("publisher", "")))
+    doi = rec.get("doi", "")
+    kind = rec.get("type", "")
+
+    parts = []
+    if who:
+        parts.append(who)
+    if kind in ("book", "monograph", "edited-book") or not container:
+        if title:
+            parts.append(r"\emph{%s}" % title)
+        if publisher and year:
+            parts.append("%s, %s" % (publisher, year))
+        elif year:
+            parts.append(year)
+    elif kind == "book-chapter":
+        if title:
+            parts.append(r"\emph{%s}" % title)
+        parts.append(r"in \emph{%s}" % container)
+        if publisher and year:
+            parts.append("%s, %s" % (publisher, year))
+        elif year:
+            parts.append(year)
+        if pages:
+            parts.append("pp.~%s" % pages)
+    else:
+        if title:
+            parts.append(r"\emph{%s}" % title)
+        journal = container + (r" \textbf{%s}" % volume if volume else "")
+        if year:
+            journal += " (%s)" % year
+        if issue:
+            journal += ", no.~%s" % issue
+        if pages:
+            journal += ", %s" % pages
+        parts.append(journal)
+    text = ", ".join(parts)
+    text += r". \href{https://doi.org/%s}{\texttt{doi:%s}}" % (doi, tex_escape(doi))
+    return text
+
+
 def collect_segments(conn):
     """Every segment a packing decision could need, for the measurement pass."""
     segs = set()
@@ -443,8 +576,37 @@ def field_text(conn, bid, name):
     return link_citations(joined)
 
 
+CITE_IDS = re.compile(r"\\text\{[^}]*\}")
+CITE_STACK = 8            # ids a single line of citation may carry before wrapping
+
+
+def _cite_lines(cite, widths, budget):
+    """A citation list as continuation lines, each charged to the measure.
+
+    The list is a list of ids, so it may be broken anywhere between them: a display
+    whose citation names fifteen blocks is wrapped rather than run off the page."""
+    rows, cur, w = [], [], widths.get(_md5(r"\qquad "), 40.0)
+    cells = CITE_IDS.findall(cite)
+    for cell in cells:
+        tw = widths.get(_md5(cell), _estimate(cell))
+        if cur and w + tw + 3.0 > budget:
+            rows.append(cur)
+            cur, w = [], widths.get(_md5(r"\qquad "), 40.0)
+        cur.append(cell)
+        w += tw + 3.0
+    if cur:
+        rows.append(cur)
+    out = []
+    for k, row in enumerate(rows):
+        out.append(r"\qquad [%s%s]" % (", ".join(row), "," if k < len(rows) - 1 else ""))
+    return out
+
+
 def display_lines(math, cite, widths):
     """The lines one display is set as, packed to the measured width."""
+    if len(CITE_IDS.findall(cite)) > CITE_STACK:
+        lines = display_lines(math, "", widths)
+        return lines + _cite_lines(cite, widths, MEASURE_PT)
     scan = Scan(math)
     cut_width = [widths.get(_md5(scan.text(0, c)), _estimate(scan.text(0, c)))
                  for c in scan.cuts()]
@@ -484,6 +646,16 @@ def build_tex(conn, widths):
     ncite = conn.execute("SELECT count(*) FROM citation WHERE kind='block'").fetchone()[0]
     ndoi = conn.execute("SELECT count(*) FROM field WHERE name='DOI'").fetchone()[0]
 
+    # one number per source, in the order the corpus first borrows it
+    refs = load_references()
+    ref_number = {}
+    for b in blocks:
+        if conn.execute("SELECT 1 FROM field WHERE block_id = ? AND name = 'DOI'",
+                        (b["id"],)).fetchone():
+            doi = field_text(conn, b["id"], "DOI").strip()
+            if doi in refs and doi not in ref_number:
+                ref_number[doi] = len(ref_number) + 1
+
     out = [PREAMBLE, r"\begin{document}", r"\frontmatter", r"\thispagestyle{empty}",
            r"\begin{center}", r"\vspace*{28mm}",
            r"{\sffamily\Huge\bfseries $\langle$qu(b(i(t|t)ick))$\rangle$}\par",
@@ -498,8 +670,8 @@ def build_tex(conn, widths):
            r"\begin{center}{\footnotesize\color{black!60}",
            r"Each entry is numbered by its id. \texttt{Stmt} is what the block asserts,"
            r" \texttt{Type} fixes its symbols, \texttt{Sema} writes its meaning,"
-           r" \texttt{Proof} derives it, and a \texttt{Method} entry carries the DOI of"
-           r" the standard result it borrows.",
+           r" \texttt{Proof} derives it, and a \texttt{Method} entry carries the reference"
+           r" it borrows, resolved from its DOI and listed at the back.",
            r"}\end{center}", r"\vspace*{12mm}", r"\tableofcontents", r"\mainmatter"]
 
     cur = object()
@@ -518,7 +690,10 @@ def build_tex(conn, widths):
                               (b["id"],)).fetchall():
             text = field_text(conn, b["id"], f["name"])
             if f["name"] == "DOI":
-                body.append("\\doi{%s}" % text.strip())
+                doi = text.strip()
+                n = ref_number.get(doi)
+                body.append("\\refentry{%d}{%s}" % (n, format_reference(refs[doi]))
+                            if n else "\\doi{%s}" % tex_ref(doi))
                 continue
             body.append("\\fldlabel{%s}" % FIELD_LABEL.get(f["name"], f["name"]))
             displays = display_source(text, f["name"])
@@ -531,6 +706,16 @@ def build_tex(conn, widths):
         out.append("\\entry{%s}{%s}{%s}{%s}\n%%\n%s\n"
                    % (colour, b["id"], tex_escape(b["name"] or ""),
                       tex_escape(head_extra), "\n".join(body)))
+    if ref_number:
+        out.append("\n\\clearpage\\chapter*{References}\n")
+        out.append(r"\addcontentsline{toc}{chapter}{References}")
+        out.append(r"\markboth{References}{References}")
+        out.append(r"\vspace{-2mm}{\sffamily\scriptsize\color{black!55}"
+                   r"the standard mathematics each Method entry borrows, resolved from its DOI}"
+                   r"\par\vspace{3.5mm}")
+        for doi, n in sorted(ref_number.items(), key=lambda kv: kv[1]):
+            out.append("\\bibentry{%d}{%s}" % (n, format_reference(refs[doi])))
+
     out.append("\n\\end{document}\n")
     return "\n".join(out)
 

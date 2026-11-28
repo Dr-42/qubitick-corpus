@@ -48,6 +48,8 @@ honour both `sp` and `nl`, or every proof collapses onto one line.
 | `cd checks && /home/dsh/genspace/qubitick_formal/venv/bin/python runner.py` | 151 corpus checks |
 | `python3 tools/emit_pdf.py` | the corpus as LaTeX, compiled to `build/corpus.pdf` |
 | `python3 tools/add_m_proofs.py` | writes the `Proof` of every import through the database (idempotent) |
+| `python3 tools/discretise_ranges.py` | rewrites a span citation as the ids it names (idempotent) |
+| `python3 tools/doi_resolve.py` | resolves every cited DOI through Crossref into `tools/references.json` |
 
 The checks runner needs the sympy venv of the retired `qubitick_formal`
 workspace; the PDF build needs tectonic, which is neither in that venv nor on the
@@ -76,6 +78,21 @@ copy the closure out of a store that has the packages:
 
 `pdftoppm` and `pdfinfo` come from the same store, for looking at the result.
 
+An import prints a reference, not an opaque string: `tools/references.json` holds
+what Crossref answered for its DOI — authors, title, journal or publisher, volume,
+pages, year — and the entry sets it in the order mathematics and physics use, with
+the DOI last as a link:
+
+    M. H. Stone, *The theory of representations for Boolean algebras*,
+    Trans. Amer. Math. Soc. 40 (1936), no. 1, 37–111.
+    doi:10.1090/s0002-9947-1936-1501865-8
+
+The same eighteen records are numbered in the order the corpus first borrows them
+and listed once more as *References* at the back. A citation that names more than
+eight blocks — `T.BO.4.4` names thirty-eight — is set as continuation lines under
+its display rather than run past the margin, and `\allowdisplaybreaks` lets a long
+display break between rows instead of pushing a blank page.
+
 ## Invariants — each enforced by a test
 
 1. `emit(db)` is byte-identical to the tracked aggregate.
@@ -88,7 +105,10 @@ copy the closure out of a store that has the packages:
    or the annex defines.
 
 Pinned counts live in `tests/test_store.py`: 1789 internal citation rows, 0 tag
-rows, 998 vocabulary tokens. Change them deliberately, with the corpus.
+rows, 997 vocabulary tokens. Change them deliberately, with the corpus. A citation
+names its members one at a time — no span literal survives, and a test refuses one:
+a span expands against reading order, so a block inserted inside it would join the
+citation with no diff to show for it.
 
 ## Checks name the id they verify
 
@@ -108,7 +128,8 @@ asserts each check names at least one id and that every named id exists.
 ## The `text` kind
 
 `\text{...}` is the only place language lives, and it holds block ids only: no
-English, no judgement tags. A borrowed method is a block of its own — kind `M`,
+English, no judgement tags, and one id per `\text{}` — `[\text{T.BO.0.8},
+\text{T.BO.0.9}, ...]` rather than a span. A borrowed method is a block of its own — kind `M`,
 with a `DOI` — so `[M.BT.3.1]` is a real edge in the DAG rather than a label. The
 kind can be narrowed to ids and removed.
 
