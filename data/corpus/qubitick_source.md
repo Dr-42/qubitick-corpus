@@ -97,7 +97,7 @@ DOI: 10.1007/bf01449999
 
 D.BT.1.1 [\mathbb{Z},\mathbb{Q}]
 Type: \mathbb{Z}, \mathbb{Q} : \mathbf{Set} \wedge \Delta_{m-1}(\mathbb{Q}) \subset \mathbb{Q}^m
-Sema: \bigl( (a,b) \sim_{\mathbb{Z}} (c,d) :\iff a + d = b + c \bigr) \wedge \mathbb{Z} := (\tau \times \tau) / {\sim_{\mathbb{Z}}} \wedge \bigl( (p,q) \sim_{\mathbb{Q}} (r,s) :\iff p \cdot s = q \cdot r \bigr) \wedge \mathbb{Q} := (\mathbb{Z} \times (\mathbb{Z} \setminus \{0\})) / {\sim_{\mathbb{Q}}} \wedge \Delta_{m-1}(\mathbb{Q}) := \Bigl\{ s \in \mathbb{Q}_{\ge 0}^m : \sum_{j=1}^{m} s_j = 1 \Bigr\}
+Sema: \bigl( (a,b) \sim_{\mathbb{Z}} (c,d) :\iff a + d = b + c \bigr) \wedge \mathbb{Z} := (\tau \times \tau) / {\sim_{\mathbb{Z}}} \wedge \bigl( (p,q) \sim_{\mathbb{Q}} (r,s) :\iff p \cdot s = q \cdot r \bigr) \wedge \mathbb{Q} := \bigl( \mathbb{Z} \times (\mathbb{Z} \setminus \{0\}) \bigr) / {\sim_{\mathbb{Q}}} \wedge \Delta_{m-1}(\mathbb{Q}) := \Bigl\{ s \in \mathbb{Q}_{\ge 0}^m : \sum_{j=1}^{m} s_j = 1 \Bigr\}
 
 D.BT.1.2 [D_\tau]
 Type: D_\tau : \tau_+ \to \mathbb{Q}_{>0}
@@ -129,7 +129,7 @@ Proof:
 \[\begin{aligned}
 (\tau, +, \cdot, \tau_0, {}^+\tau_0, \le) &\cong (\mathbb{N}, +, \cdot, 0, 1, \le) && [\text{D.BT.0.5}, \text{T.BT.0.2}] \\
 \mathbb{Z} = (\tau \times \tau) / {\sim_{\mathbb{Z}}} &\implies \tau \hookrightarrow \mathbb{Z} && [\text{D.BT.1.1}, \text{M.BT.1.1}] \\
-\mathbb{Q} = (\mathbb{Z} \times (\mathbb{Z} \setminus \{0\})) / {\sim_{\mathbb{Q}}} &\implies \tau \hookrightarrow \mathbb{Z} \hookrightarrow \mathbb{Q} && [\text{D.BT.1.1}, \text{M.BT.1.1}] \quad \blacksquare
+\mathbb{Q} = \bigl( \mathbb{Z} \times (\mathbb{Z} \setminus \{0\}) \bigr) / {\sim_{\mathbb{Q}}} &\implies \tau \hookrightarrow \mathbb{Z} \hookrightarrow \mathbb{Q} && [\text{D.BT.1.1}, \text{M.BT.1.1}] \quad \blacksquare
 \end{aligned}\]
 
 T.BT.1.2 [D_\tau]
