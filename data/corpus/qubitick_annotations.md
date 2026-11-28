@@ -249,6 +249,22 @@ The only operators commuting with every $\mathrm{SU}(2)$ conjugation are the two
 ---
 
 ## QB — Qubitic Strata: Strata 1 at Era 0
+**M.QB.0.1** $\mathrm{SO3}$ — **Spin Cover** · Math.
+
+Conjugation by a unitary of determinant one is a rotation, every rotation arises that way, and the two unitaries that give the same rotation are opposites: the cover is two to one.
+
+**M.QB.2.1** $\mathrm{GB}$ — **Gauss Bonnet** · Math.
+
+The curvature of a closed surface integrates to a fixed multiple of its Euler characteristic, so the integral is a topological invariant.
+
+**M.QB.2.2** $\mathrm{AN}$ — **Mean Value** · Math.
+
+A differentiable function attains its average slope somewhere inside the interval, which is what converts a local derivative into a global bound.
+
+**M.QB.2.3** $\mathrm{JN}$ — **Convexity Gives the Mean Bound** · Math.
+
+For a convex function the value at a weighted mean of points is at most the weighted mean of the values, with no hypothesis beyond convexity and unit total weight.
+
 
 **D.QB.0.1** $\mathcal{E}_{st},f_{AB}{}^C$ — **Signed Eigenspaces** · Math.
 

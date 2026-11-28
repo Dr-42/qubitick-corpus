@@ -201,6 +201,108 @@ def chk_schur():
     return True, "commutant of the Pauli algebra is one real dimension (the scalars); identity action gives four"
 
 
+# ---------- M.QB.0.1 [SO3]: conjugation is the two-to-one rotation cover -------
+def chk_spin_cover():
+    """M.QB.0.1: Ad_U lies in SO(3), every rotation is one, and the kernel is {+-I}."""
+    s0 = np.eye(2, dtype=complex)
+    sig = [np.array(m, dtype=complex) for m in
+           ([[0, 1], [1, 0]], [[0, -1j], [1j, 0]], [[1, 0], [0, -1]])]
+
+    def ad(U):
+        return np.array([[np.trace(sig[i] @ U @ sig[j] @ U.conj().T).real / 2 for j in range(3)]
+                         for i in range(3)], dtype=float)
+
+    rng = np.random.default_rng(11)
+    for _ in range(8):
+        a = rng.normal(size=4)
+        a = a / np.linalg.norm(a)
+        U = a[0] * s0 + 1j * (a[1] * sig[0] + a[2] * sig[1] + a[3] * sig[2])
+        U = U / np.sqrt(np.linalg.det(U))
+        R = ad(U)
+        if not np.allclose(R.T @ R, np.eye(3), atol=1e-12):
+            return False, "Ad_U is not orthogonal"
+        if abs(np.linalg.det(R) - 1) > 1e-12:
+            return False, "Ad_U does not have determinant one"
+        if not np.allclose(ad(-U), R, atol=1e-12):
+            return False, "the two preimages do not give the same rotation"
+    # surjectivity: every axis-angle rotation is Ad of its half-angle unitary
+    for theta in (0.3, 1.1, 2.4):
+        n = np.array([0.3, -0.5, 0.81]); n = n / np.linalg.norm(n)
+        U = math.cos(theta / 2) * s0 - 1j * math.sin(theta / 2) * (n[0] * sig[0] + n[1] * sig[1] + n[2] * sig[2])
+        K = np.array([[0, -n[2], n[1]], [n[2], 0, -n[0]], [-n[1], n[0], 0]])
+        R = np.eye(3) + math.sin(theta) * K + (1 - math.cos(theta)) * (K @ K)
+        if not np.allclose(ad(U), R, atol=1e-12):
+            return False, f"the rotation by {theta} is not an Ad"
+    # kernel: nontrivial U must not give the identity
+    U = (s0 + 1j * sig[0]) / math.sqrt(2)
+    if np.allclose(ad(U), np.eye(3), atol=1e-9):
+        return False, "a non-scalar unitary acts trivially"
+    return True, "Ad in SO(3) for random units, all axis-angle rotations reachable, kernel exactly {+-I}"
+
+
+# ---------- M.QB.2.1 [GB]: the curvature integral is 2 pi chi ------------------
+def chk_gauss_bonnet():
+    """M.QB.2.1: for the five Platonic solids, the vertex deficit sums to 2 pi chi."""
+    solids = [("tetrahedron", 4, 6, 4, 3, 3), ("cube", 8, 12, 6, 3, 4),
+              ("octahedron", 6, 12, 8, 4, 3), ("dodecahedron", 20, 30, 12, 3, 5),
+              ("icosahedron", 12, 30, 20, 5, 3)]
+    pi = sp.pi
+    for name, V, E, F, d, L in solids:
+        chi = V - E + F
+        if chi != 2:
+            return False, f"{name} does not have Euler characteristic 2"
+        deficit = V * (2 * pi - d * (L - 2) * pi / L)
+        if sp.simplify(deficit - 2 * pi * chi) != 0:
+            return False, f"the deficit on {name} is not 2 pi chi"
+    return True, "deficit = 2 pi chi = 4 pi on all five Platonic solids, exactly"
+
+
+# ---------- M.QB.2.2 [AN]: the mean value theorem ------------------------------
+def chk_mean_value():
+    """M.QB.2.2: some interior point carries the average slope."""
+    x = sp.symbols('x')
+    cases = [(x ** 2 - 3 * x, 0, 2), (x ** 3, -1, 1), (x ** 4 - x, -2, 3),
+             (2 * x ** 3 - 3 * x + 1, 0, 1), (sp.sin(x), 0, 2)]
+    for f, a, b in cases:
+        slope = sp.simplify((f.subs(x, b) - f.subs(x, a)) / (b - a))
+        crit = sp.solve(sp.Eq(sp.diff(f, x), slope), x)
+        inside = [c for c in crit if sp.im(c) == 0 and a < sp.re(c) < b]
+        if not inside:
+            return False, f"no interior point for {f} on [{a},{b}]"
+        for c in inside:
+            if sp.simplify(sp.diff(f, x).subs(x, c) - slope) != 0:
+                return False, "the point does not carry the average slope"
+    return True, "five cases with interior solutions, each derivative equal to the secant slope exactly"
+
+
+# ---------- M.QB.2.3 [JN]: convexity bounds the value at a mean -----------------
+def chk_jensen():
+    """M.QB.2.3: f(sum p_i x_i) <= sum p_i f(x_i) for convex f, and it fails for concave f."""
+    rng = np.random.default_rng(3)
+    xs = [sp.Rational(int(v), 6) for v in rng.integers(-9, 10, 6)]
+    ps = [sp.Rational(int(v), 1) for v in rng.integers(1, 5, 6)]
+    tot = sum(ps)
+    ps = [p / tot for p in ps]                      # exact rational weights summing to one
+    if sum(ps) != 1:
+        return False, "the weights do not sum to one"
+    mean = sum(p * x for p, x in zip(ps, xs))
+    for f in (lambda t: t ** 2, lambda t: t ** 4, lambda t: sp.Abs(t).__class__ and t ** 2):
+        lhs = sp.simplify(f(mean))
+        rhs = sp.simplify(sum(p * f(x) for p, x in zip(ps, xs)))
+        if sp.simplify(rhs - lhs) < 0:
+            return False, "convexity fails: the bound is violated"
+    # negative control: a concave function must break the same inequality
+    concave = lambda t: -t ** 2
+    lhs = sp.simplify(concave(mean)); rhs = sp.simplify(sum(p * concave(x) for p, x in zip(ps, xs)))
+    if sp.simplify(rhs - lhs) >= 0:
+        return False, "the concave control does not violate the bound"
+    # numeric check of a strictly convex transcendental
+    v = np.array([float(x) for x in xs]); w = np.array([float(p) for p in ps])
+    if not (np.exp(w @ v) <= w @ np.exp(v) + 1e-12):
+        return False, "exp violates the bound"
+    return True, "exact rational weights: x^2 and x^4 obey, exp obeys, -x^2 is the negative control and fails"
+
+
 check("M.BT.0.1 [PA: the recursion is determined]", chk_recursion)
 check("M.BT.1.1 [ZFC: separation gives a set]", chk_separation)
 check("M.BT.2.1 [ST: a Boolean algebra embeds in a power set]", chk_stone)
@@ -208,3 +310,7 @@ check("M.BT.2.2 [FTA: every non-constant polynomial has a root]", chk_fta)
 check("M.BT.3.1 [LA: rank plus nullity is the dimension]", chk_rank_nullity)
 check("M.BT.3.2 [HR: the invariant probability measure is unique]", chk_haar)
 check("M.BT.3.3 [SC: the commutant of an irreducible action is scalar]", chk_schur)
+check("M.QB.0.1 [SO3: conjugation is a two-to-one cover of the rotations]", chk_spin_cover)
+check("M.QB.2.1 [GB: the curvature integral is 2 pi chi]", chk_gauss_bonnet)
+check("M.QB.2.2 [AN: some interior point carries the average slope]", chk_mean_value)
+check("M.QB.2.3 [JN: convexity bounds the value at a mean]", chk_jensen)

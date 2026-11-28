@@ -299,6 +299,10 @@ p_{\mathcal{V}}(\rho_\circ) &= \mathfrak{T}(\Pi_{\mathcal{V}} \cdot \tfrac{1}{4}
 \rho_\pi := \Pi_{\mathcal{V}} \in \mathcal{D}_1(\mathcal{H}_{pq}) &\implies p_{\mathcal{V}}(\rho_\pi) = \mathfrak{T}(\Pi_{\mathcal{V}}^2) = 1 && [\text{D.BT.3.4}, \text{T.BT.3.3}] \quad \blacksquare
 \end{aligned}\]
 
+M.QB.0.1 [\mathrm{SO3}]
+Stmt: \forall U \in \mathrm{SU}(2) : \bigl( \mathrm{Ad}_U \in \mathrm{SO}(3) \wedge \det \mathrm{Ad}_U = 1 \bigr) \wedge \forall R \in \mathrm{SO}(3), \exists U \in \mathrm{SU}(2) : \bigl( R = \mathrm{Ad}_U \wedge ( \mathrm{Ad}_U = I_3 \iff U \in \{ \pm I_2 \} ) \bigr)
+DOI: 10.1007/bf01397326
+
 D.QB.0.1 [\mathcal{E}_{st},f_{AB}{}^C]
 Type: \mathcal{E}_{st} \subseteq \mathfrak{H}(\mathbb{C}^4) \wedge f_{AB}{}^C \in \mathbb{R}
 Sema: \forall s,t \in \{+,-\} : \mathcal{E}_{st} := \{ X \in \mathfrak{H}(\mathbb{C}^4) : S(X) = s X \wedge T(X) = t X \} \wedge \bigl( T_A^\dagger = T_A \implies [T_A, T_B] = i\, f_{AB}{}^C T_C \bigr)
@@ -576,6 +580,18 @@ Proof:
 \mathcal{U}_\odot = \mathfrak{L}_\odot \wedge \mathcal{U}_\odot \in \mathfrak{S}(\mathfrak{L}) &\implies \mathcal{U}_\odot \in \mathfrak{S}\bigl( Z[\mathbf{F}_\oplus, M_\oplus] \bigr) && [\text{A.6}, \text{D.QB.1.6}] \\
 \mathcal{U}_\odot \notin \mathfrak{S}\bigl( Z[\mathbf{F}_\oplus, M_\oplus] \bigr) &\implies \neg \Bigl( \bigwedge_{k=1}^{6} \mathrm{A}.k \wedge \mathrm{D.QB.0.4} \wedge \mathrm{D.QB.1.6} \Bigr) && [\text{A.6}, \text{D.QB.0.4}, \text{D.QB.1.6}] \quad \blacksquare
 \end{aligned}\]
+
+M.QB.2.1 [\mathrm{GB}]
+Stmt: \forall M : \Bigl( \partial M = \emptyset \wedge \dim M = 2 \Bigr) \implies \int_{M} K\, dA = 2\pi\chi(M)
+DOI: 10.2307/1969302
+
+M.QB.2.2 [\mathrm{AN}]
+Stmt: \forall a < b, \forall f \in C^0([a, b]) \cap C^1((a, b)) : \exists c \in (a, b) : f'(c) = \frac{f(b) - f(a)}{b - a}
+DOI: 10.1007/978-3-642-59315-4
+
+M.QB.2.3 [\mathrm{JN}]
+Stmt: \forall n \in \tau_+, \forall x_1, \dots, x_n, \forall p_1, \dots, p_n \in [0, 1] : \Bigl( \sum_{i=1}^{n} p_i = 1 \wedge \forall x, y, \forall \theta \in [0, 1] : f(\theta x + (1 - \theta) y) \le \theta f(x) + (1 - \theta) f(y) \Bigr) \implies f\Bigl(\sum_{i=1}^{n} p_i x_i\Bigr) \le \sum_{i=1}^{n} p_i f(x_i)
+DOI: 10.1007/bf02418571
 
 D.QB.2.1 [S_0,K,\tilde{\mathcal{T}}_\gamma,V]
 Type: S_0 : \mathcal{D}_1(\mathcal{H}_{pq}) \to \mathbb{R}_{\ge 0} \wedge K, \tilde{K} : \mathcal{D}_1^+(\mathcal{H}_{pq}) \to \mathfrak{H}(\mathcal{H}_{pq}) \wedge \gamma \in \mathbb{R} \wedge \tilde{\mathcal{T}}_\gamma : \mathfrak{H}(\mathcal{H}_{pq}) \rightharpoonup \mathfrak{H}(\mathcal{H}_{pq}) \wedge \mathbb{V}_\rho, V : \mathfrak{H}(\mathcal{H}_{pq}) \to \mathbb{R}_{\ge 0}

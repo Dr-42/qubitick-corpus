@@ -66,9 +66,9 @@ class TestParity(unittest.TestCase):
     def test_vocabulary_is_closed(self):
         n = self.conn.execute("SELECT count(*) FROM token").fetchone()[0]
         # a first-time citation label is a vocabulary token (T.FR.1.4, T.BT.0.5).
-        # The fields carry no English; the seven M blocks add their own symbols
-        # and DOI strings: 973.
-        self.assertEqual(n, 973)
+        # The fields carry no English; the eleven M blocks add their own symbols
+        # and DOI strings: 979.
+        self.assertEqual(n, 979)
 
 
 if __name__ == "__main__":
