@@ -66,6 +66,13 @@ lines from those widths. That pass is cached in `build/widths.json` and re-measu
 only for segments it has not seen, so a second run of an unchanged corpus is quick.
 A citation in a proof is a link to the entry it names.
 
+A proof is set in two columns. The derivation runs in a 326pt column and the
+citations it rests on sit in a 140pt block on the right — 29% of the 476pt measure,
+with the block's right edge on the margin, so a proof reads as a derivation with a
+citation rail beside it. The rows are top-aligned per row, the citation block is set
+in `\scriptsize` and packed to its own width, and the closing `\blacksquare` ends the
+derivation in the left column rather than closing the citation.
+
 There is no system TeX and no `/nix` on this machine. tectonic comes from a nix
 store that `tools/tectonic.sh` mounts at `/nix` with proot; the store lives at
 `/home/dsh/genspace/.nixstore` (about 800 MB, outside the repo). To rebuild it,
@@ -89,8 +96,8 @@ the DOI last as a link:
 
 The same eighteen records are numbered in the order the corpus first borrows them
 and listed once more as *References* at the back. A citation that names more than
-eight blocks — `T.BO.4.4` names thirty-eight — is set as continuation lines under
-its display rather than run past the margin, and `\allowdisplaybreaks` lets a long
+eight blocks — `T.BO.4.4` names twenty-three — is set as continuation lines inside
+its column rather than run past the margin, and `\allowdisplaybreaks` lets a long
 display break between rows instead of pushing a blank page.
 
 ## Invariants — each enforced by a test

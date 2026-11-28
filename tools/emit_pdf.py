@@ -36,6 +36,18 @@ from qcorpus import db, store
 TECTONIC = os.path.join(HERE, "tools", "tectonic.sh")
 MEASURE_PT = 450.0        # the text measure is 470pt: 12pt of indent, 8pt of glue
 
+# A proof is set in two columns: its derivation on the left, and its citations in a
+# block on the right that every row is aligned to and whose right edge is the margin.
+# The block is 140pt of the 476pt measure -- 29% of the printed width -- which is why
+# a proof row packs to 326pt rather than to the full measure.
+PROOF_MATH_PT = 326.0
+PROOF_CITE_PT = 140.0
+PROOF_GUTTER_PT = 10.0
+# a continuation line of a packed display is indented 1.2em, and a break inside a
+# delimiter re-sets it as \left..\right, which is wider than \bigl..\bigr was; both
+# belong to the column, so the packing budget is the column less 20pt
+PROOF_PACK_PT = PROOF_MATH_PT - 20.0
+
 KIND = {
     "A": ("Axiom", "axmc"),
     "M": ("Method", "mthc"),
@@ -70,7 +82,6 @@ PREAMBLE = r"""\documentclass[10pt,twoside,fleqn,openany]{book}
 \usepackage{fancyhdr}
 \usepackage{needspace}
 \usepackage[hidelinks,bookmarks=true,bookmarksnumbered=false]{hyperref}
-\allowdisplaybreaks[2]
 \allowdisplaybreaks[2]
 
 \definecolor{axmc}{HTML}{B3455E}
@@ -146,6 +157,13 @@ _BREAK = {r"\implies", r"\iff", r"\Longleftrightarrow", r"\Longrightarrow", r"\R
           r"\to", r"\wedge", r"\vee", r":=", r"\coloneqq", r"=", r"\le", r"\ge",
           r"\subset", r"\sim", r"\approx"}
 
+# A chain of sums, products or pairs has no operator `_BREAK` knows, so a row whose
+# left and right sides are long chains offers no place to break. These are the
+# fallback: they are used only where a primary segment does not fit the column, so a
+# display still breaks at its own operators wherever one is available.
+_SOFT = {"+", "-", r"\pm", r"\mp", r"\cup", r"\sqcup", r"\setminus", r"\cdot",
+         r"\times", ",", r"\oplus"}
+
 
 class Scan:
     """A display's tokens, with the structure a line break has to respect.
@@ -194,10 +212,14 @@ class Scan:
                                       else (self.toks[i + 1] if i + 1 < n else "")]
         self.blocked[n] = brace > 0 or env > 0
 
-    def cuts(self):
-        """Token indices a line may break before: a top-level operator."""
+    def cuts(self, extended=False):
+        """Token indices a line may break before: a top-level operator.
+
+        `extended` adds the arithmetic separators `_SOFT` names, which is what a row
+        made of one long chain has instead of operators."""
+        ops = _BREAK | _SOFT if extended else _BREAK
         return [i for i, t in enumerate(self.toks)
-                if i and t in _BREAK and not self.blocked[i]]
+                if i and t in ops and not self.blocked[i]]
 
     def text(self, a, b):
         """Tokens [a, b) as LaTeX, closed and reopened where the cut falls.
@@ -256,44 +278,50 @@ def _estimate(seg):
     return 5.4 * len(re.sub(r"\\[A-Za-z]+|\\.", "X", seg))
 
 
-def plan_lines(scan, cut_width, full_width, cite, cite_width, budget):
+def plan_lines(scan, prim, ext, cut_width, full_width, cite, cite_width, budget):
     """Pack a display into lines that fit `budget` points.
 
-    `cut_width[i]` is the measured width from the display's start to cut i, so a
-    segment costs the difference. The citation rides the last line and is charged
-    to it, which is what decides whether one more break is needed."""
-    cuts = scan.cuts()
-    if not cuts:
-        line = scan.text(0, scan.n)
-        return [line + (r"\qquad " + cite if cite else "")]
-    cum = [0.0] + cut_width + [full_width]
-    positions = [0] + cuts + [scan.n]
-    last = len(positions) - 1
-    bounds, s = [], 0
-    while s < last:
-        if cum[last] - cum[s] + cite_width <= budget:
-            s = last
-            break
-        t = s + 1
-        while t + 1 <= last:
-            nxt = t + 1
-            # the last segment carries the citation, so it has less room
-            if cum[nxt] - cum[s] <= budget - (cite_width if nxt == last else 0):
-                t = nxt
-            else:
+    `cut_width` holds the measured width from the display's start to each extended
+    cut, so a segment costs the difference. A line takes the furthest primary cut
+    that fits; where none does -- the segment is one long chain -- it takes a chain
+    separator instead, and only failing that does it overrun. The citation rides the
+    last line and is charged to it, which is what decides whether one more break is
+    needed."""
+    n = scan.n
+    width = dict(zip(ext, cut_width))
+    pos, cum = [0] + list(ext), [0.0] + list(cut_width)
+
+    def furthest(cuts, s, room):
+        """The last cut of `cuts` at or before n whose width from s fits `room`."""
+        best = 0
+        for c in cuts:
+            if c <= s:
+                continue
+            if c > n or width[c] - (width.get(s, 0.0) if s else 0.0) > room:
                 break
-        if t == s:
-            t = s + 1        # nothing fits: one operator stays on this line
-        bounds.append(t)
-        s = t
-    bounds.append(last) if not bounds or bounds[-1] != last else None
-    lines, prev = [], 0
-    for b in bounds:
-        line = scan.text(positions[prev], positions[b])
-        if prev:
+            best = c
+        return best
+
+    def rest(s):
+        """The width from token `s` to the end of the display."""
+        return full_width - (width.get(s, 0.0) if s else 0.0)
+
+    lines, s = [], 0
+    while True:
+        if rest(s) + cite_width <= budget or s == n:
+            e = n
+        else:
+            e = furthest(prim, s, budget) or furthest(ext, s, budget)
+            if not e:
+                nxt = [c for c in ext if c > s]
+                e = nxt[0] if nxt else n
+        line = scan.text(s, e)
+        if s:
             line = r"\hspace*{1.2em}" + line    # a continuation, not a new row
         lines.append(line)
-        prev = b
+        s = e
+        if s >= n:
+            break
     if cite:
         lines[-1] += r"\qquad " + cite
     return lines
@@ -408,12 +436,29 @@ def split_cite(row):
     return row.replace("&", "").strip(), ""
 
 
+QED = re.compile(r"(?:\\quad\s*)?\\blacksquare\s*$")
+
+
 def proof_displays(text):
-    """A proof as a list of (math, citation) displays: its aligned rows."""
+    """A proof as a list of (math, citation) displays: its aligned rows.
+
+    A proof ends with `\\quad \\blacksquare` after the last row's citation. The graph
+    square closes the derivation, not the list of blocks the row rests on, so it moves
+    to the end of that row's mathematics and is set in the column the derivation is
+    set in."""
     m = re.search(r"\\begin\{aligned\}(.*?)\\end\{aligned\}", text, re.S)
     if not m:
         return [(" ".join(text.split()), "")]
-    return [split_cite(r) for r in split_rows(m.group(1))]
+    displays = []
+    for row in split_rows(m.group(1)):
+        math, cite = split_cite(row)
+        q = QED.search(cite)
+        if q:
+            displays.append(((math + " " + q.group(0).strip()).strip(),
+                             cite[:q.start()].strip()))
+        else:
+            displays.append((math, cite))
+    return displays
 
 
 def display_source(text, name):
@@ -558,7 +603,7 @@ def collect_segments(conn):
                 continue
             for math, cite in display_source(text, f["name"]):
                 scan = Scan(math)
-                for c in scan.cuts():
+                for c in scan.cuts(extended=True):
                     segs.add(scan.text(0, c))
                 segs.add(scan.text(0, scan.n))
                 if cite:
@@ -576,44 +621,74 @@ def field_text(conn, bid, name):
     return link_citations(joined)
 
 
-CITE_IDS = re.compile(r"\\text\{[^}]*\}")
 CITE_STACK = 8            # ids a single line of citation may carry before wrapping
 
 
-def _cite_lines(cite, widths, budget):
-    """A citation list as continuation lines, each charged to the measure.
+def _cite_cells(cite):
+    """The rendered citation split into its cells.
 
-    The list is a list of ids, so it may be broken anywhere between them: a display
-    whose citation names fifteen blocks is wrapped rather than run off the page."""
-    rows, cur, w = [], [], widths.get(_md5(r"\qquad "), 40.0)
-    cells = CITE_IDS.findall(cite)
+    A cell is one `\\text{\\hyperlink{blk:X}{X}}`, so the split runs at the commas that
+    sit outside every brace: a regex would stop at the first `}`, which is the
+    hyperlink's, not the citation's."""
+    body = re.sub(r"^\\qquad\s*", "", cite.strip())
+    if body.startswith("[") and body.endswith("]"):
+        body = body[1:-1]
+    cells, depth, cur = [], 0, []
+    for ch in body:
+        if ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+        if ch == "," and depth == 0:
+            cells.append("".join(cur).strip())
+            cur = []
+        else:
+            cur.append(ch)
+    cells.append("".join(cur).strip())
+    return [c for c in cells if c]
+
+
+def _cite_lines(cells, widths, budget):
+    """The citation cells packed into lines that fit the block.
+
+    The citations are a list, so they may be broken anywhere between them: a row that
+    rests on fifteen blocks gets a taller block, not a wider one. A bracket opens on
+    the first line and closes on the last, and the lines between hang under the first
+    cell."""
+    rows, cur, w = [], [], 0.0
     for cell in cells:
         tw = widths.get(_md5(cell), _estimate(cell))
-        if cur and w + tw + 3.0 > budget:
+        if cur and w + tw + 4.0 > budget:
             rows.append(cur)
-            cur, w = [], widths.get(_md5(r"\qquad "), 40.0)
+            cur, w = [], 0.0
         cur.append(cell)
-        w += tw + 3.0
+        w += tw + 4.0
     if cur:
         rows.append(cur)
-    out = []
+    if len(rows) == 1:
+        return ["[%s]" % ", ".join(rows[0])]
+    lines = []
     for k, row in enumerate(rows):
-        out.append(r"\qquad [%s%s]" % (", ".join(row), "," if k < len(rows) - 1 else ""))
-    return out
+        hang = "" if k == 0 else r"\hphantom{[}"
+        close = "]" if k == len(rows) - 1 else ","
+        lines.append(hang + ", ".join(row) + close)
+    return lines
 
 
-def display_lines(math, cite, widths):
+def display_lines(math, cite, widths, budget=MEASURE_PT):
     """The lines one display is set as, packed to the measured width."""
-    if len(CITE_IDS.findall(cite)) > CITE_STACK:
-        lines = display_lines(math, "", widths)
-        return lines + _cite_lines(cite, widths, MEASURE_PT)
+    if len(_cite_cells(cite)) > CITE_STACK:
+        lines = display_lines(math, "", widths, budget)
+        return lines + [r"\qquad " + c for c in _cite_lines(_cite_cells(cite), widths, budget)]
     scan = Scan(math)
+    ext = scan.cuts(extended=True)
+    prim = [c for c in ext if scan.toks[c] in _BREAK]
     cut_width = [widths.get(_md5(scan.text(0, c)), _estimate(scan.text(0, c)))
-                 for c in scan.cuts()]
+                 for c in ext]
     full = scan.text(0, scan.n)
     full_width = widths.get(_md5(full), _estimate(full))
     cite_width = (widths.get(_md5(cite), _estimate(cite)) + 18) if cite else 0.0
-    return plan_lines(scan, cut_width, full_width, cite, cite_width, MEASURE_PT)
+    return plan_lines(scan, prim, ext, cut_width, full_width, cite, cite_width, budget)
 
 
 def render_display(math, cite, widths):
@@ -624,16 +699,24 @@ def render_display(math, cite, widths):
 
 
 def render_proof(displays, widths):
-    """A proof as one derivation: its rows share a display, spaced apart."""
-    rows = [display_lines(math, cite, widths) for math, cite in displays]
-    if all(len(r) == 1 for r in rows) and len(rows) == 1:
-        return "\\[\n  " + rows[0][0] + "\n\\]\n"
-    chunks = []
-    for i, row in enumerate(rows):
-        sep = " \\\\\n  " if i == 0 else " \\\\[2.2mm]\n  "
-        chunks.append((sep if i else "") + " \\\\\n  ".join(row))
-    return ("\\begin{gather*}\n  " + "".join(chunks) +
-            "\n\\end{gather*}\n")
+    """A proof as one derivation, each row aligned with its own citations.
+
+    The row is a line of two boxes: the derivation, packed to the narrower measure,
+    and the block of citations it rests on. Both are top-aligned, so a citation sits
+    level with the row that makes it, and a row is as tall as the taller of the two
+    -- which is what keeps a wrapped citation from running into the row below."""
+    chunks = [r"\begingroup\setlength{\parindent}{0pt}\setlength{\abovedisplayskip}{0pt}"]
+    for math, cite in displays:
+        lines = display_lines(math, "", widths, budget=PROOF_PACK_PT) or [math]
+        left = r"\parbox[t]{%gpt}{\raggedright %s}" % (
+            PROOF_MATH_PT, r"\\[1.0mm]".join("$\displaystyle %s$" % line for line in lines))
+        cells = _cite_lines(_cite_cells(cite), widths, PROOF_CITE_PT) if cite else []
+        right = (r"\parbox[t]{%gpt}{\raggedright\scriptsize\setlength{\baselineskip}{7.6pt}%s}"
+                 % (PROOF_CITE_PT, r"\\".join("$%s$" % c for c in cells))) if cells else ""
+        chunks.append(r"\noindent %s\hspace{%gpt}%s\par\vspace{1.8mm}" % (
+            left, PROOF_GUTTER_PT, right))
+    chunks.append(r"\endgroup")
+    return "\n".join(chunks)
 
 
 def build_tex(conn, widths):
@@ -778,6 +861,23 @@ def main():
     if not pdf:
         raise SystemExit(1)
     print(f"wrote {pdf}  ({os.path.getsize(pdf)/1024:.0f} KB)")
+    report(args.out)
+
+
+def report(out_dir):
+    """The compiled page count and the boxes that ran past a margin.
+
+    Both come out of the log tectonic keeps beside the PDF: the page count is its
+    last line, and an overfull box is the one layout fault the widths cannot see."""
+    log = os.path.join(out_dir, "corpus.log")
+    if not os.path.exists(log):
+        return
+    text = open(log, encoding="utf-8", errors="replace").read()
+    m = re.findall(r"Output written on \S+ \((\d+) pages", text)
+    over = [l for l in text.split("\n") if l.startswith("Overfull")]
+    print(f"  {m[-1] if m else '?'} pages, {len(over)} overfull boxes")
+    for line in over[:10]:
+        print("   ", line)
 
 
 if __name__ == "__main__":
