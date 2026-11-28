@@ -49,7 +49,9 @@ class TestDependencies(unittest.TestCase):
         self.assertIn("T.BO.0.8", span)
         self.assertIn("T.BO.4.3", span)
         self.assertIn("T.BO.2.5", span)
-        self.assertEqual(len(span), 33)
+        # a range means every block between its endpoints in reading order, so the
+        # four M blocks that sit inside the span are swept in with the theorems
+        self.assertEqual(len(span), 37)
 
     def test_tags_are_not_block_citations(self):
         self.assertTrue(all(r["target"].count(".") >= 1 for r in self.internal))

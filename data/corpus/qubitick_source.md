@@ -685,6 +685,10 @@ Z_\gamma(\rho) &= e^{-\gamma/4}\bigl( 1 - d|\delta\rho|^2 + O(\delta\rho^3) \big
 \gamma = 1 &\implies (c, d, 1 - c^2, \tfrac{d}{2}, 2d) = (\tfrac{3}{4}, \tfrac{7}{8}, \tfrac{7}{16}, \tfrac{7}{16}, \tfrac{7}{2}) && [\text{T.BT.1.1}] \quad \blacksquare
 \end{aligned}\]
 
+M.BO.0.1 [\mathrm{DG}]
+Stmt: \forall (M, g), \forall \mu, \nu : \nabla^\mu \bigl( R_{\mu\nu} - \tfrac{1}{2} g_{\mu\nu} R \bigr) = 0
+DOI: 10.1063/1.1665613
+
 D.BO.0.1 [\Gamma,R,G]
 Type: \Gamma^\lambda{}_{\mu\nu}, \bar{\Gamma}^\lambda{}_{\mu\nu}, C^\lambda{}_{\mu\nu}, R^\rho{}_{\sigma\mu\nu}, R_{\mu\nu}, G_{\mu\nu} \in \mathcal{T}(M) \wedge R, \bar{R} \in C^\infty(M)
 Sema: \Gamma^\lambda{}_{\mu\nu} := \tfrac{1}{2} g^{\lambda\rho}(\partial_\mu g_{\rho\nu} + \partial_\nu g_{\rho\mu} - \partial_\rho g_{\mu\nu}) \wedge C^\lambda{}_{\mu\nu} := \Gamma^\lambda{}_{\mu\nu} - \bar{\Gamma}^\lambda{}_{\mu\nu} \wedge R^\rho{}_{\sigma\mu\nu} := \partial_\mu \Gamma^\rho{}_{\nu\sigma} - \partial_\nu \Gamma^\rho{}_{\mu\sigma} + \Gamma^\rho{}_{\mu\lambda}\Gamma^\lambda{}_{\nu\sigma} - \Gamma^\rho{}_{\nu\lambda}\Gamma^\lambda{}_{\mu\sigma} \wedge R_{\sigma\nu} := R^\mu{}_{\sigma\mu\nu} \wedge R := g^{\mu\nu} R_{\mu\nu} \wedge G_{\mu\nu} := R_{\mu\nu} - \tfrac{1}{2} g_{\mu\nu} R \wedge \bar{\Box}\Upsilon := \bar{g}^{\mu\nu}\bar{\nabla}_\mu\bar{\nabla}_\nu\Upsilon \wedge |\bar{\nabla}\Upsilon|^2 := \bar{g}^{\mu\nu}\Upsilon_\mu\Upsilon_\nu
@@ -828,6 +832,14 @@ E_{\mathcal{R}}(\Sigma) \setminus \partial\Sigma = \bigsqcup_{j=1}^{r} E(c_j) &\
 e \in \mathcal{P}(E_{\mathcal{R}}) \wedge \kappa_e = 1 &\implies e^{i\pi \kappa_e} = e^{i\pi} = -1 && [\text{T.BT.2.3}] \\
 \forall e \in c : \kappa_e \ge 1 &\implies \Theta(c) = \sum_{e \in c} \kappa_e \ge \delta h(c) \implies \bar{\kappa}(c) = \frac{\Theta(c)}{\delta h(c)} \ge 1 \wedge \frac{\delta h(c)\ln 2}{\Theta(c)\mathfrak{h}_0^2} = \frac{\ln 2}{\mathfrak{h}_0^2}\frac{1}{\bar{\kappa}(c)} && [\text{D.BO.0.5}] \quad \blacksquare
 \end{aligned}\]
+
+M.BO.1.1 [\mathrm{CM}]
+Stmt: \forall n \in \tau_+, \forall x, y : (x + y)^n = \sum_{k=0}^{n} \binom{n}{k} x^k y^{n-k}
+DOI: 10.1017/9781009262538
+
+M.BO.1.2 [\mathrm{GT}]
+Stmt: \forall G, \forall H : \bigl( H \le G \wedge |G| < \aleph_0 \bigr) \implies \exists m \in \tau_+ : |G| = m\,|H|
+DOI: 10.1007/978-1-4612-4176-8
 
 D.BO.1.1 [S_3,U(3),\mathfrak{u}(3),\mathfrak{su}(3)]
 Type: S_3, U(3), SU(3) \subset \mathrm{End}(\mathcal{H}_{\mathfrak{s}}^{(3)}) \wedge \mathfrak{u}(3), \mathfrak{su}(3) \subset M_3(\mathbb{C}) \wedge P_\pi \in \mathrm{End}(\mathcal{H}_{\mathfrak{s}}^{(3)})
@@ -1010,6 +1022,14 @@ Q = \tfrac{1}{2}(\sigma_3 + \sigma_0) = \operatorname{diag}(1,0) &\implies Q\mat
 \frac{\delta S_{\mathrm{eff}}}{\delta h}\Big|_{h_0} = 0 \wedge \frac{\delta^2 S_{\mathrm{eff}}}{\delta h^2}\Big|_{h_0} > 0 &\implies m_H^2 := \frac{\delta^2 S_{\mathrm{eff}}}{\delta h^2}\Big|_{h_0} > 0 && [\text{D.BO.0.3}, \text{T.BO.0.5}, \text{AN}] \quad \blacksquare
 \end{aligned}\]
 
+M.BO.4.1 [\mathrm{PR}]
+Stmt: \forall (\Omega, \mathcal{B}, \mathbb{P}), \forall n \in \tau_+, \forall X_1, \dots, X_n : \mathbb{E}\Bigl[ \sum_{i=1}^{n} X_i \Bigr] = \sum_{i=1}^{n} \mathbb{E}[X_i]
+DOI: 10.1007/978-3-642-49888-6
+
+M.BO.4.2 [\mathrm{PL}]
+Stmt: \forall X, P : \bigl( (X \implies P) \iff (\neg P \implies \neg X) \bigr)
+DOI: 10.1016/b978-0-08-049646-7.50007-2
+
 D.BO.4.1 [f_{\mathrm{adm}},\langle\rho_{D^-}\rangle_\Gamma]
 Type: f_{\mathrm{adm}} : \tau \times [0,1] \to [0,1] \wedge \langle \rho_{D^-} \rangle_\Gamma : [0,1] \to \mathbb{R}_{\ge 0}
 Sema: f_{\mathrm{adm}}(n, p) := \sum_{k=0}^{\min(3,n)} \binom{n}{k} p^k (1 - p)^{n - k} \wedge \langle \rho_{D^-} \rangle_\Gamma(p) := \sum_{v \in V_\Gamma} O(n_v)\bigl(1 - f_{\mathrm{adm}}(n_v, p)\bigr)
@@ -1099,6 +1119,10 @@ Proof: \[\begin{aligned} \mathcal{A}_\Sigma(\Sigma; C) \subseteq \{\mathrm{EM}, 
 T.FR.0.5 [V_{E_{\mathrm{int}}},G^{(3)}]
 Stmt: \Bigl( \gamma = 1 \implies V_{E_{\mathrm{int}}} = \Bigl(\frac{9}{16}\Bigr)^{E_{\mathrm{int}}} V_0 \Bigr) \wedge \Bigl( \forall e \in E_{\mathcal{R}} : \alpha_{\mathrm{EM}}^{(3)} = \alpha_{\mathrm{EM}}^{(2)} \wedge \bigl( \sum_{a=1}^{8} f_a T_a = c I_3 \iff c = 0 \wedge f = 0 \bigr) \Bigr)
 Proof: \[\begin{aligned} \gamma = 1 &\implies \Bigl(1 - \frac{\gamma}{4}\Bigr)^{2 E_{\mathrm{int}}} = \Bigl(\frac{3}{4}\Bigr)^{2 E_{\mathrm{int}}} = \Bigl(\frac{9}{16}\Bigr)^{E_{\mathrm{int}}} && [\text{D.FR.0.5}, \text{T.QB.2.4}] \\ \alpha_{\mathrm{EM}}^{(3)} = \alpha_{\mathrm{EM}}^{(2)} &\wedge \bigl( \sum_{a=1}^{8} f_a T_a = c I_3 \iff c = 0 \wedge f = 0 \bigr) && [\text{T.BO.1.3}, \text{T.BO.2.1}] \quad \blacksquare \end{aligned}\]
+
+M.FR.1.1 [\mathrm{AL}]
+Stmt: \forall F \subseteq K \subseteq L : [L : F] = [L : K] \cdot [K : F]
+DOI: 10.1007/978-1-4613-0041-0
 
 D.FR.1.1 [\tilde{\omega},\mathcal{U}^{\mathrm{spin}},m_{\mathrm{pole}}^2]
 Type: e_a \in \mathcal{T}^1_0(M) \wedge \omega_\mu{}^{ab} \in \mathcal{T}^0_1(M) \wedge \mathcal{U}_c^{\mathrm{spin}} \in \mathrm{SU}(2) \wedge \Theta_R : \mathcal{P}_\circ \to \mathbb{R} \wedge \hat{\mu}, \hat{\mu}' \in \mathbb{R}_{>0} \wedge m_{\mathrm{pole}}^2 : \mathcal{P}_\circ \to \mathbb{R}_{\ge 0}
@@ -1726,6 +1750,10 @@ P_L P_R = 0 \wedge P_L^2 = P_L &\implies \widehat{V}(I_2 \otimes P_R) = E_+ \oti
 [\tfrac{1}{2}\sigma_3, E_+] = E_+ &\implies [W_3 \otimes I_2, \widehat{V}] = [W_3, E_+] \otimes P_L = \widehat{V} && [\text{D.HD.7.1}, \text{T.HD.3.1}] \\
 \hat{\omega} P_L \hat{\omega} = \hat{\kappa} P_L \hat{\kappa} = P_R &\implies (I_2 \otimes \hat{\omega})\widehat{V}(I_2 \otimes \hat{\omega}) = (I_2 \otimes \hat{\kappa})\widehat{V}(I_2 \otimes \hat{\kappa}) = E_+ \otimes P_R && [\text{D.HD.7.1}, \text{T.FR.6.1}] \quad \blacksquare
 \end{aligned}\]
+
+M.HD.8.1 [\mathrm{NT}]
+Stmt: \forall n \in \tau_{\ge 2} : \exists!\, (k, p_1 \le \dots \le p_k) : \bigl( n = \prod_{i=1}^{k} p_i \wedge \forall i : \mathrm{prim}(p_i) \bigr) \wedge \bigl( \mathrm{prim}(p) :\iff (p \ge 2 \wedge \forall d : (d \mid p \implies d \in \{1, p\})) \bigr)
+DOI: 10.1093/oso/9780199219858.003.0012
 
 D.HD.8.1 [\Delta T,Q_\beta^{\mathrm{spec}},\mathsf{c},D(m),r_{\mathrm{intra}},z_i,\gamma_{\mathrm{ch}},\mathcal{R}_s,\sigma_\ell,\sigma_\nu]
 Type: \Delta T : \{0,1,2,3\} \to \mathbb{Q}_{>0} \wedge Q_\beta^{\mathrm{spec}} \in \mathbb{R} \wedge \mathsf{c} \in \mathbb{R}_{>0} \wedge D : \mathbb{Z} \to [0, 4] \wedge r_{\mathrm{intra}}, z_i^{(\mathrm{ch})}, \gamma_{\mathrm{ch}}, \mathcal{R}_s, \sigma_\ell, \sigma_\nu \in \mathbb{R}

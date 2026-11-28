@@ -449,6 +449,26 @@ To second order a thermal step is affine in the deviation: it scales by $1 - \ga
 ---
 
 ## BO — Bosonic Strata: Strata 2 at Era 1
+**M.BO.0.1** $\mathrm{DG}$ — **Divergence Free Einstein** · Math.
+
+The Einstein tensor has no divergence, which is what lets a conserved source be matched to the geometry.
+
+**M.BO.1.1** $\mathrm{CM}$ — **Binomial Theorem** · Math.
+
+A power of a sum distributes over the pairs of exponents that add to it, with the pair count as coefficient.
+
+**M.BO.1.2** $\mathrm{GT}$ — **Lagrange** · Math.
+
+A subgroup's size divides the group's, so the order of any element divides the order of the group.
+
+**M.BO.4.1** $\mathrm{PR}$ — **Additive Expectation** · Math.
+
+Expectation of a finite sum is the sum of the expectations, with no independence hypothesis.
+
+**M.BO.4.2** $\mathrm{PL}$ — **Contraposition** · Math.
+
+Denying the consequent denies the antecedent, and nothing else follows from an implication: affirming the consequent proves nothing.
+
 
 **D.BO.0.1** $\Gamma,R,G$ — **Curvature** · Phys.
 
@@ -641,6 +661,10 @@ The law ring admits at least one valid ledger. Rescaling the tick scale by a pos
 ---
 
 ## FR — Fermionic Strata: Strata 3 at Era 1
+**M.FR.1.1** $\mathrm{AL}$ — **Tower Law** · Math.
+
+Degrees multiply along a tower of fields, so adjoining a generator costs its degree and the costs multiply.
+
 
 **D.FR.0.1** $\gamma(o,\Sigma),I_{o\leftarrow\Sigma},\mathcal{F},\mathcal{F}_\rho$ — **Observation Path** · Phys.
 
@@ -845,6 +869,10 @@ The time coordinate is the tick itself, so the lapse enters the metric through t
 ---
 
 ## HD — Hadronic Strata: Strata 4 at Era 1
+**M.HD.8.1** $\mathrm{NT}$ — **Unique Factorisation** · Math.
+
+Every integer above one is a product of primes in exactly one way up to the order of the factors.
+
 
 **D.HD.0.1** $B,M,Q_k,W_k,g_\delta,g_\varepsilon$ — **Baryon and Meson** · Phys.
 
