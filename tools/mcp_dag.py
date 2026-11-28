@@ -33,7 +33,7 @@ from collections import defaultdict, deque
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, HERE)
 
-from qcorpus import db, ledger as ledger_lib, store
+from qcorpus import db, ledger as ledger_lib, store, symbols
 from qcorpus.checkers import registrations
 from qcorpus.corpus import census_cells, parse
 from qcorpus.dag import topological, violations
@@ -94,6 +94,20 @@ class Corpus:
         for src, field, row, tgt in self.edges:
             self.cites_by_block[src].append(
                 {"cited": tgt, "row": row, "field": field})
+        # the dependency graph is the union: proofs cite, definitions name symbols
+        self.syms = symbols.symbol_edges(self.blocks)
+        self.sym_pairs = {(src, tgt) for src, _, tgt, _ in self.syms}
+        self.cite_pairs = {(src, tgt) for src, _, _, tgt in self.edges}
+        self.grounding = symbols.grounding(self.blocks, [
+            (src, tgt) for src, _, _, tgt in self.edges])
+        self.graph = {}
+        for via, pairs in (("citation", self.cite_pairs), ("symbol", self.sym_pairs),
+                           ("both", self.cite_pairs | self.sym_pairs)):
+            succ, pred = defaultdict(set), defaultdict(set)
+            for src, tgt in pairs:
+                succ[src].add(tgt)
+                pred[tgt].add(src)
+            self.graph[via] = (succ, pred)
         self.checks = registrations()
         self.cells = census_cells(open(CENSUS, encoding="utf-8").read())
         self.references = self._references()
@@ -118,28 +132,35 @@ class Corpus:
                        for k, r in enumerate(toks))
 
     # ---------------------------------------------------------------- the DAG
-    def uses(self, bid, row=None):
-        """(field, row, target) triples, optionally one row's."""
-        return [c for c in self.cites.get(bid, []) if row is None or c[1] == row]
+    def uses(self, bid, row=None, via="both"):
+        """Citation rows (field, row, target) for one block, plus its symbol edges."""
+        cites = [c for c in self.cites.get(bid, []) if row is None or c[1] == row]
+        syms = [(field, target, sym) for src, field, target, sym in self.syms
+                if src == bid]
+        return cites, syms
 
-    def used_by(self, bid):
-        return [(src, f, row) for src, f, row, tgt in self.edges if tgt == bid]
+    def used_by(self, bid, via="both"):
+        """Citation rows that cite the block, and the symbol edges that name it."""
+        cites = [(src, f, row) for src, f, row, tgt in self.edges if tgt == bid]
+        syms = [(src, field, sym) for src, field, target, sym in self.syms
+                if target == bid]
+        return cites, syms
 
-    def closure(self, bid, direction="down"):
+    def closure(self, bid, direction="down", via="both"):
         """Reachable ids: down is what the block rests on, up is what rests on it."""
-        step = (lambda b: [t for _, _, t in self.cites.get(b, [])]) if direction == "down" \
-            else (lambda b: [src for src, _, _, tgt in self.edges if tgt == b])
+        succ, pred = self.graph[via]
+        step = succ if direction == "down" else pred
         seen, queue = set(), deque([bid])
         while queue:
-            cur = queue.popleft()
-            for nxt in step(cur):
+            for nxt in step.get(queue.popleft(), ()):
                 if nxt not in seen:
                     seen.add(nxt)
                     queue.append(nxt)
         return sorted(seen, key=lambda b: self.index.get(b, 0))
 
-    def chain(self, a, b):
-        """The shortest citation chain from `a` down to `b`, as block ids."""
+    def chain(self, a, b, via="both"):
+        """The shortest chain from `a` down to `b` over the chosen edges."""
+        succ, _ = self.graph[via]
         prev, queue = {a: None}, deque([a])
         while queue:
             cur = queue.popleft()
@@ -149,11 +170,17 @@ class Corpus:
                     out.append(cur)
                     cur = prev[cur]
                 return list(reversed(out))
-            for tgt in dict.fromkeys(t for _, _, t in self.cites.get(cur, [])):
+            for tgt in sorted(succ.get(cur, ()), key=lambda i: self.index.get(i, 0)):
                 if tgt not in prev:
                     prev[tgt] = cur
                     queue.append(tgt)
         return []
+
+    def why(self, src, tgt):
+        """How `src` reaches `tgt` in one step: the proof rows and the symbols."""
+        rows = [(f, r) for f, r, t in self.cites.get(src, []) if t == tgt]
+        syms = [sym for s, _, t, sym in self.syms if s == src and t == tgt]
+        return rows, syms
 
     def row_text(self, bid, field, row):
         """The math of one aligned row, without its citation cell."""
@@ -238,9 +265,11 @@ def qbit_block(c, args):
             out.append(f"  -> {rec.get('author', '')}. {rec.get('title', '')} "
                        f"{rec.get('container', '')} {rec.get('volume', '')} "
                        f"({rec.get('year', '')}). doi:{text}")
-    out.append(f"\ncites {len(c.uses(bid))} row-citations of "
-               f"{len({t for _, _, t in c.uses(bid)})} distinct blocks; "
-               f"cited by {len(c.used_by(bid))}")
+    cites, syms = c.uses(bid)
+    by_cite, by_sym = c.used_by(bid)
+    out.append(f"\ncites {len(cites)} rows over {len({t for _, _, t in cites})} blocks;"
+               f" named by {len({t for _, t, _ in syms})} blocks' symbols;"
+               f" cited by {len(by_cite)} rows, named by {len(by_sym)} symbols")
     return "\n".join(out)
 
 
@@ -249,25 +278,42 @@ def qbit_uses(c, args):
     if bid not in c.block:
         raise ToolError(f"unknown block id: {bid}")
     row = args.get("row")
-    cs = c.uses(bid, row)
-    if not cs:
-        return f"{bid} cites nothing" + (f" in row {row}" if row is not None else "")
-    out = [f"{bid} uses, one line per citation:"]
-    by_row = defaultdict(list)
-    for field, r, tgt in cs:
-        by_row[(field, r)].append(tgt)
-    for (field, r) in sorted(by_row, key=lambda k: (k[0], k[1])):
-        math, cite = _row_cite(c.row_text(bid, field, r))
-        out.append(f"\n{field} row {r}  ->  {', '.join(sorted(by_row[(field, r)]))}")
-        if cite:
-            out.append(f"  cell   {cite}")
-        if math:
-            out.append(f"  row    {math[:220]}")
-        for tgt in sorted(by_row[(field, r)]):
-            if tgt in c.block:
-                out.append(f"    {c.describe(tgt)}")
-            else:
-                out.append(f"    {tgt} (not a block)")
+    via = _via(args)
+    cs, syms = c.uses(bid, row)
+    if via == "symbol":
+        cs = []
+    if via == "citation":
+        syms = []
+    if not cs and not syms:
+        return f"{bid} uses nothing" + (f" in row {row}" if row is not None else "")
+    out = []
+    if cs:
+        out.append(f"{bid} cites, one line per row:")
+        by_row = defaultdict(list)
+        for field, r, tgt in cs:
+            by_row[(field, r)].append(tgt)
+        for (field, r) in sorted(by_row, key=lambda k: (k[0], k[1])):
+            math, cite = _row_cite(c.row_text(bid, field, r))
+            out.append(f"\n{field} row {r}  ->  {', '.join(sorted(by_row[(field, r)]))}")
+            if cite:
+                out.append(f"  cell   {cite}")
+            if math:
+                out.append(f"  row    {math[:220]}")
+            for tgt in sorted(by_row[(field, r)]):
+                if tgt in c.block:
+                    out.append(f"    {c.describe(tgt)}")
+                else:
+                    out.append(f"    {tgt} (not a block)")
+    if syms:
+        out.append(f"\n{bid} names the symbol of, by field:")
+        by_field = defaultdict(list)
+        for field, tgt, sym in syms:
+            by_field[field].append((sym, tgt))
+        for field in sorted(by_field):
+            pairs = sorted(by_field[field], key=lambda p: c.index.get(p[1], 0))
+            out.append(f"\n{field}")
+            for sym, tgt in pairs:
+                out.append(f"  {sym}  ->  {c.describe(tgt)}")
     return "\n".join(out)
 
 
@@ -275,15 +321,27 @@ def qbit_usedby(c, args):
     bid = args["id"]
     if bid not in c.block:
         raise ToolError(f"unknown block id: {bid}")
-    hits = c.used_by(bid)
-    if not hits:
-        return f"nothing cites {bid}"
-    out = [f"{len(hits)} rows cite {bid}:"]
-    for src, field, row in sorted(hits, key=lambda h: (c.index.get(h[0], 0), h[1], h[2])):
-        math, _ = _row_cite(c.row_text(src, field, row))
-        out.append(f"\n{src}  {field} row {row}")
-        if math:
-            out.append(f"  row    {math[:220]}")
+    via = _via(args)
+    hits, syms = c.used_by(bid)
+    if via == "symbol":
+        hits = []
+    if via == "citation":
+        syms = []
+    if not hits and not syms:
+        return f"nothing cites {bid} and no block names its symbols"
+    out = []
+    if hits:
+        out.append(f"{len(hits)} rows cite {bid}:")
+        for src, field, row in sorted(hits,
+                                      key=lambda h: (c.index.get(h[0], 0), h[1], h[2])):
+            math, _ = _row_cite(c.row_text(src, field, row))
+            out.append(f"\n{src}  {field} row {row}")
+            if math:
+                out.append(f"  row    {math[:220]}")
+    if syms:
+        out.append(f"\n{len(syms)} blocks name its symbols:")
+        for src, field, sym in sorted(syms, key=lambda h: (c.index.get(h[0], 0), h[1])):
+            out.append(f"  {src}  {field}  {sym}")
     return "\n".join(out)
 
 
@@ -295,7 +353,7 @@ def qbit_closure(c, args):
     if direction not in ("down", "up"):
         raise ToolError("direction must be 'down' (what it rests on) "
                         "or 'up' (what rests on it)")
-    ids = c.closure(bid, direction)
+    ids = c.closure(bid, direction, _via(args))
     kinds = defaultdict(int)
     for b in ids:
         kinds[KIND.get(c.block[b]["kind"], "?")] += 1
@@ -316,14 +374,15 @@ def qbit_path(c, args):
     for bid in (a, b):
         if bid not in c.block:
             raise ToolError(f"unknown block id: {bid}")
-    chain = c.chain(a, b)
+    chain = c.chain(a, b, _via(args))
     if not chain:
-        return f"no citation chain from {a} down to {b}"
-    out = [f"{a} rests on {b} through {len(chain) - 1} steps:"]
+        return f"no citation chain from {a} down to {b} over {_via(args)} edges"
+    out = [f"{a} rests on {b} through {len(chain) - 1} steps over {_via(args)} edges:"]
     for i, bid in enumerate(chain[1:], 1):
         src = chain[i - 1]
-        rows = [(f, r) for f, r, t in c.uses(src) if t == bid]
-        where = ", ".join(f"{f} row {r}" for f, r in sorted(set(rows)))
+        rows, syms = c.why(src, bid)
+        where = ", ".join([f"{f} row {r}" for f, r in sorted(set(rows))]
+                          + [f"symbol {s}" for s in sorted(set(syms))])
         out.append(f"  {src} -> {bid}   ({where})")
     return "\n".join(out)
 
@@ -332,7 +391,7 @@ def qbit_impact(c, args):
     bid = args["id"]
     if bid not in c.block:
         raise ToolError(f"unknown block id: {bid}")
-    up = c.closure(bid, "up")
+    up = c.closure(bid, "up", _via(args))
     kinds = defaultdict(int)
     for b in up:
         kinds[KIND.get(c.block[b]["kind"], "?")] += 1
@@ -447,6 +506,7 @@ def qbit_validate(c, args):
     tags = c.conn.execute(
         "SELECT count(*) FROM citation WHERE kind = 'tag'").fetchone()[0]
     tokens = c.conn.execute("SELECT count(*) FROM token").fetchone()[0]
+    g = c.grounding
     out = [f"blocks              {len(c.order)}  (ingest saw {c.stats['blocks']})",
            f"citation rows       {rows}",
            f"tag rows            {tags}",
@@ -454,12 +514,33 @@ def qbit_validate(c, args):
            f"reading order       {'topological, ' + str(len(walked)) + ' blocks' if not cycle else cycle}",
            f"dangling citations  {len(dangling)}" + (f"  {dangling[:5]}" if dangling else ""),
            f"forward citations   {len(forward)}" + (f"  {forward[:5]}" if forward else ""),
-           f"emit(db) == markdown  {emitted == tracked}"]
+           f"emit(db) == markdown  {emitted == tracked}",
+           "",
+           f"dependency graph    {g['citation_pairs']} citation + "
+           f"{g['symbol_pairs']} symbol pairs = {g['union_pairs']} "
+           f"({g['citation_only']} citation-only, {g['symbol_only']} symbol-only)",
+           f"roots               {', '.join(g['roots'])} "
+           f"({len(g['roots'])} of {g['blocks']} blocks)",
+           f"reaching an atom    {len(g['reaching'])} of {g['blocks']}",
+           f"definitions with an edge  {g['definitions_with_edge']} of "
+           f"{g['definitions']}"]
     bad = [name for name, n in (("dangling", len(dangling)), ("forward", len(forward)))
-           if n] + (["cycle"] if cycle else [])
+           if n] + (["cycle"] if cycle else []) + (
+        ["grounding"] if g["unreached"] or len(g["roots"]) != 2 else [])
     out.append("\nverdict: " + ("clean" if not bad and emitted == tracked
                                 else "FAILED on " + ", ".join(bad or ["fixed point"])))
     return "\n".join(out)
+
+
+VIA = ("both", "citation", "symbol")
+
+
+def _via(args):
+    """Which edge set a traversal uses: the union by default."""
+    via = args.get("via") or "both"
+    if via not in VIA:
+        raise ToolError(f"via must be one of {', '.join(VIA)}")
+    return via
 
 
 def _stratum(c, bid):
@@ -483,6 +564,9 @@ def _plain(text):
     return " ".join(text.split())
 
 
+VIA_SCHEMA = {"type": "string", "enum": list(VIA),
+              "description": "edge set: both (the union, default), citation, or symbol"}
+
 TOOLS = [
     ("qbit_block", qbit_block,
      "One block: kind, stratum, symbol, every field verbatim, its prose, and the DOI"
@@ -492,24 +576,27 @@ TOOLS = [
     ("qbit_uses", qbit_uses,
      "What one block uses: every citation row it makes, with the row's own math, so a"
      " citation can be read in the step that makes it.",
-     {"id": {"type": "string"}, "row": {"type": "integer",
-      "description": "restrict to one aligned-row index"}}, ["id"]),
+     {"id": {"type": "string"}, "via": VIA_SCHEMA,
+      "row": {"type": "integer",
+              "description": "restrict to one aligned-row index"}}, ["id"]),
     ("qbit_usedby", qbit_usedby,
-     "Every row that cites one block, with the citing row's math.",
-     {"id": {"type": "string"}}, ["id"]),
+     "Every row that cites one block, with the citing row's math, and every block"
+     " that names one of its symbols.",
+     {"id": {"type": "string"}, "via": VIA_SCHEMA}, ["id"]),
     ("qbit_closure", qbit_closure,
      "Transitive closure: everything a block rests on (down) or everything that rests"
      " on it (up), grouped by stratum.",
-     {"id": {"type": "string"},
+     {"id": {"type": "string"}, "via": VIA_SCHEMA,
       "direction": {"type": "string", "enum": ["down", "up"]}}, ["id"]),
     ("qbit_path", qbit_path,
      "A shortest citation chain from one block down to another, naming the row each"
      " step is made in.",
-     {"from": {"type": "string"}, "to": {"type": "string"}}, ["from", "to"]),
+     {"from": {"type": "string"}, "to": {"type": "string"},
+      "via": VIA_SCHEMA}, ["from", "to"]),
     ("qbit_impact", qbit_impact,
      "What a change to this block reaches: its reverse closure, its strata, and the"
      " checkers that would need re-running.",
-     {"id": {"type": "string"}}, ["id"]),
+     {"id": {"type": "string"}, "via": VIA_SCHEMA}, ["id"]),
     ("qbit_search", qbit_search,
      "Substring search over ids, symbols, names, prose, field text and DOIs.",
      {"q": {"type": "string"}, "limit": {"type": "integer"}}, ["q"]),

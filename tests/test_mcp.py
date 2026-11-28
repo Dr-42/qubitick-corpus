@@ -132,15 +132,35 @@ class TestMcpServer(unittest.TestCase):
                                 expect_error=True))
 
     def test_impact_counts_the_reverse_closure(self):
-        text = self.call("qbit_impact", {"id": "A.1"})
-        self.assertIn("157 blocks rest on A.1", text)
-        self.assertIn("checks that would need re-running", text)
+        union = self.call("qbit_impact", {"id": "A.1"})
+        self.assertIn("344 blocks rest on A.1", union)          # over both edge sets
+        cited = self.call("qbit_impact", {"id": "A.1", "via": "citation"})
+        self.assertIn("157 blocks rest on A.1", cited)          # citations alone
+        self.assertIn("checks that would need re-running", union)
 
     def test_path_names_the_row_each_step_is_made_in(self):
-        text = self.call("qbit_path", {"from": "T.BO.4.4", "to": "A.1"})
+        text = self.call("qbit_path", {"from": "T.BO.4.4", "to": "A.1", "via": "citation"})
         self.assertIn("Proof row", text)
+        union = self.call("qbit_path", {"from": "T.BO.4.4", "to": "A.1"})
+        self.assertIn("over both edges", union)
         self.assertIn("no citation chain",
                       self.call("qbit_path", {"from": "A.1", "to": "T.BO.4.4"}))
+
+    def test_via_selects_an_edge_set(self):
+        """A chain only the symbol graph has, and the same block's two edge sets."""
+        self.assertIn("no citation chain",
+                      self.call("qbit_path", {"from": "T.IT.6.2", "to": "A.2",
+                                              "via": "citation"}))
+        self.assertIn("rests on A.2", self.call("qbit_path", {"from": "T.IT.6.2",
+                                                              "to": "A.2"}))
+        syms = self.call("qbit_uses", {"id": "T.BT.1.1", "via": "symbol"})
+        self.assertIn("names the symbol of", syms)
+        self.assertNotIn("cites, one line per row", syms)
+        cited = self.call("qbit_uses", {"id": "T.BT.1.1", "via": "citation"})
+        self.assertNotIn("names the symbol of", cited)
+        self.assertIn("via must be one of",
+                      self.call("qbit_uses", {"id": "T.BT.1.1", "via": "telepathy"},
+                                expect_error=True))
 
     def test_search_reads_prose_and_fields(self):
         text = self.call("qbit_search", {"q": "Haar"})
@@ -168,6 +188,10 @@ class TestMcpServer(unittest.TestCase):
         self.assertIn("997", text)
         self.assertIn("dangling citations  0", text)
         self.assertIn("emit(db) == markdown  True", text)
+        self.assertIn("3193 symbol pairs", text)
+        self.assertIn("roots               A.1, A.2", text)
+        self.assertIn("reaching an atom    346 of 346", text)
+        self.assertIn("definitions with an edge  112 of 112", text)
         self.assertIn("verdict: clean", text)
 
 

@@ -24,6 +24,7 @@ byte, and SQLite is created on demand and thrown away. Git tracks the markdown.
 - `qcorpus/dag.py` — edges, forward and dangling violations, topological walk.
 - `qcorpus/ledger.py` — the corpus's own capacity law applied to its citation DAG.
 - `qcorpus/checkers.py` — which check names which id, read out of `checks/` with `ast`.
+- `qcorpus/symbols.py` — the symbol edges a definition makes, and the union graph.
 
 ## Pipeline — one direction
 
@@ -101,26 +102,48 @@ eight blocks — `T.BO.4.4` names twenty-three — is set as continuation lines 
 its column rather than run past the margin, and `\allowdisplaybreaks` lets a long
 display break between rows instead of pushing a blank page.
 
-## The graph over MCP
+## The dependency graph
 
-The corpus is a graph before it is a document. `citation` holds one row per edge, and
-the edge is typed by the field and the aligned row it sits on: not "`T.BO.4.4` rests on
-`T.BO.4.3`" but "*row 2 of its proof* rests on `T.BO.4.3`". `tools/mcp_dag.py` puts
-that graph behind the Model Context Protocol, so a model walks the corpus instead of
-grepping it:
+The corpus is a graph before it is a document, and it has two kinds of edge.
+
+**Citations.** `citation` holds one row per citation edge, typed by the field and the
+aligned row it sits on: not "`T.BO.4.4` rests on `T.BO.4.3`" but "*row 2 of its
+proof* rests on `T.BO.4.3`". 1774 rows over 1155 distinct pairs.
+
+**Symbols.** A citation is written only inside a `Proof:`, and a definition has no
+proof, so a definition can never emit one: the citation graph therefore ends at every
+definition (118 terminal nodes — the 6 axioms and all 112 definitions). The blocks do
+declare their symbols in the header, so the missing edges are recoverable: a field that
+contains an earlier block's declared symbol is using that block. `qcorpus/symbols.py`
+derives them, under three stated rules — an axiom or a definition declares a symbol
+while a theorem or a method only names one; a symbol matches token-exactly and
+contiguously; a redeclared symbol resolves to the nearest earlier declarer. 6642 symbol
+edges over 3193 pairs.
+
+The sets are **not nested** — 846 pairs are citation-only, 2884 are symbol-only — so
+the dependency graph is their union: **4039 pairs**, and the grounding invariants are
+stated over it.
+
+    roots                     A.1, A.2 (2 of 346 blocks)
+    reaching an atom          346 of 346
+    definitions with an edge  112 of 112
+
+`tools/mcp_dag.py` puts that union behind the Model Context Protocol, so a model walks
+the corpus instead of grepping it. Every traversal takes `via` — `both` (the union,
+default), `citation`, or `symbol`:
 
 | tool | answers |
 |---|---|
 | `qbit_block(id)` | the block: fields verbatim, prose, DOI record |
-| `qbit_uses(id, row?)` | what it uses, row by row, with each row's own math |
-| `qbit_usedby(id)` | every row that cites it |
-| `qbit_closure(id, direction)` | everything it rests on / everything resting on it |
-| `qbit_path(from, to)` | a shortest citation chain, naming the row per step |
-| `qbit_impact(id)` | reverse closure, its strata, the checks to re-run |
+| `qbit_uses(id, row?, via)` | what it uses: rows cited, and symbols named |
+| `qbit_usedby(id, via)` | every row that cites it, every block that names it |
+| `qbit_closure(id, direction, via)` | everything it rests on / everything resting on it |
+| `qbit_path(from, to, via)` | a shortest chain, naming the row or symbol per step |
+| `qbit_impact(id, via)` | reverse closure, its strata, the checks to re-run |
 | `qbit_search(q)` | ids, symbols, names, prose, fields, DOIs |
 | `qbit_checks(id)` | the checks that name it, or the whole table |
 | `qbit_ledger(id?, stratum?)` | capacity law per site, overflows, `log2 G` |
-| `qbit_validate()` | fixed point, dangling, forward, cycles, pinned counts |
+| `qbit_validate()` | fixed point, dangling, forward, cycles, counts, grounding |
 
 Transport is stdio, one JSON-RPC message per line, implemented here because no MCP SDK
 is installed in either interpreter in this workspace. Loading the corpus is the same
@@ -153,9 +176,15 @@ rows, emit, run the tests -- and an edit over the wire would skip the gate that 
 6. The annotation debt is pinned at zero, so an unannotated block fails.
 7. Every check names the id it verifies, and every id it names is one the corpus
    or the annex defines.
+8. Grounding, over the union graph: the only blocks with no outgoing edge are the two
+   atoms, so no definition is a hole, and every block reaches an atom. A block that
+   reaches no atom would be a root, and a root is a decision — the pinned root set is
+   what makes primitivity explicit.
 
 Pinned counts live in `tests/test_store.py`: 1774 internal citation rows, 0 tag
-rows, 997 vocabulary tokens. Change them deliberately, with the corpus. A citation
+rows, 997 vocabulary tokens; and in `tests/test_grounding.py`: 1155 citation pairs,
+3193 symbol pairs, 4039 in the union, 2884 symbol-only and 846 citation-only, roots
+`A.1` and `A.2`, 346 blocks reaching an atom, 112 definitions with an edge. Change them deliberately, with the corpus. A citation
 names its ids one at a time; a span literal is refused by a test, because a span
 expands against reading order, so a block inserted inside it would join the
 citation with no diff to show for it. A row cites what the row uses: `T.BO.4.4`

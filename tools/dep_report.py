@@ -5,6 +5,7 @@ sys.path.insert(0, ".")
 from qcorpus.corpus import parse
 from qcorpus.citations import collect, block_edges
 import qcorpus.dag as dag
+import qcorpus.symbols as symbols
 
 blocks = parse(open("data/corpus/qubitick_source.md", encoding="utf-8").read())
 rows, ordered = collect(blocks)
@@ -38,3 +39,12 @@ out = collections.Counter(r["src"] for r in internal)
 inn = collections.Counter(r["target"] for r in internal)
 print(f"\nmax fan-out {out.most_common(3)}")
 print(f"max fan-in  {inn.most_common(3)}")
+
+# the union graph: a citation is written only in proofs, so definitions have none
+g = symbols.grounding(blocks, [(r["src"], r["target"]) for r in internal])
+print(f"\ndependency graph: {g['citation_pairs']} citation + {g['symbol_pairs']} symbol"
+      f" pairs = {g['union_pairs']}"
+      f"  ({g['citation_only']} citation-only, {g['symbol_only']} symbol-only)")
+print(f"roots {', '.join(g['roots'])}  |  reaching an atom {len(g['reaching'])}"
+      f" of {g['blocks']}  |  definitions with an edge {g['definitions_with_edge']}"
+      f" of {g['definitions']}")
