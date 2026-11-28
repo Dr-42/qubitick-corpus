@@ -45,9 +45,33 @@ honour both `sp` and `nl`, or every proof collapses onto one line.
 | `python3 tools/dag_ledger.py` | applies the capacity law to the corpus's own citation DAG |
 | `python3 tools/check_table.py` | the check-to-id table, and how much of the corpus a check names |
 | `cd checks && /home/dsh/genspace/qubitick_formal/venv/bin/python runner.py` | 136 corpus checks |
+| `python3 tools/emit_pdf.py` | the corpus as LaTeX, compiled to `build/corpus.pdf` |
 
 The checks runner needs the sympy venv of the retired `qubitick_formal`
-workspace; nothing else does.
+workspace; the PDF build needs tectonic, which is neither in that venv nor on the
+system.
+
+## Building the PDF
+
+`tools/emit_pdf.py` writes `build/corpus.tex` from the database and compiles it
+with tectonic: one entry per block, in corpus order, and the build reports the page
+count it writes. Math does not wrap, so each display is broken at its own
+top-level operators — and the measure is not guessed, it is measured. A first pass typesets every candidate
+segment with `\settowidth` and reports its width; the second packs lines from those
+widths. That pass is cached in `build/widths.json` and re-measured only for
+segments it has not seen, so the second run of an unchanged corpus is quick.
+
+There is no system TeX and no `/nix` on this machine. tectonic comes from a nix
+store that `tools/tectonic.sh` mounts at `/nix` with proot; the store lives at
+`/home/dsh/genspace/.nixstore` (about 800 MB, outside the repo). To rebuild it,
+copy the closure out of a store that has the packages:
+
+    python3 tools/tectonic_store.py \
+        --from /home/dsh/nix-store/.nix-portable/nix/store \
+        --to   /home/dsh/genspace/.nixstore/.nix-portable/nix/store \
+        tectonic-wrapped-0.17.0 poppler-utils-24.02.0
+
+`pdftoppm` and `pdfinfo` come from the same store, for looking at the result.
 
 ## Invariants — each enforced by a test
 
@@ -98,6 +122,5 @@ kind can be narrowed to ids and removed.
   corpus took them; re-scan every card for an implication written as an equality.
 - `awk`/`sed` range patterns aimed at annotation cards run to end of file: there
   are no `---` separators between cards. Read by line numbers.
-- `pdftoppm`/`pdfinfo` are absent; `chromium --headless=new --single-process` with
-  `TMPDIR` inside the workspace is the route that works, and it writes into
-  `build/`, which is not tracked.
+- The PDF is set by tectonic, not by a browser: math does not wrap, so a field
+  has to be broken at its own operators, and a KaTeX renderer cannot do that.

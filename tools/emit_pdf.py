@@ -1,18 +1,30 @@
 #!/usr/bin/env python3
-"""Emit the corpus as a PDF, straight from the database.
+"""Emit the corpus as a LaTeX specification, and compile it with tectonic.
 
-There is no TeX engine on this machine, so the route is
-    database -> HTML (KaTeX rendered server-side) -> chromium --print-to-pdf
+The corpus states its mathematics as LaTeX already, so the document is the corpus:
+one entry per block in corpus order, its fields set as display math, its id a
+hyperlink target. Nothing is translated -- a block that will not compile is a
+block whose statement is not valid LaTeX.
 
-Rendering happens in one node process for the whole corpus, so the output does
-not depend on the page finishing its own JavaScript before the print starts.
+Math does not wrap. A corpus field is one long expression, and set whole it runs
+off the page: the proof rows average 224 characters and the worst is 733. So each
+display is broken at its top-level operators and packed to the measure -- and the
+measure is not guessed. A first pass typesets every candidate segment with
+`\\settowidth` and reports its width, the second packs lines from those widths.
+That pass is cached in `build/widths.json`, keyed by the segment text.
 
-    python3 tools/emit_pdf.py [--no-pdf] [--out DIR]
+Two idioms make the breaks honest: a break inside `\\Bigl(...\\Bigr)` becomes
+`\\left(...\\right.` on one line and `\\left....\\right)` on the next, and a break
+is never taken inside a brace group, an environment, or a superscript.
+
+    python3 tools/emit_pdf.py [--no-pdf] [--remeasure] [--out DIR]
 """
 
 import argparse
+import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -21,9 +33,15 @@ sys.path.insert(0, HERE)
 
 from qcorpus import db, store
 
-KATEX_JS = "/home/dsh/genspace/qubitick_formal/katex/node_modules/katex/dist/katex.min.css"
-BATCH = os.path.join(HERE, "tools", "katex_batch.js")
+TECTONIC = os.path.join(HERE, "tools", "tectonic.sh")
+MEASURE_PT = 450.0        # the text measure is 470pt: 12pt of indent, 8pt of glue
 
+KIND = {
+    "A": ("Axiom", "axmc"),
+    "M": ("Method", "mthc"),
+    "D": ("Definition", "defc"),
+    "T": ("Theorem", "thmc"),
+}
 ERA = {
     "BT": ("Era 0 — Informational", "Bitic"),
     "QB": ("Era 0 — Informational", "Qubitic"),
@@ -42,267 +60,497 @@ ERA = {
     "CR": ("Era 5 — Cosmological", "Cosmoretic"),
     "U": ("Era 5 — Cosmological", "Universal"),
 }
-KIND = {"A": ("Axiom", "axm"), "D": ("Definition", "def"), "T": ("Theorem", "thm")}
+FIELD_LABEL = {"Stmt": "Statement", "Type": "Type", "Sema": "Semantics",
+               "Proof": "Proof", "DOI": "DOI"}
 
-PAGE_CSS = """
-@page { size: A4; margin: 16mm 14mm 18mm 14mm; }
-@page :first { margin: 0; }
-* { box-sizing: border-box; }
-body { font-family: "DejaVu Serif", Georgia, serif; font-size: 9.6pt; line-height: 1.42;
-       color: #111; margin: 0 auto; width: 182mm; }
-h1 { font-size: 26pt; margin: 0 0 6mm 0; font-weight: 600; }
-.cover { page-break-after: always; padding: 0 0 8mm 0; min-height: 100vh; }
-body { overflow-x: hidden; }
-.sub { color: #555; font-size: 11pt; }
-.stats { margin-top: 24mm; font-size: 10pt; color: #333; }
-.stats b { font-size: 15pt; }
-h2 { font-size: 13pt; margin: 10mm 0 3mm; border-bottom: 0.6pt solid #999; padding-bottom: 1.4mm; }
-h2 .era { color: #666; font-size: 8.5pt; display: block; font-weight: 400; letter-spacing: .2px; }
-.block { break-inside: avoid; margin: 0 0 4.2mm 0; padding: 2.2mm 0 2.2mm 3mm;
-         border-left: 2.2pt solid #bbb; }
-.block.axm { border-left-color: #b3455e; } .block.def { border-left-color: #3b6ea5; }
-.block.thm { border-left-color: #2f7d4f; }
-.hd { display: flex; align-items: baseline; gap: 2.2mm; flex-wrap: wrap; }
-.bid { font-family: "DejaVu Sans Mono", monospace; font-weight: 700; font-size: 9pt; }
-.axm .bid { color: #b3455e; } .def .bid { color: #3b6ea5; } .thm .bid { color: #2f7d4f; }
-.nm { font-weight: 600; font-size: 9.6pt; }
-.kd { font-size: 7pt; text-transform: uppercase; letter-spacing: .6px; color: #666; }
-.fld { font-size: 7pt; text-transform: uppercase; letter-spacing: .6px; color: #888;
-       margin: 1.6mm 0 0.4mm; }
-.prose { font-size: 9pt; color: #333; margin: 1mm 0 1.6mm; }
-.tex { overflow: hidden; }
-.tex .katex-display { margin: 0.6mm 0; }
-.katex { font-size: 1em; }
-.katex-display { margin: 0.8mm 0; text-align: left; }
-.katex-display > .katex { text-align: left; }
-.katex-error { color: #b00; font-family: monospace; font-size: 8pt; }
-.nav { break-after: page; }
-.nav a { color: #111; text-decoration: none; }
-.nav li { margin: 1mm 0; font-size: 10pt; }
-.nav .c { color: #666; font-size: 8.5pt; }
+PREAMBLE = r"""\documentclass[10pt,twoside,fleqn]{book}
+\usepackage[a4paper,top=20mm,bottom=22mm,left=21mm,right=21mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{needspace}
+\usepackage[hidelinks,bookmarks=true,bookmarksnumbered=false]{hyperref}
+\allowdisplaybreaks[2]
+
+\definecolor{axmc}{HTML}{B3455E}
+\definecolor{mthc}{HTML}{8163A8}
+\definecolor{defc}{HTML}{3B6EA5}
+\definecolor{thmc}{HTML}{2F7D4F}
+\colorlet{blkc}{thmc}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\sffamily\scriptsize\thepage}
+\fancyhead[LO]{\sffamily\scriptsize\nouppercase{\rightmark}}
+\fancyhead[RE]{\sffamily\scriptsize\nouppercase{\leftmark}}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6mm}
+\setlength{\mathindent}{4mm}
+\setlength{\abovedisplayskip}{1.2mm}
+\setlength{\belowdisplayskip}{1.6mm}
+\setlength{\abovedisplayshortskip}{0.6mm}
+\setlength{\belowdisplayshortskip}{1mm}
+
+% a block: id, its name, and what kind of statement it is, ruled in its colour
+\newcommand{\blockhead}[3]{%
+  \par\needspace{6\baselineskip}\vspace{3.2mm}%
+  \hypertarget{blk:#1}{}%
+  {\sffamily\bfseries\color{blkc}#1}%
+  \ifx\relax#2\relax\else\hspace{2.4mm}{\sffamily\bfseries #2}\fi
+  \hfill{\sffamily\scriptsize\color{blkc!65!black}#3}\par\vspace{0.4mm}%
+  {\color{blkc!45!white}\rule{\linewidth}{0.4pt}}\par\vspace{0.9mm}%
+}
+\newcommand{\fldlabel}[1]{%
+  \par{\sffamily\scriptsize\color{black!55}\MakeUppercase{#1}}\par\vspace{-0.4mm}%
+}
+\newcommand{\doi}[1]{%
+  \par\vspace{0.4mm}{\sffamily\scriptsize\color{black!55}DOI}\hspace{1.6mm}%
+  {\small\ttfamily\href{https://doi.org/#1}{#1}}\par%
+}
+\newcommand{\annot}[1]{\par{\small\itshape\color{black!72}#1}\par\vspace{0.4mm}}
+\newcommand{\entry}[4]{%
+  \colorlet{blkc}{#1}%
+  \blockhead{#2}{#3}{#4}%
+}
+\newcommand{\stratum}[2]{%
+  \chapter*{#2}%
+  \addcontentsline{toc}{chapter}{#2}%
+  \markboth{#2}{#2}%
+  \vspace{-2mm}{\sffamily\scriptsize\color{black!55}#1}\par\vspace{2mm}%
+}
 """
 
+# ---------------------------------------------------------------------------
+# tokenising and breaking
 
-def render_math(exprs):
-    """Render (tex, display) pairs through one node process."""
-    payload = json.dumps({"exprs": exprs})
-    out = subprocess.run(["node", BATCH], input=payload, capture_output=True, text=True)
-    if out.returncode != 0:
-        raise SystemExit(f"katex batch failed: {out.stderr[:500]}")
-    return json.loads(out.stdout)
-
-
-FIT = """
-<script>
-(function () {
-  function fitOne(el) {
-    var inner = el.querySelector('.katex-display') || el;
-    var size = 1.0, guard = 0;
-    while (inner.scrollWidth > el.clientWidth + 1 && size > 0.34 && guard < 40) {
-      size -= 0.05;
-      el.style.fontSize = size + 'em';
-      guard++;
-    }
-    if (inner.scrollWidth > el.clientWidth + 1) { el.classList.add('still-over'); }
-  }
-  function fitAll() {
-    var els = document.querySelectorAll('.tex');
-    for (var i = 0; i < els.length; i++) { fitOne(els[i]); }
-    document.body.setAttribute('data-fitted', '1');
-  }
-  if (document.readyState === 'complete') { fitAll(); }
-  else { window.addEventListener('load', fitAll); }
-})();
-</script>
-"""
+_TOKEN = re.compile(r"\\[A-Za-z]+|\\.|[{}]|.", re.S)
+_OPEN = {r"\left", r"\Bigl", r"\bigl", r"\Biggl", r"\biggl", r"\langle", r"\lfloor",
+         r"\lceil", r"\lvert", r"\lVert", r"\lbrack", r"\lbrace"}
+_CLOSE = {r"\right", r"\Bigr", r"\bigr", r"\Biggr", r"\biggr", r"\rangle", r"\rfloor",
+          r"\rceil", r"\rvert", r"\rVert", r"\rbrack", r"\rbrace"}
+_SYM_OPEN = {r"\langle": r"\langle", r"\lfloor": r"\lfloor", r"\lceil": r"\lceil",
+             r"\lvert": r"|", r"\lVert": r"\|", r"\lbrack": r"[", r"\lbrace": r"\{"}
+_SYM_CLOSE = {r"\rangle": r"\rangle", r"\rfloor": r"\rfloor", r"\rceil": r"\rceil",
+              r"\rvert": r"|", r"\rVert": r"\|", r"\rbrack": r"]", r"\rbrace": r"\}"}
+_BREAK = {r"\implies", r"\iff", r"\Longleftrightarrow", r"\Longrightarrow", r"\Rightarrow",
+          r"\to", r"\wedge", r"\vee", r":=", r"\coloneqq", r"=", r"\le", r"\ge",
+          r"\subset", r"\sim", r"\approx"}
 
 
+class Scan:
+    """A display's tokens, with the structure a line break has to respect.
 
-def split_top(text, sep="\\wedge", maxlen=300):
-    """Split at depth-0 `\\wedge`, keeping the operator as a prefix so each piece is
-    valid LaTeX. Long statements then stack as display lines instead of shrinking
-    to an unreadable size or being clipped.
+    `by_open` maps an opening delimiter to its closing one, tracking
+    `\left(...\right)` and `\Bigl(...\Bigr)` alike, so a break inside a group can
+    close it with `\right.` and reopen it with `\left.`. A sized delimiter is two
+    tokens -- the control word and the character it sizes -- and `open_end`/
+    `close_end` say how many tokens that is, because a converted delimiter
+    replaces both."""
 
-    Never applied to a Proof: those are aligned environments, and cutting one at a
-    binary operator leaves dangling alignment markers.
-    """
-    marks, depth, i, n = [], 0, 0, len(text)
-    while i < n:
-        c = text[i]
-        if c == "\\":
-            if depth == 0 and text.startswith(sep, i):
-                marks.append(i)
-            i += 2
-            continue
-        if c == "{":
-            depth += 1
-        elif c == "}":
-            depth -= 1
-        i += 1
-    if not marks:
-        return [text]
+    def __init__(self, text):
+        self.toks = _TOKEN.findall(text)
+        n = self.n = len(self.toks)
+        self.blocked = [True] * (n + 1)
+        self.by_open = {}         # open index -> [close index, open_end, char, close_end, end_char]
+        self.close_of = {}        # close index -> open index
+        brace = env = 0
+        stack = []
+        for i, t in enumerate(self.toks):
+            # a break inside a brace group or an environment is misplaced; so is
+            # one that would separate a script from its argument or start a line
+            # with `_` or `^`
+            self.blocked[i] = (brace > 0 or env > 0 or t in ("_", "^")
+                               or (i > 0 and self.toks[i - 1] in ("_", "^")))
+            if t == r"\begin":
+                env += 1
+            elif t == r"\end":
+                env -= 1
+            elif t == "{":
+                brace += 1
+            elif t == "}":
+                brace -= 1
+            elif t in _OPEN:
+                if t in _SYM_OPEN:
+                    stack.append([i, i + 1, _SYM_OPEN[t]])
+                else:
+                    stack.append([i, i + 2, self.toks[i + 1] if i + 1 < n else ""])
+            elif t in _CLOSE and stack:
+                o = stack.pop()
+                end_char = _SYM_CLOSE.get(t, None)
+                close_end = i + 1 if end_char is not None else i + 2
+                self.close_of[i] = o[0]
+                self.by_open[o[0]] = [i, o[1], o[2], close_end,
+                                      end_char if end_char is not None
+                                      else (self.toks[i + 1] if i + 1 < n else "")]
+        self.blocked[n] = brace > 0 or env > 0
 
-    pieces, buf, last = [], "", 0
-    for m in marks:
-        seg = text[last:m]
-        if buf and len(buf) + len(seg) > maxlen:
-            pieces.append(buf)
-            buf = sep + " " + seg.lstrip()
-        else:
-            buf = (buf + seg) if buf else seg
-        last = m + len(sep)
-    tail = text[last:]
-    if buf and len(buf) + len(tail) > maxlen:
-        pieces.append(buf)
-        buf = sep + " " + tail.lstrip()
-    else:
-        buf = (buf + tail) if buf else tail
-    if buf:
-        pieces.append(buf)
-    return pieces or [text]
+    def cuts(self):
+        """Token indices a line may break before: a top-level operator."""
+        return [i for i, t in enumerate(self.toks)
+                if i and t in _BREAK and not self.blocked[i]]
+
+    def text(self, a, b):
+        """Tokens [a, b) as LaTeX, closed and reopened where the cut falls.
+
+        A group the cut lands inside is written `\\left(...\\right.` on this line
+        and `\\left....\\right)` on the next, which is how a bracketed expression
+        is split without leaving a dangling delimiter."""
+        out, i = [], a
+        while i < b:
+            g = self.by_open.get(i)
+            if g and g[0] >= b:
+                out.append("\\left" + g[2])
+                i = g[1]
+                continue
+            o = self.close_of.get(i)
+            if o is not None and o < a:
+                og = self.by_open[o]
+                out.append("\\right" + og[4])
+                i = og[3]
+                continue
+            out.append(self.toks[i])
+            i += 1
+        # every group open at the cut is closed here and reopened on the next
+        # line, wherever it was opened: the lead below is what reopens them
+        for i, g in self.by_open.items():
+            if i < b <= g[0]:
+                out.append("\\right.")
+        lead = "".join("\\left." for i, g in self.by_open.items() if i < a <= g[0])
+        body = "".join(out)
+        if a < b and self.toks[a] in _BREAK:
+            # an operator at the head of a line would be set as an ordinary atom;
+            # an empty group restores its binary spacing
+            body = "{}" + body
+        return lead + body
 
 
-def _prose(txt, push):
-    """Annotation prose carries $...$ math: swap each span for a placeholder."""
+def _md5(s):
+    return hashlib.md5(s.encode("utf-8")).hexdigest()[:16]
+
+
+_LEFT_WORD = re.compile(r"\\left(?![A-Za-z])")
+_RIGHT_WORD = re.compile(r"\\right(?![A-Za-z])")
+
+
+def _sanitize(seg):
+    """For measuring: an unpaired \\left will not typeset, so set sizes instead.
+
+    The match must stop at a control-word boundary: `\\leftarrow` is not `\\left`."""
+    return _RIGHT_WORD.sub(r"\\bigr", _LEFT_WORD.sub(r"\\bigl", seg))
+
+
+def _estimate(seg):
+    """Before a segment has been measured: about 5.4pt per rendered symbol."""
+    return 5.4 * len(re.sub(r"\\[A-Za-z]+|\\.", "X", seg))
+
+
+def plan_lines(scan, cut_width, full_width, cite, cite_width, budget):
+    """Pack a display into lines that fit `budget` points.
+
+    `cut_width[i]` is the measured width from the display's start to cut i, so a
+    segment costs the difference. The citation rides the last line and is charged
+    to it, which is what decides whether one more break is needed."""
+    cuts = scan.cuts()
+    if not cuts:
+        line = scan.text(0, scan.n)
+        return [line + (r"\qquad " + cite if cite else "")]
+    cum = [0.0] + cut_width + [full_width]
+    positions = [0] + cuts + [scan.n]
+    last = len(positions) - 1
+    bounds, s = [], 0
+    while s < last:
+        if cum[last] - cum[s] + cite_width <= budget:
+            s = last
+            break
+        t = s + 1
+        while t + 1 <= last:
+            nxt = t + 1
+            # the last segment carries the citation, so it has less room
+            if cum[nxt] - cum[s] <= budget - (cite_width if nxt == last else 0):
+                t = nxt
+            else:
+                break
+        if t == s:
+            t = s + 1        # nothing fits: one operator stays on this line
+        bounds.append(t)
+        s = t
+    bounds.append(last) if not bounds or bounds[-1] != last else None
+    lines, prev = [], 0
+    for b in bounds:
+        line = scan.text(positions[prev], positions[b])
+        if prev:
+            line = r"\hspace*{1.2em}" + line    # a continuation, not a new row
+        lines.append(line)
+        prev = b
+    if cite:
+        lines[-1] += r"\qquad " + cite
+    return lines
+
+
+def measure_segments(segments, out_dir):
+    """Typeset each segment once and read its width out of the log."""
+    if not segments:
+        return {}, 0
+    doc = [r"\documentclass{article}", r"\nonstopmode",
+           r"\usepackage{amsmath,amssymb,mathtools}",
+           r"\newlength{\w}", r"\begin{document}"]
+    for seg in segments:
+        doc.append(r"\settowidth{\w}{$\displaystyle " + _sanitize(seg) + r"$}")
+        doc.append(r"\typeout{SEGW " + _md5(seg) + r" \the\w}")
+    doc.append(r"\end{document}")
+    path = os.path.join(out_dir, "measure.tex")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("\n".join(doc))
+    log = os.path.join(out_dir, "measure.log")
+    r = subprocess.run(["sh", TECTONIC, "-X", "compile", path,
+                        "--outdir", out_dir, "--keep-logs"],
+                       capture_output=True, text=True)
+    if not os.path.exists(log):
+        raise SystemExit("measurement run failed:\n" + (r.stdout + r.stderr)[-3000:])
+    out = {}
+    for m in re.finditer(r"SEGW ([0-9a-f]{16}) ([\d.]+)pt",
+                         open(log, encoding="utf-8", errors="replace").read()):
+        out[m.group(1)] = float(m.group(2))
+    return out, len(segments)
+
+
+# ---------------------------------------------------------------------------
+# rendering
+
+def tex_escape(s):
+    out = []
+    for ch in s:
+        out.append({
+            "\\": r"\textbackslash{}",
+            "&": r"\&", "%": r"\%", "$": r"\$", "#": r"\#", "_": r"\_",
+            "{": r"\{", "}": r"\}", "~": r"\textasciitilde{}", "^": r"\textasciicircum{}",
+            "·": r"\textperiodcentered{}", "–": "--", "—": "---",
+        }.get(ch, ch))
+    return "".join(out)
+
+
+def tex_prose(s):
     out, i = [], 0
-    while True:
-        a = txt.find("$", i)
+    while i < len(s):
+        a = s.find("$", i)
         if a < 0:
-            out.append(txt[i:])
+            out.append(tex_escape(s[i:]))
             break
-        b = txt.find("$", a + 1)
+        b = s.find("$", a + 1)
         if b < 0:
-            out.append(txt[i:])
+            out.append(tex_escape(s[i:]))
             break
-        out.append(txt[i:a])
-        out.append(push(txt[a + 1:b], False))
+        out.append(tex_escape(s[i:a]) + s[a:b + 1])
         i = b + 1
     return "".join(out)
 
 
-def build_html(conn):
+def split_rows(inner):
+    """Rows of an aligned body, split at depth-0 `\\\\`."""
+    rows, buf, brace, env = [], "", 0, 0
+    for t in _TOKEN.findall(inner):
+        if t == r"\\" and brace == 0 and env == 0:
+            rows.append(buf)
+            buf = ""
+            continue
+        if t == r"\begin":
+            env += 1
+        elif t == r"\end":
+            env -= 1
+        elif t == "{":
+            brace += 1
+        elif t == "}":
+            brace -= 1
+        buf += t
+    if buf.strip():
+        rows.append(buf)
+    return [r.strip() for r in rows if r.strip()]
+
+
+def split_cite(row):
+    """A row's mathematics and the citation cell it ends with (`&& [\\text{...}]`)."""
+    s = Scan(row)
+    for i, t in enumerate(s.toks):
+        if (t == "&" and i + 1 < len(s.toks) and s.toks[i + 1] == "&"
+                and not s.blocked[i]):
+            left = row[:len("".join(s.toks[:i]))]
+            right = "".join(s.toks[i + 2:]).strip()
+            return left.replace("&", "").strip(), right
+    return row.replace("&", "").strip(), ""
+
+
+def proof_displays(text):
+    """A proof as a list of (math, citation) displays: its aligned rows."""
+    m = re.search(r"\\begin\{aligned\}(.*?)\\end\{aligned\}", text, re.S)
+    if not m:
+        return [(" ".join(text.split()), "")]
+    return [split_cite(r) for r in split_rows(m.group(1))]
+
+
+def display_source(text, name):
+    """The (math, citation) displays a field is set from."""
+    if name == "Proof":
+        return proof_displays(text)
+    return [(" ".join(text.split()), "")]
+
+
+def collect_segments(conn):
+    """Every segment a packing decision could need, for the measurement pass."""
+    segs = set()
+    for b in conn.execute("SELECT id FROM block ORDER BY ord").fetchall():
+        for f in conn.execute("SELECT name FROM field WHERE block_id = ? ORDER BY pos",
+                              (b["id"],)).fetchall():
+            text = field_text(conn, b["id"], f["name"])
+            if f["name"] == "DOI":
+                continue
+            for math, cite in display_source(text, f["name"]):
+                scan = Scan(math)
+                for c in scan.cuts():
+                    segs.add(scan.text(0, c))
+                segs.add(scan.text(0, scan.n))
+                if cite:
+                    segs.add(cite)
+    return segs
+
+
+def field_text(conn, bid, name):
+    toks = conn.execute(
+        "SELECT t.text AS text, ft.sp AS sp, ft.nl AS nl FROM field_token ft"
+        " JOIN token t ON t.id = ft.token_id"
+        " WHERE ft.block_id = ? AND ft.field = ? ORDER BY ft.pos", (bid, name)).fetchall()
+    return "".join(("\n" if r["nl"] and k else " " if r["sp"] and k else "") + r["text"]
+                   for k, r in enumerate(toks))
+
+
+def render_display(math, cite, widths):
+    scan = Scan(math)
+    cut_width = [widths.get(_md5(scan.text(0, c)), _estimate(scan.text(0, c)))
+                 for c in scan.cuts()]
+    full = scan.text(0, scan.n)
+    full_width = widths.get(_md5(full), _estimate(full))
+    cite_width = (widths.get(_md5(cite), _estimate(cite)) + 18) if cite else 0.0
+    lines = plan_lines(scan, cut_width, full_width, cite, cite_width, MEASURE_PT)
+    if len(lines) == 1:
+        return "\\[\n  " + lines[0] + "\n\\]\n"
+    return "\\begin{gather*}\n  " + " \\\\\n  ".join(lines) + "\n\\end{gather*}\n"
+
+
+def build_tex(conn, widths):
     blocks = conn.execute(
         "SELECT id, kind, strata, tier, seq, symbol, ord, name, field_kind, annotation"
         " FROM block ORDER BY ord").fetchall()
+    counts = {k: 0 for k in KIND}
+    for b in blocks:
+        counts[b["kind"]] = counts.get(b["kind"], 0) + 1
+    ncite = conn.execute("SELECT count(*) FROM citation WHERE kind='block'").fetchone()[0]
+    ndoi = conn.execute("SELECT count(*) FROM field WHERE name='DOI'").fetchone()[0]
 
-    exprs = []
+    out = [PREAMBLE, r"\begin{document}", r"\frontmatter", r"\thispagestyle{empty}",
+           r"\begin{center}", r"\vspace*{28mm}",
+           r"{\sffamily\Huge\bfseries $\langle$qu(b(i(t|t)ick))$\rangle$}\par",
+           r"\vspace{4mm}{\sffamily\large The formal corpus}\par",
+           r"\vspace{2mm}{\small\itshape Every block, its statement, and its proof,"
+           r" set from the database}\par", r"\vspace{18mm}", r"{\small",
+           r"%d blocks \textperiodcentered{} %d axioms, %d methods, %d definitions, %d theorems\par"
+           % (len(blocks), counts["A"], counts["M"], counts["D"], counts["T"]),
+           r"\vspace{1mm}",
+           r"%d internal citations \textperiodcentered{} %d statements with a DOI\par"
+           % (ncite, ndoi), r"}", r"\end{center}", r"\vfill",
+           r"\begin{center}{\footnotesize\color{black!60}",
+           r"Each entry is numbered by its id. \texttt{Stmt} is what the block asserts,"
+           r" \texttt{Type} fixes its symbols, \texttt{Sema} writes its meaning,"
+           r" \texttt{Proof} derives it, and a \texttt{Method} entry carries the DOI of"
+           r" the standard result it borrows.",
+           r"}\end{center}", r"\vspace*{12mm}", r"\tableofcontents", r"\mainmatter"]
 
-    def push(tex, display=True):
-        exprs.append({"tex": tex, "display": display})
-        return "{{E%d}}" % (len(exprs) - 1)
-
-    body, sections, cur = [], [], object()
+    cur = object()
     for b in blocks:
         key = b["strata"] or "AX"
         if key != cur:
             cur = key
-            era, name = ("Foundations", "Axioms") if key == "AX" else ERA.get(
-                b["strata"], ("", b["strata"] or ""))
-            label = "A.1–A.6" if key == "AX" else key
-            body.append(f'<h2 id="sec-{key}"><span class="era">{era}</span>{name} '
-                        f'<span class="kd">{label}</span></h2>')
-            sections.append((key, era, name,
-                             sum(1 for x in blocks if (x["strata"] or "AX") == key)))
-
-        kind_name, kind_cls = KIND[b["kind"]]
-        sym_html = push(b["symbol"].strip(), False) if b["symbol"].strip() else ""
-        parts = [f'<div class="block {kind_cls}" id="b-{b["id"].replace(".", "-")}">',
-                 '<div class="hd">',
-                 f'<span class="bid">{b["id"]}</span>',
-                 f'<span class="nm">{b["name"] or ""}</span>',
-                 f'<span class="kd">{kind_name} · {b["field_kind"] or ""}'
-                 + (f' · {sym_html}' if sym_html else '') + '</span>',
-                 '</div>']
+            era, name = (("Foundations", "Axioms") if key == "AX"
+                         else ERA.get(b["strata"], ("", b["strata"] or "")))
+            out.append("\n\\stratum{%s}{%s}\n" % (tex_escape(era), tex_escape(name)))
+        kind_name, colour = KIND[b["kind"]]
+        body = []
         if b["annotation"]:
-            parts.append(f'<div class="prose">{_prose(b["annotation"], push)}</div>')
-        fields = conn.execute(
-            "SELECT name, ntok FROM field WHERE block_id = ? ORDER BY pos", (b["id"],)).fetchall()
-        for f in fields:
-            toks = conn.execute(
-                "SELECT t.text AS text, ft.sp AS sp, ft.nl AS nl FROM field_token ft"
-                " JOIN token t ON t.id = ft.token_id"
-                " WHERE ft.block_id = ? AND ft.field = ? ORDER BY ft.pos",
-                (b["id"], f["name"])).fetchall()
-            text = "".join(("\n" if r["nl"] and k else " " if r["sp"] and k else "") + r["text"]
-                           for k, r in enumerate(toks))
-            label = {"Stmt": "Statement", "Type": "Type", "Sema": "Semantics",
-                     "Proof": "Proof"}.get(f["name"], f["name"])
-            inner = text.replace("\\[", "").replace("\\]", "") if f["name"] == "Proof" else text
-            pieces = split_top(inner) if (f["name"] != "Proof" and len(inner) > 300) else [inner]
-            parts.append(f'<div class="fld">{label}</div>')
-            for piece in pieces:
-                parts.append(f'<div class="tex">{push(piece, True)}</div>')
-        parts.append("</div>")
-        body.append("\n".join(parts))
+            body.append("\\annot{%s}" % tex_prose(b["annotation"]))
+        for f in conn.execute("SELECT name FROM field WHERE block_id = ? ORDER BY pos",
+                              (b["id"],)).fetchall():
+            text = field_text(conn, b["id"], f["name"])
+            if f["name"] == "DOI":
+                body.append("\\doi{%s}" % text.strip())
+                continue
+            body.append("\\fldlabel{%s}" % FIELD_LABEL.get(f["name"], f["name"]))
+            for math, cite in display_source(text, f["name"]):
+                body.append(render_display(math, cite, widths))
+        head_extra = kind_name + ((" · " + b["field_kind"]) if b["field_kind"] else "")
+        out.append("\\entry{%s}{%s}{%s}{%s}\n%%\n%s\n"
+                   % (colour, b["id"], tex_escape(b["name"] or ""),
+                      tex_escape(head_extra), "\n".join(body)))
+    out.append("\n\\end{document}\n")
+    return "\n".join(out)
 
-    rendered = render_math(exprs)
-    main_html = "\n".join(body)
-    stream = rendered["html"]
-    for k in range(len(exprs) - 1, -1, -1):
-        main_html = main_html.replace("{{E%d}}" % k, stream[k])
 
-    nA = conn.execute("SELECT count(*) FROM block WHERE kind='A'").fetchone()[0]
-    nD = conn.execute("SELECT count(*) FROM block WHERE kind='D'").fetchone()[0]
-    nT = conn.execute("SELECT count(*) FROM block WHERE kind='T'").fetchone()[0]
-    ncite = conn.execute("SELECT count(*) FROM citation WHERE kind='block'").fetchone()[0]
-    ntag = conn.execute("SELECT count(*) FROM citation WHERE kind='tag'").fetchone()[0]
-
-    nav = ["<div class='nav cover'><h1>⟨qu(b(i(t|t)ick))⟩</h1>",
-           "<div class='sub'>The formal corpus, rendered from the database</div>",
-           "<div class='stats'>",
-           f"<b>{len(blocks)}</b> blocks &nbsp;·&nbsp; {nA} axioms, {nD} definitions, {nT} theorems<br>",
-           f"{ncite} internal citations &nbsp;·&nbsp; {ntag} external-method citations<br>",
-           "<br><ol style='list-style:none;padding:0'>"]
-    for key, era, name, count in sections:
-        nav.append(f"<li><a href='#sec-{key}'>{name}</a> "
-                   f"<span class='c'>{era} · {count} blocks</span></li>")
-    nav.append("</ol></div>")
-
-    katex_css = open(KATEX_JS, encoding="utf-8").read() if os.path.exists(KATEX_JS) else ""
-    html = (f"<!DOCTYPE html><html><head><meta charset='utf-8'>"
-            f"<title>qubitick corpus</title>"
-            f"<style>{PAGE_CSS}</style><style>{katex_css}</style></head><body>"
-            + "\n".join(nav) + main_html + FIT + "</body></html>")
-    return html, rendered["errors"]
+def compile_pdf(tex_path, out_dir):
+    log = os.path.join(out_dir, "corpus.log")
+    r = subprocess.run(["sh", TECTONIC, "-X", "compile", tex_path,
+                        "--outdir", out_dir, "--keep-logs"],
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        print("tectonic failed:")
+        for line in (r.stdout + r.stderr).strip().split("\n")[-30:]:
+            print("   ", line)
+        if os.path.exists(log):
+            for line in [l for l in open(log, encoding="utf-8", errors="replace")
+                         if l.startswith("!")][:20]:
+                print("   log:", line.rstrip())
+        return None
+    pdf = os.path.join(out_dir, "corpus.pdf")
+    return pdf if os.path.exists(pdf) else None
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=os.path.join(HERE, "build"))
     ap.add_argument("--no-pdf", action="store_true")
+    ap.add_argument("--remeasure", action="store_true")
+    ap.add_argument("--tex-only", action="store_true")
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
 
     conn = db.create()
     store.ingest(conn, os.path.join(HERE, "data/corpus/qubitick_source.md"),
                  os.path.join(HERE, "data/corpus/qubitick_annotations.md"))
-    html, errors = build_html(conn)
-    html_path = os.path.join(args.out, "corpus.html")
-    with open(html_path, "w", encoding="utf-8") as f:
-        f.write(html)
-    print(f"wrote {html_path}  ({len(html)/1024:.0f} KB)")
-    if errors:
-        print(f"katex errors: {len(errors)}")
-        for e in errors[:5]:
-            print("   ", e["message"][:120], "|", e["tex"][:80])
-    if args.no_pdf:
+
+    cache_path = os.path.join(args.out, "widths.json")
+    widths = {}
+    if os.path.exists(cache_path) and not args.remeasure:
+        widths = json.load(open(cache_path, encoding="utf-8"))
+
+    segments = collect_segments(conn)
+    missing = [s for s in segments if _md5(s) not in widths]
+    if missing:
+        print(f"measuring {len(missing)} of {len(segments)} segments")
+        got, n = measure_segments(missing, args.out)
+        widths.update(got)
+        json.dump(widths, open(cache_path, "w"), indent=0)
+        print(f"  measured {len(got)} of {n}")
+    else:
+        print(f"widths: {len(widths)} segments from cache")
+
+    tex = build_tex(conn, widths)
+    tex_path = os.path.join(args.out, "corpus.tex")
+    with open(tex_path, "w", encoding="utf-8") as f:
+        f.write(tex)
+    print(f"wrote {tex_path}  ({len(tex)/1024:.0f} KB)")
+    if args.no_pdf or args.tex_only:
         return
-    pdf_path = os.path.join(args.out, "corpus.pdf")
-    profile = os.path.join(args.out, "chrome-profile")
-    work = os.path.join(args.out, "tmp")
-    for d in (profile, work):
-        os.makedirs(d, exist_ok=True)
-    env = dict(os.environ, TMPDIR=work, HOME=os.path.join(args.out, "home"))
-    os.makedirs(env["HOME"], exist_ok=True)
-    cmd = ["chromium", "--headless=new", "--single-process", "--disable-gpu",
-           "--no-sandbox", "--disable-dev-shm-usage",
-           f"--user-data-dir={profile}", "--virtual-time-budget=30000",
-           "--no-pdf-header-footer", f"--print-to-pdf={pdf_path}",
-           f"file://{html_path}"]
-    r = subprocess.run(cmd, capture_output=True, text=True, env=env)
-    if r.returncode != 0 or not os.path.exists(pdf_path):
-        raise SystemExit(f"chromium failed: {r.stderr[-400:]}")
-    print(f"wrote {pdf_path}  ({os.path.getsize(pdf_path)/1024:.0f} KB)")
+    pdf = compile_pdf(tex_path, args.out)
+    if not pdf:
+        raise SystemExit(1)
+    print(f"wrote {pdf}  ({os.path.getsize(pdf)/1024:.0f} KB)")
 
 
 if __name__ == "__main__":
