@@ -16,7 +16,14 @@ TOL = 1e-12
 RESULTS = []
 CURRENT = {"module": None}
 
-def check(name, fn):
+def check(name, fn, blocks=None):
+    """Register a checker.
+
+    `blocks` names the corpus blocks the check verifies. It is what turns the id
+    inside a check's name from a convention into a link: tools/check_table.py
+    builds the checker table from it, and tests/test_checkers.py fails if a check
+    names no block or names one the corpus does not have.
+    """
     try:
         ok, detail = fn()
         ok = bool(ok)  # numpy.bool_ is not a bool subclass; normalize
@@ -25,6 +32,7 @@ def check(name, fn):
     RESULTS.append({
         "id": name,
         "module": CURRENT["module"],
+        "blocks": list(blocks or []),
         "ok": bool(ok),
         "detail": detail if not ok else "",
     })
