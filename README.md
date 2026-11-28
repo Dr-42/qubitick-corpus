@@ -75,6 +75,12 @@ citation rail beside it. The rows are top-aligned per row, the citation block is
 in `\scriptsize` and packed to its own width, and the closing `\blacksquare` ends the
 derivation in the left column rather than closing the citation.
 
+`tools/pdfpage.sh` renders what came out, so a layout claim can be checked
+against the page rather than the source: `page N build/corpus.pdf out` writes
+`out-NN.png` at 118 dpi, and `text build/corpus.pdf out.txt` writes the page
+text with a form feed between pages. It runs the store's poppler the same way
+`tools/tectonic.sh` runs tectonic.
+
 There is no system TeX and no `/nix` on this machine. tectonic comes from a nix
 store that `tools/tectonic.sh` mounts at `/nix` with proot; the store lives at
 `/home/dsh/genspace/.nixstore` (about 800 MB, outside the repo). To rebuild it,
