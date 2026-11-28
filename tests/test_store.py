@@ -57,7 +57,8 @@ class TestParity(unittest.TestCase):
         # T.BT.0.6 cites the two laws it builds on.
         # every judgement tag is an M block, so there are no tag rows; the eighteen
         # imports each carry a Proof, whose 53 citation rows are in the count.
-        self.assertEqual(got["block"], 1789)
+        # T.BO.4.4's closure cites one theorem per conjunct, not the span it named.
+        self.assertEqual(got["block"], 1774)
         self.assertEqual(got.get("tag", 0), 0)
 
     def test_tokens_are_the_only_field_storage(self):

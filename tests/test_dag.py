@@ -55,17 +55,24 @@ class TestDependencies(unittest.TestCase):
             self.assertNotIn("\u2014", r["literal"], r)
 
     def test_the_whole_cited_unit_is_written_out(self):
-        """T.BO.4.4's closure cites the eleven tiers of BT..BO one block at a time."""
+        """T.BO.4.4's closure names the theorems of BT..BO one block at a time.
+
+        The row defines Ψ as the conjunction of the tier's conclusions, so it uses
+        the theorem stating each one; what those theorems are proved from is cited
+        by those theorems, not here. The definitions and imports the old span swept
+        in are therefore not in this list."""
         by_row = {}
         for r in self.internal:
             if r["src"] == "T.BO.4.4":
                 by_row.setdefault(r["row"], []).append(r["target"])
         longest = max(by_row.values(), key=len)
-        for bid in ("T.BO.0.8", "T.BO.0.12", "M.BO.1.1", "D.BO.2.4", "T.BO.3.4",
-                    "M.BO.4.2", "T.BO.4.3"):
+        for bid in ("T.BO.0.8", "T.BO.0.12", "T.BO.1.5", "T.BO.2.5", "T.BO.3.4",
+                    "T.BO.4.3"):
             self.assertIn(bid, longest)
-        # 37 members of the span it used to name, plus T.QB.0.15 carrying an operand
-        self.assertEqual(len(longest), 38)
+        self.assertTrue(all(b.startswith("T.") for b in longest),
+                        "the closure names a theorem per conjunct")
+        # the 22 theorems of the span it used to name, plus T.QB.0.15 for an operand
+        self.assertEqual(len(longest), 23)
 
     def test_tags_are_not_block_citations(self):
         self.assertTrue(all(r["target"].count(".") >= 1 for r in self.internal))
