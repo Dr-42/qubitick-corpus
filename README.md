@@ -47,13 +47,10 @@ honour both `sp` and `nl`, or every proof collapses onto one line.
 | `python3 tools/check_table.py` | the check-to-id table, and how much of the corpus a check names |
 | `cd checks && /home/dsh/genspace/qubitick_formal/venv/bin/python runner.py` | 151 corpus checks |
 | `python3 tools/emit_pdf.py` | the corpus as LaTeX, compiled to `build/corpus.pdf` |
-| `python3 tools/add_m_proofs.py` | writes the `Proof` of every import through the database (idempotent) |
-| `python3 tools/discretise_ranges.py` | rewrites a span citation as the ids it names (idempotent) |
 | `python3 tools/doi_resolve.py` | resolves every cited DOI through Crossref into `tools/references.json` |
 
-The checks runner needs the sympy venv of the retired `qubitick_formal`
-workspace; the PDF build needs tectonic, which is neither in that venv nor on the
-system.
+The checks runner needs the sympy venv that `qubitick_formal` left behind; the PDF
+build needs tectonic, which is neither in that venv nor on the system.
 
 ## Building the PDF
 
@@ -122,9 +119,9 @@ from are cited by those theorems, not by the summary above them.
 ## Checks name the id they verify
 
 `check(name, fn, blocks=[...])` binds a checker to the blocks and census cells it
-verifies. The name has always been written as `<id> [what it verifies]`; `blocks`
-is what makes the id a link rather than a convention, so renaming a block fails
-the suite instead of leaving a checker that passes while pointing at nothing.
+verifies. The name is written `<id> [what it verifies]`, and `blocks` is what makes
+that id a link rather than a convention, so renaming a block fails the suite instead
+of leaving a checker that passes while pointing at nothing.
 An import is checked twice: `checks/03_methods.py` holds that it states what
 standard mathematics states, and `checks/04_import_proofs.py` re-runs the step each
 row of its proof makes.
@@ -139,8 +136,7 @@ asserts each check names at least one id and that every named id exists.
 `\text{...}` is the only place language lives, and it holds block ids only: no
 English, no judgement tags, and one id per `\text{}` — `[\text{T.BO.0.8},
 \text{T.BO.0.9}, ...]` rather than a span. A borrowed method is a block of its own — kind `M`,
-with a `DOI` — so `[M.BT.3.1]` is a real edge in the DAG rather than a label. The
-kind can be narrowed to ids and removed.
+with a `DOI` — so `[M.BT.3.1]` is a real edge in the DAG rather than a label.
 
 An import carries a `Proof:` like any theorem, and the reading order constrains
 what it may say: an M block reads before the definitions and theorems of its tier,
@@ -150,22 +146,22 @@ earlier import — and itself, which is how the source's own step is recorded
 self edge in the topological walk). A proof that needs the tier's definitions
 cannot be written here, which is the price of importing the method ahead of them.
 
-## Traps that have cost time
+## Traps
 
 - Backslash mangling comes from escaping layers. Use `r"..."` for LaTeX patterns
   and verify the merged output rather than trusting the write.
-- The block header regex must allow `]` inside symbol lists; a version that
-  stopped at the first `]` silently ate two blocks.
-- Several checkers verify arithmetic symbolically and never read the corpus text,
-  so a defect in a block's sentence can pass the whole suite; `blocks` ties the
-  checker to the id, not to the sentence.
-- `\Sigma^2 = 3E_0 - 2\Sigma` with its two invariant sign patterns is stated in
-  both `T.BO.3.1` and `T.FR.3.1`. Left by decision; single-source it if the two
-  ever disagree.
-- Annotation prose has twice flattened a conditional into a flat assertion
-  (`T.BO.3.4`'s mass implication, `T.HD.7.3`'s action). Both were caught before the
-  corpus took them; re-scan every card for an implication written as an equality.
-- `awk`/`sed` range patterns aimed at annotation cards run to end of file: there
-  are no `---` separators between cards. Read by line numbers.
-- The PDF is set by tectonic, not by a browser: math does not wrap, so a field
-  has to be broken at its own operators, and a KaTeX renderer cannot do that.
+- The block header regex allows `]` inside symbol lists. A regex that stopped at the
+  first `]` would eat the blocks whose symbol list carries one.
+- Several checkers verify arithmetic symbolically and never read the corpus text, so
+  a defect in a block's sentence can pass the whole suite; `blocks` ties the checker
+  to the id, not to the sentence.
+- `\Sigma^2 = 3E_0 - 2\Sigma` with its two invariant sign patterns is stated in both
+  `T.BO.3.1` and `T.FR.3.1`. Left by decision; single-source it if the two ever
+  disagree.
+- Annotation prose can flatten a conditional into a flat assertion (`T.BO.3.4`'s mass
+  implication, `T.HD.7.3`'s action). Read every card for an implication written as an
+  equality.
+- `awk`/`sed` range patterns aimed at annotation cards run to end of file: there are
+  no `---` separators between cards. Read by line numbers.
+- The PDF is set by tectonic, not by a browser: math does not wrap, so a field has to
+  be broken at its own operators.

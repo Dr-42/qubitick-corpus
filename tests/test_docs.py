@@ -1,9 +1,9 @@
 """The numbers README states are the numbers the tree has.
 
-README said 325 blocks and 116 checks while the corpus held 346 and the suite ran
-136: a count written by hand drifts, and nothing noticed. These tests re-derive
-each stated number from the source, so a count that no longer holds fails here
-instead of sitting in the documentation.
+A count written by hand drifts, and nothing notices: the README then promises a
+corpus the tree does not hold. These tests re-derive each stated number from the
+source, so a count that no longer holds fails here instead of sitting in the
+documentation.
 """
 import ast
 import os

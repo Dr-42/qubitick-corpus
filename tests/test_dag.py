@@ -59,8 +59,8 @@ class TestDependencies(unittest.TestCase):
 
         The row defines Ψ as the conjunction of the tier's conclusions, so it uses
         the theorem stating each one; what those theorems are proved from is cited
-        by those theorems, not here. The definitions and imports the old span swept
-        in are therefore not in this list."""
+        by those theorems, not here. Definitions and imports are therefore absent:
+        a row names what it uses."""
         by_row = {}
         for r in self.internal:
             if r["src"] == "T.BO.4.4":
@@ -71,7 +71,7 @@ class TestDependencies(unittest.TestCase):
             self.assertIn(bid, longest)
         self.assertTrue(all(b.startswith("T.") for b in longest),
                         "the closure names a theorem per conjunct")
-        # the 22 theorems of the span it used to name, plus T.QB.0.15 for an operand
+        # 22 theorems, one per conjunct of Ψ, plus T.QB.0.15 for an operand
         self.assertEqual(len(longest), 23)
 
     def test_tags_are_not_block_citations(self):

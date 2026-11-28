@@ -8,13 +8,14 @@ A citation row is:
     row     the aligned-row index inside that field
     ord     position within the row's citation list
     target  a block id, or a tag name
-    literal the span as written, so ranges and oddities stay visible
+    literal the literal as written
 
-A span literal expands against the block list in **reading order**, so its tail may
-name only a tier: `T.BO.0.8-4.3` is completed from the left endpoint's stratum. The
-corpus writes none of these — `tests/test_dag.py` refuses a span and every member is
-named — but `resolve_span` stays: it is what `tools/discretise_ranges.py` used to
-write the members out, and what reading a span still means.
+The corpus writes one id per `\\text{}`, so `literal` is always that id. A span
+literal is refused by `tests/test_dag.py` because it expands against reading order,
+and `resolve_span` is what such a span would mean: its tail may name only a tier, so
+`T.BO.0.8-4.3` is completed from the left endpoint's stratum. `store.ingest` calls it
+whenever a literal is a range, which keeps a span a readable input and a recorded
+`literal` even though the corpus holds none.
 """
 
 import re

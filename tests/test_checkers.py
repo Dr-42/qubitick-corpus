@@ -1,10 +1,10 @@
 """Every checker names the ids it verifies, and every id it names exists.
 
-A check's id has always *looked* like it points at a block ("T.HD.2.3 [three
-ceilings, ...]"), but nothing enforced it: rename the block and the check rots
-silently, still passing, still pointing at nothing. `check(name, fn, blocks=[...])`
-binds the name to the corpus, and this test holds that binding: each check names
-at least one id, and every id it names is one the corpus defines -- a block of
+A check's name *looks* like it points at a block ("T.HD.2.3 [three ceilings, ...]"),
+but a name alone enforces nothing: rename the block and the check rots silently,
+still passing, still pointing at nothing. `check(name, fn, blocks=[...])` binds the
+name to the corpus, and this test holds that binding: each check names at least one
+id, and every id it names is one the corpus defines -- a block of
 `qubitick_source.md` or a cell of the `qubitick_census.md` annex.
 
 The registrations are read with `ast` rather than executed: the checker modules
