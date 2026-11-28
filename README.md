@@ -110,8 +110,8 @@ display break between rows instead of pushing a blank page.
 
 Pinned counts live in `tests/test_store.py`: 1774 internal citation rows, 0 tag
 rows, 997 vocabulary tokens. Change them deliberately, with the corpus. A citation
-names its members one at a time — no span literal survives, and a test refuses one:
-a span expands against reading order, so a block inserted inside it would join the
+names its ids one at a time; a span literal is refused by a test, because a span
+expands against reading order, so a block inserted inside it would join the
 citation with no diff to show for it. A row cites what the row uses: `T.BO.4.4`
 closes on the theorem per conjunct of Ψ, and the imports those theorems are proved
 from are cited by those theorems, not by the summary above them.
