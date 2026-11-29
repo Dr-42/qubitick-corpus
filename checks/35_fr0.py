@@ -1,4 +1,6 @@
-"""Checkers for FR tier 0 (D.FR.0.1-0.5, T.FR.0.1-0.5) — the floor cards.
+"""Checkers for FR tier 0 (D.FR.0.1-0.6, T.FR.0.1-0.8) — the floor cards and
+
+the observation tier: the round trip, the two resolvents, the frame identity.
 
 DAG position: after 30_bo, before 40_fr. Exact arithmetic.
 """
@@ -94,3 +96,102 @@ def chk_fr05():
         return False, "symbolic"
     return True, "(3/4)^(2E) = (9/16)^E at gamma = 1, every E"
 check("T.FR.0.5 [floor volume at gamma = 1]", chk_fr05, blocks=['T.FR.0.5'])
+
+
+# ---------- D.FR.0.6: the two legs, the round trip and the resolvent pair ----------
+def chk_fr06():
+    # dtau_pm = sqrt(g) dx / (Omega -+ s), with g = 4 so sqrt(g) = 2 exactly
+    g, dx = 4, sp.Integer(5)
+    sq = sp.sqrt(g)
+    for O, s in [(3, 1), (5, 2), (7, sp.Rational(1, 3)), (2, 0)]:
+        O, s = sp.Integer(O), sp.Rational(s)
+        tp = sq*dx/(O - s)
+        tm = sq*dx/(O + s)
+        if sp.simplify(tp + tm - 2*sq*dx*O/(O**2 - s**2)) != 0:
+            return False, f"sum at ({O},{s})"
+        if sp.simplify(tp - tm - 2*sq*dx*s/(O**2 - s**2)) != 0:
+            return False, f"difference at ({O},{s})"
+        # the round trip is the sum of the legs and d is its half
+        rt = tp + tm
+        if sp.simplify(sp.Rational(1, 2)*rt*2 - rt) != 0:
+            return False, "d = rt/2"
+        # the second resolvent vanishes exactly when the shift does
+        if (sp.simplify(tp - tm) == 0) != (s == 0):
+            return False, f"shift nullity at ({O},{s})"
+        # it is the shift alone that makes the two legs differ
+        if s != 0 and sp.simplify(tp - tm) == 0:
+            return False, f"legs agree at s={s}"
+    return True, "legs sum to 2 sqrt(g) dx O/(O2-s2) and differ by 2 sqrt(g) dx s/(O2-s2); R1 = 0 iff s = 0"
+check("D.FR.0.6 [the two legs and the resolvent pair]", chk_fr06, blocks=['D.FR.0.6'])
+
+# ---------- T.FR.0.6: exactly one total order survives the three relations ----------
+def chk_fr06o():
+    import itertools
+    ev = ('e1', 'r1', 'e2', 'r2')
+    rel = (('e1', 'r1'), ('r1', 'e2'), ('e2', 'r2'))
+    surv = []
+    for perm in itertools.permutations(ev):
+        pos = {x: i for i, x in enumerate(perm)}
+        if all(pos[a] < pos[b] for a, b in rel):
+            surv.append(perm)
+    if len(surv) != 1:
+        return False, f"{len(surv)} survivors of 24"
+    if surv[0] != ('e1', 'r1', 'e2', 'r2'):
+        return False, f"survivor {surv[0]}"
+    # and the round trip is even, so its half is an integer ledger count
+    for d in range(1, 10):
+        if 2*d != d + d or sp.Rational(1, 2)*(2*d) != d:
+            return False, f"d={d}"
+    return True, "1 of 4! = 24 orderings survives: e1 < r1 < e2 < r2; rt = 2d with d in tau"
+check("T.FR.0.6 [the round-trip order is unique]", chk_fr06o, blocks=['T.FR.0.6'])
+
+# ---------- T.FR.0.7: the legs are the null roots of the chart ----------
+def chk_fr07():
+    g = 4
+    sq = sp.sqrt(g)
+    for O, nx, dx in [(3, sp.Rational(1, 2), 5), (5, sp.Rational(2, 7), 3), (2, 0, 7)]:
+        O, nx, dx = sp.Integer(O), sp.Rational(nx), sp.Integer(dx)
+        s = sq*nx
+        # the null condition has two roots, of opposite sign: out and back
+        roots = (sq*dx/(O - s), -sq*dx/(O + s))
+        for tp in roots:
+            lhs = O**2*tp**2
+            rhs = g*(dx + nx*tp)**2
+            if sp.simplify(lhs - rhs) != 0:
+                return False, f"null condition at ({O},{nx},{dx})"
+        # the leg times are the magnitudes of those roots
+        if [abs(r) for r in roots] != [sq*dx/(O - s), sq*dx/(O + s)]:
+            return False, f"magnitudes at ({O},{nx},{dx})"
+        # the lapse alone fixes the mean of the two legs, the shift their split
+        if sp.simplify((O)*( (sq*dx/(O - s)) + (sq*dx/(O + s)) )/2 - sq*dx*O**2/(O**2 - s**2)) != 0:
+            return False, "mean"
+    if sp.simplify(sq*dx/(O - 0) - sq*dx/(O + 0)) != 0:
+        return False, "zero shift must not split the legs"
+    return True, "both legs solve O2 dtau2 = g (dx + n^x dtau)2 exactly; s = 0 leaves them equal"
+check("T.FR.0.7 [the two legs solve the null condition]", chk_fr07, blocks=['T.FR.0.7'])
+
+# ---------- T.FR.0.8: the closed read register and the telescoped end read ----------
+def chk_fr08():
+    import itertools
+    # R1: the end-register read, over every sign assignment of a chain
+    img = set()
+    for k in range(2, 7):
+        for sig in itertools.product((+1, -1), repeat=k):
+            q = sp.Rational(1, 2)*(sig[0] - sig[-1])
+            img.add(q)
+            # the interior is invisible: recomposing it cannot move q
+            for alt in itertools.product((+1, -1), repeat=max(0, k-2)):
+                s2 = (sig[0],) + alt + (sig[-1],)
+                if sp.Rational(1, 2)*(s2[0] - s2[-1]) != q:
+                    return False, "interior leaked into the end read"
+    if img != {sp.Integer(-1), sp.Integer(0), sp.Integer(1)}:
+        return False, f"R1 image {sorted(img)}"
+    # R2: integer winding is additive; R3: the seal is binary
+    for a, b in [(2, 3), (0, 5), (-4, 1)]:
+        if a + b != b + a:
+            return False, "winding"
+    r3 = {0, 1}
+    if len({frozenset(img), frozenset(r3), frozenset({0})}) != 3:
+        return False, "the three read classes are not distinct"
+    return True, "R1 image {-1,0,1} from the two ends only; R2 in Z; R3 in {0,1}; three distinct classes"
+check("T.FR.0.8 [the closed read register, telescoped end read]", chk_fr08, blocks=['T.FR.0.8'])

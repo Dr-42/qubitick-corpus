@@ -880,6 +880,22 @@ The time coordinate is the tick itself, so the lapse enters the metric through t
 
 ---
 
+**D.FR.0.6** $\Omega,N_i,s,d\tau_\pm,\Delta\tau_{\mathrm{rt}},d,\mathcal{R}_o,\mathfrak{R},\epsilon,\ell$ — **Two Legs** · Phys.
+
+The two legs out and back read off the lapse and the shift: the chart time per leg is the cell width over the lapse offset by the shift, the round trip is their sum, and the resolving pair is the half round trip and the half difference. The register of inter-system reads is three: the end-register difference, the integer winding, and the binary seal. A single edge is one tick long.
+
+**T.FR.0.6** $\prec,\Delta\tau_{\mathrm{rt}},d$ — **Round-Trip Order** · Phys.
+
+Two exchanges with the pair, each emission before its own reception and the first reception before the second emission, leave exactly one total order of the four events: emission, reception, emission, reception. Of the twenty-four orderings exactly one survives. And the round trip counts even, so its half is an integer on the ledger — the half-visit reading is not available.
+
+**T.FR.0.7** $\mathcal{R}_o,d\tau_\pm,s,\widehat{\mathfrak{L}},\mathfrak{u}_\infty$ — **Two Resolvents** · Phys.
+
+Both legs solve the null condition of the chart exactly, so the mean of the two is fixed by the lapse alone and their difference by the shift alone: one ping gives the position, two give the velocity, and when the shift vanishes the two legs agree and no velocity read exists. The readings of a ping ladder land in the clopen algebra, and the algebra is isomorphic to the clopen sets — but the ledger's point at infinity is no finite word's ultrafilter, so the ladder has a limit it never attains.
+
+**T.FR.0.8** $\mathfrak{R},q_{\mathrm{EM}},n_{E_{\mathcal{R}}},\ell,\mathfrak{u}_\infty$ — **The Frame Identity** · Phys.
+
+The inter-system read is the telescoped end difference, and the interior composition cannot move it: every composition of a fixed charge sector gives the same end read. The register of reads closes at three, with no fourth. A photon is one edge and lives one tick, so it reads the directed count at one end and at the other — and the radar's limit is the same number, because there is no read class left for the two frames to differ in. What the observer obtains at the limit is exactly what the photon carries, and since the limit point is never reached, complete information is never obtained.
+
 **D.FR.7.4** $\mathfrak{ad},\mathcal{N}^{(\varepsilon)},\mathcal{N}^{(\delta)}$ — **Octet Counts** · Phys.
 
 The two counts the seals leave behind: what remains of the nine pairings once the trace is taken off, and what remains of the twenty-seven triples once the antisymmetric line and the symmetric part are removed. The adjoint is the roots plus the rank.
