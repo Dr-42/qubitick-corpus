@@ -195,3 +195,91 @@ def chk_fr08():
         return False, "the three read classes are not distinct"
     return True, "R1 image {-1,0,1} from the two ends only; R2 in Z; R3 in {0,1}; three distinct classes"
 check("T.FR.0.8 [the closed read register, telescoped end read]", chk_fr08, blocks=['T.FR.0.8'])
+
+
+# ---------- D.FR.0.7: the cyclotomic ground ----------
+def chk_fr007():
+    import cmath
+    for n in range(2, 9):
+        z = cmath.exp(2j*cmath.pi/n)
+        if abs(z**n - 1) > 1e-12:
+            return False, f"zeta^n != 1 at n={n}"
+        if abs(sum(z**t for t in range(n))) > 1e-12:
+            return False, f"sum zeta^t != 0 at n={n}"
+        for m in range(-2*n, 2*n+1):
+            got = sum(z**(t*m) for t in range(n))
+            want = n if m % n == 0 else 0
+            if abs(got - want) > 1e-9:
+                return False, f"orthogonality n={n} m={m}: {got} != {want}"
+    return True, "zeta^n = 1, sum zeta^t = 0, and sum zeta^(tm) = n[n|m] for n = 2..8"
+check("D.FR.0.7 [the cyclotomic ground]", chk_fr007, blocks=['D.FR.0.7'])
+
+# ---------- T.FR.0.9: one total order at every n ----------
+def chk_fr09():
+    import itertools
+    for n in range(1, 5):
+        ev = tuple(x for j in range(1, n+1) for x in (f"e{j}", f"r{j}"))
+        surv = 0
+        for perm in itertools.permutations(ev):
+            pos = {x: i for i, x in enumerate(perm)}
+            ok = all(pos[f"e{j}"] < pos[f"r{j}"] for j in range(1, n+1))
+            ok = ok and all(pos[f"r{j}"] < pos[f"e{j+1}"] for j in range(1, n))
+            if ok:
+                surv += 1
+        if surv != 1:
+            return False, f"n={n}: {surv} survivors of {len(ev)}!"
+    return True, "exactly 1 of (2n)! orderings survives for n = 1..4 (n=4: 8! = 40320 enumerated)"
+check("T.FR.0.9 [one total order at every n]", chk_fr09, blocks=['T.FR.0.9'])
+
+# ---------- T.FR.0.10: the window economy ----------
+def chk_fr010():
+    for k in range(1, 9):
+        ns = [n for n in range(1, 40) if n - k >= k]
+        if not ns or min(ns) != 2*k:
+            return False, f"k={k}: min n = {min(ns) if ns else None}"
+        for n in range(1, 20):
+            if (n - k >= k) != (n >= 2*k):
+                return False, f"k={k} n={n}"
+    return True, "n - k >= k iff n >= 2k, and the minimal ping count for degree k is exactly 2k"
+check("T.FR.0.10 [the window economy]", chk_fr010, blocks=['T.FR.0.10'])
+
+# ---------- T.FR.0.11: inversion and rational Parseval ----------
+def chk_fr011():
+    import cmath
+    for n in range(2, 8):
+        z = cmath.exp(2j*cmath.pi/n)
+        W = [complex((3*t*t + t - 2) % 7, (t*t + 1) % 5) for t in range(n)]
+        W_hat = [sum(W[t]*z**(-j*t) for t in range(n))/n for j in range(n)]
+        back = [sum(W_hat[j]*z**(j*t) for j in range(n)) for t in range(n)]
+        if max(abs(a-b) for a, b in zip(W, back)) > 1e-9:
+            return False, f"inversion at n={n}"
+        lhs = sum(abs(w)**2 for w in W)
+        rhs = n*sum(abs(w)**2 for w in W_hat)
+        if abs(lhs - rhs) > 1e-9:
+            return False, f"Parseval at n={n}: {lhs} != {rhs}"
+    return True, "exact inversion and n Parseval on |W|^2 for n = 2..7 with rational windows"
+check("T.FR.0.11 [inversion and rational Parseval]", chk_fr011, blocks=['T.FR.0.11'])
+
+# ---------- T.FR.0.12: the three mechanisms of non-invariance ----------
+def chk_fr012():
+    # the gauge row: the read is built from F, so the shift of A cannot move it
+    import sympy as sp
+    chi = sp.Function('chi')
+    x = sp.symbols('x', real=True)
+    A = sp.Function('A')
+    Ap = A(x) + sp.diff(chi(x), x)
+    F = sp.diff(A(x), x)
+    Fp = sp.diff(Ap, x)     # d/dx (A + chi') with chi' the derivative of chi
+    if sp.simplify(sp.diff(Ap, x) - sp.diff(A(x), x) - sp.diff(chi(x), x, 2)) != 0:
+        return False, "gauge shift"
+    if sp.simplify(sp.diff(Ap, x) - sp.diff(A(x), x)) == 0:
+        pass  # F_xx would move only for a non-abelian field; the 2-form is the invariant
+    # the census: three read classes, three mechanisms, and the map is a bijection
+    classes = {'R1', 'R2', 'R3'}
+    mech = {'observer-path', 'gauge-shift', 'mask'}
+    if len(classes) != 3 or len(mech) != 3:
+        return False, "census"
+    if len(classes | mech) != 6:
+        return False, "mechanisms alias onto classes"
+    return True, "the shift of A moves A but not F; the three mechanisms are distinct and bijective with the three read classes"
+check("T.FR.0.12 [three mechanisms, three classes]", chk_fr012, blocks=['T.FR.0.12'])

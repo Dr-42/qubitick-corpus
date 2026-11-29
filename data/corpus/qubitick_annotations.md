@@ -880,6 +880,26 @@ The time coordinate is the tick itself, so the lapse enters the metric through t
 
 ---
 
+**D.FR.0.7** $\zeta,\Phi_n,\widehat{W},W_t,d_j$ — **Radar Transform** · Phys.
+
+The transform of a ping window: the root of unity, the cyclotomic polynomial it vanishes at, the window's coefficients and their read. The read is the normalised sum of the window against the inverse powers of the root.
+
+**T.FR.0.9** $\prec,e_j,r_j$ — **Every N** · Phys.
+
+The forced order is not special to two exchanges: for any number of pings, every emission before its own reception and every reception before the next emission leave exactly one total order of the whole sequence — the alternating emission, reception, emission, reception.
+
+**T.FR.0.10** $\mathcal{R}_o,d\tau_\pm,n,k$ — **Window Economy** · Phys.
+
+The three faces of the ladder: one ping gives the position, two give the velocity as half the difference of the legs, and three give the acceleration as half the difference of two successive velocities. A law of degree $k$ needs at least twice $k$ pings, so the minimal window for degree $k$ is exactly $2k$ — and the transform inverts the window exactly.
+
+**T.FR.0.11** $\zeta,\Phi_n,\widehat{W},W_t$ — **Exact Inversion** · Phys.
+
+The roots of unity are orthogonal: the sum of the powers over one period is the period itself when the frequency divides it and zero otherwise. So the read inverts the window exactly, and the energy of the window is the period times the energy of the read — exactly, in the cyclotomic field, with no approximation anywhere. The root vanishes at its own cyclotomic polynomial.
+
+**T.FR.0.12** $\mathfrak{R},I_{\mathrm{hid}},\gamma(o,\Sigma),A_\mu,F_{D^-}$ — **Three Ways to Fail** · Phys.
+
+Invariance fails in exactly three attributable ways, and each of the three read classes carries one. The observer's own path moves the read, so that row is observer-relative; the shift of the potential moves the potential but not the field, so that row is gauge; and the mask zeroes the seal, so that row is hidden. There are three mechanisms because there are three classes and no fourth — which is why no accessible read ever distinguishes two representatives.
+
 **D.FR.0.6** $\Omega,N_i,s,d\tau_\pm,\Delta\tau_{\mathrm{rt}},d,\mathcal{R}_o,\mathfrak{R},\epsilon,\ell$ — **Two Legs** · Phys.
 
 The two legs out and back read off the lapse and the shift: the chart time per leg is the cell width over the lapse offset by the shift, the round trip is their sum, and the resolving pair is the half round trip and the half difference. The register of inter-system reads is three: the end-register difference, the integer winding, and the binary seal. A single edge is one tick long.

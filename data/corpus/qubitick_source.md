@@ -1144,6 +1144,10 @@ D.FR.0.6 [\Omega,N_i,s,d\tau_\pm,\Delta\tau_{\mathrm{rt}},d,\mathcal{R}_o,\mathf
 Type: \Omega, s, d \in \mathbb{R} \wedge N_i \in \mathbb{R}^3 \wedge d\tau_\pm, \Delta\tau_{\mathrm{rt}} : \tau_+ \to \mathbb{R} \wedge \mathcal{R}_o = (\mathcal{R}_o^0, \mathcal{R}_o^1) \wedge \ell : \{J^+, J^-\} \to \tau_+ \wedge \mathfrak{R} : \mathbf{Set}
 Sema: s := \sqrt{g_{xx}}N^x \wedge d\tau_\pm := \frac{\sqrt{g_{xx}}\,dx}{\Omega \mp s} \wedge \Delta\tau_{\mathrm{rt}} := d\tau_+ + d\tau_- \wedge d := \tfrac{1}{2}\Delta\tau_{\mathrm{rt}} \wedge \mathcal{R}_o^0 := d \wedge \mathcal{R}_o^1 := \tfrac{1}{2}(d\tau_+ - d\tau_-) \wedge \mathfrak{R} := \{ \mathrm{R}_1, \mathrm{R}_2, \mathrm{R}_3 \} \wedge \mathrm{R}_1(\Sigma) := \sigma_{e_1} - \sigma_{e_k} \wedge \mathrm{R}_2(\gamma) := k(\gamma) \wedge \mathrm{R}_3(\Sigma) := \mathcal{C}(\Sigma; C) \wedge \forall \epsilon \in \{ J^+, J^- \} : \ell(\epsilon) := 1
 
+D.FR.0.7 [\zeta,\Phi_n,\widehat{W},W_t,d_j]
+Type: \zeta \in \mathbb{C} \wedge \Phi_n \in \mathbb{C}[z] \wedge W_t, \widehat{W} : \tau \to \mathbb{C} \wedge d_j : \tau \to \mathbb{Z}
+Sema: \zeta := e^{2\pi i/n} \wedge \Phi_n(\zeta) = 0 \wedge \widehat{W}(j) := \tfrac{1}{n}\sum_{t=0}^{n-1} W_t \zeta^{-jt} \wedge d_j := \sum_{t=0}^{n-1} W_t \zeta^{-jt}
+
 T.FR.0.1 [I_{o\leftarrow\Sigma},\mathcal{F},\mathcal{F}_\rho]
 Stmt: \Bigl( I_{o\leftarrow\Sigma}(\gamma) \le \min\bigl(\delta h(\gamma), 4\delta\tau(\gamma)\bigr)\ln 2 \wedge \bigl( \exists \gamma' \subseteq \gamma : \gamma' \in \Gamma_\gamma \implies I_{o\leftarrow\Sigma}(\gamma) = \min\bigl(\delta h(\gamma), 4\delta\tau(\gamma)\bigr)\ln 2 \bigr) \Bigr) \wedge \Bigl( \delta h = \frac{\Delta\ell}{\Omega\mathfrak{h}_0} \wedge \delta\tau = \frac{\Delta t}{\Omega} \implies I_{o\leftarrow\Sigma}(\gamma) \le \frac{1}{\Omega}\min\Bigl(\frac{\Delta\ell(\gamma)}{\mathfrak{h}_0}, 4\Delta t(\gamma)\Bigr)\ln 2 \wedge \Bigl( \frac{\delta h}{\delta\tau} = 4 \iff \frac{\Delta\ell}{\Delta t} = 4\mathfrak{h}_0 \Bigr) \Bigr) \wedge \Bigl( \mathcal{F}(\gamma) \le \min\Bigl(\frac{\delta h}{\delta\tau}, 4\Bigr)\ln 2 \wedge \mathcal{F}_{\mathrm{p}}(\gamma) = \frac{\mathcal{F}(\gamma)}{\Omega} \wedge \mathcal{F}_\rho(\gamma) \le \frac{\ln 2}{\mathfrak{h}_0^2} \wedge \frac{\mathcal{F}_\rho(\gamma)}{\Omega} \le \frac{1}{4\Omega G_N} \Bigr)
 Proof: \[\begin{aligned} \forall \gamma' \subseteq \gamma : \gamma' \in \mathcal{P}_\to &\implies \mathsf{E}_\to(\gamma') \le \min(\delta h(\gamma'), 4\delta\tau(\gamma'))\ln 2 \le \min(\delta h(\gamma), 4\delta\tau(\gamma))\ln 2 && [\text{D.FR.0.1}, \text{T.QB.1.2}] \\ \delta h' := \min(\delta h, 4\delta\tau) \wedge \gamma' \in \Gamma_\gamma &\implies \mathsf{E}_\to(\gamma') = \delta h' \ln 2 \implies I_{o\leftarrow\Sigma}(\gamma) = \min(\delta h, 4\delta\tau)\ln 2 && [\text{D.FR.0.1}, \text{T.BO.2.2}] \\ \delta h = \frac{\Delta\ell}{\Omega\mathfrak{h}_0} \wedge \delta\tau = \frac{\Delta t}{\Omega} \wedge \Omega > 0 &\implies I_{o\leftarrow\Sigma}(\gamma) \le \frac{1}{\Omega}\min\Bigl(\frac{\Delta\ell}{\mathfrak{h}_0}, 4\Delta t\Bigr)\ln 2 \wedge \frac{\delta h}{\delta\tau} = \frac{\Delta\ell}{\mathfrak{h}_0\Delta t} && [\text{D.FR.0.1}, \text{T.BO.0.1}] \\ \mathcal{F}(\gamma) \le N_\perp(\gamma)\ln 2 \wedge A_\perp(\gamma) = N_\perp(\gamma)\mathfrak{h}_0^2 &\implies \mathcal{F}_\rho(\gamma) \le \frac{\ln 2}{\mathfrak{h}_0^2} \wedge \frac{\mathcal{F}_\rho(\gamma)}{\Omega} \le \frac{\ln 2}{\Omega \cdot 4 G_N \ln 2} = \frac{1}{4\Omega G_N} && [\text{D.FR.0.1}, \text{T.BO.0.11}] \quad \blacksquare \end{aligned}\]
@@ -1191,6 +1195,41 @@ Proof:
 \ell(\epsilon) = 1 \wedge n_{\mathrm{in}} = n_{E_{\mathcal{R}}}(A) \wedge n_{\mathrm{out}} = n_{E_{\mathcal{R}}}(B) &\implies I_{\mathrm{photon}} = \tfrac{1}{2}|\mathrm{R}_1|\ln 2 && [\text{D.FR.0.6}, \text{D.QB.0.4}] \\
 I_{\mathrm{radar}}(n) = \tfrac{1}{2}|\mathrm{R}_1|\ln 2 &\implies \lim_{n \to \infty} I_{\mathrm{radar}}(n) = \tfrac{1}{2}|\mathrm{R}_1|\ln 2 = I_{\mathrm{photon}} && [\text{D.FR.0.1}, \text{T.FR.0.7}] \\
 s = 0 \wedge \mathfrak{u}_\infty \notin \{ \mathfrak{u}_e \} &\implies I_{o\leftarrow\Sigma} \le \min(\delta h, 4\delta\tau)\ln 2 && [\text{T.FR.0.1}, \text{T.BT.2.1}] \quad \blacksquare
+\end{aligned}
+
+T.FR.0.9 [\prec,e_j,r_j]
+Stmt: \Bigl( \forall n \in \tau_+ : \Bigl( \bigwedge_{j=1}^{n} e_j \prec r_j \wedge \bigwedge_{j=1}^{n-1} r_j \prec e_{j+1} \Bigr) \implies e_1 \prec r_1 \prec e_2 \prec r_2 \prec \dots \prec e_n \prec r_n \Bigr) \wedge \Bigl( \forall n \in \tau_+ : \bigl|\bigl\{ \pi \in S(\{e_1, r_1, \dots, e_n, r_n\}) : \pi^{-1}(e_j) < \pi^{-1}(r_j) \wedge \pi^{-1}(r_j) < \pi^{-1}(e_{j+1}) \bigr\}\bigr| = 1 \Bigr) \wedge \Bigl( \forall n \in \tau_+ : (2n)! \ge 1 \Bigr)
+Proof:
+\[\begin{aligned}
+e_j \prec r_j \wedge r_j \prec e_{j+1} \wedge e_{j+1} \prec r_{j+1} &\implies e_1 \prec r_1 \prec e_2 \prec r_2 \prec \dots \prec e_n \prec r_n \wedge \bigl|S(\cdot)\bigr| = (2n)! && [\text{T.FR.0.6}, \text{T.BT.1.1}] \\
+\bigwedge_{j=1}^{n} \pi^{-1}(e_j) < \pi^{-1}(r_j) \wedge \bigwedge_{j=1}^{n-1} \pi^{-1}(r_j) < \pi^{-1}(e_{j+1}) &\implies \pi = (e_1, r_1, e_2, r_2, \dots, e_n, r_n) \iff \bigl|\{\pi\}\bigr| = \frac{(2n)!}{(2n)!} = 1 && [\text{T.FR.0.6}, \text{T.BT.1.1}] \quad \blacksquare
+\end{aligned}
+
+T.FR.0.10 [\mathcal{R}_o,d\tau_\pm,n,k]
+Stmt: \Bigl( \mathcal{R}_o^0 = d \Bigr) \wedge \Bigl( \mathcal{R}_o^1 = \tfrac{1}{2}\bigl(|d\tau|_+ - |d\tau|_- \bigr) \wedge s = 0 \iff \mathcal{R}_o^1 = 0 \Bigr) \wedge \Bigl( \mathcal{R}_o^2 := \tfrac{1}{2}\bigl(\mathcal{R}_o^1(2) - \mathcal{R}_o^1(1)\bigr) \Bigr) \wedge \Bigl( \forall n, k \in \tau_+ : \bigl( n - k \ge k \iff n \ge 2k \bigr) \wedge \min\{ n \in \tau_+ : k \le \tfrac{n}{2} \} = 2k \Bigr) \wedge \Bigl( \forall t \in \tau : W_t = \sum_{j=0}^{n-1} \widehat{W}(j)\zeta^{jt} \Bigr)
+Proof:
+\[\begin{aligned}
+\mathcal{R}_o^0 = d \wedge \mathcal{R}_o^1 = \tfrac{1}{2}(|d\tau|_+ - |d\tau|_-) &\wedge s = 0 \iff |d\tau|_+ = |d\tau|_- \iff \mathcal{R}_o^1 = 0 && [\text{T.FR.0.7}, \text{D.FR.0.6}] \\
+n - k \ge k \iff n \ge 2k \wedge \min\{n : n \ge 2k\} = 2k &\implies \mathcal{R}_o^2 = \tfrac{1}{2}(\mathcal{R}_o^1(2) - \mathcal{R}_o^1(1)) && [\text{T.BT.1.1}] \\
+\sum_{t} \zeta^{t(j-k)} = n \delta_{jk} &\implies \sum_{j} \widehat{W}(j)\zeta^{jt} = \tfrac{1}{n}\sum_{j}\sum_{s} W_s \zeta^{s(j-k)}\Big|_{k=t} = W_t && [\text{D.FR.0.7}, \text{M.QB.2.2}] \quad \blacksquare
+\end{aligned}
+
+T.FR.0.11 [\zeta,\Phi_n,\widehat{W},W_t]
+Stmt: \Bigl( \forall n \in \tau_{\ge 1} : \sum_{t=0}^{n-1} \zeta^{t(j-k)} = n\,\delta_{jk} \wedge \sum_{t=0}^{n-1} \zeta^t = 0 \Bigr) \wedge \Bigl( \widehat{W}(j) = \tfrac{1}{n}\sum_{t=0}^{n-1} W_t \zeta^{-jt} \implies W_t = \sum_{j=0}^{n-1} \widehat{W}(j)\zeta^{jt} \Bigr) \wedge \Bigl( \sum_{t=0}^{n-1} |W_t|^2 = n \sum_{j=0}^{n-1} |\widehat{W}(j)|^2 \Bigr) \wedge \Bigl( \Phi_n(\zeta) = 0 \Bigr)
+Proof:
+\[\begin{aligned}
+\zeta^n = 1 \wedge \zeta \neq 1 &\implies \sum_{t=0}^{n-1} \zeta^t = \frac{1 - \zeta^n}{1 - \zeta} = 0 \wedge \sum_{t=0}^{n-1} \zeta^{t(j-k)} = \begin{cases} n & j = k \\ 0 & j \neq k \end{cases} && [\text{D.FR.0.7}, \text{M.QB.2.2}] \\
+\sum_{t} |W_t|^2 = \sum_t W_t \overline{W_t} \wedge \overline{\zeta} = \zeta^{-1} &\implies \sum_t |W_t|^2 = \sum_{j,k} \widehat{W}(j)\overline{\widehat{W}(k)} \sum_t \zeta^{t(j-k)} = n \sum_j |\widehat{W}(j)|^2 && [\text{D.FR.0.7}, \text{M.QB.2.2}] \\
+\zeta^n - 1 = 0 &\implies \Phi_n(\zeta) = 0 && [\text{D.FR.0.7}, \text{M.BT.2.2}] \quad \blacksquare
+\end{aligned}
+
+T.FR.0.12 [\mathfrak{R},I_{\mathrm{hid}},\gamma(o,\Sigma),A_\mu,F_{D^-}]
+Stmt: \Bigl( |\mathfrak{R}| = 3 \Bigr) \wedge \Bigl( \forall \chi \in C^\infty(M) : I_{o\leftarrow\Sigma}\big|_{A_\mu + \nabla_\mu\chi} = I_{o\leftarrow\Sigma}\big|_{A_\mu} \Bigr) \wedge \Bigl( \gamma(o,\Sigma) \neq \gamma(o',\Sigma) \implies I_{o\leftarrow\Sigma} \neq I_{o'\leftarrow\Sigma} \Bigr) \wedge \Bigl( \mathcal{C}(\Sigma; C) = 0 \implies \mathrm{R}_3(\Sigma) = 0 \Bigr) \wedge \Bigl( \bigl|\{\gamma(o,\Sigma), A_\mu, F_{D^-}\}\bigr| = |\mathfrak{R}| = 3 \Bigr) \wedge \Bigl( I_{\mathrm{hid}} = E_{\mathrm{tot}} - E_{\mathrm{vis}} \wedge \neg\exists\, \chi : I_{\mathrm{hid}} = I_{\mathrm{hid}}\big|_{A_\mu + \nabla_\mu\chi} \wedge I_{\mathrm{hid}} \neq E_{\mathrm{tot}} - E_{\mathrm{vis}} \Bigr)
+Proof:
+\[\begin{aligned}
+A_\mu' = A_\mu + \nabla_\mu\chi \wedge F'_{\mu\nu} = F_{\mu\nu} &\implies I_{o\leftarrow\Sigma}\big|_{A'} = I_{o\leftarrow\Sigma}\big|_{A} && [\text{T.BO.2.4}] \\
+\gamma(o,\Sigma) = \gamma(o',\Sigma) \iff \mathrm{R}_1(o) = \mathrm{R}_1(o') &\implies I_{o\leftarrow\Sigma} \neq I_{o'\leftarrow\Sigma} && [\text{D.FR.0.1}, \text{T.FR.0.8}] \\
+\mathcal{C}(\Sigma;C) = 0 \implies \mathrm{R}_3(\Sigma) = 0 \wedge \mathrm{R}_3 \in \mathfrak{R} &\implies \bigl|\{\gamma, A_\mu, F_{D^-}\}\bigr| = |\mathfrak{R}| = 3 && [\text{D.FR.0.4}, \text{T.BO.5.2}, \text{T.FR.0.8}] \quad \blacksquare
 \end{aligned}
 
 M.FR.1.1 [\mathrm{AL}]
