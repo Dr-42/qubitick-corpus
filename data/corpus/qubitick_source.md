@@ -2046,6 +2046,19 @@ P_{\mathsf{g}}'(x) = \frac{-h(x)}{x^2(1 + \beta x^2)^2} \wedge h'(x) = 6\beta x(
 h(2) = 4\beta - 1 \wedge \forall x, y \in [1, \infty) : x < y \implies h(x) < h(y) &\implies \Bigl( \beta \gtreqless \frac{1}{4} \iff x_\ast \lesseqgtr 2 \iff P_{\max}(\beta) \lesseqgtr \frac{1}{4} \Bigr) && [\text{M.FR.1.1}, \text{M.QB.2.2}] \quad \blacksquare
 \end{aligned}\]
 
+T.HD.9.6 [\widehat{V},P_L,P_R,\hat{\omega},\hat{\kappa},F_{LR},\widehat{Q}]
+Stmt: \Bigl( \hat{\omega} P_L \hat{\omega} = P_R \wedge P_L P_R = 0 \wedge P_L + P_R = I_2 \implies \hat{\omega}\bigl( \operatorname{ran}(P_L^{\mathrm{ext}}) \bigr) = \operatorname{ran}(P_R^{\mathrm{ext}}) \Bigr) \wedge \Bigl( q_{\mathrm{core}}(c) = 0 \wedge F_{LR} = F_{RL} = q I_2 \implies F_{LR} = F_{RL} = 0 \wedge \ker\widehat{Q} = \mathcal{H}_\omega(c) \Bigr) \wedge \Bigl( P_L^{\mathrm{ext}} \mathbf{F}_{\mathrm{ext}}^{(0)} P_R^{\mathrm{ext}} = 0 \wedge \widehat{V} = E_+ \otimes P_L \implies \widehat{V}(I_2 \otimes P_R) = 0 \wedge (I_2 \otimes P_L)\widehat{V} = \widehat{V} \Bigr) \wedge \Bigl( (I_2 \otimes \hat{\omega})\widehat{V}(I_2 \otimes \hat{\omega}) = E_+ \otimes P_R \wedge \operatorname{ran}(P_R^{\mathrm{ext}}) \cap \ker\widehat{Q} = \hat{\omega}\bigl( \operatorname{ran}(P_L^{\mathrm{ext}}) \cap \ker\widehat{Q} \bigr) \Bigr) \wedge \Bigl( \omega = \bigl( (p,q) \mapsto (q,p) \wedge q_{\mathrm{EM}} \mapsto -q_{\mathrm{EM}} \wedge W^+ \leftrightarrow W^- \bigr) \implies \omega\bigl( (J^+J^-)^m \bigr) = (J^-J^+)^m \notin \mathcal{A}_{2m} \Bigr) \wedge \Bigl( \Theta_{\mathfrak{L}}\bigl( (J^+J^-)^m \bigr) = (J^+J^-)^m \wedge \Sigma_{\bar{A}} = \omega(\Sigma_A) \wedge m(\Sigma_{\bar{A}}) = m(\Sigma_A) \Bigr)
+Proof:
+\[\begin{aligned}
+\hat{\omega} P_L \hat{\omega} = \tfrac{1}{2}(I_2 - \hat{\chi}) = P_R \wedge P_L P_R = 0 &\implies \hat{\omega}\bigl( \operatorname{ran}(P_L^{\mathrm{ext}}) \bigr) = \operatorname{ran}(P_R^{\mathrm{ext}}) && [\text{T.FR.6.1}] \\
+q_{\mathrm{core}}(c) = 0 \wedge F_{LR} = F_{RL} = q I_2 &\implies F_{LR} = F_{RL} = 0 \wedge \ker\widehat{Q} = \mathcal{H}_\omega(c) && [\text{T.FR.6.2}, \text{D.FR.6.1}] \\
+\widehat{V} = E_+ \otimes P_L \wedge P_L P_R = 0 &\implies \widehat{V}(I_2 \otimes P_R) = E_+ \otimes P_L P_R = 0 \wedge (I_2 \otimes P_L)\widehat{V} = E_+ \otimes P_L^2 = \widehat{V} && [\text{D.HD.7.1}, \text{T.FR.6.1}] \\
+(I_2 \otimes \hat{\omega})(E_+ \otimes P_L)(I_2 \otimes \hat{\omega}) = E_+ \otimes P_R &\implies \widehat{V}(I_2 \otimes P_R) = 0 \wedge (I_2 \otimes \hat{\omega})\widehat{V}(I_2 \otimes \hat{\omega}) = E_+ \otimes P_R && [\text{D.HD.7.1}, \text{T.HD.7.1}] \\
+\omega : (p,q) \mapsto (q,p) \wedge \omega : q_{\mathrm{EM}} \mapsto -q_{\mathrm{EM}} &\implies \omega\bigl( (s_1,\dots,s_{2m}) \bigr) = (s_{2m},\dots,s_1) \wedge q_{\mathrm{EM}}(\omega C) = -q_{\mathrm{EM}}(C) && [\text{D.QB.1.8}] \\
+\omega\bigl( (J^+J^-)^m \bigr) = (J^-J^+)^m \wedge (J^-J^+)^m \notin \mathcal{A}_{2m} &\implies \omega\bigl( (J^+J^-)^m \bigr) \notin \mathcal{A}_{2m} && [\text{T.FR.6.9}] \\
+\Theta_{\mathfrak{L}}\bigl( (J^+J^-)^m \bigr) = (J^+J^-)^m \wedge \Sigma_{\bar{A}} = \omega(\Sigma_A) &\implies m(\Sigma_{\bar{A}}) = m(\Sigma_A) \wedge \Theta_{\mathfrak{L}} \neq \omega && [\text{T.FR.6.4}, \text{T.FR.7.3}] \quad \blacksquare
+\end{aligned}
+
 D.HD.10.1 [G_{\mathrm{corr}},w_{\mathrm{mat}}^{\mathrm{fam}}]
 Type: a, G_{\mathrm{corr}}, p_i, u_i, R_u, S_p, w_{\mathrm{mat}}^{\mathrm{fam}} \in \mathbb{R}
 Sema: a := \tfrac{1}{2}\mathcal{N} w \varepsilon_{\mathrm{EM}} Q^2 \wedge G_{\mathrm{corr}} := G_E(1 + a\mathsf{g}) \wedge \forall i \in \{1,2,3\} : \bigl( p_i := 1 - 4\varepsilon_i \wedge u_i := 4\varepsilon_i \bigr) \wedge R_u := \prod_{i=1}^{3} u_i \wedge S_p := \sum_{i=1}^{3} p_i \wedge w_{\mathrm{mat}}^{\mathrm{fam}} := \frac{S_p}{3(1 - R_u)}

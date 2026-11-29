@@ -1160,6 +1160,12 @@ The sign of the mass difference is decided by the product of site count, screeni
 
 The correction parameter is half the site count times the screening factor and the coupling against the charge squared, and it rescales the gravitational parameter. Each of the three families carries a kept fraction and a discarded one; their product and their sum give the family matter weight — the sum over three times one minus the product.
 
+**T.HD.9.6** $\widehat{V},P_L,P_R,\hat{\omega},\hat{\kappa},F_{LR},\widehat{Q}$ — **No Right-Handed Neutrino** · Phys.
+
+The hand is not a free label. The only operator on the two-site fibre that swaps it is the reversal, and that same map is the one that flips the electric charge; at zero charge the two hands do not mix at all, so a left- and a right-handed neutral lepton would be different particles, never two states of one. The vertex that joins a neutral lepton to a charge discards the right-handed component, and the right-handed vertex is exactly the reversal-conjugate of the left-handed one. Reversal also reverses the causal word, and the reversed word — dissolution before creation — is not admissible, whereas the full reversal that swaps creation for dissolution as well leaves the admissible word untouched. So the right-handed neutral lepton exists exactly once, as the antiparticle, and carries its partner's mass; there is no second one.
+
+---
+
 **T.HD.10.1** $\rho_{\mathrm{B}},J_Q^\nu,W_3$ — **Mass Dimension** · Phys.
 
 The tick scale carries dimension minus one half while the density is dimensionless, and the electromagnetic field and current then take the dimensions their own equation forces, the potential times the current being a half. The trinomial cube rewrites as a shifted sixth power, so the charge weight is the binomial row and the weights sum to sixty-four.
@@ -1258,6 +1264,7 @@ A cycle floor carries one unit of interior energy per edge. A deviation from the
 
 
 ---
+
 
 **D.HD.16.1** $\mathfrak{A}_B,\mathfrak{A}_\ell,\mathrm{Form},\mu,\mathcal{L}_{\mathrm{mix}}$ — **Two Alphabets** · Phys.
 

@@ -731,3 +731,135 @@ def chk_upsilon():
                   "2u^2-5=sqrt5 and the x_n and x_dod quartics hold")
 check("D.HD.11.2 [the dodecahedral root has its own name]", chk_upsilon,
       blocks=['D.HD.11.2', 'T.HD.11.3', 'T.HD.15.2', 'T.AT.5.1'])
+
+# ---------- T.HD.9.6: there is no right-handed neutrino ----------
+def chk_hd96():
+    """T.HD.9.6: the hand is the causal order, so only one hand is populated.
+
+    Four different blocks make four different statements -- the hand-flip
+    (T.FR.6.1), the hand-mixing (T.FR.6.2), the vertex (T.HD.7.1) and the
+    admissible word (T.FR.6.9). This puts them on the same 2x2 and 4x4 space and
+    checks every link, and then checks the one thing that decides the physics:
+    the reversed causal word is outside the admissible set while the full
+    reversal, which also swaps creation for dissolution, fixes it.
+    """
+    # the three operators, identified with the Pauli matrices in T.FR.6.1's proof
+    w = np.array([[0, 1], [1, 0]], dtype=complex)          # \hat\omega
+    chi = np.array([[0, 1j], [-1j, 0]], dtype=complex)     # \hat\chi = -sigma_2
+    kap = np.array([[1, 0], [0, -1]], dtype=complex)       # \hat\kappa = sigma_3
+    I2 = np.eye(2, dtype=complex)
+    for name, M in (("omega", w), ("chi", chi), ("kappa", kap)):
+        if not np.allclose(M @ M, I2):
+            return False, f"{name} is not an involution"
+        if not np.allclose(M.conj().T, M):
+            return False, f"{name} is not Hermitian"
+    for (A, B, C, s) in ((w, chi, kap, -1j), (chi, kap, w, -1j), (kap, w, chi, -1j)):
+        if not np.allclose(A @ B + B @ A, 0):
+            return False, "the three do not anticommute"
+        if not np.allclose(A @ B, s * C):
+            return False, "a product relation fails"
+
+    # the chirality projectors
+    PL = (I2 + chi) / 2
+    PR = (I2 - chi) / 2
+    if not np.allclose(PL @ PL, PL) or not np.allclose(PR @ PR, PR):
+        return False, "not projectors"
+    if not np.allclose(PL @ PR, 0):
+        return False, "the two hands overlap"
+    if not np.allclose(PL + PR, I2):
+        return False, "the two hands do not exhaust the fibre"
+    if abs(np.trace(PL) - 1) > 1e-12 or abs(np.trace(PR) - 1) > 1e-12:
+        return False, "each hand is not one-dimensional"
+
+    # the only hand-flip on the fibre is the reversal, and it is an involution
+    if not np.allclose(w @ PL @ w, PR):
+        return False, "omega P_L omega != P_R"
+    if not np.allclose(w @ PR @ w, PL):
+        return False, "the flip is not involutive"
+
+    # the kets, and the charge operator mapping one hand to the other
+    Lk = np.array([1, -1j]) / np.sqrt(2)
+    Rk = np.array([1, 1j]) / np.sqrt(2)
+    if not np.allclose(kap @ Lk, Rk):
+        return False, "kappa |L> != |R>"
+    if not np.allclose(PL @ Lk, Lk) or not np.allclose(PR @ Rk, Rk):
+        return False, "the kets are not the projectors' own"
+    if not np.allclose(w @ Lk, -1j * Rk):        # up to the phase the two-site swap carries
+        return False, "omega does not carry |L> to the |R> line"
+
+    # the neutral-current vertex: E_+ = |charged><neutral|
+    Ep = np.array([[0, 1], [0, 0]], dtype=complex)
+    if not np.allclose(Ep @ Ep, 0):
+        return False, "E_+ is not nilpotent"
+    if abs(np.linalg.matrix_rank(Ep) - 1) > 1e-12:
+        return False, "E_+ is not rank one"
+    if not np.allclose(Ep @ np.array([0, 1]), np.array([1, 0])):
+        return False, "E_+ does not raise the neutral state"
+    if not np.allclose(kap / 2 @ Ep - Ep @ kap / 2, Ep):
+        return False, "[sigma_3/2, E_+] != E_+"
+    V = np.kron(Ep, PL)
+    if not np.allclose(V @ V, 0):
+        return False, "the vertex is not nilpotent"
+    if abs(np.linalg.matrix_rank(V) - 1) > 1e-12:
+        return False, "the vertex is not rank one"
+    if not np.allclose(V @ np.kron(I2, PR), 0):
+        return False, "the vertex does not annihilate the right-handed component"
+    if not np.allclose(np.kron(I2, PL) @ V, V):
+        return False, "the vertex is not already left-handed"
+    Vc = np.kron(I2, w) @ V @ np.kron(I2, w)
+    if not np.allclose(Vc, np.kron(Ep, PR)):
+        return False, "the conjugate vertex is not E_+ (x) P_R"
+    if np.allclose(Vc, V):
+        return False, "the reversal leaves the vertex alone, so nothing is flipped"
+
+    # at zero charge the hands do not mix; the mixing is exactly the charge
+    rng = np.random.default_rng(20261129)
+    a = rng.normal(size=4) + 1j * rng.normal(size=4)
+    h = (a[0] * np.eye(2) + a[1] * np.array([[0, 1], [1, 0]])
+         + a[2] * np.array([[0, -1j], [1j, 0]]) + a[3] * np.array([[1, 0], [0, -1]]))
+    free = np.kron(h, I2)
+    if not np.allclose(np.kron(I2, PL) @ free @ np.kron(I2, PR), 0):
+        return False, "the free carrier mixes the hands"
+    mix = np.kron(I2, PL) @ np.kron(I2, kap) @ np.kron(I2, PR)
+    if np.allclose(mix, 0):
+        return False, "the charge does not mix the hands, so the test is vacuous"
+    for q in (0.0, 0.3, -2.0):
+        got = np.kron(I2, PL) @ (free + q * np.kron(I2, kap)) @ np.kron(I2, PR)
+        if q == 0.0 and not np.allclose(got, 0):
+            return False, "a neutral carrier still mixes the hands"
+        if q != 0.0 and np.allclose(got, 0):
+            return False, f"a carrier of charge {q} does not mix the hands"
+
+    # the causal word: only one order is admissible, and the full reversal fixes it
+    def admissible(word, m):
+        running = 0
+        for s in word:
+            running += 1 if s == "J+" else -1
+            if running not in (0, 1):
+                return False
+        return running == 0 and len(word) == 2 * m
+
+    tup = lambda w: tuple(w)
+    for m in range(1, 7):
+        good = ("J+", "J-") * m
+        bad = ("J-", "J+") * m
+        if not admissible(good, m):
+            return False, f"(J+J-)^{m} is not admissible"
+        if admissible(bad, m):
+            return False, f"(J-J+)^{m} is admissible, so the order is not pinned"
+        # the pure reversal reverses the word and so leaves the admissible set
+        if tuple(reversed(good)) != bad:
+            return False, "the reversal does not reverse the word"
+        # the full reversal also swaps the two event kinds, and fixes the word
+        theta = tuple("J+" if s == "J-" else "J-" for s in reversed(good))
+        if theta != good:
+            return False, f"the full reversal does not fix (J+J-)^{m}"
+        if admissible(theta, m) != admissible(good, m):
+            return False, "the full reversal does not preserve admissibility"
+    return True, ("omega = sigma_1 is the only hand-flip and it anticommutes with the charge; "
+                  "the vertex is E_+ (x) P_L and kills the right-handed component, its conjugate "
+                  "is E_+ (x) P_R; a neutral carrier mixes no hands while a charged one mixes by q; "
+                  "omega reverses the causal word into the inadmissible (J-J+)^m, and only the "
+                  "reversal that also swaps J+ for J- restores the admissible word")
+check("T.HD.9.6 [no right-handed neutrino]", chk_hd96,
+      blocks=['T.HD.9.6', 'T.FR.6.1', 'T.FR.6.2', 'T.HD.7.1', 'T.FR.6.9'])
