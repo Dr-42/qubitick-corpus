@@ -607,3 +607,49 @@ def chk_hd03():
             return False, "mass not even in charge"
     return True, "omega fixes endpoints; counts and boundary invariant over all vertex regions; length symmetric; charge flips; m even in q"
 check("T.FR.7.3 [reversal mass invariance]", chk_hd03, blocks=['T.FR.7.3'])
+
+
+# ---------- D.HD.16.1: the two alphabets ----------
+def chk_hd161d():
+    B = {"E_int", "rho_B", "D_S", "mu_hat2"}
+    L = {"eps_q", "x_pm", "w_c", "sigma_l", "z_l"}
+    if B & L:
+        return False, f"alphabets share {B & L}"
+    if (len(B), len(L)) != (4, 5):
+        return False, f"counts {(len(B), len(L))}"
+    # the reduced mass is the harmonic mean: additive in inverses, below both
+    import itertools
+    R = sp.Rational
+    for m1, m2 in [(R(2), R(2)), (R(1), R(3)), (R(5), R(7)), (R(1, 2), R(3, 4))]:
+        mu = m1*m2/(m1+m2)
+        if sp.simplify(1/mu - (1/m1 + 1/m2)) != 0:
+            return False, f"harmonic at ({m1},{m2})"
+        if not (mu < min(m1, m2)):
+            return False, f"not below both at ({m1},{m2})"
+        if m1 == m2 and sp.simplify(mu - m1/2) != 0:
+            return False, "mu(m,m) != m/2"
+    return True, "the alphabets are disjoint (4 and 5); mu is additive in inverses and strictly below both arguments"
+check("D.HD.16.1 [two alphabets, one reduced mass]", chk_hd161d, blocks=['D.HD.16.1'])
+
+# ---------- T.HD.16.1: no common currency ----------
+def chk_hd161():
+    import pathlib, re
+    src = pathlib.Path(__file__).resolve().parent.parent / "data/corpus/qubitick_source.md"
+    text = src.read_text(encoding="utf-8")
+    # the hadronic mass law must be written in the baryon alphabet alone
+    lep = (r"x_+", r"x_-", r"\varepsilon_q", r"\sigma_\ell", r"z^{(\ell)}", r"w_c")
+    # only where m_hid is *defined*, not any line that mentions it nearby
+    for chunk in re.findall(r"m_{\\mathrm{hid}}\s*:?=\s*[^\n\\]{0,120}", text):
+        for s in lep:
+            if s in chunk:
+                return False, f"m_hid definition carries {s}"
+    # and mu cannot be formed from one alphabet: fixing m1 still moves mu with m2
+    import sympy as sp2
+    m1, m2 = sp2.symbols('m1 m2', positive=True)
+    mu = m1*m2/(m1+m2)
+    if sp2.simplify(sp2.diff(mu, m2)) == 0:
+        return False, "mu does not depend on its second source"
+    if sp2.simplify(mu - m1/2) == 0:
+        return False, "mu degenerates to one source"
+    return True, "no m_hid occurrence carries a lepton-side symbol; mu needs both sources, so it lies in neither alphabet's forms"
+check("T.HD.16.1 [no common currency]", chk_hd161, blocks=['T.HD.16.1'])

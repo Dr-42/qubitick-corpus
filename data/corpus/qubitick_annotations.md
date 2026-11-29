@@ -1225,6 +1225,14 @@ A cycle floor carries one unit of interior energy per edge. A deviation from the
 
 ---
 
+**D.HD.16.1** $\mathfrak{A}_B,\mathfrak{A}_\ell,\mathrm{Form},\mu,\mathcal{L}_{\mathrm{mix}}$ — **Two Alphabets** · Phys.
+
+The two currencies of the corpus: four baryon-side symbols — the interior energy, the baryon density, the winding defect, the transport coefficient — and five lepton-side ones — the read-off, the pair of fractions, the channel weight, the lepton phase and its channel line. The reduced mass is their harmonic mean, and three loci carry both at once.
+
+**T.HD.16.1** $\mathfrak{A}_B,\mathfrak{A}_\ell,\mathrm{Form},\mu$ — **No Common Currency** · Phys.
+
+The two alphabets are disjoint and so are the expressions either one can form, which is why the reduced mass belongs to neither: it is additive in the inverse masses, so it needs two sources of mass and cannot be built from one. Every sealed hadron's mass is written in the baryon alphabet alone, so no composite of the hadronic seals is an atom — an atom is the first instrument that carries both currencies, and that is where the next stratum begins.
+
 ## AT — Atomic Strata: Strata 5 at Era 2
 
 **D.AT.0.1** $G_\varepsilon,M,m_\ell,m_r,m_r^{(A,Z)}$ — **Atom Floor** · Phys.

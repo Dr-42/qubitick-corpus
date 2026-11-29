@@ -133,7 +133,7 @@ class TestMcpServer(unittest.TestCase):
 
     def test_impact_counts_the_reverse_closure(self):
         union = self.call("qbit_impact", {"id": "A.1"})
-        self.assertIn("358 blocks rest on A.1", union)          # over both edge sets
+        self.assertIn("360 blocks rest on A.1", union)          # over both edge sets
         cited = self.call("qbit_impact", {"id": "A.1", "via": "citation"})
         self.assertIn("166 blocks rest on A.1", cited)          # citations alone
         self.assertIn("checks that would need re-running", union)
@@ -169,7 +169,7 @@ class TestMcpServer(unittest.TestCase):
 
     def test_checks_report_the_binding(self):
         text = self.call("qbit_checks")
-        self.assertIn("160 checks", text)
+        self.assertIn("162 checks", text)
         self.assertIn("no check names T.BT.1.1",
                       self.call("qbit_checks", {"id": "T.BT.1.1"}))
 
@@ -183,15 +183,15 @@ class TestMcpServer(unittest.TestCase):
 
     def test_validate_is_clean(self):
         text = self.call("qbit_validate")
-        self.assertIn("360", text)
-        self.assertIn("1849", text)
-        self.assertIn("1011", text)
+        self.assertIn("362", text)
+        self.assertIn("1855", text)
+        self.assertIn("1016", text)
         self.assertIn("dangling citations  0", text)
         self.assertIn("emit(db) == markdown  True", text)
-        self.assertIn("3406 symbol pairs", text)
+        self.assertIn("3455 symbol pairs", text)
         self.assertIn("roots               A.1, A.2", text)
-        self.assertIn("reaching an atom    360 of 360", text)
-        self.assertIn("definitions with an edge  116 of 116", text)
+        self.assertIn("reaching an atom    362 of 362", text)
+        self.assertIn("definitions with an edge  117 of 117", text)
         self.assertIn("verdict: clean", text)
 
 

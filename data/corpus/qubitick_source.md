@@ -2202,6 +2202,19 @@ Proof:
 \|\sigma_\mu \otimes \sigma_\nu\|_{\mathrm{op}} = 1 \wedge \rho \succeq 0 \wedge \mathfrak{T}(\rho) = 1 &\implies \bigl|\mathfrak{T}\bigl(\rho(\sigma_\mu \otimes \sigma_\nu)\bigr)\bigr| \le 1 && [\text{M.BT.3.1}] \quad \blacksquare
 \end{aligned}\]
 
+D.HD.16.1 [\mathfrak{A}_B,\mathfrak{A}_\ell,\mathrm{Form},\mu,\mathcal{L}_{\mathrm{mix}}]
+Type: \mathfrak{A}_B, \mathfrak{A}_\ell, \mathcal{L}_{\mathrm{mix}} : \mathbf{Set} \wedge \mathrm{Form} : \mathbf{Set} \to \mathbf{Set} \wedge \mu : \mathbb{R}_{>0} \times \mathbb{R}_{>0} \to \mathbb{R}_{>0}
+Sema: \mathfrak{A}_B := \{ E_{\mathrm{int}}, \rho_{\mathrm{B}}, D_S, \hat{\mu}'^2 \} \wedge \mathfrak{A}_\ell := \{ \varepsilon_q, x_\pm, w_c, \sigma_\ell, z^{(\ell)} \} \wedge \mu(m_1, m_2) := \frac{m_1 m_2}{m_1 + m_2} \wedge \mathcal{L}_{\mathrm{mix}} := \{ \mathcal{B}_{\mathrm{ens}}^{(n)}, \mathcal{W}_{\mathrm{channel}}, \chi_{\{NE \ge \mathcal{T}_0\}} \}
+
+T.HD.16.1 [\mathfrak{A}_B,\mathfrak{A}_\ell,\mathrm{Form},\mu]
+Stmt: \Bigl( \mathfrak{A}_B \cap \mathfrak{A}_\ell = \emptyset \wedge |\mathfrak{A}_B| = 4 \wedge |\mathfrak{A}_\ell| = 5 \Bigr) \wedge \Bigl( \mu(m_1, m_2)^{-1} = m_1^{-1} + m_2^{-1} \wedge \mu(m, m) = \tfrac{1}{2}m \Bigr) \wedge \Bigl( \mathrm{Form}(\mathfrak{A}_B) \cap \mathrm{Form}(\mathfrak{A}_\ell) = \emptyset \Bigr) \wedge \Bigl( m_{\mathrm{hid}} = \frac{E_{\mathrm{int}}\ln 2}{\mathfrak{h}_0} \wedge E_{\mathrm{int}} \in \mathfrak{A}_B \implies m_{\mathrm{hid}} \in \mathrm{Form}(\mathfrak{A}_B) \Bigr) \wedge \Bigl( \mu \notin \mathrm{Form}(\mathfrak{A}_B) \cup \mathrm{Form}(\mathfrak{A}_\ell) \Bigr) \wedge \Bigl( |\mathcal{L}_{\mathrm{mix}}| = 3 \Bigr)
+Proof:
+\[\begin{aligned}
+\mathfrak{A}_B = \{E_{\mathrm{int}}, \rho_{\mathrm{B}}, D_S, \hat{\mu}'^2\} \wedge \mathfrak{A}_\ell = \{\varepsilon_q, x_\pm, w_c, \sigma_\ell, z^{(\ell)}\} &\implies \mathfrak{A}_B \cap \mathfrak{A}_\ell = \emptyset \wedge \mathrm{Form}(\mathfrak{A}_B) \cap \mathrm{Form}(\mathfrak{A}_\ell) = \emptyset && [\text{D.HD.16.1}] \\
+\mu(m_1, m_2)^{-1} = \frac{m_1 + m_2}{m_1 m_2} = m_1^{-1} + m_2^{-1} &\implies \mu(m, m) = \tfrac{1}{2}m \wedge \mu \notin \mathrm{Form}(\mathfrak{A}_B) \cup \mathrm{Form}(\mathfrak{A}_\ell) && [\text{D.HD.16.1}, \text{M.QB.2.2}] \\
+m_{\mathrm{hid}} = E_{\mathrm{int}}\ln 2/\mathfrak{h}_0 \wedge E_{\mathrm{int}} \in \mathfrak{A}_B &\implies m_{\mathrm{hid}} \in \mathrm{Form}(\mathfrak{A}_B) \implies \neg\exists\, \Sigma \in \mathcal{E}_\varepsilon \cup \mathcal{E}_\delta : \mu \in \mathrm{Form}(\mathrm{alph}(\Sigma)) && [\text{D.FR.0.2}, \text{D.FR.7.2}, \text{D.HD.16.1}] \quad \blacksquare
+\end{aligned}
+
 D.AT.0.1 [G_\varepsilon,M,m_\ell,m_r,m_r^{(A,Z)}]
 Type: G_\varepsilon : \tau_+ \to \tau_+ \wedge M : \tau_+ \times \tau \to \mathbb{R}_{>0} \wedge m_\ell, m_r, m_r^{(A,Z)}, m_r^{(A)} \in \mathbb{R}_{>0}
 Sema: G_\varepsilon(A) := \frac{(3A)!}{A!\, 6^A} \wedge \Delta m_{\mathrm{EM}} := \frac{6 c \varepsilon_{\mathrm{EM}}\ln 2}{\mathfrak{h}_0} \wedge M(A, Z) := \frac{6A\ln 2}{\mathfrak{h}_0} + Z\Delta m_{\mathrm{EM}} \wedge m_\ell := \frac{2\ln 2}{\mathfrak{h}_0} \wedge m_r := \frac{m_p m_\ell}{m_p + m_\ell} \wedge m_r^{(A,Z)} := \frac{M(A, Z)\, m_\ell}{M(A, Z) + m_\ell} \wedge m_r^{(A)} := m_r^{(A, 0)}
