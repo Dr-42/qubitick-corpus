@@ -880,6 +880,14 @@ The time coordinate is the tick itself, so the lapse enters the metric through t
 
 ---
 
+**D.FR.7.4** $\mathfrak{ad},\mathcal{N}^{(\varepsilon)},\mathcal{N}^{(\delta)}$ — **Octet Counts** · Phys.
+
+The two counts the seals leave behind: what remains of the nine pairings once the trace is taken off, and what remains of the twenty-seven triples once the antisymmetric line and the symmetric part are removed. The adjoint is the roots plus the rank.
+
+**T.FR.7.4** $\mathcal{N}^{(\varepsilon)},\mathcal{N}^{(\delta)},\mathfrak{ad},C_{\mathfrak{q}}$ — **The Two Octets** · Phys.
+
+Each seal removes exactly one dimension — the trace from the nine, the antisymmetric line from the twenty-seven — and what is left is the adjoint: six roots and two Cartan directions, eight in all. The triples keep two copies of it and the pairings one, so the base set carries the adjoint twice, eight and eight, which is the sixteen-capacity itself. The cyclic relabelling that preserves the antisymmetric seal acts on the adjoint with eigenspaces of dimensions two, three and three — the two fixed directions and the two triangles — which is the hexagon with its doubled centre. And nothing unsealed carries a seal at all: every colour-sealed composite lies in the antisymmetric triples or in the sealed pairings.
+
 **D.FR.7.1** $B,M,Q_k,W_k,g_\delta,g_\varepsilon$ — **Baryon and Meson** · Phys.
 
 A baryon is the antisymmetric triple of colour vectors and a meson their trace against a dual one, the charge of a sealed chain being the sum of its parts' core charges. The charge weight is a coefficient of the $k$th power of a three-term Laurent polynomial, and the pairings split into those whose half-edges fall into triples and the remainder.

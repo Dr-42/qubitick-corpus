@@ -1,6 +1,6 @@
 # qubitick_db
 
-The formal corpus as data. `data/corpus/qubitick_source.md` is the corpus: **349**
+The formal corpus as data. `data/corpus/qubitick_source.md` is the corpus: **351**
 blocks of pure LaTeX symbols, one English paragraph each — six axioms, 322
 definitions and theorems over the strata BT, QB, BO, FR, HD, AT, IT, and 18 method
 blocks (kind `M`) stating the standard mathematics a tier leans on, each with the
@@ -10,7 +10,7 @@ byte, and SQLite is created on demand and thrown away. Git tracks the markdown.
 
 ## Files
 
-- `data/corpus/qubitick_source.md` — the corpus. 349 blocks over the strata
+- `data/corpus/qubitick_source.md` — the corpus. 351 blocks over the strata
   BT, QB, BO, FR, HD, AT, IT, plus six axioms.
 - `data/corpus/qubitick_annotations.md` — the English layer, one card per block,
   joined by id. Hand-written; not emitted.
@@ -114,25 +114,25 @@ The corpus is a graph before it is a document, and it has two kinds of edge.
 
 **Citations.** `citation` holds one row per citation edge, typed by the field and the
 aligned row it sits on: not "`T.BO.4.4` rests on `T.BO.4.3`" but "*row 2 of its
-proof* rests on `T.BO.4.3`". 1789 rows over 1166 distinct pairs.
+proof* rests on `T.BO.4.3`". 1805 rows over 1177 distinct pairs.
 
 **Symbols.** A citation is written only inside a `Proof:`, and a definition has no
 proof, so a definition can never emit one: the citation graph therefore ends at every
-definition (119 terminal nodes — the 6 axioms and all 113 definitions). The blocks do
+definition (120 terminal nodes — the 6 axioms and all 114 definitions). The blocks do
 declare their symbols in the header, so the missing edges are recoverable: a field that
 contains an earlier block's declared symbol is using that block. `qcorpus/symbols.py`
 derives them, under three stated rules — an axiom or a definition declares a symbol
 while a theorem or a method only names one; a symbol matches token-exactly and
 contiguously; a redeclared symbol resolves to the nearest earlier declarer. 6642 symbol
-edges over 3214 pairs.
+edges over 3234 pairs.
 
-The sets are **not nested** — 856 pairs are citation-only, 2904 are symbol-only — so
-the dependency graph is their union: **4070 pairs**, and the grounding invariants are
+The sets are **not nested** — 866 pairs are citation-only, 2923 are symbol-only — so
+the dependency graph is their union: **4100 pairs**, and the grounding invariants are
 stated over it.
 
-    roots                     A.1, A.2 (2 of 349 blocks)
-    reaching an atom          349 of 349
-    definitions with an edge  113 of 113
+    roots                     A.1, A.2 (2 of 351 blocks)
+    reaching an atom          351 of 351
+    definitions with an edge  114 of 114
 
 `tools/mcp_dag.py` puts that union behind the Model Context Protocol, so a model walks
 the corpus instead of grepping it. Every traversal takes `via` — `both` (the union,
@@ -187,10 +187,10 @@ rows, emit, run the tests -- and an edit over the wire would skip the gate that 
    reaches no atom would be a root, and a root is a decision — the pinned root set is
    what makes primitivity explicit.
 
-Pinned counts live in `tests/test_store.py`: 1789 internal citation rows, 0 tag
-rows, 999 vocabulary tokens; and in `tests/test_grounding.py`: 1166 citation pairs,
-3214 symbol pairs, 4070 in the union, 2904 symbol-only and 856 citation-only, roots
-`A.1` and `A.2`, 349 blocks reaching an atom, 113 definitions with an edge. Change them deliberately, with the corpus. A citation
+Pinned counts live in `tests/test_store.py`: 1805 internal citation rows, 0 tag
+rows, 999 vocabulary tokens; and in `tests/test_grounding.py`: 1177 citation pairs,
+3234 symbol pairs, 4100 in the union, 2923 symbol-only and 866 citation-only, roots
+`A.1` and `A.2`, 351 blocks reaching an atom, 114 definitions with an edge. Change them deliberately, with the corpus. A citation
 names its ids one at a time; a span literal is refused by a test, because a span
 expands against reading order, so a block inserted inside it would join the
 citation with no diff to show for it. A row cites what the row uses: `T.BO.4.4`
