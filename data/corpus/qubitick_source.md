@@ -2059,6 +2059,18 @@ q_{\mathrm{core}}(c) = 0 \wedge F_{LR} = F_{RL} = q I_2 &\implies F_{LR} = F_{RL
 \Theta_{\mathfrak{L}}\bigl( (J^+J^-)^m \bigr) = (J^+J^-)^m \wedge \Sigma_{\bar{A}} = \omega(\Sigma_A) &\implies m(\Sigma_{\bar{A}}) = m(\Sigma_A) \wedge \Theta_{\mathfrak{L}} \neq \omega && [\text{T.FR.6.4}, \text{T.FR.7.3}] \quad \blacksquare
 \end{aligned}
 
+T.HD.9.7 [\delta_\nu,\delta_\ell,\delta_q,z_i^{(\nu)},\mathfrak{I}_{\mathbf{F}}]
+Stmt: \Bigl( \mathfrak{I}_{\mathbf{F}} = \{ J^+, J^-, G, W, H, D^+, \mathrm{EM}, \mathrm{S}, D^- \} \wedge \forall a \in \mathfrak{I}_{\mathbf{F}} : a \notin \{ q, \nu, \ell \} \Bigr) \wedge \Bigl( \delta_\nu = \frac{2}{\dim\mathcal{K}_1} = \frac{1}{8} \wedge \delta_\ell = \frac{2}{9} \wedge \delta_q = \frac{2}{27} \Bigr) \wedge \Bigl( 16\delta_\nu = 9\delta_\ell = 27\delta_q = 2 \wedge \delta_q < \delta_\nu < \delta_\ell < \frac{\pi}{12} \Bigr) \wedge \Bigl( \forall \mathrm{ch} \in \{q,\nu,\ell\}, \forall i \in \{0,1,2\} : 4\bigl(z_i^{(\mathrm{ch})}\bigr)^3 - 24\bigl(z_i^{(\mathrm{ch})}\bigr)^2 + \bigl(21 - 12\gamma_{\mathrm{ch}}\bigr)z_i^{(\mathrm{ch})} - (\gamma_{\mathrm{ch}} - 1)^2 = 0 \wedge \sum_{i=0}^{2} z_i^{(\mathrm{ch})} = 6 \Bigr) \wedge \Bigl( \gamma_\ell < \gamma_\nu < \gamma_q < \sqrt{2} \Bigr) \wedge \Bigl( \bigl\{ \mathcal{K}^{(a)} : a \in \mathfrak{I}_{\mathbf{F}} \bigr\} \cap \bigl\{ \mathcal{K}^{(\nu)}, \mathcal{K}^{(\bar\nu)} \bigr\} = \varnothing \wedge \dim\mathcal{K}_1 = \dim\mathcal{K}_{\mathrm{core}} = 16 \Bigr)
+Proof:
+\[\begin{aligned}
+\mathfrak{I}_{\mathbf{F}} = \{ J^+, J^-, G, W, H, D^+, \mathrm{EM}, \mathrm{S}, D^- \} &\implies \forall a \in \mathfrak{I}_{\mathbf{F}} : a \notin \{ q, \nu, \ell \} \wedge \mathcal{K}_A = \bigoplus_{a \in \mathfrak{I}_{\mathbf{F}}} \mathcal{K}^{(a)} && [\text{D.QB.1.5}] \\
+\dim\mathcal{K}_1 = 16 \wedge \delta_\nu := \frac{2}{\dim\mathcal{K}_1} &\implies \delta_\nu = \frac{2}{16} = \frac{1}{8} && [\text{T.FR.5.3}, \text{T.QB.1.5}] \\
+\dim\mathcal{K}_{\mathrm{core}} = \dim\mathcal{K}_1 = 16 &\implies \delta_\nu = \frac{2}{\dim\mathcal{K}_{\mathrm{core}}} && [\text{T.BO.6.1}] \\
+16\cdot\frac{1}{8} = 9\cdot\frac{2}{9} = 27\cdot\frac{2}{27} = 2 \wedge \frac{2}{27} < \frac{1}{8} < \frac{2}{9} < \frac{\pi}{12} &\implies 16\delta_\nu = 9\delta_\ell = 27\delta_q = 2 \wedge \delta_q < \delta_\nu < \delta_\ell < \frac{\pi}{12} && [\text{T.FR.5.3}, \text{M.FR.1.1}] \\
+4z^3 - 24z^2 + \bigl(21 - 12\gamma\bigr)z - (\gamma - 1)^2 = 0 \implies \sum_{i=0}^{2} z_i = \frac{24}{4} = 6 &\implies \forall \mathrm{ch} \in \{q,\nu,\ell\} : \sum_{i=0}^{2} z_i^{(\mathrm{ch})} = 6 && [\text{T.HD.8.3}, \text{M.FR.1.1}] \\
+\mathcal{K}^{(\nu)} \subseteq \mathcal{K}_A \implies \exists a \in \mathfrak{I}_{\mathbf{F}} : \mathcal{K}^{(\nu)} = \mathcal{K}^{(a)} &\implies \bigl\{ \mathcal{K}^{(a)} \bigr\} \cap \bigl\{ \mathcal{K}^{(\nu)}, \mathcal{K}^{(\bar\nu)} \bigr\} = \varnothing && [\text{D.QB.1.5}] \quad \blacksquare
+\end{aligned}
+
 D.HD.10.1 [G_{\mathrm{corr}},w_{\mathrm{mat}}^{\mathrm{fam}}]
 Type: a, G_{\mathrm{corr}}, p_i, u_i, R_u, S_p, w_{\mathrm{mat}}^{\mathrm{fam}} \in \mathbb{R}
 Sema: a := \tfrac{1}{2}\mathcal{N} w \varepsilon_{\mathrm{EM}} Q^2 \wedge G_{\mathrm{corr}} := G_E(1 + a\mathsf{g}) \wedge \forall i \in \{1,2,3\} : \bigl( p_i := 1 - 4\varepsilon_i \wedge u_i := 4\varepsilon_i \bigr) \wedge R_u := \prod_{i=1}^{3} u_i \wedge S_p := \sum_{i=1}^{3} p_i \wedge w_{\mathrm{mat}}^{\mathrm{fam}} := \frac{S_p}{3(1 - R_u)}

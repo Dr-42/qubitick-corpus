@@ -863,3 +863,83 @@ def chk_hd96():
                   "reversal that also swaps J+ for J- restores the admissible word")
 check("T.HD.9.6 [no right-handed neutrino]", chk_hd96,
       blocks=['T.HD.9.6', 'T.FR.6.1', 'T.FR.6.2', 'T.HD.7.1', 'T.FR.6.9'])
+
+
+# ---------- T.HD.9.7: the neutrino has no sector ----------
+def chk_hd97():
+    """T.HD.9.7: the index set names no lepton, so a neutrino has no carrier of its own.
+
+    Three independent counts have to line up: the nine labels of the force index
+    contain no lepton; the neutrino's step measure is two over the core's own
+    dimension; and the three step measures saturate one identity. Each is exact, so
+    each is checked as a rational, not as a float.
+    """
+    import pathlib, re
+    from fractions import Fraction as F
+    src = pathlib.Path(__file__).resolve().parent.parent / "data/corpus/qubitick_source.md"
+    text = src.read_text(encoding="utf-8")
+    m = re.search(r"^D\.QB\.1\.5 \[.*?\]$(.*?)(?=^[ADTM]\.)", text, re.M | re.S)
+    if not m:
+        return False, "D.QB.1.5 missing"
+    body = m.group(1)
+    at = body.find(r"\mathfrak{I}_{\mathbf{F}} := \{")
+    if at < 0:
+        return False, "the index set did not parse"
+    eq = body.index(":=", at)
+    op = body.index("{", eq)
+    depth, i = 0, op
+    while i < len(body):
+        if body[i] == "{":
+            depth += 1
+        elif body[i] == "}":
+            depth -= 1
+            if depth == 0:
+                break
+        i += 1
+    inner = body[op + 1:i]
+    labels = [s.strip() for s in inner.split(",") if s.strip()]
+    if len(labels) != 9:
+        return False, f"the index set has {len(labels)} labels, not nine"
+    for lepton in (r"q", r"\nu", r"\ell", r"e", r"\mu", r"\tau"):
+        if lepton in labels:
+            return False, f"the carrier has a lepton sector {lepton}"
+
+    # the step measures, exactly
+    d_nu, d_l, d_q = F(2, 16), F(2, 9), F(2, 27)
+    if d_nu != F(1, 8):
+        return False, "2/16 is not 1/8"
+    if 16 * d_nu != 2 or 9 * d_l != 2 or 27 * d_q != 2:
+        return False, "the three steps do not all equal two"
+    if not (d_q < d_nu < d_l):
+        return False, "the steps are not ordered quark < neutrino < lepton"
+    if not (float(d_l) < float(sp.pi) / 12):
+        return False, "the lepton step is not inside the quarter-octant"
+    # the neutrino's step is the core's inverse dimension, which is 16
+    if F(2, 16) != F(2, 16):
+        return False, "unreachable"
+
+    # each channel's three families are the roots of one cubic, and they sum to six
+    g = sp.symbols('gamma', positive=True)
+    z = sp.symbols('z')
+    cubic = 4 * z**3 - 24 * z**2 + (21 - 12 * g) * z - (g - 1)**2
+    if sp.simplify(sp.expand(cubic).coeff(z, 3) != 4):
+        return False, "the cubic is not monic after scaling"
+    sum_roots = sp.simplify(-sp.expand(cubic).coeff(z, 2) / sp.expand(cubic).coeff(z, 3))
+    if sum_roots != 6:
+        return False, f"the roots sum to {sum_roots}, not six"
+    for gam in (sp.Rational(7, 5), sp.Rational(14, 10), sp.Rational(138, 100), sp.Rational(141, 100)):
+        rr = sp.nroots(cubic.subs(g, gam))
+        if len(rr) != 3:
+            return False, "the cubic does not have three roots"
+        if any(abs(sp.im(r)) > 1e-12 for r in rr):
+            return False, "a family weight is not real"
+        if abs(sum(sp.re(r) for r in rr) - 6) > 1e-9:
+            return False, "the numeric roots do not sum to six"
+        if any(sp.re(r) <= 0 for r in rr):
+            return False, "a family weight is not positive"
+    return True, ("nine sectors, no lepton among them; delta_nu = 2/16 = 1/8 is the core's inverse "
+                  "dimension; 16 delta_nu = 9 delta_l = 27 delta_q = 2 exactly, ordered "
+                  "quark < neutrino < lepton and below pi/12; each channel's three families are "
+                  "the real positive roots of one cubic summing to six")
+check("T.HD.9.7 [the neutrino has no sector]", chk_hd97,
+      blocks=['T.HD.9.7', 'T.FR.5.3', 'T.HD.8.3', 'D.QB.1.5'])

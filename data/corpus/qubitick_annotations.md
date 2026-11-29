@@ -1166,6 +1166,12 @@ The hand is not a free label. The only operator on the two-site fibre that swaps
 
 ---
 
+**T.HD.9.7** $\delta_\nu,\delta_\ell,\delta_q,z_i^{(\nu)},\mathfrak{I}_{\mathbf{F}}$ — **The Neutrino Has No Sector** · Phys.
+
+The nine sectors of the force index name no lepton: not a neutrino, not an antineutrino, not a charged lepton. The neutrino is measured on the core instead — its step is two over the core's dimension, one eighth, built from the same sixteen the carrier's core is made of — and the three step measures of the three channels saturate one identity, sixteen times the neutrino's step equal to nine times the charged lepton's equal to twenty-seven times the quark's, all equal to two. Each channel carries three families, the three roots of one cubic summing to six, ordered so the neutrino sits between the other two. So the neutral lepton has nowhere of its own to live: it appears only as the neutral leg of a vertex, and that leg is left-handed.
+
+---
+
 **T.HD.10.1** $\rho_{\mathrm{B}},J_Q^\nu,W_3$ — **Mass Dimension** · Phys.
 
 The tick scale carries dimension minus one half while the density is dimensionless, and the electromagnetic field and current then take the dimensions their own equation forces, the potential times the current being a half. The trinomial cube rewrites as a shifted sixth power, so the charge weight is the binomial row and the weights sum to sixty-four.
