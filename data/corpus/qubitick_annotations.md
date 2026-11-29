@@ -880,31 +880,31 @@ The time coordinate is the tick itself, so the lapse enters the metric through t
 
 ---
 
+**D.FR.7.1** $B,M,Q_k,W_k,g_\delta,g_\varepsilon$ — **Baryon and Meson** · Phys.
+
+A baryon is the antisymmetric triple of colour vectors and a meson their trace against a dual one, the charge of a sealed chain being the sum of its parts' core charges. The charge weight is a coefficient of the $k$th power of a three-term Laurent polynomial, and the pairings split into those whose half-edges fall into triples and the remainder.
+
+**D.FR.7.2** $\mathcal{E}_\varepsilon,\mathcal{E}_\delta,\Sigma_n,\Sigma_p,\Sigma_{\bar{p}},\Sigma_{\pi^0},\Sigma_{\pi^\pm}$ — **Particle Sets** · Phys.
+
+The external domains collect registered sets by their chain type. The charge sectors are then read off by charge: the neutral and unit-charge baryon sets, the reversal of the latter for its antiparticle, and the neutral and charged meson sets.
+
+**T.FR.7.1** $B,M,\Pi_{\mathcal{C}}$ — **Antisymmetric Invariant** · Math.
+
+A sealed region's strong operator is just the restriction to it. The two invariants of the colour algebra are the antisymmetric triple and the trace — one each in the triple tensor power and in the space of operators — and the baryon and meson are built from exactly those.
+
+**T.FR.7.2** $Q_k,W_k,g_\delta,g_\varepsilon$ — **Charge Weight** · Phys.
+
+Charge is additive over chains and its image is the integers from minus $k$ to $k$ with no thirds among them; the weights are the binomial rows, symmetric, with the centre four thirds of its neighbours. The pairings begin one, zero, three, ten, fifteen, one hundred five for the non-triple part, while the triple part vanishes off the multiples of three.
+
+**T.FR.7.3** $\omega,\Sigma_{\bar{A}},m_{\mathrm{hid}}$ — **Reversal Invariance** · Phys.
+
+The reversal reverses each edge without moving either endpoint, so a region keeps its vertices and only the incidences swap — which is why the boundary and the registered counts come out the same. The metric length is symmetric in the two endpoints, so the interior winding and the spin are unchanged too, and the only thing the reversal flips is the charge. Every antiparticle therefore carries its particle's mass, and the antineutrino is defined as the reversed neutrino set.
+
 ## HD — Hadronic Strata: Strata 4 at Era 1
 **M.HD.8.1** $\mathrm{NT}$ — **Unique Factorisation** · Math.
 
 Every integer above one is a product of primes in exactly one way up to the order of the factors.
 
-
-**D.HD.0.1** $B,M,Q_k,W_k,g_\delta,g_\varepsilon$ — **Baryon and Meson** · Phys.
-
-A baryon is the antisymmetric triple of colour vectors and a meson their trace against a dual one, the charge of a sealed chain being the sum of its parts' core charges. The charge weight is a coefficient of the $k$th power of a three-term Laurent polynomial, and the pairings split into those whose half-edges fall into triples and the remainder.
-
-**D.HD.0.2** $\mathcal{E}_\varepsilon,\mathcal{E}_\delta$ — **Particle Sets** · Phys.
-
-The external domains collect registered sets by their chain type. The charge sectors are then read off by charge: the neutral and unit-charge baryon sets, the reversal of the latter for its antiparticle, and the neutral and charged meson sets.
-
-**T.HD.0.1** $B,M,\Pi_{\mathcal{C}}$ — **Antisymmetric Invariant** · Math.
-
-A sealed region's strong operator is just the restriction to it. The two invariants of the colour algebra are the antisymmetric triple and the trace — one each in the triple tensor power and in the space of operators — and the baryon and meson are built from exactly those.
-
-**T.HD.0.2** $Q_k,W_k,g_\delta,g_\varepsilon$ — **Charge Weight** · Phys.
-
-Charge is additive over chains and its image is the integers from minus $k$ to $k$ with no thirds among them; the weights are the binomial rows, symmetric, with the centre four thirds of its neighbours. The pairings begin one, zero, three, ten, fifteen, one hundred five for the non-triple part, while the triple part vanishes off the multiples of three.
-
-**T.HD.0.3** $\omega,\Sigma_{\bar{A}},m_{\mathrm{hid}}$ — **Reversal Invariance** · Phys.
-
-The reversal reverses each edge without moving either endpoint, so a region keeps its vertices and only the incidences swap — which is why the boundary and the registered counts come out the same. The metric length is symmetric in the two endpoints, so the interior winding and the spin are unchanged too, and the only thing the reversal flips is the charge. Every antiparticle therefore carries its particle's mass, and the antineutrino is defined as the reversed neutrino set.
 
 **D.HD.1.1** $T_\ell,D_\ell,\mathcal{L}_\phi,T^{\mathrm{H}},T^{\mathrm{C}},Z_N,X_N,\hat{L}_z$ — **Lattice Operators** · Phys.
 

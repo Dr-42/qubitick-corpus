@@ -41,7 +41,7 @@ def chk_threefold():
     return True, "D_tau(3)=C_q=16; cutoff iff n<=3; N_c=3; dim su(N)>=15>9 for N>=4; x_B<l_G iff E_int>=3"
 check("T.HD.2.3 [three ceilings, one capacity bound]", chk_threefold, blocks=['T.HD.2.3'])
 
-# ---------- D.HD.0.1 / T.HD.0.2: W_k(Q) = [z^Q](2+z+z⁻¹)^k; g_δ/g_ε ----------
+# ---------- D.FR.7.1 / T.FR.7.2: W_k(Q) = [z^Q](2+z+z⁻¹)^k; g_δ/g_ε ----------
 def chk_Wk():
     z = sp.symbols('z')
     def W(k, Q):
@@ -67,9 +67,9 @@ def chk_Wk():
     if sum(w3) != 64:
         return False, "ΣW_3 ≠ 64"
     return True, "W_k rows exact; W_3 = C(6,Q+3), Σ=64; symmetric; 20/15=4/3"
-check("T.HD.0.2/10.1 [W_k = C(2k,k+Q)]", chk_Wk, blocks=['T.HD.0.2', 'T.HD.10.1'])
+check("T.FR.7.2/10.1 [W_k = C(2k,k+Q)]", chk_Wk, blocks=['T.FR.7.2', 'T.HD.10.1'])
 
-# ---------- D.HD.0.1: g_ε(N) = Σ_{3b=N} N!/(b!6^b), g_δ = g − g_ε ----------
+# ---------- D.FR.7.1: g_ε(N) = Σ_{3b=N} N!/(b!6^b), g_δ = g − g_ε ----------
 def chk_gdel():
     # g(N): partition-count from D.BO.1.3 (verifiable independently: number of
     # 2-regular multigraphs on N labelled half-edges / corpus g(N) formula).
@@ -104,7 +104,7 @@ def chk_gdel():
     if gdel != [1, 0, 3, 10, 15, 105]:
         return False, f"g_δ = {gdel}"
     return True, "g_ε formula exact; g_ε≠0 ⟺ 3|N; g_δ row (1,0,3,10,15,105)"
-check("D.HD.0.1 [g_δ/g_ε split]", chk_gdel, blocks=['D.HD.0.1'])
+check("D.FR.7.1 [g_δ/g_ε split]", chk_gdel, blocks=['D.FR.7.1'])
 
 # ---------- T.HD.3.1: E_± ladder; x₊x₋ ≤ 1/4; 𝔅 ratios ----------
 def chk_hd31():
@@ -451,7 +451,7 @@ check("T.HD.6.2 [vertex defect & Descartes sum]", chk_hd62, blocks=['T.HD.6.2'])
 def chk_hd32():
     """T.HD.3.2 ends with 5336/1196 = 58/13, 4796/802 = 2398/401, and the assertion
     that 1, 4/3, 58/13 and 2398/401 are pairwise distinct. The 4/3 is
-    W_3(0)/W_3(±1) = 20/15 from T.HD.0.2."""
+    W_3(0)/W_3(±1) = 20/15 from T.FR.7.2."""
     z = sp.symbols('z')
     def W(k, Q):
         return sp.expand(sp.expand((2 + z + 1/z)**k * z**k)).coeff(z, Q + k)
@@ -566,7 +566,7 @@ def chk_hd94():
                   "sqrt(M0^2+G) - M0; Q strictly decreasing in m_nu, crossing once")
 check("T.HD.9.4 [neutrino threshold]", chk_hd94, blocks=['T.HD.9.4'])
 
-# ---------- T.HD.0.3: reversal preserves the mass spectrum ----------
+# ---------- T.FR.7.3: reversal preserves the mass spectrum ----------
 def chk_hd03():
     """omega : (p,q) -> (q,p) fixes both endpoints, so the endpoint SETS are invariant;
     the boundary and total counts depend only on those sets; the metric length is
@@ -606,4 +606,4 @@ def chk_hd03():
         if qv * qv != (-qv) * (-qv):
             return False, "mass not even in charge"
     return True, "omega fixes endpoints; counts and boundary invariant over all vertex regions; length symmetric; charge flips; m even in q"
-check("T.HD.0.3 [reversal mass invariance]", chk_hd03, blocks=['T.HD.0.3'])
+check("T.FR.7.3 [reversal mass invariance]", chk_hd03, blocks=['T.FR.7.3'])

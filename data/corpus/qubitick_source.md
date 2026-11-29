@@ -1496,15 +1496,15 @@ Proof:
 (s_1 = J^- \implies \mathbf{1}_{J^+}(s_1) - \mathbf{1}_{J^-}(s_1) = -1 \notin \{0,1\}) &\implies \forall m \in \tau_+ : (J^+ J^-)^m \in \mathcal{A}_{2m} \wedge (J^- J^+)^m \notin \mathcal{A}_{2m} && [\text{T.FR.6.4}] \quad \blacksquare
 \end{aligned}\]
 
-D.HD.0.1 [B,M,Q_k,W_k,g_\delta,g_\varepsilon]
+D.FR.7.1 [B,M,Q_k,W_k,g_\delta,g_\varepsilon]
 Type: B \in (\mathcal{H}_{\mathfrak{s}}^{(3)})^{\otimes 3} \wedge M \in \mathcal{H}_{\mathfrak{s}}^{(3)} \otimes (\mathcal{H}_{\mathfrak{s}}^{(3)})^* \wedge Q_k : \mathcal{P}_\circ^k \rightharpoonup \mathbb{Z} \wedge W_k : \mathbb{Z} \to \tau \wedge g_\delta, g_\varepsilon : \tau_+ \to \tau
 Sema: B(c_1, c_2, c_3) := \varepsilon_{ijk} c_1^i c_2^j c_3^k \wedge M(c, \bar{c}) := \delta^i{}_j c^j \bar{c}_i \wedge \Bigl( \mathcal{C}(\Sigma; C) = 1 \implies Q_k(c_1, \dots, c_k) := \sum_{i=1}^{k} q_{\mathrm{core}}(c_i) \Bigr) \wedge W_k(Q) := \bigl[ z^Q \bigr] (2 + z + z^{-1})^k \wedge g_\varepsilon(N) := \sum_{\substack{b \in \tau \\ 3b = N}} \frac{N!}{b!\, 6^b} \wedge g_\delta(N) := g(N) - g_\varepsilon(N)
 
-D.HD.0.2 [\mathcal{E}_\varepsilon,\mathcal{E}_\delta]
+D.FR.7.2 [[\mathcal{E}_\varepsilon,\mathcal{E}_\delta,\Sigma_n,\Sigma_p,\Sigma_{\bar{p}},\Sigma_{\pi^0},\Sigma_{\pi^\pm}]]
 Type: \mathcal{E}_\varepsilon, \mathcal{E}_\delta, \mathcal{E}_{\mathrm{ext}} \subseteq \mathcal{P}(E_{\mathrm{dir}}(\Gamma)) \wedge \Sigma_n, \Sigma_p, \Sigma_{\bar{p}}, \Sigma_{\pi^0}, \Sigma_{\pi^\pm} : \mathbf{Set}
 Sema: \mathcal{E}_\varepsilon(\mathcal{X}) := \{ R \in \mathcal{E}(\mathcal{X}) : \mathrm{tp}_{\mathcal{C}}(R) = \varepsilon \} \wedge \mathcal{E}_\delta(\mathcal{X}) := \{ R \in \mathcal{E}(\mathcal{X}) : \mathrm{tp}_{\mathcal{C}}(R) = \delta \} \wedge \mathcal{E}_{\mathrm{ext}}(\mathcal{X}) := \mathcal{E}_\varepsilon(\mathcal{X}) \cup \mathcal{E}_\delta(\mathcal{X}) \wedge \Sigma_n := \{ B : Q_3(B) = 0 \} \wedge \Sigma_p := \{ B : Q_3(B) = +1 \} \wedge \Sigma_{\bar{p}} := \omega(\Sigma_p) \wedge \Sigma_{\pi^0} := \{ M : Q_2(M) = 0 \} \wedge \Sigma_{\pi^\pm} := \{ M : Q_2(M) = \pm 1 \}
 
-T.HD.0.1 [B,M,\Pi_{\mathcal{C}}]
+T.FR.7.1 [B,M,\Pi_{\mathcal{C}}]
 Stmt: \Bigl( \partial_{\mathrm{c}}(\Sigma; C) = \emptyset \implies \mathcal{C}(\Sigma; C) = 1 \wedge F_{\mathrm{S}}^\Sigma(C) = F_{\mathrm{S}}\big|_\Sigma \Bigr) \wedge \Bigl( \forall H = H(a, z) \in \mathfrak{H}(\mathbb{C}^3) : \sum_{l=1}^{3} (H_{il}\varepsilon_{ljk} + H_{jl}\varepsilon_{ilk} + H_{kl}\varepsilon_{ijl}) = 3a\,\varepsilon_{ijk} \wedge (H \otimes I_3 - I_3 \otimes H^{\mathrm{T}})\operatorname{vec}(I_3) = 0 \Bigr) \wedge \Bigl( \dim_{\mathbb{C}} \bigl( (\mathcal{H}_{\mathfrak{s}}^{(3)})^{\otimes 3} \bigr)^{\mathfrak{sl}(3)} = \dim_{\mathbb{C}} \bigl( \mathcal{H}_{\mathfrak{s}}^{(3)} \otimes (\mathcal{H}_{\mathfrak{s}}^{(3)})^* \bigr)^{\mathfrak{sl}(3)} = 1 \Bigr) \wedge \Bigl( \operatorname{Stab}_{S_3}(\varepsilon) = A_3 = C_3 = S_3 \cap \mathrm{SU}(3) \Bigr)
 Proof:
 \[\begin{aligned}
@@ -1513,20 +1513,20 @@ Proof:
 \operatorname{rk}(\rho_3) = 26 \wedge \operatorname{rk}(\rho_M) = 8 &\implies 27 - 26 = 1 \wedge 9 - 8 = 1 \wedge \operatorname{Stab}_{S_3}(\varepsilon) = A_3 = S_3 \cap \mathrm{SU}(3) && [\text{T.FR.5.2}, \text{M.BT.3.1}] \quad \blacksquare
 \end{aligned}\]
 
-T.HD.0.2 [Q_k,W_k,g_\delta,g_\varepsilon]
+T.FR.7.2 [Q_k,W_k,g_\delta,g_\varepsilon]
 Stmt: \Bigl( Q_1(c) = q_{\mathrm{core}}(c) \wedge Q_{k_1 + k_2}(c_1, \dots, c_{k_1}, c'_1, \dots, c'_{k_2}) = Q_{k_1}(c_1, \dots, c_{k_1}) + Q_{k_2}(c'_1, \dots, c'_{k_2}) \wedge \operatorname{im}(Q_k) = \{-k, \dots, k\} \subset \mathbb{Z} \wedge \Bigl\{\pm\tfrac{1}{3}, \pm\tfrac{2}{3}\Bigr\} \cap \operatorname{im}(Q_k) = \emptyset \Bigr) \wedge \Bigl( \bigl(W_3(Q)\bigr)_{Q=-3}^{3} = (1, 6, 15, 20, 15, 6, 1) \wedge \bigl(W_2(Q)\bigr)_{Q=-2}^{2} = (1, 4, 6, 4, 1) \wedge \forall Q : W_k(Q) = W_k(-Q) \wedge \frac{W_3(0)}{W_3(\pm 1)} = \frac{4}{3} \Bigr) \wedge \Bigl( \bigl(g_\delta(N)\bigr)_{N=2}^{7} = (1, 0, 3, 10, 15, 105) \wedge \bigl(g_\varepsilon(N)\bigr)_{N=2}^{7} = (0, 1, 0, 0, 10, 0) \wedge \bigl( g_\varepsilon(N) \neq 0 \iff 3 \mid N \bigr) \wedge \bigl( N = 3 \implies \mathcal{E}_\delta = \emptyset \wedge Z_\delta = 0 \bigr) \Bigr)
 Proof:
 \[\begin{aligned}
-\forall i : q_{\mathrm{core}}(c_i) \in \{-1, 0, +1\} \subset \mathbb{Z} &\implies \operatorname{im}(Q_k) = \{-k, \dots, k\} \subset \mathbb{Z} \wedge \Bigl\{\pm\tfrac{1}{3}, \pm\tfrac{2}{3}\Bigr\} \cap \mathbb{Z} = \emptyset && [\text{D.HD.0.1}, \text{T.BO.2.3}] \\
-(2 + z + z^{-1})^2 = z^{-2} + 4 z^{-1} + 6 + 4 z + z^2 &\wedge (2 + z + z^{-1})^3 = z^{-3} + 6 z^{-2} + 15 z^{-1} + 20 + 15 z + 6 z^2 + z^3 && [\text{D.HD.0.1}, \text{M.FR.1.1}] \\
-&\implies W_k(Q) = W_k(-Q) \wedge \frac{W_3(0)}{W_3(\pm 1)} = \frac{20}{15} = \frac{4}{3} && [\text{D.HD.0.1}, \text{T.BT.1.1}] \\
-g(2..7) = (1, 1, 3, 10, 25, 105) \wedge g_\varepsilon(2..7) = (0, 1, 0, 0, 10, 0) &\implies g_\delta(2..7) = (1, 0, 3, 10, 15, 105) && [\text{T.BO.1.4}, \text{D.HD.0.1}] \\
-N = 3 \wedge g_\delta(3) = 0 &\implies (3 - 2 = 1 \implies \mathcal{C} = 0) \implies \mathcal{E}_\delta = \emptyset \implies Z_\delta = 0 && [\text{T.BO.1.5}, \text{D.HD.0.1}] \quad \blacksquare
+\forall i : q_{\mathrm{core}}(c_i) \in \{-1, 0, +1\} \subset \mathbb{Z} &\implies \operatorname{im}(Q_k) = \{-k, \dots, k\} \subset \mathbb{Z} \wedge \Bigl\{\pm\tfrac{1}{3}, \pm\tfrac{2}{3}\Bigr\} \cap \mathbb{Z} = \emptyset && [\text{D.FR.7.1}, \text{T.BO.2.3}] \\
+(2 + z + z^{-1})^2 = z^{-2} + 4 z^{-1} + 6 + 4 z + z^2 &\wedge (2 + z + z^{-1})^3 = z^{-3} + 6 z^{-2} + 15 z^{-1} + 20 + 15 z + 6 z^2 + z^3 && [\text{D.FR.7.1}, \text{M.FR.1.1}] \\
+&\implies W_k(Q) = W_k(-Q) \wedge \frac{W_3(0)}{W_3(\pm 1)} = \frac{20}{15} = \frac{4}{3} && [\text{D.FR.7.1}, \text{T.BT.1.1}] \\
+g(2..7) = (1, 1, 3, 10, 25, 105) \wedge g_\varepsilon(2..7) = (0, 1, 0, 0, 10, 0) &\implies g_\delta(2..7) = (1, 0, 3, 10, 15, 105) && [\text{T.BO.1.4}, \text{D.FR.7.1}] \\
+N = 3 \wedge g_\delta(3) = 0 &\implies (3 - 2 = 1 \implies \mathcal{C} = 0) \implies \mathcal{E}_\delta = \emptyset \implies Z_\delta = 0 && [\text{T.BO.1.5}, \text{D.FR.7.1}] \quad \blacksquare
 \end{aligned}\]
 
-T.HD.0.3 [\omega,\Sigma_{\bar{A}},m_{\mathrm{hid}}]
+T.FR.7.3 [\omega,\Sigma_{\bar{A}},m_{\mathrm{hid}}]
 Stmt: \Bigl( \omega|_{\mathcal{Q}} = \mathrm{id} \wedge \forall e \in E_{\mathcal{R}}(\Sigma) : \omega(e) \in E_{\mathcal{R}}(\Sigma) \Bigr) \implies \Bigl( |E_{\mathcal{R}}(\Sigma_{\bar{A}})| = |E_{\mathcal{R}}(\Sigma_A)| \wedge |\partial\Sigma_{\bar{A}}| = |\partial\Sigma_A| \wedge I_{\mathrm{hid}}(\Sigma_{\bar{A}}) = I_{\mathrm{hid}}(\Sigma_A) \wedge m_{\mathrm{hid}}(\Sigma_{\bar{A}}) = m_{\mathrm{hid}}(\Sigma_A) \Bigr) \wedge \Bigl( q_{\mathrm{EM}}(\omega C) = -q_{\mathrm{EM}}(C) \wedge \Theta_{\mathrm{int}}(\Sigma_{\bar{A}}) = \Theta_{\mathrm{int}}(\Sigma_A) \wedge \Pi_v(\omega C) = \bigl( -q_{\mathrm{EM}}(C),\, \mathbf{S}(C),\, m_{\mathrm{hid}}(C) \bigr) \Bigr) \wedge \Bigl( \Sigma_{\bar{A}} := \omega(\Sigma_A) \implies \forall A : m(\Sigma_{\bar{A}}) = m(\Sigma_A) \Bigr)
-Proof: \[\begin{aligned} \omega : (p,q) \mapsto (q,p) &\implies \{s(\omega(e)), t(\omega(e))\} = \{s(e), t(e)\} \wedge \omega|_{\mathcal{Q}} = \mathrm{id} && [\text{D.QB.1.8}, \text{T.FR.6.3}] \\ \omega(\{s,t\}) = \{s,t\} \wedge \partial\Sigma = \{e : |\{s(e),t(e)\} \cap \Sigma| = 1\} &\implies |\partial\Sigma_{\bar{A}}| = |\partial\Sigma_A| \wedge |E_{\mathcal{R}}(\Sigma_{\bar{A}})| = |E_{\mathcal{R}}(\Sigma_A)| && [\text{D.FR.0.2}] \\ E_{\mathrm{tot}} = |E_{\mathcal{R}}|\ln 2 \wedge E_{\mathrm{vis}} = |\partial\Sigma|\ln 2 &\implies I_{\mathrm{hid}}(\Sigma_{\bar{A}}) = I_{\mathrm{hid}}(\Sigma_A) \implies m_{\mathrm{hid}}(\Sigma_{\bar{A}}) = m_{\mathrm{hid}}(\Sigma_A) && [\text{D.FR.0.2}] \\ \widehat{ds}^{\,2}(p,q) = \widehat{ds}^{\,2}(q,p) &\implies \Theta_{\mathrm{int}}(\Sigma_{\bar{A}}) = \Theta_{\mathrm{int}}(\Sigma_A) \wedge \mathrm{Hol}_{\mathrm{int}}(\Sigma_{\bar{A}}) = \mathrm{Hol}_{\mathrm{int}}(\Sigma_A) \wedge \mathbf{S}(\omega C) = \mathbf{S}(C) && [\text{T.BO.0.12}, \text{D.FR.0.2}] \\ q_{\mathrm{EM}}(c) = \tfrac{1}{2}(\sigma_{s(c)} - \sigma_{t(c)}) \wedge \omega : (\sigma_e \mapsto -\sigma_e,\ s \leftrightarrow t) &\implies q_{\mathrm{EM}}(\omega C) = \tfrac{1}{2}(-\sigma_t + \sigma_s) = -q_{\mathrm{EM}}(C) && [\text{D.QB.1.4}, \text{D.QB.1.8}] \\ m_B^2(q,S) = m_B^2(-q,S) \wedge m_{\mathrm{hid}}(\Sigma_{\bar{A}}) = m_{\mathrm{hid}}(\Sigma_A) &\implies m(\Sigma_{\bar{A}}) = m(\Sigma_A) && [\text{T.FR.4.2}, \text{D.HD.0.2}] \quad \blacksquare \end{aligned}\]
+Proof: \[\begin{aligned} \omega : (p,q) \mapsto (q,p) &\implies \{s(\omega(e)), t(\omega(e))\} = \{s(e), t(e)\} \wedge \omega|_{\mathcal{Q}} = \mathrm{id} && [\text{D.QB.1.8}, \text{T.FR.6.3}] \\ \omega(\{s,t\}) = \{s,t\} \wedge \partial\Sigma = \{e : |\{s(e),t(e)\} \cap \Sigma| = 1\} &\implies |\partial\Sigma_{\bar{A}}| = |\partial\Sigma_A| \wedge |E_{\mathcal{R}}(\Sigma_{\bar{A}})| = |E_{\mathcal{R}}(\Sigma_A)| && [\text{D.FR.0.2}] \\ E_{\mathrm{tot}} = |E_{\mathcal{R}}|\ln 2 \wedge E_{\mathrm{vis}} = |\partial\Sigma|\ln 2 &\implies I_{\mathrm{hid}}(\Sigma_{\bar{A}}) = I_{\mathrm{hid}}(\Sigma_A) \implies m_{\mathrm{hid}}(\Sigma_{\bar{A}}) = m_{\mathrm{hid}}(\Sigma_A) && [\text{D.FR.0.2}] \\ \widehat{ds}^{\,2}(p,q) = \widehat{ds}^{\,2}(q,p) &\implies \Theta_{\mathrm{int}}(\Sigma_{\bar{A}}) = \Theta_{\mathrm{int}}(\Sigma_A) \wedge \mathrm{Hol}_{\mathrm{int}}(\Sigma_{\bar{A}}) = \mathrm{Hol}_{\mathrm{int}}(\Sigma_A) \wedge \mathbf{S}(\omega C) = \mathbf{S}(C) && [\text{T.BO.0.12}, \text{D.FR.0.2}] \\ q_{\mathrm{EM}}(c) = \tfrac{1}{2}(\sigma_{s(c)} - \sigma_{t(c)}) \wedge \omega : (\sigma_e \mapsto -\sigma_e,\ s \leftrightarrow t) &\implies q_{\mathrm{EM}}(\omega C) = \tfrac{1}{2}(-\sigma_t + \sigma_s) = -q_{\mathrm{EM}}(C) && [\text{D.QB.1.4}, \text{D.QB.1.8}] \\ m_B^2(q,S) = m_B^2(-q,S) \wedge m_{\mathrm{hid}}(\Sigma_{\bar{A}}) = m_{\mathrm{hid}}(\Sigma_A) &\implies m(\Sigma_{\bar{A}}) = m(\Sigma_A) && [\text{T.FR.4.2}, \text{D.FR.7.2}] \quad \blacksquare \end{aligned}\]
 
 D.HD.1.1 [T_\ell,D_\ell,\mathcal{L}_\phi,T^{\mathrm{H}},T^{\mathrm{C}},Z_N,X_N,\hat{L}_z]
 Type: T_\ell, D_\ell : \mathbb{Q}[x, \ell] \to \mathbb{Q}[x, \ell] \wedge \mathcal{L}_\phi \in C^\infty(M) \wedge T^{\mathrm{H}}_{\mu\nu}, T^{\mathrm{C}}_{\mu\nu} \in \mathcal{T}^0_2(M) \wedge Z_N, X_N \in \mathrm{U}(N) \wedge \hat{L}_z : C^\infty(S^1) \to C^\infty(S^1)
@@ -1638,7 +1638,7 @@ Proof:
 \Theta_{\mathfrak{L}}\bigl((J^+ J^-)^m\bigr) = \operatorname{swap}_{J^+ \leftrightarrow J^-}\bigl((J^- J^+)^m\bigr) &= (J^+ J^-)^m && [\text{D.QB.1.8}] \\
 \Theta(C) \in 4\mathbb{Z} &\implies e^{i\pi\Theta(C)} = 1 \implies \lambda_C = (-1)^{|E_C|} && [\text{T.FR.6.3}] \\
 m_0 = 2 \wedge m_{+1} = m_{-1} = 1 &\implies Z_4^{\mathrm{N}}(0, S) = 2 Z_4^{\mathrm{N}}(\pm 1, S) \wedge Z_4^{\mathrm{N}}(+1, S) = Z_4^{\mathrm{N}}(-1, S) && [\text{T.FR.4.2}] \\
-W_3(0) = 20 \wedge W_3(\pm 1) = 15 &\implies \frac{T_0(S)}{T_{\pm 1}(S)} = \frac{20}{15} = \frac{4}{3} \wedge T_{+1}(S) = T_{-1}(S) && [\text{T.HD.0.2}] \\
+W_3(0) = 20 \wedge W_3(\pm 1) = 15 &\implies \frac{T_0(S)}{T_{\pm 1}(S)} = \frac{20}{15} = \frac{4}{3} \wedge T_{+1}(S) = T_{-1}(S) && [\text{T.FR.7.2}] \\
 \frac{5336}{1196} = \frac{58}{13} \wedge \frac{4796}{802} = \frac{2398}{401} &\implies 1 \neq \frac{4}{3} \neq \frac{58}{13} \neq \frac{2398}{401} && [\text{T.BT.1.1}] \quad \blacksquare
 \end{aligned}\]
 
@@ -1727,7 +1727,7 @@ Proof:
 \[\begin{aligned}
 \tfrac{1}{4}\bigl(g^2(c_1^2 + c_2^2) + (g c_3 - g' c_4)^2\bigr) &= G(c) \wedge \tfrac{g^2 + g'^2}{4}\|c\|^2 - G(c) = \tfrac{1}{4}\bigl(g'^2(c_1^2 + c_2^2) + (g c_4 + g' c_3)^2\bigr) \ge 0 && [\text{T.BO.3.3}, \text{M.FR.1.1}] \\
 \sum_{i=1}^{k-1} f_{v_i} = \tfrac{1}{2}(\sigma_{e_k} - \sigma_{e_1}) = -q_{\mathrm{EM}}(c) \wedge \aleph_{v_i} = |f_{v_i}| \in \{0, 1\} &\implies \sum_{i=1}^{k-1} \aleph_{v_i} \equiv |q_{\mathrm{EM}}(c)| \pmod{2} \wedge \sum_{i=1}^{k-1} \aleph_{v_i} \ge |q_{\mathrm{EM}}(c)| && [\text{D.QB.1.6}, \text{T.HD.1.1}] \\
-\Sigma_{\mathrm{B}} = \ln 20 - \ln 15 = \ln\frac{4}{3} = 2\ln 2 - \ln 3 &\wedge 4^3 = 64 > 54 = 3^3 \cdot 2 \wedge 4^2 = 16 < 18 = 3^2 \cdot 2 \implies \frac{\ln 2}{3} < \Sigma_{\mathrm{B}} < \frac{\ln 2}{2} && [\text{D.HD.6.1}, \text{T.HD.0.2}, \text{M.QB.2.2}] \quad \blacksquare
+\Sigma_{\mathrm{B}} = \ln 20 - \ln 15 = \ln\frac{4}{3} = 2\ln 2 - \ln 3 &\wedge 4^3 = 64 > 54 = 3^3 \cdot 2 \wedge 4^2 = 16 < 18 = 3^2 \cdot 2 \implies \frac{\ln 2}{3} < \Sigma_{\mathrm{B}} < \frac{\ln 2}{2} && [\text{D.HD.6.1}, \text{T.FR.7.2}, \text{M.QB.2.2}] \quad \blacksquare
 \end{aligned}\]
 
 T.HD.6.2 [D_S,\Delta_g]
@@ -1805,7 +1805,7 @@ T.HD.8.1 [\Delta T,Q_\beta^{\mathrm{spec}},\rho^{\mathrm{crit}}]
 Stmt: \Bigl( \bigl(\Delta T(S)\bigr)_{S=0}^{3} = \Bigl(\frac{4219785}{98956}, \frac{9608310}{393679}, \frac{455}{23}, \frac{68565}{3088}\Bigr) \wedge \frac{455}{23} \le \Delta T(S) \le \frac{4219785}{98956} \Bigr) \wedge \Bigl( \forall (g, g') \neq (0,0), \forall i \in \{0,1,2\} : \sqrt{A_0 - B_0} \le \sqrt{G\bigl(c(i)\bigr)} \le \sqrt{A_0 + B_0} \Bigr) \wedge \Bigl( \rho_\ell = \rho_\nu = \frac{\Delta T(S)}{4\sqrt{A_0 + B_0}} \implies Q_\beta^{\mathrm{spec}} > 0 \Bigr) \wedge \Bigl( \rho_\ell = \rho_\nu = \frac{\Delta T(S)}{\sqrt{A_0 - B_0}} \implies Q_\beta^{\mathrm{spec}} < 0 \Bigr) \wedge \Bigl( g = g' = 1 \wedge \rho_\ell = \rho_\nu = \rho \implies \rho^{\mathrm{crit}}(S, i_\nu) := \frac{\Delta T(S)}{\sqrt{G_\ell} + \sqrt{G_\nu}} \in \Bigl(\frac{273}{23}, \frac{42197850}{791648}\Bigr) \subset (11, 54) \Bigr)
 Proof:
 \[\begin{aligned}
-\bigl(W_3(0) - W_3(+1)\bigr) m_4^2(0, S) = 5\, m_4^2(0, S) &\implies \bigl(\Delta T(S)\bigr)_{S=0}^{3} = \Bigl(\frac{4219785}{98956}, \frac{9608310}{393679}, \frac{455}{23}, \frac{68565}{3088}\Bigr) && [\text{D.HD.8.1}, \text{T.HD.0.2}, \text{T.HD.3.1}] \\
+\bigl(W_3(0) - W_3(+1)\bigr) m_4^2(0, S) = 5\, m_4^2(0, S) &\implies \bigl(\Delta T(S)\bigr)_{S=0}^{3} = \Bigl(\frac{4219785}{98956}, \frac{9608310}{393679}, \frac{455}{23}, \frac{68565}{3088}\Bigr) && [\text{D.HD.8.1}, \text{T.FR.7.2}, \text{T.HD.3.1}] \\
 |\cos\varphi_i| \le 1 \wedge A_0 - B_0 > 0 &\implies \sqrt{A_0 - B_0} \le \sqrt{G\bigl(c(i)\bigr)} \le \sqrt{A_0 + B_0} && [\text{T.HD.4.2}, \text{M.QB.2.2}] \\
 \rho = \frac{\Delta T(S)}{4\sqrt{A_0 + B_0}} \implies \rho(\sqrt{G_\ell} + \sqrt{G_\nu}) \le \frac{\Delta T(S)}{2} < \Delta T(S) &\wedge \rho = \frac{\Delta T(S)}{\sqrt{A_0 - B_0}} \implies \rho(\sqrt{G_\ell} + \sqrt{G_\nu}) \ge 2\Delta T(S) > \Delta T(S) && [\text{D.HD.8.1}, \text{M.QB.2.2}] \\
 g = g' = 1 \implies A_0 \pm B_0 = \Bigl(\frac{11}{16}, \frac{3}{16}\Bigr) \wedge \sqrt{11} < \frac{10}{3} \wedge \sqrt{3} > \frac{8}{5} &\implies \frac{273}{23} < \frac{2\Delta T_{\min}}{\sqrt{11}} \le \rho^{\mathrm{crit}} \le \frac{2\Delta T_{\max}}{\sqrt{3}} < \frac{42197850}{791648} && [\text{D.HD.4.2}, \text{T.BT.1.1}, \text{M.QB.2.2}] \quad \blacksquare
@@ -1883,7 +1883,7 @@ Stmt: \Bigl( \forall Q \in \{-3,\dots,3\} : \ln W_3(Q) = H_Q(Q) + \sum_{\sum q_i
 Proof:
 \[\begin{aligned}
 -\sum P_{\mathrm{fib}}\ln\frac{\prod m_{q_i}}{W_3(Q)} + \sum P_{\mathrm{fib}}\ln\prod m_{q_i} &= \ln W_3(Q) && [\text{D.HD.9.1}, \text{M.FR.1.1}] \\
-P_{\mathrm{fib}}(\cdot | 0) = \Bigl(\frac{2}{5}, \frac{1}{10}\ (\times 6)\Bigr) \wedge P_{\mathrm{fib}}(\cdot | \pm 1) = \Bigl(\frac{4}{15}\ (\times 3), \frac{1}{15}\ (\times 3)\Bigr) &\implies H_Q(0) = \ln 5 + \frac{1}{5}\ln 2 \wedge H_Q(\pm 1) = \ln 3 + \ln 5 - \frac{8}{5}\ln 2 && [\text{D.HD.9.1}, \text{T.HD.0.2}] \\
+P_{\mathrm{fib}}(\cdot | 0) = \Bigl(\frac{2}{5}, \frac{1}{10}\ (\times 6)\Bigr) \wedge P_{\mathrm{fib}}(\cdot | \pm 1) = \Bigl(\frac{4}{15}\ (\times 3), \frac{1}{15}\ (\times 3)\Bigr) &\implies H_Q(0) = \ln 5 + \frac{1}{5}\ln 2 \wedge H_Q(\pm 1) = \ln 3 + \ln 5 - \frac{8}{5}\ln 2 && [\text{D.HD.9.1}, \text{T.FR.7.2}] \\
 2^9 = 512 > 243 = 3^5 &\implies H_Q(0) - H_Q(+1) = \frac{9}{5}\ln 2 - \ln 3 > 0 \wedge \ln\frac{4}{3} = \Bigl(\frac{9}{5}\ln 2 - \ln 3\Bigr) + \frac{1}{5}\ln 2 && [\text{T.BT.1.1}, \text{M.QB.2.2}] \\
 \cos\frac{1}{4} > 1 - \frac{1}{32} = \frac{31}{32} > \frac{1}{2} \implies \cos\frac{1}{8} > \sqrt{3}\sin\frac{1}{8} > 0 &\implies G_2^{(\nu)} > G_1^{(\nu)} > A_0 > G_0^{(\nu)} \ge A_0 - B_0 > 0 && [\text{T.HD.4.2}, \text{M.QB.2.2}] \quad \blacksquare
 \end{aligned}\]
@@ -1892,7 +1892,7 @@ T.HD.9.4 [\Delta_g^{\mathrm{crit}},\mathcal{R}_{\mathrm{mat}},G^{\mathrm{eff}}]
 Stmt: \Bigl( M_0 > 0 \wedge s := m_\ell + m_{\bar\nu} > 0 \wedge Q_\beta^{\mathrm{pole}} := \sqrt{M_0^2 + \Delta_g} - M_0 - s \implies \bigl( Q_\beta^{\mathrm{pole}} \gtreqless 0 \iff \Delta_g \gtreqless \Delta_g^{\mathrm{crit}} = s(2 M_0 + s) \bigr) \wedge \Delta_g^{\mathrm{crit}}(m_\ell + m_{\bar\nu}) - \Delta_g^{\mathrm{crit}}(m_\ell) = 2 M_0 m_{\bar\nu} + 2 m_\ell m_{\bar\nu} + m_{\bar\nu}^2 > 0 \Bigr) \wedge \Bigl( \mathcal{R} := \frac{\rho_{\mathrm{B}} D_S}{4 E^2} = \frac{\pi\ln 2}{2}\frac{\rho_{\mathrm{B}} D_S}{G_E} = \frac{\hat{\mu}'^2 D_S r^2}{4}\bigl(1 - f_{\mathrm{EM}}(k)\bigr)^2 = \frac{\hat{\mu}'^2 D_S r^2}{4}\Bigl(1 - \frac{e_{\mathrm{run}}^2}{e_0^2 \mathcal{N}\mathsf{g}(G_E)}\Bigr)^2 \Bigr) \wedge \Bigl( 1 \le \frac{\mathcal{R}_{\mathrm{mat}}}{\mathcal{R}} = D_p^2 < 9 \wedge G^{\mathrm{eff}} := \frac{G_E}{D_p^2} \wedge \bigl( E = 6 \implies G^{\mathrm{eff}} \in (8\pi\ln 2, 72\pi\ln 2] \bigr) \Bigr)
 Proof:
 \[\begin{aligned}
-m(\Sigma_{\bar{\nu}}) = m(\Sigma_{\nu}) &\implies s := m_\ell + m_{\bar{\nu}} = m_\ell + m_{\nu} && [\text{T.HD.0.3}] \\
+m(\Sigma_{\bar{\nu}}) = m(\Sigma_{\nu}) &\implies s := m_\ell + m_{\bar{\nu}} = m_\ell + m_{\nu} && [\text{T.FR.7.3}] \\
 \sqrt{M_0^2 + \Delta_g} \gtreqless M_0 + s &\iff M_0^2 + \Delta_g \gtreqless M_0^2 + 2 M_0 s + s^2 \iff \Delta_g \gtreqless s(2 M_0 + s) && [\text{D.HD.9.1}, \text{M.FR.1.1}] \\
 G_E = 2\pi E^2\ln 2 \wedge 1 - f_{\mathrm{EM}}(k) = \frac{\mathfrak{h}_0}{r E\ln 2} = 1 - \frac{e_{\mathrm{run}}^2}{e_0^2 \mathcal{N}\mathsf{g}(G_E)} &\implies \mathcal{R} = \frac{\pi\ln 2}{2}\frac{\rho_{\mathrm{B}} D_S}{G_E} = \frac{\hat{\mu}'^2 D_S r^2}{4}\Bigl(1 - \frac{e_{\mathrm{run}}^2}{e_0^2 \mathcal{N}\mathsf{g}(G_E)}\Bigr)^2 && [\text{D.HD.7.1}, \text{D.HD.9.1}, \text{M.FR.1.1}] \\
 D_p \in [1, 3) &\implies D_p^2 \in [1, 9) \wedge \bigl( G_E = 72\pi\ln 2 \implies G^{\mathrm{eff}} \in (8\pi\ln 2, 72\pi\ln 2] \bigr) && [\text{T.HD.2.2}, \text{T.HD.9.2}] \quad \blacksquare
@@ -1919,7 +1919,7 @@ Proof:
 \[\begin{aligned}
 [E_r^2] = [E] - [V] = \tfrac{1}{2} - (-\tfrac{3}{2}) = +2 \implies [F^{\mu\nu}] = +1 &\implies [J_Q^\nu] = [\partial_\mu] + [F^{\mu\nu}] = \tfrac{1}{2} + 1 = +\tfrac{3}{2} \wedge [J_Q^\nu A] = \tfrac{3}{2} - 1 = +\tfrac{1}{2} && [\text{T.BO.0.10}, \text{D.HD.7.1}, \text{M.FR.1.1}] \\
 [\mathfrak{h}_0] = -\tfrac{1}{2} \neq 0 = [\rho_{\mathrm{B}}] &\wedge (2 + z + z^{-1})^3 = \bigl(z^{-1}(z + 1)^2\bigr)^3 = \frac{(z + 1)^6}{z^3} && [\text{T.HD.7.3}, \text{M.FR.1.1}] \\
-\bigl[z^Q\bigr]\frac{(z + 1)^6}{z^3} = \bigl[z^{Q+3}\bigr](z + 1)^6 = \binom{6}{Q + 3} &\implies \sum_{Q=-3}^{3} W_3(Q) = \sum_{k=0}^{6}\binom{6}{k} = 2^6 = 64 && [\text{D.HD.0.1}, \text{M.BO.1.1}] \quad \blacksquare
+\bigl[z^Q\bigr]\frac{(z + 1)^6}{z^3} = \bigl[z^{Q+3}\bigr](z + 1)^6 = \binom{6}{Q + 3} &\implies \sum_{Q=-3}^{3} W_3(Q) = \sum_{k=0}^{6}\binom{6}{k} = 2^6 = 64 && [\text{D.FR.7.1}, \text{M.BO.1.1}] \quad \blacksquare
 \end{aligned}\]
 
 T.HD.10.2 [\mathsf{g}_{\mathrm{fp}},a G_E]
@@ -2122,7 +2122,7 @@ Stmt: \Bigl( \bigl(G_\varepsilon(A)\bigr)_{A=1}^{4} = (1, 10, 280, 15400) \wedge
 Proof:
 \[\begin{aligned}
 \frac{(3A)!}{A!\, 6^A}\Big|_{A=1}^{4} = \Bigl(\frac{6}{6}, \frac{720}{72}, \frac{362880}{1296}, \frac{479001600}{31104}\Bigr) &= (1, 10, 280, 15400) && [\text{D.AT.0.1}, \text{T.BO.1.4}, \text{M.BO.1.1}] \\
-\forall a \in \{1,\dots,A\} : \varepsilon_B = -1 \wedge \Theta_{\mathrm{int}}(B) \in 4\mathbb{Z} &\implies \varepsilon(\Sigma_A) = (-1)^A \wedge \Theta_{\mathrm{int}}(\Sigma_A) \in 4\mathbb{Z} && [\text{T.HD.0.1}, \text{T.HD.13.2}] \\
+\forall a \in \{1,\dots,A\} : \varepsilon_B = -1 \wedge \Theta_{\mathrm{int}}(B) \in 4\mathbb{Z} &\implies \varepsilon(\Sigma_A) = (-1)^A \wedge \Theta_{\mathrm{int}}(\Sigma_A) \in 4\mathbb{Z} && [\text{T.FR.7.1}, \text{T.HD.13.2}] \\
 m_p = \frac{6\ln 2}{\mathfrak{h}_0}(1 + c\varepsilon_{\mathrm{EM}}) \wedge m_\ell = \frac{2\ln 2}{\mathfrak{h}_0} &\implies m_r = \frac{6\ln 2\,(1 + c\varepsilon_{\mathrm{EM}})}{\mathfrak{h}_0(4 + 3c\varepsilon_{\mathrm{EM}})} = \frac{m_p}{4 + 3c\varepsilon_{\mathrm{EM}}} && [\text{D.AT.0.1}, \text{T.HD.5.2}, \text{M.FR.1.1}] \\
 m_p + m_\ell = \frac{2\ln 2}{\mathfrak{h}_0}(4 + 3c\varepsilon_{\mathrm{EM}}) &\implies \frac{m_r}{m_p + m_\ell} = \frac{3(1 + c\varepsilon_{\mathrm{EM}})}{(4 + 3c\varepsilon_{\mathrm{EM}})^2} \wedge m_r^{(A)} = \frac{6A\ln 2}{\mathfrak{h}_0(3A + 1)} && [\text{D.AT.0.1}, \text{M.FR.1.1}] \quad \blacksquare
 \end{aligned}\]
