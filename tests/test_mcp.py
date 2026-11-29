@@ -184,11 +184,11 @@ class TestMcpServer(unittest.TestCase):
     def test_validate_is_clean(self):
         text = self.call("qbit_validate")
         self.assertIn("360", text)
-        self.assertIn("1848", text)
+        self.assertIn("1849", text)
         self.assertIn("1011", text)
         self.assertIn("dangling citations  0", text)
         self.assertIn("emit(db) == markdown  True", text)
-        self.assertIn("3402 symbol pairs", text)
+        self.assertIn("3406 symbol pairs", text)
         self.assertIn("roots               A.1, A.2", text)
         self.assertIn("reaching an atom    360 of 360", text)
         self.assertIn("definitions with an edge  116 of 116", text)

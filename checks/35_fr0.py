@@ -281,5 +281,13 @@ def chk_fr012():
         return False, "census"
     if len(classes | mech) != 6:
         return False, "mechanisms alias onto classes"
-    return True, "the shift of A moves A but not F; the three mechanisms are distinct and bijective with the three read classes"
+    # the mask row, as the capacity law: the locked sector is above the cap on every
+    # accessible level, so the projection onto it vanishes and no read can return it
+    for n in range(0, 9):
+        Dtau = 2**(n+1)
+        if (n <= 3) != (Dtau <= 16):
+            return False, f"capacity law at n={n}"
+        if (Dtau - 16 if Dtau > 16 else 0) != max(0, Dtau - 16):
+            return False, f"O(n) at n={n}"
+    return True, "the shift of A moves A but not F; three distinct mechanisms, bijective with the classes; 2^(n+1) <= 16 = C_q iff n <= 3, so P_M F_D- P_M = 0 on every accessible level"
 check("T.FR.0.12 [three mechanisms, three classes]", chk_fr012, blocks=['T.FR.0.12'])

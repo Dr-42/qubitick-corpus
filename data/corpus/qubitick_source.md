@@ -1224,12 +1224,13 @@ Proof:
 \end{aligned}
 
 T.FR.0.12 [\mathfrak{R},I_{\mathrm{hid}},\gamma(o,\Sigma),A_\mu,F_{D^-}]
-Stmt: \Bigl( |\mathfrak{R}| = 3 \Bigr) \wedge \Bigl( \forall \chi \in C^\infty(M) : I_{o\leftarrow\Sigma}\big|_{A_\mu + \nabla_\mu\chi} = I_{o\leftarrow\Sigma}\big|_{A_\mu} \Bigr) \wedge \Bigl( \gamma(o,\Sigma) \neq \gamma(o',\Sigma) \implies I_{o\leftarrow\Sigma} \neq I_{o'\leftarrow\Sigma} \Bigr) \wedge \Bigl( \mathcal{C}(\Sigma; C) = 0 \implies \mathrm{R}_3(\Sigma) = 0 \Bigr) \wedge \Bigl( \bigl|\{\gamma(o,\Sigma), A_\mu, F_{D^-}\}\bigr| = |\mathfrak{R}| = 3 \Bigr) \wedge \Bigl( I_{\mathrm{hid}} = E_{\mathrm{tot}} - E_{\mathrm{vis}} \wedge \neg\exists\, \chi : I_{\mathrm{hid}} = I_{\mathrm{hid}}\big|_{A_\mu + \nabla_\mu\chi} \wedge I_{\mathrm{hid}} \neq E_{\mathrm{tot}} - E_{\mathrm{vis}} \Bigr)
+Stmt: \Bigl( |\mathfrak{R}| = 3 \Bigr) \wedge \Bigl( \forall \chi \in C^\infty(M) : I_{o\leftarrow\Sigma}\big|_{A_\mu + \nabla_\mu\chi} = I_{o\leftarrow\Sigma}\big|_{A_\mu} \Bigr) \wedge \Bigl( \gamma(o,\Sigma) \neq \gamma(o',\Sigma) \implies I_{o\leftarrow\Sigma} \neq I_{o'\leftarrow\Sigma} \Bigr) \wedge \Bigl( \mathcal{C}(\Sigma; C) = 0 \implies \mathrm{R}_3(\Sigma) = 0 \Bigr) \wedge \Bigl( \bigl|\{\gamma(o,\Sigma), A_\mu, F_{D^-}\}\bigr| = |\mathfrak{R}| = 3 \Bigr) \wedge \Bigl( \forall n \le 3 : \mathcal{P}_M^{(n)} F_{D^-} \mathcal{P}_M^{(n)} = 0 \wedge w_{D^-} = 0 \wedge \operatorname{im}\varphi \cap \mathcal{K}^{(D^-)} = \{0\} \implies \neg\exists\, r : r \notin \mathfrak{R} \wedge r(F_{D^-}) \neq 0 \Bigr) \wedge \Bigl( I_{\mathrm{hid}} = E_{\mathrm{tot}} - E_{\mathrm{vis}} \wedge \neg\exists\, \chi : I_{\mathrm{hid}}\big|_{A_\mu + \nabla_\mu\chi} \neq I_{\mathrm{hid}}\big|_{A_\mu} \Bigr)
 Proof:
 \[\begin{aligned}
-A_\mu' = A_\mu + \nabla_\mu\chi \wedge F'_{\mu\nu} = F_{\mu\nu} &\implies I_{o\leftarrow\Sigma}\big|_{A'} = I_{o\leftarrow\Sigma}\big|_{A} && [\text{T.BO.2.4}] \\
+A_\mu' = A_\mu + \nabla_\mu\chi \wedge F'_{\mu\nu} = F_{\mu\nu} &\implies I_{o\leftarrow\Sigma}\big|_{A'} = I_{o\leftarrow\Sigma}\big|_{A} \wedge I_{\mathrm{hid}}\big|_{A'} = I_{\mathrm{hid}}\big|_{A} && [\text{T.BO.2.4}] \\
 \gamma(o,\Sigma) = \gamma(o',\Sigma) \iff \mathrm{R}_1(o) = \mathrm{R}_1(o') &\implies I_{o\leftarrow\Sigma} \neq I_{o'\leftarrow\Sigma} && [\text{D.FR.0.1}, \text{T.FR.0.8}] \\
-\mathcal{C}(\Sigma;C) = 0 \implies \mathrm{R}_3(\Sigma) = 0 \wedge \mathrm{R}_3 \in \mathfrak{R} &\implies \bigl|\{\gamma, A_\mu, F_{D^-}\}\bigr| = |\mathfrak{R}| = 3 && [\text{D.FR.0.4}, \text{T.BO.5.2}, \text{T.FR.0.8}] \quad \blacksquare
+\mathcal{C}(\Sigma;C) = 0 \implies \mathrm{R}_3(\Sigma) = 0 \wedge \mathrm{R}_3 \in \mathfrak{R} &\implies \bigl|\{\gamma, A_\mu, F_{D^-}\}\bigr| = |\mathfrak{R}| = 3 && [\text{D.FR.0.4}, \text{T.FR.0.8}] \\
+\forall n \le 3 : \mathcal{P}_M^{(n)} F_{D^-} \mathcal{P}_M^{(n)} = 0 \wedge w_{D^-} = 0 \wedge \operatorname{im}\varphi \cap \mathcal{K}^{(D^-)} = \{0\} &\implies \forall r : r(F_{D^-}) = 0 \implies \neg\exists\, r \notin \mathfrak{R} && [\text{T.BO.4.1}, \text{T.BO.5.2}] \quad \blacksquare
 \end{aligned}
 
 M.FR.1.1 [\mathrm{AL}]

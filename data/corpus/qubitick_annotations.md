@@ -898,7 +898,7 @@ The roots of unity are orthogonal: the sum of the powers over one period is the 
 
 **T.FR.0.12** $\mathfrak{R},I_{\mathrm{hid}},\gamma(o,\Sigma),A_\mu,F_{D^-}$ — **Three Ways to Fail** · Phys.
 
-Invariance fails in exactly three attributable ways, and each of the three read classes carries one. The observer's own path moves the read, so that row is observer-relative; the shift of the potential moves the potential but not the field, so that row is gauge; and the mask zeroes the seal, so that row is hidden. There are three mechanisms because there are three classes and no fourth — which is why no accessible read ever distinguishes two representatives.
+Invariance fails in exactly three attributable ways, and each of the three read classes carries one. The observer's own path moves the read, so that row is observer-relative; the shift of the potential moves the potential but not the field, so that row is gauge; and the mask zeroes the seal, so that row is hidden. There are three mechanisms because there are three classes, and no fourth for a sharper reason: a fourth read would have to read the masked sector, and the mask is provably zero there on every accessible level — the locked sector projects away and nothing in an accessible algebra reaches its kernel. That is why no accessible read ever distinguishes two representatives.
 
 **D.FR.0.6** $\Omega,N_i,s,d\tau_\pm,\Delta\tau_{\mathrm{rt}},d,\mathcal{R}_o,\mathfrak{R},\epsilon,\ell$ — **Two Legs** · Phys.
 
