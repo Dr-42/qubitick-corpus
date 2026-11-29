@@ -133,9 +133,9 @@ class TestMcpServer(unittest.TestCase):
 
     def test_impact_counts_the_reverse_closure(self):
         union = self.call("qbit_impact", {"id": "A.1"})
-        self.assertIn("370 blocks rest on A.1", union)          # over both edge sets
+        self.assertIn("371 blocks rest on A.1", union)          # over both edge sets
         cited = self.call("qbit_impact", {"id": "A.1", "via": "citation"})
-        self.assertIn("174 blocks rest on A.1", cited)          # citations alone
+        self.assertIn("175 blocks rest on A.1", cited)          # citations alone
         self.assertIn("checks that would need re-running", union)
 
     def test_path_names_the_row_each_step_is_made_in(self):
@@ -169,7 +169,7 @@ class TestMcpServer(unittest.TestCase):
 
     def test_checks_report_the_binding(self):
         text = self.call("qbit_checks")
-        self.assertIn("172 checks", text)
+        self.assertIn("173 checks", text)
         self.assertIn("no check names T.BT.1.1",
                       self.call("qbit_checks", {"id": "T.BT.1.1"}))
 
@@ -183,14 +183,14 @@ class TestMcpServer(unittest.TestCase):
 
     def test_validate_is_clean(self):
         text = self.call("qbit_validate")
-        self.assertIn("372", text)
-        self.assertIn("1919", text)
+        self.assertIn("373", text)
+        self.assertIn("1930", text)
         self.assertIn("1036", text)
         self.assertIn("dangling citations  0", text)
         self.assertIn("emit(db) == markdown  True", text)
-        self.assertIn("3561 symbol pairs", text)
+        self.assertIn("3575 symbol pairs", text)
         self.assertIn("roots               A.1, A.2", text)
-        self.assertIn("reaching an atom    372 of 372", text)
+        self.assertIn("reaching an atom    373 of 373", text)
         self.assertIn("definitions with an edge  119 of 119", text)
         self.assertIn("verdict: clean", text)
 

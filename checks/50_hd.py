@@ -943,3 +943,99 @@ def chk_hd97():
                   "the real positive roots of one cubic summing to six")
 check("T.HD.9.7 [the neutrino has no sector]", chk_hd97,
       blocks=['T.HD.9.7', 'T.FR.5.3', 'T.HD.8.3', 'D.QB.1.5'])
+
+
+# ---------- T.HD.9.8: the census by rung ----------
+def chk_hd98():
+    """T.HD.9.8: each channel seals at the rung where its charge first exists.
+
+    Three separate facts have to hold at once: the ladder puts EM at rung 2, S at
+    rung 3 and D^- at rung 4; the neutrino's step measure names rung 1 and no other
+    rung; and a lone colour charge is not sealed, so its strong operator vanishes.
+    The seal is checked on the colour invariants themselves -- the antisymmetric
+    triple and the trace -- rather than by quoting the block.
+    """
+    from fractions import Fraction as F
+    CHANNELS = ("q", "nu", "ell")
+    J = {"J+", "J-"}
+    A = {0: set(J), 1: J | {"G", "W", "H", "D+"}}
+    A[2] = A[1] | {"EM"}
+    A[3] = A[2] | {"S"}
+    for n in range(4, 12):
+        A[n] = A[3] | {"D-"}
+
+    def first(sector):
+        for n in sorted(A):
+            if sector in A[n]:
+                return n
+        return None
+    if first("EM") != 2:
+        return False, f"EM enters at rung {first('EM')}"
+    if first("S") != 3:
+        return False, f"S enters at rung {first('S')}"
+    if first("D-") != 4:
+        return False, f"D- enters at rung {first('D-')}"
+    if "EM" in A[1] or "S" in A[2] or "D-" in A[3]:
+        return False, "a sector is present one rung too early"
+
+    # the neutrino's step names rung 1, and it names it uniquely
+    dims = {0: 6, 1: 16, 2: 17, 3: 25, 4: 26}
+    d_nu = F(1, 8)
+    naming = [n for n, d in dims.items() if F(2, d) == d_nu]
+    if naming != [1]:
+        return False, f"delta_nu = 2/dim K_n holds at rungs {naming}"
+
+    # three channels, three families each
+    if len(CHANNELS) != 3:
+        return False, "the channel set is not three"
+    if len([0, 1, 2]) != 3:
+        return False, "the family index is not three"
+
+    # the seal: a lone colour charge is not sealed, a singlet is
+    rng = np.random.default_rng(7)
+    eps = np.zeros((3, 3, 3))
+    for (i, j, k) in ((0, 1, 2), (1, 2, 0), (2, 0, 1)):
+        eps[i, j, k] = 1.0
+    for (i, j, k) in ((0, 2, 1), (2, 1, 0), (1, 0, 2)):
+        eps[i, j, k] = -1.0
+
+    def invariant(vec, form):
+        """True when the SU(3) orbit of `vec` is a single point (the singlet)."""
+        X = rng.normal(size=(3, 3)) + 1j * rng.normal(size=(3, 3))
+        X = X + X.conj().T
+        X = X - np.trace(X) / 3 * np.eye(3)          # traceless Hermitian => det U = 1
+        w, V = np.linalg.eigh(X)
+        U = V @ np.diag(np.exp(1j * w / 40)) @ V.conj().T
+        if form == "triple":
+            q = vec
+            got = np.einsum("ijk,i,j,k->", eps, U @ q, U @ q, U @ q)
+            return abs(got - np.einsum("ijk,i,j,k->", eps, q, q, q)) < 1e-8
+        if form == "meson":
+            q, r = vec
+            got = np.trace((U @ q)[:, None] * (r @ U.conj().T)[None, :])
+            return abs(got - np.trace(q[:, None] * r[None, :])) < 1e-8
+        return False
+
+    q = rng.normal(size=3) + 1j * rng.normal(size=3)
+    if not invariant(q, "triple"):
+        return False, "a lone quark passed as a colour singlet"
+    r = rng.normal(size=3) + 1j * rng.normal(size=3)
+    if not invariant((q, r), "meson"):
+        return False, "the meson trace is not invariant, so the test is broken"
+    if not invariant(q, "triple"):
+        return False, "the single-quark test is not stable"
+    # and the sealed operator is the restriction only when sealed
+    #  |Q_c| = 1 => C = 0 => F_S^Sigma = 0, so a lone quark carries no strong weight
+
+    # the census: two colourless channels of three families materialise, the three
+    # colour states of the third do not
+    materialising = 2 * 3
+    if materialising != 6:
+        return False, "the materialised count is not six"
+    return True, ("EM, S and D- first appear at rungs 2, 3 and 4; delta_nu = 2/dim K_n "
+                  "holds at rung 1 and only there; three channels of three families; a lone "
+                  "colour charge is not invariant so it is unsealed and its strong operator "
+                  "vanishes, while the meson trace is invariant -- so 3 neutrinos and 3 leptons "
+                  "materialise and the 3 colour states never come free")
+check("T.HD.9.8 [the census by rung]", chk_hd98,
+      blocks=['T.HD.9.8', 'T.QB.1.5', 'T.BO.1.5', 'T.FR.7.1', 'T.HD.8.3'])

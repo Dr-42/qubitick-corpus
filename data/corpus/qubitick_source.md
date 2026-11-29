@@ -2071,6 +2071,20 @@ Proof:
 \mathcal{K}^{(\nu)} \subseteq \mathcal{K}_A \implies \exists a \in \mathfrak{I}_{\mathbf{F}} : \mathcal{K}^{(\nu)} = \mathcal{K}^{(a)} &\implies \bigl\{ \mathcal{K}^{(a)} \bigr\} \cap \bigl\{ \mathcal{K}^{(\nu)}, \mathcal{K}^{(\bar\nu)} \bigr\} = \varnothing && [\text{D.QB.1.5}] \quad \blacksquare
 \end{aligned}
 
+T.HD.9.8 [\delta_\nu,\delta_\ell,\delta_q,z_i^{(\mathrm{ch})},\mathcal{C}(\Sigma;C),\mathcal{Q}_{\mathrm{c}}(\Sigma)]
+Stmt: \Bigl( \bigl( \mathrm{EM} \in \mathcal{A}(n) \iff n \ge 2 \bigr) \wedge \bigl( \mathrm{S} \in \mathcal{A}(n) \iff n \ge 3 \bigr) \wedge \bigl( D^- \in \mathcal{A}(n) \iff n \ge 4 \bigr) \Bigr) \wedge \Bigl( \delta_\nu = \frac{2}{\dim\mathcal{K}_n} \iff n = 1 \Bigr) \wedge \Bigl( \forall \mathrm{ch} \in \{q,\nu,\ell\} : \bigl| \{ z_i^{(\mathrm{ch})} : i \in \{0,1,2\} \} \bigr| = 3 \wedge \sum_{i=0}^{2} z_i^{(\mathrm{ch})} = 6 \Bigr) \wedge \Bigl( \dim\mathcal{H}_{\mathfrak{s}}^{(3)} = 3 \wedge \dim\mathcal{K}^{(\mathrm{EM})} = 1 \wedge \dim\mathcal{K}^{(J^+)} = \dim\mathcal{K}^{(J^-)} = 3 \Bigr) \wedge \Bigl( \bigl| \mathcal{Q}_{\mathrm{c}}(\Sigma) \bigr| = 1 \implies \mathcal{C}(\Sigma; C) = 0 \wedge F_{\mathrm{S}}^\Sigma(C) = 0 \Bigr) \wedge \Bigl( \mathcal{Q}_{\mathrm{c}}(\Sigma) = \emptyset \implies \mathcal{C}(\Sigma; C) = 1 \Bigr) \wedge \Bigl( 3 + 3 = 6 = \bigl| \{ \mathrm{ch} \in \{q,\nu,\ell\} \} \bigr| \cdot \bigl| \{0,1,2\} \bigr| - 3 \Bigr)
+Proof:
+\[\begin{aligned}
+\mathcal{A}(1) = \mathcal{A}(0) \cup \{G,W,H,D^+\} \wedge \mathrm{EM} \notin \mathcal{A}(1) \wedge \mathcal{A}(2) = \mathcal{A}(1) \cup \{\mathrm{EM}\} &\implies \mathrm{EM} \in \mathcal{A}(n) \iff n \ge 2 && [\text{T.QB.1.5}] \\
+\mathrm{S} \in \mathcal{A}(3) \setminus \mathcal{A}(2) \wedge \mathcal{A}(3) = \mathcal{A}(2) \cup \{\mathrm{S}\} &\implies \mathrm{S} \in \mathcal{A}(n) \iff n \ge 3 && [\text{T.QB.1.5}] \\
+\forall n \ge 4 : \mathcal{A}(n) = \mathcal{A}(3) \cup \{D^-\} \wedge D^- \notin \mathcal{A}(3) &\implies D^- \in \mathcal{A}(n) \iff n \ge 4 && [\text{T.QB.1.5}] \\
+\bigl( \dim\mathcal{K}_n \bigr)_{n=0}^{3} = (6,16,17,25) \wedge \delta_\nu = \frac{2}{16} &\implies \delta_\nu = \frac{2}{\dim\mathcal{K}_1} \wedge \forall n \neq 1 : \frac{2}{\dim\mathcal{K}_n} \neq \delta_\nu && [\text{T.FR.5.3}, \text{T.QB.1.5}] \\
+\forall \mathrm{ch} \in \{q,\nu,\ell\}, \forall i \in \{0,1,2\} : \sum_{i=0}^{2} z_i^{(\mathrm{ch})} = 6 &\implies \bigl| \{ z_i^{(\mathrm{ch})} \} \bigr| = 3 && [\text{T.HD.8.3}, \text{M.FR.1.1}] \\
+\bigl( \dim\mathcal{H}_{\mathfrak{s}}^{(3)}, \dim\mathcal{K}^{(\mathrm{EM})}, \dim\mathcal{K}^{(J^+)} \bigr) = (3, 1, 3) &\implies \dim\mathcal{H}_{\mathfrak{s}}^{(3)} = \dim\mathcal{K}^{(J^+)} = 3 \wedge \dim\mathcal{K}^{(\mathrm{EM})} = 1 && [\text{T.BO.1.1}, \text{T.BO.6.1}] \\
+\bigl| \mathcal{Q}_{\mathrm{c}}(\Sigma) \bigr| = 1 &\implies \partial_{\mathrm{c}}(\Sigma; C) \neq \emptyset \implies \mathcal{C}(\Sigma; C) = 0 \implies F_{\mathrm{S}}^\Sigma(C) = 0 && [\text{T.BO.1.5}] \\
+\partial_{\mathrm{c}}(\Sigma; C) = \emptyset &\implies \mathcal{C}(\Sigma; C) = 1 && [\text{T.FR.7.1}] \quad \blacksquare
+\end{aligned}
+
 D.HD.10.1 [G_{\mathrm{corr}},w_{\mathrm{mat}}^{\mathrm{fam}}]
 Type: a, G_{\mathrm{corr}}, p_i, u_i, R_u, S_p, w_{\mathrm{mat}}^{\mathrm{fam}} \in \mathbb{R}
 Sema: a := \tfrac{1}{2}\mathcal{N} w \varepsilon_{\mathrm{EM}} Q^2 \wedge G_{\mathrm{corr}} := G_E(1 + a\mathsf{g}) \wedge \forall i \in \{1,2,3\} : \bigl( p_i := 1 - 4\varepsilon_i \wedge u_i := 4\varepsilon_i \bigr) \wedge R_u := \prod_{i=1}^{3} u_i \wedge S_p := \sum_{i=1}^{3} p_i \wedge w_{\mathrm{mat}}^{\mathrm{fam}} := \frac{S_p}{3(1 - R_u)}

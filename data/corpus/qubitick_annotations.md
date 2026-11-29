@@ -1172,6 +1172,12 @@ The nine sectors of the force index name no lepton: not a neutrino, not an antin
 
 ---
 
+**T.HD.9.8** $\delta_\nu,\delta_\ell,\delta_q,z_i^{(\mathrm{ch})},\mathcal{C}(\Sigma;C),\mathcal{Q}_{\mathrm{c}}(\Sigma)$ — **The Census By Rung** · Phys.
+
+Every channel seals at the rung where its charge first exists. The neutrino seals at the first, where the core is whole and there is neither charge nor colour to seal — and that rung is picked out on its own, because it is the only rung whose inverse dimension is the neutrino's own step measure, one eighth. The charged lepton seals at the second, where the photon enters: its seal is global, a net charge, with nothing local to seal. The quark seals at the third, where colour enters, and a lone colour charge leaves the colour boundary non-empty, so the region is not sealed and its strong operator vanishes — which is why a quark never materialises on its own. The fourth rung is not a particle at all: it is where the locked sector enters, the horizon the measurement theorem bounds. Three channels with three families each: three neutrinos, three charged leptons, and three colour states that never come free.
+
+---
+
 **T.HD.10.1** $\rho_{\mathrm{B}},J_Q^\nu,W_3$ — **Mass Dimension** · Phys.
 
 The tick scale carries dimension minus one half while the density is dimensionless, and the electromagnetic field and current then take the dimensions their own equation forces, the potential times the current being a half. The trinomial cube rewrites as a shifted sixth power, so the charge weight is the binomial row and the weights sum to sixty-four.
