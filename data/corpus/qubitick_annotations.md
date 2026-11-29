@@ -944,6 +944,8 @@ Charge is additive over chains and its image is the integers from minus $k$ to $
 
 The reversal reverses each edge without moving either endpoint, so a region keeps its vertices and only the incidences swap — which is why the boundary and the registered counts come out the same. The metric length is symmetric in the two endpoints, so the interior winding and the spin are unchanged too, and the only thing the reversal flips is the charge. Every antiparticle therefore carries its particle's mass, and the antineutrino is defined as the reversed neutrino set.
 
+---
+
 ## HD — Hadronic Strata: Strata 4 at Era 1
 **M.HD.8.1** $\mathrm{NT}$ — **Unique Factorisation** · Math.
 
@@ -1232,6 +1234,8 @@ The two currencies of the corpus: four baryon-side symbols — the interior ener
 **T.HD.16.1** $\mathfrak{A}_B,\mathfrak{A}_\ell,\mathrm{Form},\mu$ — **No Common Currency** · Phys.
 
 The two alphabets are disjoint and so are the expressions either one can form, which is why the reduced mass belongs to neither: it is additive in the inverse masses, so it needs two sources of mass and cannot be built from one. Every sealed hadron's mass is written in the baryon alphabet alone, so no composite of the hadronic seals is an atom — an atom is the first instrument that carries both currencies, and that is where the next stratum begins.
+
+---
 
 ## AT — Atomic Strata: Strata 5 at Era 2
 
