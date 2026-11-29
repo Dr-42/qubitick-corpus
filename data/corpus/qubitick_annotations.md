@@ -1300,6 +1300,19 @@ The second rung carries the curvature and the photon, and nothing else that reac
 
 ---
 
+**T.HD.16.4** $m_{\mathrm{hid}},m_{\mathrm{rest}}^{\mathrm{ref}},\Delta x_{\mathrm{B}},k_{\mathrm{crit}},\Sigma_{\mathrm{cl}},z_i^{(\mathrm{ch})},r_s$ — **Two Currencies** · Phys.
+
+The interior energy is the total, not the mass. The region is placed at one Born width of its possibility and the metric curvature read off there, which returns the critical level count exactly; the rest mass then adds the entropy of its charge sector and the electromagnetic term. So the rest mass is not proportional to the interior energy: the same total gives a different rest mass in each charge sector, the neutral-to-unit gap being the logarithm of four thirds. And the length of the polygon sets the total energy and the Born width, not the mass spectrum — the spectrum is the three roots of one cubic, so the family index is three however long the polygon is.
+
+---
+
+**T.HD.16.5** $z_i^{(\mathrm{ch})},r_i,Q_r,m_j^{(\nu)},m_i^{(\ell)}$ — **The Koide Ratio** · Phys.
+
+Koide's two thirds is not an extra assumption here. The three channel weights are the squares of three radii spaced by a third of a turn, so their sum is six and the sum of their square roots is three; the ratio of the two comes out two thirds with nothing added. Because that ratio carries no scale — a mass rescaling cancels between the two sums — the same two thirds holds in all three channels even though their three steps differ by the integers sixteen, nine and twenty-seven. So the charged leptons, the quarks and the neutrinos share one shape and differ only in scale.
+
+---
+
+
 
 **T.IT.6.3** $M_{\mathrm{nuc}},\varphi_{\mathrm{g}}$ — **Nucleon Discriminant** · Phys.
 

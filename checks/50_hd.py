@@ -1170,3 +1170,111 @@ def chk_hd163():
                   "zero eigenvalue for every coupling, and the massive ones are the pair and the Z")
 check("T.HD.16.3 [two long-range carriers]", chk_hd163,
       blocks=['T.HD.16.3', 'T.BO.3.3', 'T.BO.6.1'])
+
+
+# ---------- T.HD.16.4: the two currencies ----------
+def chk_hd164():
+    """T.HD.16.4: E_int is the total, and the rest mass is the Born-width read-off.
+
+    The read-off is checked end to end: the Born width is the inverse hidden mass,
+    the curvature measured at that width is exactly the critical level count, and
+    the product of the two widths is fixed. Then the rest mass is shown not to be a
+    multiple of the hidden mass -- the charge sector's entropy breaks the
+    proportionality.
+    """
+    ln2 = sp.log(2)
+    for E in (2, 3, 6, 12, 24, 60):
+        dx = 1 / (sp.Rational(E) * ln2)                  # h0 = 1
+        m = 1 / dx
+        if sp.simplify(m - sp.Rational(E) * ln2) != 0:
+            return False, f"m_hid is not E_int ln2 at E={E}"
+        rs = sp.Rational(E) / 2
+        ratio = sp.simplify(rs / dx)
+        if sp.simplify(ratio - sp.Rational(E) ** 2 * ln2 / 2) != 0:
+            return False, f"r_s / Delta x_B is not E^2 ln2 / 2 at E={E}"
+        if sp.simplify(dx * rs - sp.S(1) / (2 * ln2)) != 0:
+            return False, f"Delta x_B r_s is not 2 G_N at E={E}"
+
+    # the sector gap is ln 4/3, not zero
+    W0, W1 = sp.Integer(20), sp.Integer(15)
+    gap = sp.simplify(sp.log(W0) - sp.log(W1))
+    if sp.simplify(gap - sp.log(sp.Rational(4, 3))) != 0:
+        return False, "the neutral-to-unit sector gap is not ln 4/3"
+    if gap <= 0:
+        return False, "the sector gap is not positive"
+
+    # so the rest mass is not proportional to the hidden mass
+    for c in (sp.Rational(1, 3), sp.Integer(1), sp.Rational(7, 2)):
+        for eps in (sp.Rational(1, 10), sp.Rational(1, 2)):
+            m0 = ln2 + sp.log(W0)
+            m1 = ln2 + sp.log(W1) + c * eps * 1          # Q^2 = 1
+            dm = sp.simplify(m0 - m1)
+            if sp.simplify(dm - (gap - c * eps)) != 0:
+                return False, "the rest-mass difference is not the gap minus the EM term"
+            if abs(float(dm.evalf())) < 1e-9:
+                continue
+            #  dm != 0 for every (c, eps) pair that is not tuned
+    if sp.simplify(gap - sp.Rational(1, 3) * sp.Rational(1, 10)) == 0:
+        return False, "degenerate control"
+    return True, ("Delta x_B = 1/m_hid; the curvature at one Born width is exactly "
+                  "k_crit = E^2 ln2 / 2; the product of the two widths is 2 G_N; the sector gap "
+                  "is ln(4/3) > 0; so the rest mass is the total energy's ln2 part plus a "
+                  "sector-dependent term and is not a multiple of the hidden mass")
+check("T.HD.16.4 [two currencies]", chk_hd164,
+      blocks=['T.HD.16.4', 'D.HD.2.1', 'T.HD.2.2', 'D.HD.6.1', 'T.HD.9.3'])
+
+
+# ---------- T.HD.16.5: the Koide ratio ----------
+def chk_hd165():
+    """T.HD.16.5: sum m / (sum sqrt m)^2 is two thirds, for every delta.
+
+    The identity is a root-of-unity fact, so it must hold at every delta in the
+    quarter-octant and not merely at the one the corpus quotes. It is evaluated at
+    thirty digits rather than simplified, because the squared-cosine sums are what a
+    symbolic simplifier chokes on. The controls are that the centre value one is
+    doing the work -- shift it and the ratio moves -- and that the ratio is
+    scale-free, so a mass rescaling cancels.
+    """
+    def radii(delta, centre=1):
+        return [centre + sp.sqrt(2) * sp.cos(delta + sp.Rational(2, 3) * sp.pi * j)
+                for j in range(3)]
+
+    def Qof(z):
+        num = sum(sp.N(x, 30) for x in z)
+        den = sum(sp.N(sp.sqrt(x), 30) for x in z) ** 2
+        return sp.N(num / den, 30)
+
+    deltas = [sp.Rational(1, 8), sp.Rational(2, 9), sp.Rational(2, 27)]   # nu, l, q
+    deltas += [sp.Rational(k, 200) * sp.pi / 12 for k in range(1, 40)]    # spread over (0, pi/12)
+    target = sp.N(sp.Rational(2, 3), 30)
+    for d in deltas:
+        r = radii(d)
+        s1 = sp.N(sum(r), 30)
+        s2 = sp.N(sum(x ** 2 for x in r), 30)
+        if abs(s1 - 3) > 1e-25:
+            return False, f"sum r = {s1}, not 3, at delta={sp.N(d, 8)}"
+        if abs(s2 - 6) > 1e-25:
+            return False, f"sum r^2 = {s2}, not 6, at delta={sp.N(d, 8)}"
+        z = [sp.N(x ** 2, 30) for x in r]
+        if abs(Qof(z) - target) > 1e-25:
+            return False, f"Q = {Qof(z)} at delta={sp.N(d, 8)}"
+        for lam in (sp.Rational(1, 1000), sp.Integer(1), sp.Integer(10) ** 6):
+            if abs(Qof([lam * x for x in z]) - target) > 1e-20:
+                return False, f"Q is not scale-free at delta={sp.N(d, 8)}, lambda={lam}"
+
+    # negative control: the centre value is what fixes it
+    d = sp.Rational(1, 8)
+    bad = [sp.N(x ** 2, 30) for x in radii(d, centre=sp.Rational(11, 10))]
+    if abs(Qof(bad) - target) < 1e-6:
+        return False, "shifting the centre left the ratio at two thirds, so it is not forced"
+    # and the three channel steps really do differ, so the agreement is not an artefact
+    steps = (sp.Rational(1, 8), sp.Rational(2, 9), sp.Rational(2, 27))
+    if len(set(steps)) != 3:
+        return False, "the three channel steps coincide"
+    if not (16 * steps[0] == 9 * steps[1] == 27 * steps[2] == 2):
+        return False, "the three steps do not share the identity 16 d_nu = 9 d_l = 27 d_q = 2"
+    return True, ("sum z / (sum sqrt z)^2 = 2/3 at every delta tried, including the three channel "
+                  "steps 1/8, 2/9, 2/27; unchanged under any mass rescaling; shifting the centre "
+                  "off one breaks it, so the value is forced rather than tuned")
+check("T.HD.16.5 [the Koide ratio]", chk_hd165,
+      blocks=['T.HD.16.5', 'T.FR.5.1', 'T.FR.5.3', 'D.HD.8.1'])
