@@ -44,7 +44,7 @@ honour both `sp` and `nl`, or every proof collapses onto one line.
 |---|---|
 | `python3 tools/rebuild.py` | ingest the aggregate, assert the fixed point, print the DAG verdict |
 | `python3 tools/reemit.py` | asserts emit(db) is the tracked markdown |
-| `python3 -m unittest discover -s tests` | round-trip, parity, DAG, pinned counts |
+| `python3 -m unittest discover -s tests` | round-trip, parity, DAG, header shape, pinned counts |
 | `python3 tools/census_report.py` | token kinds and the language residue |
 | `python3 tools/dep_report.py` | citations, the 18 method blocks, fan-in/out, DAG verdict |
 | `python3 tools/dag_ledger.py` | applies the capacity law to the corpus's own citation DAG |
@@ -186,6 +186,10 @@ rows, emit, run the tests -- and an edit over the wire would skip the gate that 
    atoms, so no definition is a hole, and every block reaches an atom. A block that
    reaches no atom would be a root, and a root is a decision — the pinned root set is
    what makes primitivity explicit.
+9. A header's symbol list is well formed — no empty entry, balanced braces, no
+   bracket outside a brace group, nothing declared twice, nothing wrapped. An entry
+   that breaks this splits at a comma and stops being a symbol, so the declaration
+   leaves the graph with no error and no diff to show for it.
 
 Pinned counts live in `tests/test_store.py`: 1981 internal citation rows, 0 tag
 rows, 1046 vocabulary tokens; and in `tests/test_grounding.py`: 1307 citation pairs,

@@ -3,7 +3,7 @@
 A citation is written where a proof uses something: `[\\text{T.BO.4.3}]` inside a
 `Proof:` row. Nothing else writes one, and definitions have no `Proof:`, so a
 definition can never emit a citation edge -- the citation graph therefore ends at
-every definition (118 terminal nodes: 6 axioms and 112 definitions).
+every axiom and every definition, the only blocks with no `Proof:` to cite from.
 
 The blocks declare their own symbols in the header (`D.BT.1.1 [\\mathbb{Z},\\mathbb{Q}]`),
 so the missing edges are recoverable: a block whose field contains an earlier block's
