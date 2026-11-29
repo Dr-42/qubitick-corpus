@@ -1288,6 +1288,19 @@ The two alphabets are disjoint and so are the expressions either one can form, w
 
 ---
 
+**T.HD.16.2** $\Sigma_L,\mathcal{E}_\varepsilon,\mathcal{E}_\delta,q_{\mathrm{EM}},\mathcal{K}_\Sigma$ — **The Polygon Floor** · Phys.
+
+At the second rung there is no colour, so there is no colour seal, so no topological solid is available and the sealed object is a closed cycle — a polygon. Solids are three, the tetrahedron, the cube and the octahedron; polygons are as many as the integers, the digon at two sitting at the floor and the family running without end. That is why the lepton has no local seal, and no global one either. The charge is a difference of the two endpoint signs, so it takes three values however long the polygon is — a telescoping sum erases the number of edges — and the mask a colourless region is read on is at most ten-dimensional however long it is. So neither map can be injective: infinitely many polygons share one charge and one mask, and nothing tells them apart.
+
+---
+
+**T.HD.16.3** $m_A,m_W,m_Z,\mathcal{K}^{(\mathrm{EM})},\mathbf{F}_{\mathrm{full}}$ — **Two Long-Range Carriers** · Phys.
+
+The second rung carries the curvature and the photon, and nothing else that reaches: the vector bosons are massive, the colour octet is not yet present, and the locked sector only appears from the fourth rung. The photon line is one-dimensional, and the projector keeps it whole or drops it whole, so every photon propagation is exactly one qubit long. With three charge values carried on one dimension there is no label a mass could be read from — which is the same fact the Weinberg rotation states algebraically when it leaves the photon exactly massless.
+
+---
+
+
 **T.IT.6.3** $M_{\mathrm{nuc}},\varphi_{\mathrm{g}}$ — **Nucleon Discriminant** · Phys.
 
 The neutron and the proton differ by discriminant, not by size. At one neutron and no charge the mass matrix is the identity: discriminant zero, one repeated eigenvalue, nothing traceless. At one proton's charge it is the half-sum of the identity and two Pauli terms: discriminant five, two distinct irrational eigenvalues, and they are the golden pair — the larger root is the golden ratio and the smaller its negative reciprocal. The general row is a quadratic in the neutron count whose discriminant is the square-plus-four ladder, five, four, five, eight, thirteen. And the square root of five is the proton's own discriminant, which is why the pentagon's cosine and the nucleon's eigenvalue normalisation are the same number.

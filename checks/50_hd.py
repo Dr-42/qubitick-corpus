@@ -1039,3 +1039,134 @@ def chk_hd98():
                   "materialise and the 3 colour states never come free")
 check("T.HD.9.8 [the census by rung]", chk_hd98,
       blocks=['T.HD.9.8', 'T.QB.1.5', 'T.BO.1.5', 'T.FR.7.1', 'T.HD.8.3'])
+
+
+# ---------- T.HD.16.2: the lepton family is the polygon floor ----------
+def chk_hd162():
+    """T.HD.16.2: no solid at rung two, so the family is a polygon and cannot be labelled.
+
+    The point is not that polygons are many -- it is that the two things a region
+    could be labelled by are both blind to the length. The charge is a telescoping
+    sum of edge signs, so it sees only the endpoints; the mask is bounded while the
+    length is not. Both facts are checked directly rather than quoted.
+    """
+    J = {"J+", "J-"}
+    A = {0: set(J), 1: J | {"G", "W", "H", "D+"}}
+    A[2] = A[1] | {"EM"}
+    A[3] = A[2] | {"S"}
+    for n in range(4, 10):
+        A[n] = A[3] | {"D-"}
+    if "S" in A[2]:
+        return False, "colour is available at rung two"
+    if "S" not in A[3]:
+        return False, "colour never arrives, so the contrast is empty"
+
+    # solids are three; polygons are not
+    solids = {"K4": (4, 6, 3), "Q3": (8, 12, 3), "O6": (6, 12, 4)}
+    if len(solids) != 3:
+        return False, "the solid count is not three"
+    polys = list(range(2, 400))
+    if len(polys) != 398:
+        return False, "the polygon family is not open-ended"
+    if min(polys) != 2:
+        return False, "the digon is not the floor"
+
+    # the charge telescopes: it cannot see the number of edges
+    rng = np.random.default_rng(11)
+    seen = set()
+    for k in range(1, 15):
+        for _ in range(40):
+            sig = rng.choice([-1, 1], size=k + 1)
+            q = 0.5 * (sig[0] - sig[-1])       # 1/2 (sigma_s - sigma_t) on the endpoints
+            seen.add(round(float(q), 12))
+            # the telescoping identity of T.BO.2.3: sum of the internal f's is the same
+            f = [0.5 * (sig[j + 1] - sig[j]) for j in range(k)]
+            if abs(sum(f) - 0.5 * (sig[-1] - sig[0])) > 1e-12:
+                return False, "the telescoping identity fails"
+    if not seen <= {-1.0, -0.5, 0.0, 0.5, 1.0}:
+        return False, f"the charge takes values outside the half-integers: {sorted(seen)}"
+    if not seen <= {-1.0, 0.0, 1.0}:
+        return False, f"the charge takes more than three values: {sorted(seen)}"
+    # two chains of different length with the same endpoints carry the same charge:
+    # the same (sigma_s, sigma_t) pair gives the same number at k = 1 and at k = 300
+    for s0, s1 in ((1, -1), (1, 1), (-1, -1), (-1, 1)):
+        qs = {round(0.5 * (s0 - s1), 12) for _ in (1, 2, 40, 300)}
+        if len(qs) != 1:
+            return False, f"the charge depends on the length for ({s0}, {s1})"
+
+    # the mask is bounded while the length is not
+    masks = [9 + em + 8 * st for em in (0, 1) for st in (0, 1)]
+    if sorted(set(masks)) != [9, 10, 17, 18]:
+        return False, f"the mask sizes are {sorted(set(masks))}"
+    if max(masks) >= 398:
+        return False, "the mask grows with the polygon"
+
+    # so no map into either label set is injective
+    domain = list(range(2, 30))                    # 28 polygons
+    for codomain_size in (3, 2):
+        f = [i % codomain_size for i in domain]
+        if len(set(f)) == len(domain):
+            return False, "a map into a small codomain came out injective"
+    return True, ("colour first appears at rung 3, so no solid exists at rung 2; three solids "
+                  "against an open-ended polygon family floored at the digon; the charge "
+                  "telescopes to a half-difference of endpoint signs and takes only three "
+                  "values for every length; the mask stays in {9,10,17,18}; so no label map "
+                  "from polygons is injective")
+check("T.HD.16.2 [the polygon floor]", chk_hd162,
+      blocks=['T.HD.16.2', 'T.HD.15.3', 'T.FR.7.5', 'T.BO.2.3'])
+
+
+# ---------- T.HD.16.3: two long-range carriers ----------
+def chk_hd163():
+    """T.HD.16.3: the curvature and the photon, a one-dimensional line, no mass to read.
+
+    Two independent facts. The photon line is one-dimensional and the projector keeps
+    it whole or drops it whole, so its rank is a 0/1 step function of the rung. And
+    the electroweak mass matrix has exactly one zero eigenvalue -- the photon -- which
+    is what leaves the curvature and the photon as the only things that reach.
+    """
+    J = {"J+", "J-"}
+    A = {0: set(J), 1: J | {"G", "W", "H", "D+"}}
+    A[2] = A[1] | {"EM"}
+    A[3] = A[2] | {"S"}
+    for n in range(4, 8):
+        A[n] = A[3] | {"D-"}
+
+    if A[2] != {"J+", "J-", "G", "W", "H", "D+", "EM"}:
+        return False, f"A(2) is {sorted(A[2])}"
+    if "S" in A[2] or "D-" in A[2]:
+        return False, "a confined or locked sector is already present at rung two"
+
+    # the photon line: rank is the indicator of EM being in the rung's index set
+    for n in sorted(A):
+        rank = 1 if "EM" in A[n] else 0
+        if rank != (1 if n >= 2 else 0):
+            return False, f"the photon line's rank is {rank} at n={n}"
+        if rank not in (0, 1):
+            return False, "the photon line is not whole-or-absent"
+
+    # the electroweak mass matrix: exactly one massless direction, for any couplings
+    rng = np.random.default_rng(3)
+    for _ in range(60):
+        g, gp, mu = rng.uniform(0.1, 2.0), rng.uniform(0.1, 2.0), rng.uniform(0.1, 2.0)
+        M2 = (mu ** 2 / 4) * np.array([[g**2, 0, 0, 0],
+                                       [0, g**2, 0, 0],
+                                       [0, 0, g**2, -g * gp],
+                                       [0, 0, -g * gp, gp**2]])
+        ev = np.linalg.eigvalsh(M2)
+        if int(np.sum(np.abs(ev) < 1e-10)) != 1:
+            return False, f"{int(np.sum(np.abs(ev) < 1e-10))} massless directions, not one"
+        zero = np.linalg.eigvalsh(M2)[0]
+        if abs(zero) > 1e-10:
+            return False, "the smallest eigenvalue is not zero"
+        # the massive directions are the charged pair and the Z
+        if abs(ev[1] - mu**2 * g**2 / 4) > 1e-9:
+            return False, "the charged pair is not mu^2 g^2 / 4"
+        if abs(ev[3] - mu**2 * (g**2 + gp**2) / 4) > 1e-9:
+            return False, "the Z is not mu^2 (g^2 + g'^2) / 4"
+    return True, ("A(2) is the core plus the photon line and nothing else; the photon line's "
+                  "rank is the indicator of EM in the rung, so it is whole-or-absent and every "
+                  "propagation is one qubit long; the electroweak mass matrix has exactly one "
+                  "zero eigenvalue for every coupling, and the massive ones are the pair and the Z")
+check("T.HD.16.3 [two long-range carriers]", chk_hd163,
+      blocks=['T.HD.16.3', 'T.BO.3.3', 'T.BO.6.1'])

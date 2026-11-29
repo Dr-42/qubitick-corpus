@@ -2302,6 +2302,33 @@ Proof:
 m_{\mathrm{hid}} = E_{\mathrm{int}}\ln 2/\mathfrak{h}_0 \wedge E_{\mathrm{int}} \in \mathfrak{A}_B &\implies m_{\mathrm{hid}} \in \mathrm{Form}(\mathfrak{A}_B) \implies \neg\exists\, \Sigma \in \mathcal{E}_\varepsilon \cup \mathcal{E}_\delta : \mu \in \mathrm{Form}(\mathrm{alph}(\Sigma)) && [\text{D.FR.0.2}, \text{D.FR.7.2}, \text{D.HD.16.1}] \quad \blacksquare
 \end{aligned}
 
+T.HD.16.2 [\Sigma_L,\mathcal{E}_\varepsilon,\mathcal{E}_\delta,q_{\mathrm{EM}},\mathcal{K}_\Sigma]
+Stmt: \Bigl( \mathrm{S} \notin \mathcal{A}(2) \wedge \bigl( \mathcal{C}(\Sigma; C) = 1 \implies \Sigma \in \mathcal{E}_\varepsilon \cup \mathcal{E}_\delta \bigr) \Bigr) \wedge \Bigl( \forall L \in \tau_{\ge 2} : E_{\mathrm{int}}(\Sigma_L) = L \wedge \bigl| E_{\mathrm{dir}}(\Sigma_L) \bigr| = L \Bigr) \wedge \Bigl( \bigl| \{ \Sigma_L : L \in \tau_{\ge 2} \} \bigr| = \aleph_0 \wedge \bigl| \{ K_4, Q_3, O_6 \} \bigr| = 3 \Bigr) \wedge \Bigl( q_{\mathrm{EM}}(c) = \tfrac{1}{2}\bigl( \sigma_{s(c)} - \sigma_{t(c)} \bigr) \wedge q_{\mathrm{EM}}(\mathcal{P}_{\mathcal{R}}) = \{-1, 0, +1\} \Bigr) \wedge \Bigl( \dim\mathcal{K}_\Sigma = 5 + 3 + 1 + \chi_{\mathrm{EM}} + 8\chi_{\mathrm{strong}} \in \{9, 10, 17, 18\} \Bigr) \wedge \Bigl( \forall f : \{ \Sigma_L : L \in \tau_{\ge 2} \} \to \{-1, 0, +1\}, \exists L \neq L' : f(\Sigma_L) = f(\Sigma_{L'}) \Bigr) \wedge \Bigl( \forall f : \{ \Sigma_L : L \in \tau_{\ge 2} \} \to \{9, 10\}, \exists L \neq L' : f(\Sigma_L) = f(\Sigma_{L'}) \Bigr)
+Proof:
+\[\begin{aligned}
+\mathcal{A}(2) = \mathcal{A}(1) \cup \{\mathrm{EM}\} \wedge \mathrm{S} \notin \mathcal{A}(2) &\implies \mathcal{A}(2) \setminus \mathcal{A}(1) = \{\mathrm{EM}\} \wedge \mathrm{S} \notin \mathcal{A}(2) && [\text{T.QB.1.5}] \\
+\partial_{\mathrm{c}}(\Sigma; C) = \emptyset \implies \mathcal{C}(\Sigma; C) = 1 &\implies \Sigma \in \mathcal{E}_\varepsilon \cup \mathcal{E}_\delta && [\text{T.FR.7.1}, \text{T.FR.7.4}] \\
+\Sigma \in \mathcal{E}_\varepsilon \implies |V(\Sigma)| \ge 4 \wedge d \le n_{\max} = 3 &\implies \bigl( |V|, |E|, d \bigr) \in \{(4,6,3), (8,12,3), (6,12,4)\} && [\text{T.FR.7.5}] \\
+\forall L \in \tau_{\ge 2} : |E_{\mathrm{dir}}(\Sigma_L)| = L &\implies E_{\mathrm{int}}(\Sigma_L) = L && [\text{T.HD.15.3}, \text{T.FR.1.1}] \\
+\bigl| \tau_{\ge 2} \bigr| = \aleph_0 \wedge L \mapsto \Sigma_L &\implies \bigl| \{ \Sigma_L \} \bigr| = \aleph_0 \wedge \bigl| \{ K_4, Q_3, O_6 \} \bigr| = 3 && [\text{T.FR.7.5}, \text{A.3}] \\
+\sigma_s, \sigma_t \in \{+1, -1\} &\implies q_{\mathrm{EM}}(c) = \tfrac{1}{2}(\sigma_s - \sigma_t) \in \{-1, 0, +1\} \wedge q_{\mathrm{EM}}(\mathcal{P}_{\mathcal{R}}) = \{-1,0,+1\} && [\text{T.BO.2.3}] \\
+\dim\mathcal{K}_1 = 6 + 5 + 3 + 1 + 1 &\implies \dim(G \oplus W \oplus H) = 5 + 3 + 1 = 9 \wedge \dim\mathcal{K}^{(\mathrm{EM})} = 1 \wedge \dim\mathcal{K}^{(\mathrm{S})} = 8 && [\text{T.QB.1.5}, \text{T.BO.6.1}] \\
+\mathcal{A}_\Sigma \subseteq \{G, W, H, \mathrm{EM}, \mathrm{S}\} &\implies \dim\mathcal{K}_\Sigma = 9 + \chi_{\mathrm{EM}} + 8\chi_{\mathrm{strong}} \in \{9, 10, 17, 18\} && [\text{D.FR.0.3}, \text{T.BO.6.1}] \\
+\bigl| \{\Sigma_L\} \bigr| = \aleph_0 > 3 = \bigl| \{-1,0,+1\} \bigr| &\implies \forall f : \{\Sigma_L\} \to \{-1,0,+1\}, \exists L \neq L' : f(\Sigma_L) = f(\Sigma_{L'}) && [\text{M.BO.1.1}] \\
+\bigl| \{\Sigma_L\} \bigr| = \aleph_0 > 2 = \bigl| \{9,10\} \bigr| &\implies \forall f : \{\Sigma_L\} \to \{9,10\}, \exists L \neq L' : f(\Sigma_L) = f(\Sigma_{L'}) && [\text{M.BO.1.1}] \quad \blacksquare
+\end{aligned}
+
+T.HD.16.3 [m_A,m_W,m_Z,\mathcal{K}^{(\mathrm{EM})},\mathbf{F}_{\mathrm{full}}]
+Stmt: \Bigl( \mathcal{A}(2) = \{ J^+, J^-, G, W, H, D^+, \mathrm{EM} \} \wedge \{ G, \mathrm{EM} \} \subseteq \mathcal{A}(2) \Bigr) \wedge \Bigl( m_A^2 = 0 \wedge m_W^2 > 0 \wedge m_Z^2 > 0 \Bigr) \wedge \Bigl( \dim\mathcal{K}^{(\mathrm{EM})} = \dim Z(\mathfrak{u}(2)) = 1 \Bigr) \wedge \Bigl( \mathfrak{T}\bigl( \mathcal{P}_M^{(n)}\big|_{\mathcal{K}^{(\mathrm{EM})}} \bigr) = \chi_{\mathrm{EM} \in \mathcal{A}(n)} \le 1 \Bigr) \wedge \Bigl( q_{\mathrm{EM}}(\mathcal{P}_{\mathcal{R}}) = \{-1,0,+1\} \wedge \operatorname{rk}\bigl( \mathbf{F}_M^{(n)}\big|_{\mathcal{K}^{(\mathrm{EM})}} \bigr) \le 1 \Bigr)
+Proof:
+\[\begin{aligned}
+\mathcal{A}(2) = \mathcal{A}(1) \cup \{\mathrm{EM}\} \wedge \mathrm{S} \notin \mathcal{A}(2) &\implies \mathcal{A}(2) = \{ J^+, J^-, G, W, H, D^+, \mathrm{EM} \} && [\text{T.QB.1.5}] \\
+\det M^2_{\mathrm{neut}} = 0 &\implies m_A^2 = 0 \wedge m_W^2 > 0 \wedge m_Z^2 > 0 && [\text{T.BO.3.3}] \\
+\iota_2(Z(\mathfrak{u}(2))) = \mathcal{K}^{(\mathrm{EM})} \wedge \dim Z(\mathfrak{u}(2)) = 1 &\implies \dim\mathcal{K}^{(\mathrm{EM})} = 1 && [\text{D.QB.1.5}, \text{T.QB.0.5}] \\
+\mathrm{EM} \in \mathcal{A}(n) \iff n \ge 2 &\implies \mathfrak{T}\bigl( \mathcal{P}_M^{(n)}\big|_{\mathcal{K}^{(\mathrm{EM})}} \bigr) = \chi_{\mathrm{EM} \in \mathcal{A}(n)} && [\text{T.QB.1.5}, \text{T.HD.9.8}] \\
+\dim\mathcal{K}^{(\mathrm{EM})} = 1 &\implies \operatorname{rk}\bigl( \mathbf{F}_M^{(n)}\big|_{\mathcal{K}^{(\mathrm{EM})}} \bigr) \le 1 \wedge q_{\mathrm{EM}} \in \{-1,0,+1\} && [\text{T.BO.2.3}, \text{T.HD.16.2}] \quad \blacksquare
+\end{aligned}
+
 D.AT.0.1 [G_\varepsilon,M,m_\ell,m_r,m_r^{(A,Z)}]
 Type: G_\varepsilon : \tau_+ \to \tau_+ \wedge M : \tau_+ \times \tau \to \mathbb{R}_{>0} \wedge m_\ell, m_r, m_r^{(A,Z)}, m_r^{(A)} \in \mathbb{R}_{>0}
 Sema: G_\varepsilon(A) := \frac{(3A)!}{A!\, 6^A} \wedge \Delta m_{\mathrm{EM}} := \frac{6 c \varepsilon_{\mathrm{EM}}\ln 2}{\mathfrak{h}_0} \wedge M(A, Z) := \frac{6A\ln 2}{\mathfrak{h}_0} + Z\Delta m_{\mathrm{EM}} \wedge m_\ell := \frac{2\ln 2}{\mathfrak{h}_0} \wedge m_r := \frac{m_p m_\ell}{m_p + m_\ell} \wedge m_r^{(A,Z)} := \frac{M(A, Z)\, m_\ell}{M(A, Z) + m_\ell} \wedge m_r^{(A)} := m_r^{(A, 0)}
