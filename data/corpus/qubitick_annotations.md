@@ -670,6 +670,22 @@ The tick scale is the corpus's only dimensionful input, and its dimensionless co
 
 The dark sector carries no gauge structure. Below the capacity it projects to zero on every accessible level and its kernel is orthogonal to the accessible algebras; above the capacity a Lie homomorphism from the special unitary algebra into any accessible algebra must vanish; an abelian algebra meets the dark kernel only at zero; and its weight is zero in every admissible ledger, so it generates no direction of any accessible algebra.
 
+**D.BO.6.1** $\mathbf{F}_{\mathrm{full}},\mathbf{F}_{\mathrm{core}},\mathbf{V},\mathbf{V}_{\mathrm{EM}},\mathbf{V}_{\mathrm{S}},\mathbf{V}_{D^-},\mathbf{V}_M^{(n)},\mathcal{K}_{\mathrm{core}}$ — **Carrier With Interfaces** · Phys.
+
+The carrier as one operator rather than nine. Four blocks sit on the diagonal — the sixteen-dimensional core, the photon line, the colour octet and the vacuum pole — and three vertices join each of the outer three back to the core. Nothing joins the photon to colour or either to the vacuum, so the assembled carrier is the diagonal force operator plus one vertex and its adjoint, and the projected vertex is that sum restricted to the rung.
+
+---
+
+**T.BO.6.1** $\mathbf{F}_{\mathrm{full}},\mathbf{F}_{\mathrm{core}},\mathbf{V}_{\mathrm{EM}},\mathbf{V}_{\mathrm{S}},\mathbf{V}_{D^-}$ — **Carrier Dimensions** · Math.
+
+The four blocks are the sizes the ladder already fixed. The core is the sixteen Hermitian operators on two qubits and equals the capacity; the photon line is the one-dimensional centre of the unitary algebra on one qubit, which is why it enters with the electroweak rung; the colour block is the eight-dimensional special unitary algebra, so the strong rung adds exactly eight; and the vacuum pole is one. Twenty-five plus the vacuum sector is the whole carrier, so it is twenty-six precisely when that sector is one-dimensional. The assembled carrier is Hermitian exactly when the diagonal one is.
+
+---
+
+**T.BO.6.2** $\mathbf{V}_M^{(n)},\mathbf{V}_{\mathrm{EM}},\mathbf{V}_{\mathrm{S}},\mathbf{V}_{D^-}$ — **Vertex Activation** · Phys.
+
+A vertex survives the projector exactly at the rungs whose interface set contains its sector, and is annihilated at every other rung — because a sector in the set lies inside the projected carrier while a sector outside it meets that carrier only at the origin. So the photon vertex is on from the second rung, the colour vertex from the third, the vacuum vertex from the fourth, and the whole vertex is zero through the first rung: below the second there is no interface at all.
+
 ---
 
 ## FR — Fermionic Strata: Strata 3 at Era 1
@@ -1150,7 +1166,7 @@ A subset weight averages to between a third and one, and its mean energy is six 
 
 Charge-parity is the product of the two reversals, and a chain's CP image carries the phase of its winding. The pair weight is the product of the kept and discarded fractions; the two-chain carrier tensors the external doublet with the winding multiplet on each side, the meson carrier pairs a chain with its CP image, and the exchange operator composes that phase with the swap.
 
-**D.HD.11.2** $\mathfrak{u},\mathbb{M},\lambda^{(n)},W_n,\mathcal{T}_0,\Gamma_{\mathrm{res}}$ — **Spectral Field** · Math.
+**D.HD.11.2** $\upsilon,\mathbb{M},\lambda^{(n)},W_n,\mathcal{T}_0,\Gamma_{\mathrm{res}}$ — **Spectral Field** · Math.
 
 The dodecahedral angle generates a field of degree sixteen together with the two square roots. A configuration carries the sum of its step measures, the charge weight is a trinomial coefficient, and the temperature is the hidden mass over the density, with a channel count over the equivalence class.
 
@@ -1303,9 +1319,9 @@ For matter made of protons and neutrons, the ionic mass is the charge number plu
 
 An atom's visible and hidden registers carry the states the parity complex distinguishes, and the electromagnetic field is split along the worldline into what the frame's acceleration measures and what its rotation does, with the two invariants completing the split. The mass matrix is the identity plus a small symmetric perturbation, and the deformation field is the same boost rescaled by the mass matrix and by the total coupling.
 
-**T.AT.5.1** $\rho_{\mathcal{V}},\rho_{\mathcal{R}},\mathcal{E}_{++},\mathcal{E}_{+-},\mathfrak{u}$ — **Atom Registers** · Phys.
+**T.AT.5.1** $\rho_{\mathcal{V}},\rho_{\mathcal{R}},\mathcal{E}_{++},\mathcal{E}_{+-},\upsilon$ — **Atom Registers** · Phys.
 
-The visible register is sharp and the hidden one carries a third of the weight, so the two deviate from the maximally mixed state by three quarters and a twelfth of its radius, with relative entropies of twice the natural logarithm of two and the logarithm of four thirds. The parity complex splits the frame's directions into seven even-even, three even-odd and three odd-odd, with the metric components falling into the two positive classes, and the pentahedral angle's excess over one is what makes the first rigidity ratio negative while the closed-shell ratio is the plain value of $\frac{100}{2-\mathfrak{u}}$.
+The visible register is sharp and the hidden one carries a third of the weight, so the two deviate from the maximally mixed state by three quarters and a twelfth of its radius, with relative entropies of twice the natural logarithm of two and the logarithm of four thirds. The parity complex splits the frame's directions into seven even-even, three even-odd and three odd-odd, with the metric components falling into the two positive classes, and the pentahedral angle's excess over one is what makes the first rigidity ratio negative while the closed-shell ratio is the plain value of $\frac{100}{2-\upsilon}$.
 
 **T.AT.5.2** $E_\mu,B^\mu,u^\mu(s),w$ — **Atom Flow** · Phys.
 

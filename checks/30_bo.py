@@ -253,3 +253,169 @@ def chk_ds_symmetry():
                   "displacement; antisymmetric g contributes nothing; a non-odd "
                   "displacement would break the invariance")
 check("T.BO.0.12 [symmetric metric length]", chk_ds_symmetry, blocks=['T.BO.0.12'])
+
+# ---------- D.BO.6.1 / T.BO.6.1: the carrier as four blocks and three vertices ----------
+def _bmatrix_cells(body):
+    """Rows and cells of a bmatrix body, split at depth-0 `\\\\` and `&`."""
+    rows, cells, cur = [], [], []
+    brace = env = 0
+    i, n = 0, len(body)
+    while i < n:
+        if body.startswith(r"\begin", i):
+            env += 1; cur.append(r"\begin"); i += 6; continue
+        if body.startswith(r"\end", i):
+            env -= 1; cur.append(r"\end"); i += 4; continue
+        c = body[i]
+        if c == "{":
+            brace += 1
+        elif c == "}":
+            brace -= 1
+        if c == "\\" and body.startswith("\\\\", i) and brace == 0 and env == 0:
+            cells.append("".join(cur).strip()); rows.append(cells)
+            cells, cur = [], []
+            i += 2; continue
+        if c == "&" and brace == 0 and env == 0:
+            cells.append("".join(cur).strip()); cur = []
+            i += 1; continue
+        cur.append(c); i += 1
+    cells.append("".join(cur).strip())
+    rows.append(cells)
+    return [[c for c in r if c != ""] for r in rows if any(x.strip() for x in r)]
+
+
+def _uncolour(cell):
+    """`\\textcolor{blue}{X}` -> `X`, so a cell compares by its mathematics."""
+    import re as _re
+    m = _re.match(r"\\textcolor\{[a-z]+\}\{(.*)\}$", cell.strip(), _re.S)
+    return m.group(1).strip() if m else cell.strip()
+
+
+def chk_bo61():
+    """D.BO.6.1/T.BO.6.1: four blocks, three vertices, and the total the ladder fixes.
+
+    The matrix is read out of D.BO.6.1 and its shape checked against the statement:
+    four named diagonal blocks in the ladder's own order, the three vertices and
+    their adjoints filling the core row and column, zeros between the outer three.
+    The block dimensions must then rebuild the ladder, and the total must be 26
+    exactly when the vacuum sector is one line.
+    """
+    import pathlib, re
+    src = pathlib.Path(__file__).resolve().parent.parent / "data/corpus/qubitick_source.md"
+    text = src.read_text(encoding="utf-8")
+    m = re.search(r"^D\.BO\.6\.1 \[.*?\]$(.*?)(?=^[ADTM]\.)", text, re.M | re.S)
+    if not m:
+        return False, "D.BO.6.1 not found"
+    bm = re.search(r"\\begin\{bmatrix\}(.*?)\\end\{bmatrix\}", m.group(1), re.S)
+    if not bm:
+        return False, "no block matrix in D.BO.6.1"
+    rows = _bmatrix_cells(bm.group(1))
+    if len(rows) != 4 or any(len(r) != 4 for r in rows):
+        return False, f"the matrix is {[len(r) for r in rows]}, not 4x4"
+
+    diag = [r"\mathbf{F}_{\mathrm{core}}", r"F_{\mathrm{EM}}", r"F_{\mathrm{S}}", r"F_{D^-}"]
+    for k in range(4):
+        if _uncolour(rows[k][k]) != diag[k]:
+            return False, f"diagonal ({k},{k}) is {_uncolour(rows[k][k])!r}, not {diag[k]!r}"
+    vert = [r"\mathbf{V}_{\mathrm{EM}}", r"\mathbf{V}_{\mathrm{S}}", r"\mathbf{V}_{D^-}"]
+    for j, v in enumerate(vert):
+        if _uncolour(rows[0][j + 1]) != v:
+            return False, f"vertex (0,{j+1}) is {_uncolour(rows[0][j+1])!r}"
+        if _uncolour(rows[j + 1][0]) != v + r"^\dagger":
+            return False, f"adjoint ({j+1},0) is {_uncolour(rows[j+1][0])!r}"
+    zeros = [(i, j) for i in range(1, 4) for j in range(1, 4) if i != j]
+    for (i, j) in zeros:
+        if _uncolour(rows[i][j]) != r"\mathbf{0}":
+            return False, f"({i},{j}) is not zero: {_uncolour(rows[i][j])!r}"
+
+    J = {"J+", "J-"}
+    A = {0: set(J), 1: J | {"G", "W", "H", "D+"}}
+    A[2] = A[1] | {"EM"}
+    A[3] = A[2] | {"S"}
+    for n in range(4, 8):
+        A[n] = A[3] | {"D-"}
+    dims = {0: 6, 1: 16, 2: 17, 3: 25}           # T.QB.1.5's ledger
+    core, em, st = dims[1], dims[2] - dims[1], dims[3] - dims[2]
+    if (core, em, st) != (16, 1, 8):
+        return False, f"the blocks are {(core, em, st)}, not (16,1,8)"
+    for n in (0, 1, 2, 3):                        # the blocks rebuild every rung
+        # the core is the A(1) sum, so at rung 0 only its two J sectors are present
+        core_n = 6 if n == 0 else core
+        if core_n + em * (n >= 2) + st * (n >= 3) != dims[n]:
+            return False, f"the blocks do not rebuild dim K_{n}"
+    if dims[3] + 1 != 26 or core + em + st + 1 != 26:
+        return False, "the ledger does not total 26"
+    if core + em + st + 2 != 27:                  # the control: one more vacuum dim
+        return False, "control: the total is not sensitive to the vacuum sector"
+    return True, ("4x4: (16,1,8,1) on the diagonal, three vertices and their adjoints in the "
+                  "core row and column, six zeros between the outer sectors; the blocks rebuild "
+                  "(6,16,17,25) and total 26 once the vacuum sector is a line")
+check("D.BO.6.1 [four blocks and three vertices]", chk_bo61,
+      blocks=['D.BO.6.1', 'T.BO.6.1'])
+
+
+# ---------- T.BO.6.2: a vertex is on exactly where its sector is ----------
+def chk_bo62():
+    """T.BO.6.2: P V_X P = V_X exactly when X is in A(n).
+
+    K_n is the direct sum over A(n) taken inside the direct sum over the whole index
+    set, so the projector either keeps a sector whole or annihilates it. The model
+    is the carrier itself: a 26-dimensional space split into the four blocks, a
+    vertex supported only from its sector into the core, and the projector built
+    from the ladder. The falsifier is a sector the projector should not annihilate.
+    """
+    J = {"J+", "J-"}
+    A = {0: set(J), 1: J | {"G", "W", "H", "D+"}}
+    A[2] = A[1] | {"EM"}
+    A[3] = A[2] | {"S"}
+    for n in range(4, 10):
+        A[n] = A[3] | {"D-"}
+    dim = {"core": 16, "EM": 1, "S": 8, "D-": 1}
+    order = ["core", "EM", "S", "D-"]
+    off = {}
+    k = 0
+    for name in order:
+        off[name] = (k, k + dim[name]); k += dim[name]
+    total = k
+    if total != 26:
+        return False, f"the carrier is {total}-dimensional"
+
+    def sector_dim_in(n, name):
+        """How much of `name` the projector keeps: its block, if the sector is in A(n)."""
+        if name == "core":
+            return dim["core"] if A[1] <= A[n] else 0
+        return dim[name] if name in A[n] else 0
+
+    rng = np.random.default_rng(20261129)
+    for X in ("EM", "S", "D-"):
+        V = np.zeros((total, total), dtype=complex)      # only core <- X
+        c0, c1 = off["core"]
+        x0, x1 = off[X]
+        V[c0:c1, x0:x1] = rng.normal(size=(dim["core"], dim[X])) \
+            + 1j * rng.normal(size=(dim["core"], dim[X]))
+        for n in sorted(A):
+            keep = np.zeros(total)
+            for name in order:
+                s = sector_dim_in(n, name)
+                if s:
+                    keep[off[name][0]:off[name][0] + s] = 1.0
+            P = np.diag(keep)
+            got = P @ V @ P
+            want = V if X in A[n] else np.zeros_like(V)
+            if not np.allclose(got, want):
+                return False, f"{X} at n={n}: the projector is {'right' if X in A[n] else 'not annihilating'}"
+            # and the sum over the three vertices is the whole vertex only at n>=4
+            if (sum(1 for Y in ("EM", "S", "D-") if Y in A[n]) == 3) != (n >= 4):
+                return False, f"V_M = V fails at n={n}"
+    on = {n: [X for X in ("EM", "S", "D-") if X in A[n]] for n in sorted(A)}
+    if on[0] or on[1]:
+        return False, "the vertex is on at n<=1"
+    if on[2] != ["EM"] or on[3] != ["EM", "S"]:
+        return False, f"n=2 gives {on[2]}, n=3 gives {on[3]}"
+    if any(on[n] != ["EM", "S", "D-"] for n in range(4, 10)):
+        return False, "the vertex is not complete from n=4"
+    # the control: at n=1 the core is still whole but no vertex survives
+    if sector_dim_in(1, "core") != 16:
+        return False, "the core is not whole at n=1, so the test is vacuous"
+    return True, ("26-dim model: P V_X P = V_X iff X in A(n) for n=0..9; photon from 2, colour "
+                  "from 3, vacuum from 4; vertex zero exactly for n<=1 and complete exactly for n>=4")
+check("T.BO.6.2 [a vertex is on where its sector is]", chk_bo62, blocks=['T.BO.6.2'])

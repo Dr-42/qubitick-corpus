@@ -335,6 +335,7 @@ def measure_segments(segments, out_dir):
         return {}, 0
     doc = [r"\documentclass{article}", r"\nonstopmode",
            r"\usepackage{amsmath,amssymb,mathtools}",
+           r"\usepackage{xcolor}",
            r"\newlength{\w}", r"\begin{document}"]
     for seg in segments:
         doc.append(r"\settowidth{\w}{$\displaystyle " + _sanitize(seg) + r"$}")

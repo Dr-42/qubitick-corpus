@@ -653,3 +653,81 @@ def chk_hd161():
         return False, "mu degenerates to one source"
     return True, "no m_hid occurrence carries a lepton-side symbol; mu needs both sources, so it lies in neither alphabet's forms"
 check("T.HD.16.1 [no common currency]", chk_hd161, blocks=['T.HD.16.1'])
+
+# ---------- D.HD.11.2 / T.HD.11.3 / T.HD.15.2 / T.AT.5.1: the dodecahedral root ----------
+def chk_upsilon():
+    """The dodecahedral root 2cos(pi/10) is written \\upsilon, and \\mathfrak{u} is not it.
+
+    \\mathfrak{u} carried three meanings: the Lie algebra u(n) in QB/BO/FR, the
+    Stone-space ultrafilter in BT/FR, and -- in HD.11, HD.15 and AT.5 -- the
+    pentagon root. Only the third moves. The root is a quartic value, so the split
+    is checkable three ways: the root's own minimal polynomial, the blocks that
+    spell it, and the two meanings that must survive the rename.
+    """
+    import pathlib, re
+    src = pathlib.Path(__file__).resolve().parent.parent / "data/corpus/qubitick_source.md"
+    text = src.read_text(encoding="utf-8")
+
+    # the four meanings, as the corpus writes them
+    HEAD = re.compile(r"^(?P<id>[ADTM]\.(?:(?P<st>[A-Z]{2})\.\d+\.\d+|\d+)) \[(?P<sym>.*)\]$", re.M)
+    marks = [(m.group("id"), m.group("st"), m.start(), m.group("sym")) for m in HEAD.finditer(text)]
+    if not marks:
+        return False, "no block headers read"
+    body = {}
+    for k, (bid, st, at, sym) in enumerate(marks):
+        end = marks[k + 1][2] if k + 1 < len(marks) else len(text)
+        body[bid] = (st, sym, text[at:end])
+
+    # 1. the root has exactly one declarer and four spellings
+    spelled = sorted(bid for bid, (st, sym, b) in body.items() if r"\upsilon" in b)
+    if spelled != ["D.HD.11.2", "T.AT.5.1", "T.HD.11.3", "T.HD.15.2"]:
+        return False, f"\\upsilon is spelled in {spelled}"
+    st, sym, b = body["D.HD.11.2"]
+    if not re.match(r"\\upsilon\s*,", sym):
+        return False, f"D.HD.11.2 declares {sym!r}, not \\upsilon first"
+    declarers = [bid for bid, (st, sym, b) in body.items()
+                 if re.match(r"\\upsilon\s*$", sym.split(",")[0].strip()) and bid.startswith("D.")]
+    if declarers != ["D.HD.11.2"]:
+        return False, f"\\upsilon is declared by {declarers}"
+
+    # 2. nothing in HD or AT still spells the pentagon with \mathfrak{u}:
+    #    every surviving \mathfrak{u} there must be the Lie algebra \mathfrak{u}(n)
+    fol = re.compile(r"\\mathfrak\{u\}(?!\()")
+    for bid, (st, sym, b) in body.items():
+        if st not in ("HD", "AT"):
+            continue
+        if fol.search(b):
+            return False, f"{bid} still spells a bare \\mathfrak{u}"
+
+    # 3. the negative control: the other two meanings survive the rename
+    if r"\mathfrak{u}_\infty" not in body["T.FR.0.7"][2] + body["T.FR.0.8"][2]:
+        return False, "the ultrafilter symbol was swept up by the rename"
+    if r"\mathfrak{u}(3)" not in body["D.BO.1.1"][2]:
+        return False, "the Lie algebra u(3) was swept up by the rename"
+    if r"\forall \mathfrak{u}" not in body["M.BT.2.1"][2]:
+        return False, "the ultrafilter variable was swept up by the rename"
+
+    # 4. the arithmetic itself: a quartic value, not a rename of convenience
+    x = 2 * sp.cos(sp.pi / 10)
+    if sp.simplify(x**4 - 5 * x**2 + 5) != 0:
+        return False, "2cos(pi/10) does not satisfy the quartic"
+    if sp.simplify(2 * x**2 - 5 - sp.sqrt(5)) != 0:
+        return False, "2u^2 - 5 is not sqrt 5"
+    if sp.degree(sp.minimal_polynomial(x, sp.Symbol("y"))) != 4:
+        return False, "the root is not of degree 4"
+    if float(x) <= 1:
+        return False, "the root is not above 1, so the ratio signs are unforced"
+    for n in range(1, 9):                            # the x_n quartic, n by n
+        q = n * (2 - x)
+        if sp.simplify(q**4 - 8 * n * q**3 + 19 * n**2 * q**2 - 12 * n**3 * q + n**4) != 0:
+            return False, f"the x_n quartic fails at n={n}"
+    xd = 4 / (2 - x)                                 # T.HD.15.2's dodecahedral defect
+    if sp.simplify(xd**4 - 48 * xd**3 + 304 * xd**2 - 512 * xd + 256) != 0:
+        return False, "the x_dod quartic fails"
+    if float(sp.sqrt(xd)) >= 7:
+        return False, "sqrt(x_dod) is not below 7"
+    return True, ("\\upsilon declares once (D.HD.11.2) and is spelled in 4 blocks; no HD/AT block spells it "
+                  "\\mathfrak{u}; u(n) and the ultrafilter survive; 2cos(pi/10) is a quartic value with "
+                  "2u^2-5=sqrt5 and the x_n and x_dod quartics hold")
+check("D.HD.11.2 [the dodecahedral root has its own name]", chk_upsilon,
+      blocks=['D.HD.11.2', 'T.HD.11.3', 'T.HD.15.2', 'T.AT.5.1'])
