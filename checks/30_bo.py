@@ -419,3 +419,161 @@ def chk_bo62():
     return True, ("26-dim model: P V_X P = V_X iff X in A(n) for n=0..9; photon from 2, colour "
                   "from 3, vacuum from 4; vertex zero exactly for n<=1 and complete exactly for n>=4")
 check("T.BO.6.2 [a vertex is on where its sector is]", chk_bo62, blocks=['T.BO.6.2'])
+
+
+# ---------- D.BO.6.2: the core written out in the blocks the sum already names ----------
+def _block_body(text, bid):
+    import re
+    m = re.search(r"^%s \[.*?\]$(.*?)(?=^[ADTM]\.)" % re.escape(bid), text, re.M | re.S)
+    return m.group(1) if m else None
+
+
+def _braced(text, at):
+    """The contents of the brace that opens at `at`, brace-matched."""
+    assert text[at] == "{"
+    depth, i = 0, at
+    while i < len(text):
+        if text[i] == "{":
+            depth += 1
+        elif text[i] == "}":
+            depth -= 1
+            if depth == 0:
+                return text[at + 1:i], i
+        i += 1
+    return None, i
+
+
+def _split_top(s, sep):
+    """Split at `sep` occurrences that sit outside every brace, and at depth-0 space."""
+    out, depth, cur = [], 0, []
+    i = 0
+    while i < len(s):
+        c = s[i]
+        if c == "{":
+            depth += 1
+        elif c == "}":
+            depth -= 1
+        if depth == 0 and s.startswith(sep, i):
+            out.append("".join(cur).strip())
+            cur = []
+            i += len(sep)
+            continue
+        cur.append(c)
+        i += 1
+    out.append("".join(cur).strip())
+    return [x for x in out if x]
+
+
+def chk_bo62b():
+    """D.BO.6.2: the core is exactly the eight operators the direct sum already lists.
+
+    The written-out core has to be the same objects D.QB.1.5 splits the force
+    operator into -- no more, no fewer, nothing invented. And the two raising sectors
+    have to keep the dimension the first rung gives them, or the sixteen is unearned.
+    """
+    import pathlib, re
+    src = pathlib.Path(__file__).resolve().parent.parent / "data/corpus/qubitick_source.md"
+    text = src.read_text(encoding="utf-8")
+    qb = _block_body(text, "D.QB.1.5")
+    bo = _block_body(text, "D.BO.6.2")
+    if qb is None or bo is None:
+        return False, "D.QB.1.5 or D.BO.6.2 missing"
+
+    # D.QB.1.5 names the split; read every F_ operator out of the five clauses
+    want = set()
+    for name in (r"\mathbf{F}_{(+,\mathcal{R})}", r"\mathbf{F}_{(-,\mathcal{R})}",
+                 r"\mathbf{F}_{(+,\mathcal{V})}", r"\mathbf{F}_{(-,\mathcal{V})}"):
+        m = re.search(re.escape(name) + r"\s*:=\s*(.*?)\s*(?:\\wedge|$)", qb, re.S)
+        if not m:
+            return False, f"{name} did not parse"
+        want.update(_split_top(m.group(1), r"\oplus"))
+    if len(want) != 8:
+        return False, f"the direct sum names {len(want)} core operators, not eight: {sorted(want)}"
+
+    m = re.search(r"\\mathbf\{F\}_\{\\mathrm\{core\}\}\s*:=\s*(.*?)\s*\\wedge", bo, re.S)
+    if not m:
+        return False, "D.BO.6.2 does not write the core out"
+    got_list = _split_top(m.group(1), r"\oplus")
+    got = set(got_list)
+    if got != want:
+        return False, f"written-out {sorted(got)} != direct sum {sorted(want)}"
+    if len(got_list) != 8:
+        return False, f"the core is {len(got_list)} summands, not eight"
+
+    a = re.search(r"\\dim\\mathcal\{K\}\^\{\(J\^\+\)\}\s*=\s*\\dim\\mathcal\{K\}\^\{\(J\^-\)\}\s*=\s*(\d+)", bo)
+    if not a or int(a.group(1)) != 3:
+        return False, "the raising sectors are not three-dimensional each"
+    d = re.search(r"\\dim\\mathcal\{K\}_\{\\mathrm\{core\}\}\s*=\s*(\d+)", bo)
+    if not d or int(d.group(1)) != 16:
+        return False, "the core is not sixteen"
+    diag = re.search(r"\\operatorname\{diag\}\s*\\bigl\(\s*\\mathbf\{F\}_\{\\mathrm\{core\}\},\s*"
+                     r"F_\{\\mathrm\{EM\}\},\s*F_\{\\mathrm\{S\}\},\s*F_\{D\^-\}", bo)
+    if not diag:
+        return False, "the four-block diagonal is not the one the matrix draws"
+    for X in (r"\mathrm{EM}", r"\mathrm{S}", r"D^-"):
+        pat = (r"\\mathbf\{V\}_\{" + re.escape(X) + r"\}\s*:=\s*\\sum_\{A\s*\\in\s*"
+               r"\\mathcal\{A\}\(1\)\}")
+        if not re.search(pat, bo):
+            return False, f"V_{X} is not one entry per core sector"
+    return True, ("the written-out core is exactly the eight operators D.QB.1.5 splits the force "
+                  "into; the raising sectors stay three-dimensional each; sixteen is the core; the "
+                  "diagonal is the four blocks; each vertex is one entry per core sector")
+check("D.BO.6.2 [the core in its eight summands]", chk_bo62b, blocks=['D.BO.6.2', 'D.QB.1.5'])
+
+
+# ---------- T.BO.6.3: the metric is not a summand ----------
+def chk_bo63():
+    """T.BO.6.3: nine finite-dimensional sector operators, and the metric is not one.
+
+    The test is a count and a type: the index set has nine labels, every sector
+    operator is bounded on a space of at most eight dimensions, and neither the metric
+    nor the Einstein tensor is any of them. The negative control is that a sector
+    labelled G does exist -- the statement is about the metric, not a refusal to talk
+    about gravity -- and that the glyph G carries the Einstein tensor in BO.0.1, so
+    the two are separate objects sharing one letter.
+    """
+    import pathlib, re
+    src = pathlib.Path(__file__).resolve().parent.parent / "data/corpus/qubitick_source.md"
+    text = src.read_text(encoding="utf-8")
+    qb = _block_body(text, "D.QB.1.5")
+    if qb is None:
+        return False, "D.QB.1.5 missing"
+    at = qb.find(r"\mathfrak{I}_{\mathbf{F}} := \{")
+    if at < 0:
+        return False, "the index set did not parse"
+    eq = qb.index(":=", at)                          # the first `{` after `:=` is the set's
+    inner, _ = _braced(qb, qb.index("{", eq))
+    if inner is None:
+        return False, "the index set is unbalanced"
+    labels = [s.strip() for s in _split_top(inner, ",")]
+    if len(labels) != 9:
+        return False, f"the index set has {len(labels)} labels, not nine: {labels}"
+    if any(r"g_" in s or r"G_{\mu\nu}" in s for s in labels):
+        return False, "the metric or the Einstein tensor is a sector label"
+    if "G" not in labels:
+        return False, "no G sector, so the check proves nothing about gravity"
+
+    tbo = _block_body(text, "T.BO.6.3")
+    if tbo is None:
+        return False, "T.BO.6.3 missing"
+    if r"\max_{A \in \mathfrak{I}_{\mathbf{F}}} \dim\mathcal{K}^{(A)} = 8" not in tbo:
+        return False, "the sector dimension bound is not asserted"
+    if r"g_{\mu\nu} \notin \{ F_A : A \in \mathfrak{I}_{\mathbf{F}} \}" not in tbo:
+        return False, "the metric's exclusion is not asserted"
+    if r"G_{\mu\nu} \notin \{ F_A : A \in \mathfrak{I}_{\mathbf{F}} \}" not in tbo:
+        return False, "the Einstein tensor's exclusion is not asserted"
+
+    bo01 = _block_body(text, "D.BO.0.1")
+    if bo01 is None or r"G_{\mu\nu} := R_{\mu\nu} - \tfrac{1}{2} g_{\mu\nu} R" not in bo01:
+        return False, "the Einstein tensor is not the one BO.0.1 defines"
+    if r"G_{\mu\nu} \in \mathcal{T}(M)" not in bo01:
+        return False, "the Einstein tensor is not typed as a field"
+    # the control: the exclusion is not vacuous -- the operator set is non-empty
+    ops = set(re.findall(r"F_\{\\mathrm\{[A-Z]+\}\}", qb)) | set(re.findall(r"F_\{[GWHDZ][^}]*\}", qb))
+    if not ops:
+        return False, "no sector operators at all, so the exclusion is vacuous"
+    return True, ("nine sector labels, none the metric; the largest sector operator is 8-dimensional "
+                  "and finite; G_munu is a field on M by D.BO.0.1 and F_A is an operator, so G the "
+                  "label and G_munu the tensor are two objects sharing a glyph")
+check("T.BO.6.3 [the metric is not a summand]", chk_bo63,
+      blocks=['T.BO.6.3', 'D.QB.1.5', 'D.BO.0.1'])

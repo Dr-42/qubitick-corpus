@@ -676,6 +676,11 @@ The carrier as one operator rather than nine. Four blocks sit on the diagonal �
 
 ---
 
+**D.BO.6.2** $v_{\mathrm{EM}},v_{\mathrm{S}},v_{D^-}$ — **Carrier In Its Blocks** · Phys.
+
+The four blocks of the assembled carrier, said in the objects the direct sum already named. The core is the eight sector operators of the first rung taken together, so its two raising sectors are three-dimensional each and the whole core carries sixteen; each vertex is one corner entry per core sector rather than a single number, and the carrier is the four blocks on the diagonal plus the vertex and its adjoint.
+
+---
 **T.BO.6.1** $\mathbf{F}_{\mathrm{full}},\mathbf{F}_{\mathrm{core}},\mathbf{V}_{\mathrm{EM}},\mathbf{V}_{\mathrm{S}},\mathbf{V}_{D^-}$ — **Carrier Dimensions** · Math.
 
 The four blocks are the sizes the ladder already fixed. The core is the sixteen Hermitian operators on two qubits and equals the capacity; the photon line is the one-dimensional centre of the unitary algebra on one qubit, which is why it enters with the electroweak rung; the colour block is the eight-dimensional special unitary algebra, so the strong rung adds exactly eight; and the vacuum pole is one. Twenty-five plus the vacuum sector is the whole carrier, so it is twenty-six precisely when that sector is one-dimensional. The assembled carrier is Hermitian exactly when the diagonal one is.
@@ -686,6 +691,11 @@ The four blocks are the sizes the ladder already fixed. The core is the sixteen 
 
 A vertex survives the projector exactly at the rungs whose interface set contains its sector, and is annihilated at every other rung — because a sector in the set lies inside the projected carrier while a sector outside it meets that carrier only at the origin. So the photon vertex is on from the second rung, the colour vertex from the third, the vacuum vertex from the fourth, and the whole vertex is zero through the first rung: below the second there is no interface at all.
 
+**T.BO.6.3** $g_{\mu\nu},G_{\mu\nu},\mathbf{F}_{\mathrm{full}},\mathfrak{I}_{\mathbf{F}}$ — **The Metric Is Not A Block** · Phys.
+
+The carrier is nine sector operators on a finite-dimensional space, and the largest of them is eight-dimensional. The metric and the Einstein tensor are fields on the manifold, not members of that set — so gravity is the geometry the blocks are written on rather than a block among them. The metric reaches the carrier only as the field the action is varied against, and the field equation is what it buys.
+
+---
 ---
 
 ## FR — Fermionic Strata: Strata 3 at Era 1
