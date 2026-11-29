@@ -1312,6 +1312,13 @@ Koide's two thirds is not an extra assumption here. The three channel weights ar
 
 ---
 
+**T.HD.16.6** $r_i,z_i^{(\mathrm{ch})},\delta_{\mathrm{ch}},m_i^{(\mathrm{ch})}$ — **One Shape Per Channel** · Phys.
+
+Each channel's three masses are one scale times the squares of the three radii at that channel's step, so the intra-channel ratios see the step alone and the scale cancels out of them. That is what the absence of a Yukawa coupling amounts to here: nothing per particle is free, and a channel is specified by two numbers, its scale and its step. Two channels with the same step would have the same shape, so the only thing that distinguishes the leptonic, quark and neutrino spectra is the step — and the Koide ratio is the same two thirds for all of them because it carries no scale at all.
+
+---
+
+
 
 
 **T.IT.6.3** $M_{\mathrm{nuc}},\varphi_{\mathrm{g}}$ — **Nucleon Discriminant** · Phys.

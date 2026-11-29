@@ -1,0 +1,4916 @@
+[
+ {
+  "tag": "§Cal-2",
+  "title": "Calibration note (bosonic era)",
+  "tok_score": 0.0,
+  "n_ids": 0,
+  "rare_ids": [],
+  "n_rare": 0,
+  "rare_with_df": [],
+  "loci": [],
+  "tok_nearest": null,
+  "nearest_head": null,
+  "provisional": "absent"
+ },
+ {
+  "tag": "§Cal-BM",
+  "title": "Free internal parameters of the baryomesonic era (P4-class)",
+  "tok_score": 0.0,
+  "n_ids": 0,
+  "rare_ids": [],
+  "n_rare": 0,
+  "rare_with_df": [],
+  "loci": [],
+  "tok_nearest": null,
+  "nearest_head": null,
+  "provisional": "absent"
+ },
+ {
+  "tag": "§Cal-F",
+  "title": "Free internal parameters of the fermion era (P4-class)",
+  "tok_score": 0.0,
+  "n_ids": 0,
+  "rare_ids": [],
+  "n_rare": 0,
+  "rare_with_df": [],
+  "loci": [],
+  "tok_nearest": null,
+  "nearest_head": null,
+  "provisional": "absent"
+ },
+ {
+  "tag": "FT.63",
+  "title": "The Platonic physical cards: spin, charge, parity, holonomy, entropy, mass ratios, binding",
+  "tok_score": 0.227,
+  "n_ids": 40,
+  "rare_ids": [
+   "kappa_0",
+   "Hol_int",
+   "Gamma_S",
+   "beta_1",
+   "K_Sigma",
+   "delta_v",
+   "Theta_R",
+   "I_hid",
+   "q_core",
+   "D_S",
+   "sigma_e",
+   "m_hid"
+  ],
+  "n_rare": 12,
+  "rare_with_df": [
+   [
+    "kappa_0",
+    1
+   ],
+   [
+    "Hol_int",
+    1
+   ],
+   [
+    "Gamma_S",
+    2
+   ],
+   [
+    "beta_1",
+    2
+   ],
+   [
+    "K_Sigma",
+    3
+   ],
+   [
+    "delta_v",
+    4
+   ],
+   [
+    "Theta_R",
+    4
+   ],
+   [
+    "I_hid",
+    4
+   ],
+   [
+    "q_core",
+    5
+   ],
+   [
+    "D_S",
+    9
+   ],
+   [
+    "sigma_e",
+    12
+   ],
+   [
+    "m_hid",
+    21
+   ]
+  ],
+  "loci": [
+   {
+    "id": "D.FR.0.2",
+    "recall": 0.2407,
+    "n": 3,
+    "matched": [
+     "Hol_int",
+     "I_hid",
+     "m_hid"
+    ],
+    "hdr": [
+     "m_hid"
+    ]
+   },
+   {
+    "id": "T.HD.7.3",
+    "recall": 0.2053,
+    "n": 3,
+    "matched": [
+     "Theta_R",
+     "D_S",
+     "m_hid"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "D.FR.0.4",
+    "recall": 0.1712,
+    "n": 2,
+    "matched": [
+     "K_Sigma",
+     "I_hid"
+    ],
+    "hdr": [
+     "K_Sigma"
+    ]
+   }
+  ],
+  "tok_nearest": "T.BO.4.4",
+  "nearest_head": "\\mathfrak{S},\\mathfrak{h}_0 \\bigl( \\mathfrak{S}(Z[\\mathbf{F}_\\oplus, M_\\oplus]) \\neq \\emptyset \\bigr) \\wedge \\Bigl( \\forall \\lambda \\in \\mathbb{R}_{>0} : \\bigl( \\mathfrak{h}_0 \\mapsto \\lambda \\mathfrak{h}_0 \\implies Q \\mapsto \\lambda^{k_Q} Q \\wedge \\forall q \\",
+  "provisional": "folded"
+ },
+ {
+  "tag": "FT.68",
+  "title": "Joint skeletons: tetrahedron, the polygon ladder, the cube; the layer dichotomy; flicker",
+  "tok_score": 0.2403,
+  "n_ids": 44,
+  "rare_ids": [
+   "Z_byp",
+   "Z_lock",
+   "E_tot",
+   "P_n",
+   "Sigma_L",
+   "Sigma_P",
+   "n_in",
+   "n_out",
+   "m_eff",
+   "B_Gamma",
+   "K_1",
+   "P_4"
+  ],
+  "n_rare": 17,
+  "rare_with_df": [
+   [
+    "Z_byp",
+    1
+   ],
+   [
+    "Z_lock",
+    1
+   ],
+   [
+    "E_tot",
+    1
+   ],
+   [
+    "P_n",
+    1
+   ],
+   [
+    "Sigma_L",
+    1
+   ],
+   [
+    "Sigma_P",
+    1
+   ],
+   [
+    "n_in",
+    1
+   ],
+   [
+    "n_out",
+    1
+   ],
+   [
+    "m_eff",
+    2
+   ],
+   [
+    "B_Gamma",
+    3
+   ],
+   [
+    "K_1",
+    3
+   ],
+   [
+    "P_4",
+    3
+   ]
+  ],
+  "loci": [
+   {
+    "id": "T.FR.2.2",
+    "recall": 0.3149,
+    "n": 5,
+    "matched": [
+     "Z_byp",
+     "Z_lock",
+     "n_in",
+     "n_out",
+     "Z_Gamma"
+    ],
+    "hdr": [
+     "Z_Gamma"
+    ]
+   },
+   {
+    "id": "D.FR.2.1",
+    "recall": 0.1527,
+    "n": 3,
+    "matched": [
+     "B_Gamma",
+     "Z_Gamma",
+     "E_dir"
+    ],
+    "hdr": [
+     "B_Gamma",
+     "Z_Gamma"
+    ]
+   },
+   {
+    "id": "T.FR.2.3",
+    "recall": 0.1199,
+    "n": 2,
+    "matched": [
+     "P_n",
+     "B_Gamma"
+    ],
+    "hdr": []
+   }
+  ],
+  "tok_nearest": "T.BO.4.4",
+  "nearest_head": "\\mathfrak{S},\\mathfrak{h}_0 \\bigl( \\mathfrak{S}(Z[\\mathbf{F}_\\oplus, M_\\oplus]) \\neq \\emptyset \\bigr) \\wedge \\Bigl( \\forall \\lambda \\in \\mathbb{R}_{>0} : \\bigl( \\mathfrak{h}_0 \\mapsto \\lambda \\mathfrak{h}_0 \\implies Q \\mapsto \\lambda^{k_Q} Q \\wedge \\forall q \\",
+  "provisional": "folded"
+ },
+ {
+  "tag": "FT.55",
+  "title": "The no-go and the surviving spin realization",
+  "tok_score": 0.2437,
+  "n_ids": 8,
+  "rare_ids": [
+   "Hol_int",
+   "d_12",
+   "Theta_R",
+   "k_1",
+   "k_2"
+  ],
+  "n_rare": 5,
+  "rare_with_df": [
+   [
+    "Hol_int",
+    1
+   ],
+   [
+    "d_12",
+    2
+   ],
+   [
+    "Theta_R",
+    4
+   ],
+   [
+    "k_1",
+    4
+   ],
+   [
+    "k_2",
+    4
+   ]
+  ],
+  "loci": [
+   {
+    "id": "T.FR.1.3",
+    "recall": 0.5568,
+    "n": 3,
+    "matched": [
+     "Theta_R",
+     "k_1",
+     "k_2"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "T.HD.11.2",
+    "recall": 0.3712,
+    "n": 2,
+    "matched": [
+     "k_1",
+     "k_2"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "T.HD.13.2",
+    "recall": 0.3712,
+    "n": 2,
+    "matched": [
+     "k_1",
+     "k_2"
+    ],
+    "hdr": []
+   }
+  ],
+  "tok_nearest": "D.AT.12.1",
+  "nearest_head": "\\sigma^{\\mu\\nu},P_\\pm,\\mathsf{S}_i^\\pm,\\mathcal{D},\\mathfrak{F}_{ab},\\Sigma_{(ij)},\\mathfrak{D}_{\\mathrm{floor}},E_{vw} \\sigma^{\\mu\\nu}, P_\\pm, \\mathsf{S}_i^\\pm \\in \\mathfrak{H}(\\mathcal{H}_{\\mathrm{ext}}) \\wedge \\mathcal{D} \\in \\mathrm{End}(\\mathcal{H}_{\\math",
+  "provisional": "folded"
+ },
+ {
+  "tag": "FT.97",
+  "title": "The form factor formalized: node ontology, three underdeterminations, reduction identities, and the general ceiling",
+  "tok_score": 0.2621,
+  "n_ids": 21,
+  "rare_ids": [
+   "c_w",
+   "S_w",
+   "k_v",
+   "sum_R",
+   "sum_v"
+  ],
+  "n_rare": 5,
+  "rare_with_df": [
+   [
+    "c_w",
+    1
+   ],
+   [
+    "S_w",
+    1
+   ],
+   [
+    "k_v",
+    4
+   ],
+   [
+    "sum_R",
+    7
+   ],
+   [
+    "sum_v",
+    8
+   ]
+  ],
+  "loci": [
+   {
+    "id": "D.FR.3.1",
+    "recall": 0.5702,
+    "n": 3,
+    "matched": [
+     "S_w",
+     "sum_R",
+     "sum_v"
+    ],
+    "hdr": [
+     "S_w"
+    ]
+   },
+   {
+    "id": "D.FR.2.1",
+    "recall": 0.3591,
+    "n": 2,
+    "matched": [
+     "k_v",
+     "sum_R"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "D.FR.4.2",
+    "recall": 0.3591,
+    "n": 2,
+    "matched": [
+     "k_v",
+     "sum_R"
+    ],
+    "hdr": []
+   }
+  ],
+  "tok_nearest": "T.BO.4.4",
+  "nearest_head": "\\mathfrak{S},\\mathfrak{h}_0 \\bigl( \\mathfrak{S}(Z[\\mathbf{F}_\\oplus, M_\\oplus]) \\neq \\emptyset \\bigr) \\wedge \\Bigl( \\forall \\lambda \\in \\mathbb{R}_{>0} : \\bigl( \\mathfrak{h}_0 \\mapsto \\lambda \\mathfrak{h}_0 \\implies Q \\mapsto \\lambda^{k_Q} Q \\wedge \\forall q \\",
+  "provisional": "folded"
+ },
+ {
+  "tag": "FT.91",
+  "title": "The minimal spectral-bridge form",
+  "tok_score": 0.2649,
+  "n_ids": 3,
+  "rare_ids": [
+   "Z_Gamma",
+   "F_M"
+  ],
+  "n_rare": 2,
+  "rare_with_df": [
+   [
+    "Z_Gamma",
+    3
+   ],
+   [
+    "F_M",
+    7
+   ]
+  ],
+  "loci": [
+   {
+    "id": "D.FR.2.1",
+    "recall": 0.5452,
+    "n": 1,
+    "matched": [
+     "Z_Gamma"
+    ],
+    "hdr": [
+     "Z_Gamma"
+    ]
+   },
+   {
+    "id": "D.FR.2.2",
+    "recall": 0.5452,
+    "n": 1,
+    "matched": [
+     "Z_Gamma"
+    ],
+    "hdr": [
+     "Z_Gamma"
+    ]
+   },
+   {
+    "id": "T.FR.2.2",
+    "recall": 0.5452,
+    "n": 1,
+    "matched": [
+     "Z_Gamma"
+    ],
+    "hdr": [
+     "Z_Gamma"
+    ]
+   }
+  ],
+  "tok_nearest": "T.BO.4.4",
+  "nearest_head": "\\mathfrak{S},\\mathfrak{h}_0 \\bigl( \\mathfrak{S}(Z[\\mathbf{F}_\\oplus, M_\\oplus]) \\neq \\emptyset \\bigr) \\wedge \\Bigl( \\forall \\lambda \\in \\mathbb{R}_{>0} : \\bigl( \\mathfrak{h}_0 \\mapsto \\lambda \\mathfrak{h}_0 \\implies Q \\mapsto \\lambda^{k_Q} Q \\wedge \\forall q \\",
+  "provisional": "folded"
+ },
+ {
+  "tag": "FT.60",
+  "title": "The multiplicity map: conditions, ladders, basis-relativity, and the honesty witnesses",
+  "tok_score": 0.2657,
+  "n_ids": 23,
+  "rare_ids": [
+   "I_k+1",
+   "T_m",
+   "kappa_0",
+   "d_12",
+   "Theta_R",
+   "k_1",
+   "k_2",
+   "sum_m",
+   "W_i",
+   "varepsilon_q"
+  ],
+  "n_rare": 10,
+  "rare_with_df": [
+   [
+    "I_k+1",
+    1
+   ],
+   [
+    "T_m",
+    1
+   ],
+   [
+    "kappa_0",
+    1
+   ],
+   [
+    "d_12",
+    2
+   ],
+   [
+    "Theta_R",
+    4
+   ],
+   [
+    "k_1",
+    4
+   ],
+   [
+    "k_2",
+    4
+   ],
+   [
+    "sum_m",
+    5
+   ],
+   [
+    "W_i",
+    20
+   ],
+   [
+    "varepsilon_q",
+    22
+   ]
+  ],
+  "loci": [
+   {
+    "id": "T.FR.1.3",
+    "recall": 0.4842,
+    "n": 5,
+    "matched": [
+     "I_k+1",
+     "Theta_R",
+     "k_1",
+     "k_2",
+     "W_i"
+    ],
+    "hdr": [
+     "W_i"
+    ]
+   },
+   {
+    "id": "T.FR.1.1",
+    "recall": 0.2358,
+    "n": 2,
+    "matched": [
+     "kappa_0",
+     "d_12"
+    ],
+    "hdr": [
+     "kappa_0",
+     "d_12"
+    ]
+   },
+   {
+    "id": "T.HD.11.2",
+    "recall": 0.1975,
+    "n": 2,
+    "matched": [
+     "k_1",
+     "k_2"
+    ],
+    "hdr": []
+   }
+  ],
+  "tok_nearest": "T.FR.1.3",
+  "nearest_head": "\\Psi,W_i^{(k)},m_{\\mathrm{pole}}^2(m) \\Bigl( \\bigl( R : \\mathbb{Z} \\to \\tfrac{1}{2}\\mathbb{Z} \\wedge \\forall a,b : R(a + b) = R(a) + R(b) \\wedge R(1) = \\tfrac{1}{2} \\bigr) \\iff \\forall k \\in \\mathbb{Z} : R(k) = \\frac{k}{2} \\Bigr) \\wedge \\Bigl( \\bigl[ k(c) \\big",
+  "provisional": "folded"
+ },
+ {
+  "tag": "FT.90",
+  "title": "The resolution ladder: no-hair from the channel bound, and the chiral merger refuted",
+  "tok_score": 0.2702,
+  "n_ids": 17,
+  "rare_ids": [
+   "I_oleftarrowSi",
+   "Pi_v",
+   "q_core",
+   "Theta_int",
+   "log_2",
+   "sigma_e",
+   "m_hid"
+  ],
+  "n_rare": 7,
+  "rare_with_df": [
+   [
+    "I_oleftarrowSi",
+    3
+   ],
+   [
+    "Pi_v",
+    3
+   ],
+   [
+    "q_core",
+    5
+   ],
+   [
+    "Theta_int",
+    6
+   ],
+   [
+    "log_2",
+    7
+   ],
+   [
+    "sigma_e",
+    12
+   ],
+   [
+    "m_hid",
+    21
+   ]
+  ],
+  "loci": [
+   {
+    "id": "D.FR.0.2",
+    "recall": 0.4166,
+    "n": 3,
+    "matched": [
+     "Pi_v",
+     "Theta_int",
+     "m_hid"
+    ],
+    "hdr": [
+     "Pi_v",
+     "Theta_int",
+     "m_hid"
+    ]
+   },
+   {
+    "id": "T.HD.0.3",
+    "recall": 0.4166,
+    "n": 3,
+    "matched": [
+     "Pi_v",
+     "Theta_int",
+     "m_hid"
+    ],
+    "hdr": [
+     "m_hid"
+    ]
+   },
+   {
+    "id": "T.FR.0.3",
+    "recall": 0.3146,
+    "n": 2,
+    "matched": [
+     "Pi_v",
+     "Theta_int"
+    ],
+    "hdr": [
+     "Pi_v"
+    ]
+   }
+  ],
+  "tok_nearest": "D.FR.0.2",
+  "nearest_head": "\\mathfrak{F}_\\circ,\\Pi_v,m_{\\mathrm{hid}},\\Theta_{\\mathrm{int}} \\mathfrak{F}_\\circ \\subseteq \\mathcal{Q} \\wedge E_{\\mathrm{tot}}, E_{\\mathrm{vis}}, I_{\\mathrm{hid}}, m_{\\mathrm{hid}}, \\Theta_{\\mathrm{int}} : \\mathcal{M}(\\Sigma) \\to \\mathbb{R} \\wedge \\mathrm{Ho",
+  "provisional": "folded"
+ },
+ {
+  "tag": "BM.67",
+  "title": "The holonomy lift attempted: the derived $\\mathbb Z_2$ sector, the angle-free force census, and the two-torsion obstruction",
+  "tok_score": 0.2745,
+  "n_ids": 74,
+  "rare_ids": [
+   "F_EM",
+   "N_pi",
+   "gamma_1",
+   "gamma_2",
+   "Hol_int",
+   "q_i",
+   "F_G",
+   "F_J^pm",
+   "ialpha_e",
+   "F_W",
+   "delta_v",
+   "Theta_R"
+  ],
+  "n_rare": 19,
+  "rare_with_df": [
+   [
+    "F_EM",
+    1
+   ],
+   [
+    "N_pi",
+    1
+   ],
+   [
+    "gamma_1",
+    1
+   ],
+   [
+    "gamma_2",
+    1
+   ],
+   [
+    "Hol_int",
+    1
+   ],
+   [
+    "q_i",
+    2
+   ],
+   [
+    "F_G",
+    2
+   ],
+   [
+    "F_J^pm",
+    2
+   ],
+   [
+    "ialpha_e",
+    2
+   ],
+   [
+    "F_W",
+    3
+   ],
+   [
+    "delta_v",
+    4
+   ],
+   [
+    "Theta_R",
+    4
+   ]
+  ],
+  "loci": [
+   {
+    "id": "T.HD.7.2",
+    "recall": 0.2277,
+    "n": 4,
+    "matched": [
+     "N_pi",
+     "gamma_1",
+     "gamma_2",
+     "D_S"
+    ],
+    "hdr": [
+     "D_S"
+    ]
+   },
+   {
+    "id": "T.HD.7.3",
+    "recall": 0.1331,
+    "n": 3,
+    "matched": [
+     "Theta_R",
+     "Z_2",
+     "D_S"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "D.QB.1.5",
+    "recall": 0.1186,
+    "n": 2,
+    "matched": [
+     "F_EM",
+     "F_G"
+    ],
+    "hdr": []
+   }
+  ],
+  "tok_nearest": "T.BO.4.4",
+  "nearest_head": "\\mathfrak{S},\\mathfrak{h}_0 \\bigl( \\mathfrak{S}(Z[\\mathbf{F}_\\oplus, M_\\oplus]) \\neq \\emptyset \\bigr) \\wedge \\Bigl( \\forall \\lambda \\in \\mathbb{R}_{>0} : \\bigl( \\mathfrak{h}_0 \\mapsto \\lambda \\mathfrak{h}_0 \\implies Q \\mapsto \\lambda^{k_Q} Q \\wedge \\forall q \\",
+  "provisional": "folded"
+ },
+ {
+  "tag": "FT.94",
+  "title": "The chiral mass spectrum: not constructible as chiral, exact as a statistic, and the fourth hierarchy negative",
+  "tok_score": 0.2754,
+  "n_ids": 12,
+  "rare_ids": [
+   "m_A^2",
+   "F_H",
+   "log_2"
+  ],
+  "n_rare": 3,
+  "rare_with_df": [
+   [
+    "m_A^2",
+    1
+   ],
+   [
+    "F_H",
+    2
+   ],
+   [
+    "log_2",
+    7
+   ]
+  ],
+  "loci": [
+   {
+    "id": "T.BO.3.3",
+    "recall": 0.3831,
+    "n": 1,
+    "matched": [
+     "m_A^2"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "D.QB.1.5",
+    "recall": 0.3471,
+    "n": 1,
+    "matched": [
+     "F_H"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "T.QB.1.4",
+    "recall": 0.3471,
+    "n": 1,
+    "matched": [
+     "F_H"
+    ],
+    "hdr": []
+   }
+  ],
+  "tok_nearest": "T.BO.4.4",
+  "nearest_head": "\\mathfrak{S},\\mathfrak{h}_0 \\bigl( \\mathfrak{S}(Z[\\mathbf{F}_\\oplus, M_\\oplus]) \\neq \\emptyset \\bigr) \\wedge \\Bigl( \\forall \\lambda \\in \\mathbb{R}_{>0} : \\bigl( \\mathfrak{h}_0 \\mapsto \\lambda \\mathfrak{h}_0 \\implies Q \\mapsto \\lambda^{k_Q} Q \\wedge \\forall q \\",
+  "provisional": "folded"
+ },
+ {
+  "tag": "FT.96",
+  "title": "The reversal-chirality census of the cover sector",
+  "tok_score": 0.2767,
+  "n_ids": 1,
+  "rare_ids": [],
+  "n_rare": 0,
+  "rare_with_df": [],
+  "loci": [],
+  "tok_nearest": "D.FR.2.2",
+  "nearest_head": "Z_\\Gamma^{E1},Z_\\Gamma^{E2},\\Omega_{\\mathcal{O}},m_A,m_B N_{E1}, N_{E2} : \\mathcal{P}(E_{\\mathrm{dir}}(\\Gamma)) \\to \\tau \\wedge Z_\\Gamma^{E1}, Z_\\Gamma^{E2} \\in \\mathbb{Z} \\wedge \\Omega_{\\mathcal{O}} \\in \\tau_+ \\wedge m_A, m_B \\in \\mathbb{R} N_{E1}(R) := \\bigl",
+  "provisional": "absent"
+ },
+ {
+  "tag": "BM.108",
+  "title": "The CP-conjugate chain: the reversal census, the T-block, the exact phase, and the forced conjugate",
+  "tok_score": 0.2829,
+  "n_ids": 23,
+  "rare_ids": [
+   "Q_EM",
+   "mu_CP",
+   "K_1",
+   "W_n",
+   "r_i",
+   "tau_n",
+   "V_eff",
+   "q_core",
+   "Theta_int",
+   "r_s",
+   "q_EM",
+   "P_R"
+  ],
+  "n_rare": 13,
+  "rare_with_df": [
+   [
+    "Q_EM",
+    2
+   ],
+   [
+    "mu_CP",
+    3
+   ],
+   [
+    "K_1",
+    3
+   ],
+   [
+    "W_n",
+    3
+   ],
+   [
+    "r_i",
+    3
+   ],
+   [
+    "tau_n",
+    5
+   ],
+   [
+    "V_eff",
+    5
+   ],
+   [
+    "q_core",
+    5
+   ],
+   [
+    "Theta_int",
+    6
+   ],
+   [
+    "r_s",
+    7
+   ],
+   [
+    "q_EM",
+    15
+   ],
+   [
+    "P_R",
+    16
+   ]
+  ],
+  "loci": [
+   {
+    "id": "T.BO.2.3",
+    "recall": 0.2901,
+    "n": 4,
+    "matched": [
+     "Q_EM",
+     "q_core",
+     "q_EM",
+     "P_R"
+    ],
+    "hdr": [
+     "Q_EM",
+     "q_core",
+     "q_EM"
+    ]
+   },
+   {
+    "id": "D.BO.2.2",
+    "recall": 0.2321,
+    "n": 3,
+    "matched": [
+     "Q_EM",
+     "q_core",
+     "q_EM"
+    ],
+    "hdr": [
+     "Q_EM",
+     "q_core"
+    ]
+   },
+   {
+    "id": "D.HD.2.1",
+    "recall": 0.205,
+    "n": 3,
+    "matched": [
+     "V_eff",
+     "r_s",
+     "m_hid"
+    ],
+    "hdr": [
+     "V_eff",
+     "r_s"
+    ]
+   }
+  ],
+  "tok_nearest": "D.HD.9.1",
+  "nearest_head": "G_E,e_{\\mathrm{run}},D_p,w_{\\mathrm{mat}},P_{\\mathrm{mat}},H_Q,\\Delta_g^{\\mathrm{crit}},\\mathcal{R}_{\\mathrm{mat}},\\varepsilon_\\ast,P_{\\mathsf{g}} G_E, e_{\\mathrm{run}}, \\varepsilon_{\\mathrm{eff}}, \\Delta_g^{\\mathrm{crit}}, \\mathcal{R}_{\\mathrm{mat}}, \\varepsi",
+  "provisional": "folded"
+ },
+ {
+  "tag": "CT3.22a",
+  "title": "Subnetwork confinement: the domain restriction, all-or-nothing, and the converse",
+  "tok_score": 0.2838,
+  "n_ids": 11,
+  "rare_ids": [
+   "alpha_EM",
+   "sum_substack",
+   "T_a"
+  ],
+  "n_rare": 3,
+  "rare_with_df": [
+   [
+    "alpha_EM",
+    3
+   ],
+   [
+    "sum_substack",
+    4
+   ],
+   [
+    "T_a",
+    9
+   ]
+  ],
+  "loci": [
+   {
+    "id": "T.FR.0.5",
+    "recall": 0.6535,
+    "n": 2,
+    "matched": [
+     "alpha_EM",
+     "T_a"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "D.BO.2.1",
+    "recall": 0.3666,
+    "n": 1,
+    "matched": [
+     "alpha_EM"
+    ],
+    "hdr": [
+     "alpha_EM"
+    ]
+   },
+   {
+    "id": "T.BO.2.1",
+    "recall": 0.3666,
+    "n": 1,
+    "matched": [
+     "alpha_EM"
+    ],
+    "hdr": [
+     "alpha_EM"
+    ]
+   }
+  ],
+  "tok_nearest": "D.QB.1.6",
+  "nearest_head": "w,Z,\\mathfrak{U}_\\star w : \\mathfrak{C}(\\mathcal{R}) \\to \\mathbb{C} \\wedge Z : \\mathcal{P}(\\mathcal{Q}^2) \\to \\mathbb{C} \\wedge Z_n : \\mathcal{P}(\\mathcal{Q}^2) \\to \\mathbb{C} \\wedge \\mathfrak{U}_\\star \\subseteq \\mathfrak{C}(\\mathcal{R}) w(C) := \\mathcal{J}(C)",
+  "provisional": "carried"
+ },
+ {
+  "tag": "BM.8",
+  "title": "The continuum promotion: the hop becomes a translation, the $C_3$ becomes $SO(3)$, the tick stays an arrow, and the gauge algebras were never discrete",
+  "tok_score": 0.2874,
+  "n_ids": 46,
+  "rare_ids": [
+   "U_ij",
+   "H_1",
+   "X_j",
+   "T_ell",
+   "W_j",
+   "D_ell",
+   "H_2",
+   "g_0i",
+   "q_ij",
+   "N_i",
+   "C_3",
+   "tau_n"
+  ],
+  "n_rare": 23,
+  "rare_with_df": [
+   [
+    "U_ij",
+    1
+   ],
+   [
+    "H_1",
+    1
+   ],
+   [
+    "X_j",
+    1
+   ],
+   [
+    "T_ell",
+    2
+   ],
+   [
+    "W_j",
+    2
+   ],
+   [
+    "D_ell",
+    3
+   ],
+   [
+    "H_2",
+    3
+   ],
+   [
+    "g_0i",
+    3
+   ],
+   [
+    "q_ij",
+    3
+   ],
+   [
+    "N_i",
+    4
+   ],
+   [
+    "C_3",
+    4
+   ],
+   [
+    "tau_n",
+    5
+   ]
+  ],
+  "loci": [
+   {
+    "id": "T.FR.6.5",
+    "recall": 0.384,
+    "n": 9,
+    "matched": [
+     "U_ij",
+     "X_j",
+     "W_j",
+     "W_1",
+     "a_00",
+     "W_2",
+     "W_3",
+     "E_0",
+     "W_i"
+    ],
+    "hdr": [
+     "U_ij"
+    ]
+   },
+   {
+    "id": "D.QB.1.1",
+    "recall": 0.2371,
+    "n": 6,
+    "matched": [
+     "q_ij",
+     "N_i",
+     "a_00",
+     "w_i",
+     "E_0",
+     "W_i"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "T.HD.1.2",
+    "recall": 0.1592,
+    "n": 4,
+    "matched": [
+     "T_ell",
+     "D_ell",
+     "E_0",
+     "sum_j"
+    ],
+    "hdr": [
+     "D_ell"
+    ]
+   }
+  ],
+  "tok_nearest": "T.AT.12.3",
+  "nearest_head": "\\Sigma_{(ij)},\\Pi_k,\\mathfrak{D}_{\\mathrm{floor}} \\Bigl( \\forall n \\in \\tau_{\\ge 2} : \\operatorname{End}_{\\mathrm{SU}(2)}\\bigl((\\mathbb{C}^2)^{\\otimes n}\\bigr) = \\mathrm{span}_{\\mathbb{C}}\\{\\hat{P}_\\sigma : \\sigma \\in S_n\\} \\wedge \\Pi_n = \\Pi_{j = n/2} \\wedge ",
+  "provisional": "folded"
+ },
+ {
+  "tag": "FT.50",
+  "title": "Composition and gluing laws",
+  "tok_score": 0.2894,
+  "n_ids": 26,
+  "rare_ids": [
+   "K_2",
+   "c_i",
+   "d_12",
+   "E_i",
+   "K_1",
+   "Z_2",
+   "E_dir",
+   "m_hid"
+  ],
+  "n_rare": 8,
+  "rare_with_df": [
+   [
+    "K_2",
+    1
+   ],
+   [
+    "c_i",
+    1
+   ],
+   [
+    "d_12",
+    2
+   ],
+   [
+    "E_i",
+    2
+   ],
+   [
+    "K_1",
+    3
+   ],
+   [
+    "Z_2",
+    8
+   ],
+   [
+    "E_dir",
+    9
+   ],
+   [
+    "m_hid",
+    21
+   ]
+  ],
+  "loci": [
+   {
+    "id": "T.QB.1.5",
+    "recall": 0.2833,
+    "n": 2,
+    "matched": [
+     "K_2",
+     "K_1"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "T.HD.7.3",
+    "recall": 0.1831,
+    "n": 2,
+    "matched": [
+     "Z_2",
+     "m_hid"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "D.HD.0.1",
+    "recall": 0.1536,
+    "n": 1,
+    "matched": [
+     "c_i"
+    ],
+    "hdr": []
+   }
+  ],
+  "tok_nearest": "D.HD.11.2",
+  "nearest_head": "\\mathfrak{u},\\mathbb{M},\\lambda^{(n)},W_n,\\mathcal{T}_0,\\Gamma_{\\mathrm{res}} \\mathfrak{u} \\in \\mathbb{R}_{>0} \\wedge \\mathbb{M} : \\mathbf{Set} \\wedge \\lambda^{(n)} : \\mathcal{S}^n \\to \\mathbb{M} \\wedge W_n : \\mathbb{Z} \\to \\tau \\wedge \\mathcal{T}_0, \\mathcal{",
+  "provisional": "folded"
+ },
+ {
+  "tag": "FT.73",
+  "title": "The bridge audit: dielectric non-existence, the field-degree no-go, and the surviving species",
+  "tok_score": 0.2923,
+  "n_ids": 20,
+  "rare_ids": [
+   "K_2",
+   "Z_4",
+   "n_i",
+   "beta_1",
+   "m_eff",
+   "alpha_EM",
+   "Theta_R",
+   "rho_D^-",
+   "c_k",
+   "m_pole",
+   "sigma_2",
+   "c_1"
+  ],
+  "n_rare": 16,
+  "rare_with_df": [
+   [
+    "K_2",
+    1
+   ],
+   [
+    "Z_4",
+    1
+   ],
+   [
+    "n_i",
+    1
+   ],
+   [
+    "beta_1",
+    2
+   ],
+   [
+    "m_eff",
+    2
+   ],
+   [
+    "alpha_EM",
+    3
+   ],
+   [
+    "Theta_R",
+    4
+   ],
+   [
+    "rho_D^-",
+    4
+   ],
+   [
+    "c_k",
+    5
+   ],
+   [
+    "m_pole",
+    7
+   ],
+   [
+    "sigma_2",
+    7
+   ],
+   [
+    "c_1",
+    8
+   ]
+  ],
+  "loci": [
+   {
+    "id": "T.HD.7.3",
+    "recall": 0.1615,
+    "n": 3,
+    "matched": [
+     "Theta_R",
+     "m_pole",
+     "m_hid"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "D.FR.1.1",
+    "recall": 0.1205,
+    "n": 2,
+    "matched": [
+     "Theta_R",
+     "m_pole"
+    ],
+    "hdr": [
+     "m_pole"
+    ]
+   },
+   {
+    "id": "T.FR.1.3",
+    "recall": 0.1205,
+    "n": 2,
+    "matched": [
+     "Theta_R",
+     "m_pole"
+    ],
+    "hdr": [
+     "m_pole"
+    ]
+   }
+  ],
+  "tok_nearest": "T.BO.4.4",
+  "nearest_head": "\\mathfrak{S},\\mathfrak{h}_0 \\bigl( \\mathfrak{S}(Z[\\mathbf{F}_\\oplus, M_\\oplus]) \\neq \\emptyset \\bigr) \\wedge \\Bigl( \\forall \\lambda \\in \\mathbb{R}_{>0} : \\bigl( \\mathfrak{h}_0 \\mapsto \\lambda \\mathfrak{h}_0 \\implies Q \\mapsto \\lambda^{k_Q} Q \\wedge \\forall q \\",
+  "provisional": "folded"
+ },
+ {
+  "tag": "FT.44",
+  "title": "Duality signature and the floor taxonomy",
+  "tok_score": 0.2975,
+  "n_ids": 8,
+  "rare_ids": [
+   "Sigma_L",
+   "m_hid"
+  ],
+  "n_rare": 2,
+  "rare_with_df": [
+   [
+    "Sigma_L",
+    1
+   ],
+   [
+    "m_hid",
+    21
+   ]
+  ],
+  "loci": [
+   {
+    "id": "T.HD.15.3",
+    "recall": 0.6619,
+    "n": 1,
+    "matched": [
+     "Sigma_L"
+    ],
+    "hdr": [
+     "Sigma_L"
+    ]
+   },
+   {
+    "id": "D.FR.0.2",
+    "recall": 0.3381,
+    "n": 1,
+    "matched": [
+     "m_hid"
+    ],
+    "hdr": [
+     "m_hid"
+    ]
+   },
+   {
+    "id": "D.HD.11.2",
+    "recall": 0.3381,
+    "n": 1,
+    "matched": [
+     "m_hid"
+    ],
+    "hdr": []
+   }
+  ],
+  "tok_nearest": "D.IT.5.1",
+  "nearest_head": "E_{\\mathrm{int}}^{\\mathrm{tree}},D_m,P_{\\min},S_\\Xi,\\mathcal{R}_{\\mathrm{lock}} E_{\\mathrm{int}}^{\\mathrm{tree}} : \\tau^2 \\to \\tau \\wedge D_m \\in \\mathbb{Q}[z]/(\\Phi_n(z)) \\wedge P_{\\min} \\in \\mathbb{Q}[z] \\wedge S_\\Xi : \\tau_+ \\to \\tau_+ \\wedge \\mathcal{R}_{\\",
+  "provisional": "carried"
+ },
+ {
+  "tag": "Def-H.22",
+  "title": "The explicit boundary realization (corolla and separated patterns)",
+  "tok_score": 0.2992,
+  "n_ids": 18,
+  "rare_ids": [
+   "w_e",
+   "iota_Sigma",
+   "iota_n",
+   "e_j",
+   "q_core",
+   "f_v",
+   "e_1",
+   "sigma_e"
+  ],
+  "n_rare": 8,
+  "rare_with_df": [
+   [
+    "w_e",
+    1
+   ],
+   [
+    "iota_Sigma",
+    2
+   ],
+   [
+    "iota_n",
+    3
+   ],
+   [
+    "e_j",
+    5
+   ],
+   [
+    "q_core",
+    5
+   ],
+   [
+    "f_v",
+    6
+   ],
+   [
+    "e_1",
+    11
+   ],
+   [
+    "sigma_e",
+    12
+   ]
+  ],
+  "loci": [
+   {
+    "id": "T.BO.2.3",
+    "recall": 0.4421,
+    "n": 4,
+    "matched": [
+     "e_j",
+     "q_core",
+     "e_1",
+     "sigma_e"
+    ],
+    "hdr": [
+     "q_core"
+    ]
+   },
+   {
+    "id": "D.FR.0.3",
+    "recall": 0.4408,
+    "n": 3,
+    "matched": [
+     "w_e",
+     "iota_Sigma",
+     "iota_n"
+    ],
+    "hdr": [
+     "iota_Sigma"
+    ]
+   },
+   {
+    "id": "D.BO.2.2",
+    "recall": 0.3201,
+    "n": 3,
+    "matched": [
+     "q_core",
+     "e_1",
+     "sigma_e"
+    ],
+    "hdr": [
+     "q_core"
+    ]
+   }
+  ],
+  "tok_nearest": "D.FR.0.3",
+  "nearest_head": "\\mathcal{H}_{\\mathfrak{s}}(\\Sigma),\\iota_\\Sigma,\\mathcal{H}_{\\mathfrak{s}}^\\circ(\\Sigma) N : \\mathcal{P}(\\mathcal{Q}) \\to \\tau \\wedge \\mathcal{H}_{\\mathfrak{s}}(\\Sigma), \\mathcal{H}_{\\mathfrak{s}}^\\circ(\\Sigma) : \\mathbf{Set} \\wedge \\iota_\\Sigma : \\mathfrak{u}",
+  "provisional": "folded"
+ },
+ {
+  "tag": "BM.123",
+  "title": "The annihilation channel: the reverse move, the entropy destination, and the closure of the cross-section residue",
+  "tok_score": 0.2998,
+  "n_ids": 16,
+  "rare_ids": [
+   "S_raw",
+   "varepsilon_eff",
+   "Gamma_tr",
+   "T_0",
+   "rho_circ",
+   "varepsilon_EM",
+   "varepsilon_q"
+  ],
+  "n_rare": 7,
+  "rare_with_df": [
+   [
+    "S_raw",
+    1
+   ],
+   [
+    "varepsilon_eff",
+    1
+   ],
+   [
+    "Gamma_tr",
+    3
+   ],
+   [
+    "T_0",
+    7
+   ],
+   [
+    "rho_circ",
+    12
+   ],
+   [
+    "varepsilon_EM",
+    17
+   ],
+   [
+    "varepsilon_q",
+    22
+   ]
+  ],
+  "loci": [
+   {
+    "id": "D.HD.11.2",
+    "recall": 0.3937,
+    "n": 3,
+    "matched": [
+     "Gamma_tr",
+     "T_0",
+     "varepsilon_q"
+    ],
+    "hdr": [
+     "T_0"
+    ]
+   },
+   {
+    "id": "D.HD.5.1",
+    "recall": 0.3638,
+    "n": 3,
+    "matched": [
+     "Gamma_tr",
+     "varepsilon_EM",
+     "varepsilon_q"
+    ],
+    "hdr": [
+     "Gamma_tr",
+     "varepsilon_EM"
+    ]
+   },
+   {
+    "id": "D.HD.9.1",
+    "recall": 0.2972,
+    "n": 2,
+    "matched": [
+     "varepsilon_eff",
+     "varepsilon_EM"
+    ],
+    "hdr": []
+   }
+  ],
+  "tok_nearest": "D.HD.11.2",
+  "nearest_head": "\\mathfrak{u},\\mathbb{M},\\lambda^{(n)},W_n,\\mathcal{T}_0,\\Gamma_{\\mathrm{res}} \\mathfrak{u} \\in \\mathbb{R}_{>0} \\wedge \\mathbb{M} : \\mathbf{Set} \\wedge \\lambda^{(n)} : \\mathcal{S}^n \\to \\mathbb{M} \\wedge W_n : \\mathbb{Z} \\to \\tau \\wedge \\mathcal{T}_0, \\mathcal{",
+  "provisional": "folded"
+ },
+ {
+  "tag": "FT.107",
+  "title": "The observable sectors and the mass expectation",
+  "tok_score": 0.2998,
+  "n_ids": 5,
+  "rare_ids": [],
+  "n_rare": 0,
+  "rare_with_df": [],
+  "loci": [],
+  "tok_nearest": "T.AT.12.3",
+  "nearest_head": "\\Sigma_{(ij)},\\Pi_k,\\mathfrak{D}_{\\mathrm{floor}} \\Bigl( \\forall n \\in \\tau_{\\ge 2} : \\operatorname{End}_{\\mathrm{SU}(2)}\\bigl((\\mathbb{C}^2)^{\\otimes n}\\bigr) = \\mathrm{span}_{\\mathbb{C}}\\{\\hat{P}_\\sigma : \\sigma \\in S_n\\} \\wedge \\Pi_n = \\Pi_{j = n/2} \\wedge ",
+  "provisional": "absent"
+ },
+ {
+  "tag": "FT.64",
+  "title": "The filter chain and the per-solid loop lattices",
+  "tok_score": 0.3002,
+  "n_ids": 31,
+  "rare_ids": [
+   "kappa_0",
+   "Gamma_S",
+   "Theta_int",
+   "Z_2"
+  ],
+  "n_rare": 4,
+  "rare_with_df": [
+   [
+    "kappa_0",
+    1
+   ],
+   [
+    "Gamma_S",
+    2
+   ],
+   [
+    "Theta_int",
+    6
+   ],
+   [
+    "Z_2",
+    8
+   ]
+  ],
+  "loci": [
+   {
+    "id": "T.FR.1.1",
+    "recall": 0.3014,
+    "n": 1,
+    "matched": [
+     "kappa_0"
+    ],
+    "hdr": [
+     "kappa_0"
+    ]
+   },
+   {
+    "id": "D.FR.2.1",
+    "recall": 0.2731,
+    "n": 1,
+    "matched": [
+     "Gamma_S"
+    ],
+    "hdr": [
+     "Gamma_S"
+    ]
+   },
+   {
+    "id": "T.AT.8.2",
+    "recall": 0.2731,
+    "n": 1,
+    "matched": [
+     "Gamma_S"
+    ],
+    "hdr": []
+   }
+  ],
+  "tok_nearest": "D.FR.0.4",
+  "nearest_head": "\\mathcal{A}(\\Sigma;C),\\mathcal{K}_\\Sigma,\\mathcal{P}_M^{(\\Sigma)},Z_\\Sigma \\mathcal{A}_\\Sigma : \\mathcal{P}(\\mathcal{Q}) \\times \\mathfrak{C}(\\mathcal{R}) \\to \\mathcal{P}(\\mathfrak{I}_{\\mathbf{F}}) \\wedge \\mathcal{K}_\\Sigma \\subseteq \\mathcal{K}_A \\wedge \\mathc",
+  "provisional": "folded"
+ },
+ {
+  "tag": "FT.95",
+  "title": "Flicker chirality: the tautology, the absent trajectory, and the zero-expectation theorem",
+  "tok_score": 0.3002,
+  "n_ids": 14,
+  "rare_ids": [
+   "q_core",
+   "sum_R",
+   "Z_2"
+  ],
+  "n_rare": 3,
+  "rare_with_df": [
+   [
+    "q_core",
+    5
+   ],
+   [
+    "sum_R",
+    7
+   ],
+   [
+    "Z_2",
+    8
+   ]
+  ],
+  "loci": [
+   {
+    "id": "D.BO.2.2",
+    "recall": 0.3546,
+    "n": 1,
+    "matched": [
+     "q_core"
+    ],
+    "hdr": [
+     "q_core"
+    ]
+   },
+   {
+    "id": "D.FR.6.1",
+    "recall": 0.3546,
+    "n": 1,
+    "matched": [
+     "q_core"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "D.HD.0.1",
+    "recall": 0.3546,
+    "n": 1,
+    "matched": [
+     "q_core"
+    ],
+    "hdr": []
+   }
+  ],
+  "tok_nearest": "T.FR.6.3",
+  "nearest_head": "\\mathbb{Z}_2^4,\\mathrm{CPT}|_{\\mathcal{H}_\\omega} \\bigl( \\langle \\omega, C_{\\mathrm{op}}, P_{\\mathrm{op}}, \\Theta_{\\mathfrak{L}} \\rangle \\cong \\mathbb{Z}_2^4 \\bigr) \\wedge \\Bigl( \\forall C \\in \\mathfrak{C}(\\mathcal{R}) : w(C_{\\mathrm{op}} C) = (-1)^{|E_C|} w(C",
+  "provisional": "folded"
+ },
+ {
+  "tag": "FT.70",
+  "title": "The flicker phase diagram: unique crossover, computed boundaries, the polygon limit",
+  "tok_score": 0.3004,
+  "n_ids": 20,
+  "rare_ids": [
+   "L_Gamma",
+   "m_eff",
+   "F_Gamma",
+   "B_Gamma",
+   "P_4",
+   "max_v",
+   "f_adm",
+   "P_5",
+   "k_v"
+  ],
+  "n_rare": 9,
+  "rare_with_df": [
+   [
+    "L_Gamma",
+    1
+   ],
+   [
+    "m_eff",
+    2
+   ],
+   [
+    "F_Gamma",
+    2
+   ],
+   [
+    "B_Gamma",
+    3
+   ],
+   [
+    "P_4",
+    3
+   ],
+   [
+    "max_v",
+    3
+   ],
+   [
+    "f_adm",
+    4
+   ],
+   [
+    "P_5",
+    4
+   ],
+   [
+    "k_v",
+    4
+   ]
+  ],
+  "loci": [
+   {
+    "id": "D.FR.2.1",
+    "recall": 0.4585,
+    "n": 4,
+    "matched": [
+     "L_Gamma",
+     "F_Gamma",
+     "B_Gamma",
+     "k_v"
+    ],
+    "hdr": [
+     "F_Gamma",
+     "B_Gamma"
+    ]
+   },
+   {
+    "id": "T.FR.2.3",
+    "recall": 0.3353,
+    "n": 3,
+    "matched": [
+     "F_Gamma",
+     "B_Gamma",
+     "max_v"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "T.AT.11.2",
+    "recall": 0.2122,
+    "n": 2,
+    "matched": [
+     "max_v",
+     "k_v"
+    ],
+    "hdr": []
+   }
+  ],
+  "tok_nearest": "T.BO.4.4",
+  "nearest_head": "\\mathfrak{S},\\mathfrak{h}_0 \\bigl( \\mathfrak{S}(Z[\\mathbf{F}_\\oplus, M_\\oplus]) \\neq \\emptyset \\bigr) \\wedge \\Bigl( \\forall \\lambda \\in \\mathbb{R}_{>0} : \\bigl( \\mathfrak{h}_0 \\mapsto \\lambda \\mathfrak{h}_0 \\implies Q \\mapsto \\lambda^{k_Q} Q \\wedge \\forall q \\",
+  "provisional": "folded"
+ },
+ {
+  "tag": "Def-BM.13",
+  "title": "The constituent transport refinement of the rest input (the construction)",
+  "tok_score": 0.3017,
+  "n_ids": 43,
+  "rare_ids": [
+   "Sigma_cl",
+   "m_B",
+   "q_i",
+   "sigma_s",
+   "sigma_t",
+   "q_3",
+   "m_rest",
+   "aleph_v",
+   "q_1",
+   "q_2",
+   "sum_substack",
+   "c_2"
+  ],
+  "n_rare": 24,
+  "rare_with_df": [
+   [
+    "Sigma_cl",
+    1
+   ],
+   [
+    "m_B",
+    1
+   ],
+   [
+    "q_i",
+    2
+   ],
+   [
+    "sigma_s",
+    2
+   ],
+   [
+    "sigma_t",
+    2
+   ],
+   [
+    "q_3",
+    2
+   ],
+   [
+    "m_rest",
+    4
+   ],
+   [
+    "aleph_v",
+    4
+   ],
+   [
+    "q_1",
+    4
+   ],
+   [
+    "q_2",
+    4
+   ],
+   [
+    "sum_substack",
+    4
+   ],
+   [
+    "c_2",
+    5
+   ]
+  ],
+  "loci": [
+   {
+    "id": "D.HD.9.1",
+    "recall": 0.3023,
+    "n": 7,
+    "matched": [
+     "q_3",
+     "q_i",
+     "q_1",
+     "q_2",
+     "prod_i",
+     "m_q",
+     "varepsilon_EM"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "D.QB.1.4",
+    "recall": 0.2509,
+    "n": 6,
+    "matched": [
+     "sigma_s",
+     "sigma_t",
+     "aleph_v",
+     "f_v",
+     "sigma_e",
+     "q_EM"
+    ],
+    "hdr": [
+     "f_v",
+     "q_EM"
+    ]
+   },
+   {
+    "id": "T.HD.6.1",
+    "recall": 0.2436,
+    "n": 7,
+    "matched": [
+     "aleph_v",
+     "f_v",
+     "e_k",
+     "e_1",
+     "q_EM",
+     "varepsilon_EM",
+     "sum_i"
+    ],
+    "hdr": [
+     "aleph_v"
+    ]
+   }
+  ],
+  "tok_nearest": "D.HD.6.1",
+  "nearest_head": "\\Sigma_{\\mathrm{cl}},\\Sigma_{\\mathrm{B}},m_{\\mathrm{rest}}^{\\mathrm{ref}},\\varepsilon_{\\mathrm{crit}},\\Delta_g \\Sigma_{\\mathrm{cl}} : \\{-3,\\dots,3\\} \\to \\mathbb{R}_{\\ge 0} \\wedge \\Sigma_{\\mathrm{B}} \\in \\mathbb{R}_{>0} \\wedge m_{\\mathrm{rest}}^{\\mathrm{ref}} :",
+  "provisional": "folded"
+ },
+ {
+  "tag": "Def-EM.20",
+  "title": "The per-edge phase at crystallization",
+  "tok_score": 0.3039,
+  "n_ids": 11,
+  "rare_ids": [
+   "alpha_pq",
+   "ialpha_e",
+   "alpha_e",
+   "varepsilon_q"
+  ],
+  "n_rare": 4,
+  "rare_with_df": [
+   [
+    "alpha_pq",
+    1
+   ],
+   [
+    "ialpha_e",
+    2
+   ],
+   [
+    "alpha_e",
+    4
+   ],
+   [
+    "varepsilon_q",
+    22
+   ]
+  ],
+  "loci": [
+   {
+    "id": "D.QB.0.4",
+    "recall": 0.4685,
+    "n": 2,
+    "matched": [
+     "alpha_pq",
+     "varepsilon_q"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "D.QB.1.4",
+    "recall": 0.2826,
+    "n": 1,
+    "matched": [
+     "ialpha_e"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "T.IT.5.1",
+    "recall": 0.2826,
+    "n": 1,
+    "matched": [
+     "ialpha_e"
+    ],
+    "hdr": []
+   }
+  ],
+  "tok_nearest": "D.QB.0.4",
+  "nearest_head": "\\mathcal{R},\\mathcal{V},\\alpha \\varepsilon_q \\in [0,1] \\wedge \\mathcal{R}, E_{\\mathcal{R}}, \\mathcal{V} \\subseteq (\\mathcal{Q} \\times \\mathcal{Q}) \\setminus \\Delta_{\\mathcal{Q}} \\wedge n_{\\mathcal{R}} : \\mathcal{Q} \\to \\tau \\wedge \\alpha : \\mathcal{R} \\to \\Phi",
+  "provisional": "folded"
+ },
+ {
+  "tag": "FT.87",
+  "title": "The tumbling-model adjudication (external proposal, row by row)",
+  "tok_score": 0.3042,
+  "n_ids": 15,
+  "rare_ids": [
+   "Theta_R^2",
+   "Z_byp",
+   "mTheta_R",
+   "d_12",
+   "q_core",
+   "P_L",
+   "Z_2",
+   "P_R"
+  ],
+  "n_rare": 8,
+  "rare_with_df": [
+   [
+    "Theta_R^2",
+    1
+   ],
+   [
+    "Z_byp",
+    1
+   ],
+   [
+    "mTheta_R",
+    1
+   ],
+   [
+    "d_12",
+    2
+   ],
+   [
+    "q_core",
+    5
+   ],
+   [
+    "P_L",
+    8
+   ],
+   [
+    "Z_2",
+    8
+   ],
+   [
+    "P_R",
+    16
+   ]
+  ],
+  "loci": [
+   {
+    "id": "D.FR.6.1",
+    "recall": 0.3038,
+    "n": 3,
+    "matched": [
+     "q_core",
+     "P_L",
+     "P_R"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "T.FR.6.1",
+    "recall": 0.2917,
+    "n": 3,
+    "matched": [
+     "P_L",
+     "Z_2",
+     "P_R"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "D.HD.12.1",
+    "recall": 0.2367,
+    "n": 2,
+    "matched": [
+     "mTheta_R",
+     "P_R"
+    ],
+    "hdr": []
+   }
+  ],
+  "tok_nearest": "T.BO.4.4",
+  "nearest_head": "\\mathfrak{S},\\mathfrak{h}_0 \\bigl( \\mathfrak{S}(Z[\\mathbf{F}_\\oplus, M_\\oplus]) \\neq \\emptyset \\bigr) \\wedge \\Bigl( \\forall \\lambda \\in \\mathbb{R}_{>0} : \\bigl( \\mathfrak{h}_0 \\mapsto \\lambda \\mathfrak{h}_0 \\implies Q \\mapsto \\lambda^{k_Q} Q \\wedge \\forall q \\",
+  "provisional": "folded"
+ },
+ {
+  "tag": "FT.84",
+  "title": "The deficit table and the two-ceiling synthesis (audit pass D)",
+  "tok_score": 0.3044,
+  "n_ids": 4,
+  "rare_ids": [
+   "F_H",
+   "m_W"
+  ],
+  "n_rare": 2,
+  "rare_with_df": [
+   [
+    "F_H",
+    2
+   ],
+   [
+    "m_W",
+    2
+   ]
+  ],
+  "loci": [
+   {
+    "id": "D.QB.1.5",
+    "recall": 0.5,
+    "n": 1,
+    "matched": [
+     "F_H"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "T.BO.3.3",
+    "recall": 0.5,
+    "n": 1,
+    "matched": [
+     "m_W"
+    ],
+    "hdr": [
+     "m_W"
+    ]
+   },
+   {
+    "id": "T.BO.3.4",
+    "recall": 0.5,
+    "n": 1,
+    "matched": [
+     "m_W"
+    ],
+    "hdr": []
+   }
+  ],
+  "tok_nearest": "D.FR.1.1",
+  "nearest_head": "\\tilde{\\omega},\\mathcal{U}^{\\mathrm{spin}},m_{\\mathrm{pole}}^2 e_a \\in \\mathcal{T}^1_0(M) \\wedge \\omega_\\mu{}^{ab} \\in \\mathcal{T}^0_1(M) \\wedge \\mathcal{U}_c^{\\mathrm{spin}} \\in \\mathrm{SU}(2) \\wedge \\Theta_R : \\mathcal{P}_\\circ \\to \\mathbb{R} \\wedge \\hat{\\mu",
+  "provisional": "folded"
+ },
+ {
+  "tag": "FT.156",
+  "title": "The 3+1 asymmetry theorem: one signature datum at two loci, and the manifold structure as the chiral structure",
+  "tok_score": 0.3057,
+  "n_ids": 41,
+  "rare_ids": [
+   "U_ij",
+   "X_j",
+   "Z_2^4",
+   "alpha_Omega",
+   "g_ij",
+   "g_0i",
+   "g_00",
+   "q_ij",
+   "F_W",
+   "X_i",
+   "N_i",
+   "a_00"
+  ],
+  "n_rare": 24,
+  "rare_with_df": [
+   [
+    "U_ij",
+    1
+   ],
+   [
+    "X_j",
+    1
+   ],
+   [
+    "Z_2^4",
+    1
+   ],
+   [
+    "alpha_Omega",
+    1
+   ],
+   [
+    "g_ij",
+    3
+   ],
+   [
+    "g_0i",
+    3
+   ],
+   [
+    "g_00",
+    3
+   ],
+   [
+    "q_ij",
+    3
+   ],
+   [
+    "F_W",
+    3
+   ],
+   [
+    "X_i",
+    3
+   ],
+   [
+    "N_i",
+    4
+   ],
+   [
+    "a_00",
+    5
+   ]
+  ],
+  "loci": [
+   {
+    "id": "T.FR.6.5",
+    "recall": 0.3655,
+    "n": 9,
+    "matched": [
+     "U_ij",
+     "X_j",
+     "X_i",
+     "W_1",
+     "a_00",
+     "W_2",
+     "W_3",
+     "E_0",
+     "W_i"
+    ],
+    "hdr": [
+     "U_ij"
+    ]
+   },
+   {
+    "id": "D.QB.1.1",
+    "recall": 0.3545,
+    "n": 9,
+    "matched": [
+     "alpha_Omega",
+     "q_ij",
+     "N_i",
+     "a_00",
+     "delta_ij",
+     "w_i",
+     "g_munu",
+     "E_0",
+     "W_i"
+    ],
+    "hdr": [
+     "g_munu"
+    ]
+   },
+   {
+    "id": "T.FR.6.7",
+    "recall": 0.1888,
+    "n": 5,
+    "matched": [
+     "F_W",
+     "g_0i",
+     "w_i",
+     "E_0",
+     "W_i"
+    ],
+    "hdr": [
+     "F_W",
+     "g_0i"
+    ]
+   }
+  ],
+  "tok_nearest": "T.BO.4.4",
+  "nearest_head": "\\mathfrak{S},\\mathfrak{h}_0 \\bigl( \\mathfrak{S}(Z[\\mathbf{F}_\\oplus, M_\\oplus]) \\neq \\emptyset \\bigr) \\wedge \\Bigl( \\forall \\lambda \\in \\mathbb{R}_{>0} : \\bigl( \\mathfrak{h}_0 \\mapsto \\lambda \\mathfrak{h}_0 \\implies Q \\mapsto \\lambda^{k_Q} Q \\wedge \\forall q \\",
+  "provisional": "folded"
+ },
+ {
+  "tag": "FT.62",
+  "title": "The bidirectional rung audit (correction theorem)",
+  "tok_score": 0.3073,
+  "n_ids": 14,
+  "rare_ids": [
+   "v_1",
+   "Sigma_L",
+   "Sigma_P",
+   "I_hid",
+   "q_core",
+   "Theta_int",
+   "f_v",
+   "m_hid"
+  ],
+  "n_rare": 8,
+  "rare_with_df": [
+   [
+    "v_1",
+    1
+   ],
+   [
+    "Sigma_L",
+    1
+   ],
+   [
+    "Sigma_P",
+    1
+   ],
+   [
+    "I_hid",
+    4
+   ],
+   [
+    "q_core",
+    5
+   ],
+   [
+    "Theta_int",
+    6
+   ],
+   [
+    "f_v",
+    6
+   ],
+   [
+    "m_hid",
+    21
+   ]
+  ],
+  "loci": [
+   {
+    "id": "D.FR.0.4",
+    "recall": 0.3459,
+    "n": 3,
+    "matched": [
+     "I_hid",
+     "Theta_int",
+     "f_v"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "D.FR.0.2",
+    "recall": 0.3123,
+    "n": 3,
+    "matched": [
+     "I_hid",
+     "Theta_int",
+     "m_hid"
+    ],
+    "hdr": [
+     "Theta_int",
+     "m_hid"
+    ]
+   },
+   {
+    "id": "T.HD.0.3",
+    "recall": 0.3123,
+    "n": 3,
+    "matched": [
+     "I_hid",
+     "Theta_int",
+     "m_hid"
+    ],
+    "hdr": [
+     "m_hid"
+    ]
+   }
+  ],
+  "tok_nearest": "D.FR.0.2",
+  "nearest_head": "\\mathfrak{F}_\\circ,\\Pi_v,m_{\\mathrm{hid}},\\Theta_{\\mathrm{int}} \\mathfrak{F}_\\circ \\subseteq \\mathcal{Q} \\wedge E_{\\mathrm{tot}}, E_{\\mathrm{vis}}, I_{\\mathrm{hid}}, m_{\\mathrm{hid}}, \\Theta_{\\mathrm{int}} : \\mathcal{M}(\\Sigma) \\to \\mathbb{R} \\wedge \\mathrm{Ho",
+  "provisional": "folded"
+ },
+ {
+  "tag": "FT.61",
+  "title": "The selection side: phase inventory, index-blindness, and the two exits (Gap 18)",
+  "tok_score": 0.3079,
+  "n_ids": 17,
+  "rare_ids": [
+   "gamma_A",
+   "gamma_B",
+   "kappa_0",
+   "ipikappa_e",
+   "ind_B",
+   "q_core",
+   "Theta_int",
+   "Z_2",
+   "sigma_e",
+   "g_munu",
+   "m_hid",
+   "I_2"
+  ],
+  "n_rare": 12,
+  "rare_with_df": [
+   [
+    "gamma_A",
+    1
+   ],
+   [
+    "gamma_B",
+    1
+   ],
+   [
+    "kappa_0",
+    1
+   ],
+   [
+    "ipikappa_e",
+    1
+   ],
+   [
+    "ind_B",
+    2
+   ],
+   [
+    "q_core",
+    5
+   ],
+   [
+    "Theta_int",
+    6
+   ],
+   [
+    "Z_2",
+    8
+   ],
+   [
+    "sigma_e",
+    12
+   ],
+   [
+    "g_munu",
+    15
+   ],
+   [
+    "m_hid",
+    21
+   ],
+   [
+    "I_2",
+    27
+   ]
+  ],
+  "loci": [
+   {
+    "id": "T.FR.1.5",
+    "recall": 0.365,
+    "n": 4,
+    "matched": [
+     "gamma_A",
+     "gamma_B",
+     "ind_B",
+     "I_2"
+    ],
+    "hdr": [
+     "ind_B"
+    ]
+   },
+   {
+    "id": "T.FR.1.1",
+    "recall": 0.1701,
+    "n": 2,
+    "matched": [
+     "kappa_0",
+     "g_munu"
+    ],
+    "hdr": [
+     "kappa_0"
+    ]
+   },
+   {
+    "id": "D.BO.2.2",
+    "recall": 0.1485,
+    "n": 2,
+    "matched": [
+     "q_core",
+     "sigma_e"
+    ],
+    "hdr": [
+     "q_core"
+    ]
+   }
+  ],
+  "tok_nearest": "T.IT.5.1",
+  "nearest_head": "E_{\\mathrm{int}}^{\\mathrm{tree}},\\Sigma,W_i,N^2 \\Bigl( \\forall a, b \\in \\tau : a + b \\ge 1 \\wedge N := 2a + 3b \\implies E_{\\mathrm{int}}^{\\mathrm{disj}}(a, b) := 2a + 6b = 2N - 2a \\wedge E_{\\mathrm{int}}^{\\mathrm{tree}}(a, b) - E_{\\mathrm{int}}^{\\mathrm{disj}}",
+  "provisional": "folded"
+ },
+ {
+  "tag": "FT.41",
+  "title": "The per-aspect ledger",
+  "tok_score": 0.308,
+  "n_ids": 7,
+  "rare_ids": [
+   "N_charge",
+   "e_2",
+   "log_2"
+  ],
+  "n_rare": 3,
+  "rare_with_df": [
+   [
+    "N_charge",
+    1
+   ],
+   [
+    "e_2",
+    3
+   ],
+   [
+    "log_2",
+    7
+   ]
+  ],
+  "loci": [
+   {
+    "id": "T.FR.0.3",
+    "recall": 0.3924,
+    "n": 1,
+    "matched": [
+     "N_charge"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "D.BT.0.6",
+    "recall": 0.3313,
+    "n": 1,
+    "matched": [
+     "e_2"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "D.QB.0.3",
+    "recall": 0.3313,
+    "n": 1,
+    "matched": [
+     "e_2"
+    ],
+    "hdr": []
+   }
+  ],
+  "tok_nearest": "T.FR.0.3",
+  "nearest_head": "N_{\\mathrm{spin}},\\Pi_v,N(\\Sigma) \\Bigl( Z(\\mathfrak{su}(2)) = \\{0\\} \\wedge \\forall c \\in \\mathcal{P}_\\circ : \\delta h(c) \\ge 2 \\wedge N_{\\mathrm{charge}}(c) = 2 \\wedge N_{\\mathrm{spin}}(c) := \\delta h(c) - 2 \\implies \\lim_{\\mathfrak{h}_0 \\to 0} \\frac{N_{\\math",
+  "provisional": "folded"
+ },
+ {
+  "tag": "Def-H.32",
+  "title": "The topology-blind path integral",
+  "tok_score": 0.3118,
+  "n_ids": 33,
+  "rare_ids": [
+   "nu_Gamma",
+   "n_in",
+   "n_out",
+   "x_pm",
+   "v_Gamma",
+   "y_d",
+   "n_V",
+   "sum_Gamma",
+   "z_d",
+   "G_B",
+   "f_v",
+   "m_q"
+  ],
+  "n_rare": 17,
+  "rare_with_df": [
+   [
+    "nu_Gamma",
+    1
+   ],
+   [
+    "n_in",
+    1
+   ],
+   [
+    "n_out",
+    1
+   ],
+   [
+    "x_pm",
+    1
+   ],
+   [
+    "v_Gamma",
+    2
+   ],
+   [
+    "y_d",
+    2
+   ],
+   [
+    "n_V",
+    2
+   ],
+   [
+    "sum_Gamma",
+    2
+   ],
+   [
+    "z_d",
+    2
+   ],
+   [
+    "G_B",
+    3
+   ],
+   [
+    "f_v",
+    6
+   ],
+   [
+    "m_q",
+    6
+   ]
+  ],
+  "loci": [
+   {
+    "id": "D.FR.4.2",
+    "recall": 0.4899,
+    "n": 8,
+    "matched": [
+     "x_pm",
+     "sum_Gamma",
+     "v_Gamma",
+     "y_d",
+     "z_d",
+     "G_B",
+     "m_q",
+     "E_dir"
+    ],
+    "hdr": [
+     "G_B"
+    ]
+   },
+   {
+    "id": "T.FR.2.2",
+    "recall": 0.2351,
+    "n": 4,
+    "matched": [
+     "n_in",
+     "n_out",
+     "sum_sigma",
+     "sigma_e"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "D.FR.2.1",
+    "recall": 0.1394,
+    "n": 3,
+    "matched": [
+     "sum_sigma",
+     "E_dir",
+     "sigma_e"
+    ],
+    "hdr": []
+   }
+  ],
+  "tok_nearest": "D.FR.4.2",
+  "nearest_head": "\\mathcal{G}_B,Z_B^{\\mathrm{A}},Z_B^{\\mathrm{N}},m_B^2,\\hat{U},Q_J \\mathcal{G}_B : \\mathbf{Set} \\wedge \\mathcal{W}_\\Gamma^{\\mathrm{A}}, \\mathcal{W}_\\Gamma^{\\mathrm{N}} : \\mathcal{P}(E_{\\mathrm{dir}}(\\Gamma)) \\to \\mathbb{Z}[t,u] \\wedge Z_B^{\\mathrm{A}}, Z_B^{\\ma",
+  "provisional": "folded"
+ },
+ {
+  "tag": "FT.59",
+  "title": "The $\\iota_{n\\ge4}$ specification: non-existence, persistence refuted, hosting ceiling",
+  "tok_score": 0.3118,
+  "n_ids": 12,
+  "rare_ids": [
+   "w_e",
+   "J_j",
+   "iota_Sigma",
+   "iota_n",
+   "F_D^-",
+   "f_v",
+   "J_i",
+   "sigma_e"
+  ],
+  "n_rare": 8,
+  "rare_with_df": [
+   [
+    "w_e",
+    1
+   ],
+   [
+    "J_j",
+    2
+   ],
+   [
+    "iota_Sigma",
+    2
+   ],
+   [
+    "iota_n",
+    3
+   ],
+   [
+    "F_D^-",
+    3
+   ],
+   [
+    "f_v",
+    6
+   ],
+   [
+    "J_i",
+    11
+   ],
+   [
+    "sigma_e",
+    12
+   ]
+  ],
+  "loci": [
+   {
+    "id": "D.FR.0.3",
+    "recall": 0.4252,
+    "n": 3,
+    "matched": [
+     "w_e",
+     "iota_Sigma",
+     "iota_n"
+    ],
+    "hdr": [
+     "iota_Sigma"
+    ]
+   },
+   {
+    "id": "D.QB.1.5",
+    "recall": 0.2611,
+    "n": 2,
+    "matched": [
+     "F_D^-",
+     "iota_n"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "T.BO.4.1",
+    "recall": 0.2611,
+    "n": 2,
+    "matched": [
+     "F_D^-",
+     "iota_n"
+    ],
+    "hdr": [
+     "F_D^-",
+     "iota_n"
+    ]
+   }
+  ],
+  "tok_nearest": "T.FR.1.4",
+  "nearest_head": "\\iota_\\Sigma^{\\mathrm{cor}},\\iota_\\Sigma^{\\mathrm{sep}} \\Bigl( \\forall N \\ge 4, \\forall \\varphi \\in \\mathrm{Hom}_{\\mathrm{Lie}}\\bigl(\\mathfrak{su}(N),\\, \\mathcal{K}_{\\mathrm{pair}}^{\\mathrm{obs}} \\oplus \\mathcal{K}_{\\mathrm{stack}}^{\\mathrm{obs}}\\bigr) : \\varp",
+  "provisional": "folded"
+ },
+ {
+  "tag": "FT.120",
+  "title": "The [EXT] audit ledger: scheme columns, exact shortfalls, and the two exclusions",
+  "tok_score": 0.3122,
+  "n_ids": 16,
+  "rare_ids": [
+   "m_1",
+   "m_d",
+   "m_i",
+   "delta_ell",
+   "r_s"
+  ],
+  "n_rare": 5,
+  "rare_with_df": [
+   [
+    "m_1",
+    1
+   ],
+   [
+    "m_d",
+    1
+   ],
+   [
+    "m_i",
+    1
+   ],
+   [
+    "delta_ell",
+    3
+   ],
+   [
+    "r_s",
+    7
+   ]
+  ],
+  "loci": [
+   {
+    "id": "T.FR.4.3",
+    "recall": 0.2198,
+    "n": 1,
+    "matched": [
+     "m_d"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "T.FR.6.4",
+    "recall": 0.2198,
+    "n": 1,
+    "matched": [
+     "m_1"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "T.HD.8.5",
+    "recall": 0.2198,
+    "n": 1,
+    "matched": [
+     "m_i"
+    ],
+    "hdr": []
+   }
+  ],
+  "tok_nearest": "D.FR.5.1",
+  "nearest_head": "U_{C_3},H(a,z),r_j(\\delta),Q_r,\\mathcal{H}_c,\\mathcal{H}_c^{(q)} u \\in \\mathrm{SU}(2) \\wedge U_{C_3} \\in \\mathrm{U}(4) \\wedge P \\in S_3 \\wedge H(a, z) \\in \\mathfrak{H}(\\mathbb{C}^3) \\wedge r_j, Q_r : \\mathbb{R} \\to \\mathbb{R} \\wedge \\mathcal{H}_c, \\mathcal{H}_",
+  "provisional": "folded"
+ },
+ {
+  "tag": "FT.104",
+  "title": "The [EXT] audit, the range-species classification, and the fourth read of Gap 7",
+  "tok_score": 0.3128,
+  "n_ids": 19,
+  "rare_ids": [
+   "m_1",
+   "V_3",
+   "W_Gamma",
+   "V_1",
+   "p_0",
+   "m_pole",
+   "m_hid",
+   "varepsilon_q"
+  ],
+  "n_rare": 8,
+  "rare_with_df": [
+   [
+    "m_1",
+    1
+   ],
+   [
+    "V_3",
+    2
+   ],
+   [
+    "W_Gamma",
+    3
+   ],
+   [
+    "V_1",
+    4
+   ],
+   [
+    "p_0",
+    4
+   ],
+   [
+    "m_pole",
+    7
+   ],
+   [
+    "m_hid",
+    21
+   ],
+   [
+    "varepsilon_q",
+    22
+   ]
+  ],
+  "loci": [
+   {
+    "id": "D.FR.4.1",
+    "recall": 0.3537,
+    "n": 3,
+    "matched": [
+     "W_Gamma",
+     "V_1",
+     "varepsilon_q"
+    ],
+    "hdr": [
+     "W_Gamma"
+    ]
+   },
+   {
+    "id": "D.HD.14.1",
+    "recall": 0.2159,
+    "n": 2,
+    "matched": [
+     "p_0",
+     "m_hid"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "T.HD.14.3",
+    "recall": 0.2159,
+    "n": 2,
+    "matched": [
+     "p_0",
+     "m_hid"
+    ],
+    "hdr": []
+   }
+  ],
+  "tok_nearest": "T.AT.12.3",
+  "nearest_head": "\\Sigma_{(ij)},\\Pi_k,\\mathfrak{D}_{\\mathrm{floor}} \\Bigl( \\forall n \\in \\tau_{\\ge 2} : \\operatorname{End}_{\\mathrm{SU}(2)}\\bigl((\\mathbb{C}^2)^{\\otimes n}\\bigr) = \\mathrm{span}_{\\mathbb{C}}\\{\\hat{P}_\\sigma : \\sigma \\in S_n\\} \\wedge \\Pi_n = \\Pi_{j = n/2} \\wedge ",
+  "provisional": "folded"
+ },
+ {
+  "tag": "BM.126",
+  "title": "The spin-dependence of the Janus crossing: refuted on the four standing grounds, with the derived domain row",
+  "tok_score": 0.313,
+  "n_ids": 17,
+  "rare_ids": [
+   "varepsilon_i",
+   "x_pm",
+   "Gamma_tr",
+   "delta_v",
+   "w_mat",
+   "D_S",
+   "m_hid",
+   "varepsilon_q"
+  ],
+  "n_rare": 8,
+  "rare_with_df": [
+   [
+    "varepsilon_i",
+    1
+   ],
+   [
+    "x_pm",
+    1
+   ],
+   [
+    "Gamma_tr",
+    3
+   ],
+   [
+    "delta_v",
+    4
+   ],
+   [
+    "w_mat",
+    7
+   ],
+   [
+    "D_S",
+    9
+   ],
+   [
+    "m_hid",
+    21
+   ],
+   [
+    "varepsilon_q",
+    22
+   ]
+  ],
+  "loci": [
+   {
+    "id": "D.HD.11.2",
+    "recall": 0.4183,
+    "n": 4,
+    "matched": [
+     "Gamma_tr",
+     "D_S",
+     "m_hid",
+     "varepsilon_q"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "D.HD.5.1",
+    "recall": 0.3085,
+    "n": 3,
+    "matched": [
+     "Gamma_tr",
+     "m_hid",
+     "varepsilon_q"
+    ],
+    "hdr": [
+     "Gamma_tr"
+    ]
+   },
+   {
+    "id": "T.HD.5.1",
+    "recall": 0.3085,
+    "n": 3,
+    "matched": [
+     "Gamma_tr",
+     "m_hid",
+     "varepsilon_q"
+    ],
+    "hdr": [
+     "Gamma_tr"
+    ]
+   }
+  ],
+  "tok_nearest": "T.BO.4.4",
+  "nearest_head": "\\mathfrak{S},\\mathfrak{h}_0 \\bigl( \\mathfrak{S}(Z[\\mathbf{F}_\\oplus, M_\\oplus]) \\neq \\emptyset \\bigr) \\wedge \\Bigl( \\forall \\lambda \\in \\mathbb{R}_{>0} : \\bigl( \\mathfrak{h}_0 \\mapsto \\lambda \\mathfrak{h}_0 \\implies Q \\mapsto \\lambda^{k_Q} Q \\wedge \\forall q \\",
+  "provisional": "folded"
+ },
+ {
+  "tag": "FT.80",
+  "title": "The bridge census: covers are amplitude-real, norm-real, and spectrally un-indexed",
+  "tok_score": 0.3138,
+  "n_ids": 5,
+  "rare_ids": [
+   "F_M"
+  ],
+  "n_rare": 1,
+  "rare_with_df": [
+   [
+    "F_M",
+    7
+   ]
+  ],
+  "loci": [
+   {
+    "id": "D.BO.2.1",
+    "recall": 1.0,
+    "n": 1,
+    "matched": [
+     "F_M"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "D.FR.0.4",
+    "recall": 1.0,
+    "n": 1,
+    "matched": [
+     "F_M"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "D.QB.1.5",
+    "recall": 1.0,
+    "n": 1,
+    "matched": [
+     "F_M"
+    ],
+    "hdr": []
+   }
+  ],
+  "tok_nearest": "T.AT.12.3",
+  "nearest_head": "\\Sigma_{(ij)},\\Pi_k,\\mathfrak{D}_{\\mathrm{floor}} \\Bigl( \\forall n \\in \\tau_{\\ge 2} : \\operatorname{End}_{\\mathrm{SU}(2)}\\bigl((\\mathbb{C}^2)^{\\otimes n}\\bigr) = \\mathrm{span}_{\\mathbb{C}}\\{\\hat{P}_\\sigma : \\sigma \\in S_n\\} \\wedge \\Pi_n = \\Pi_{j = n/2} \\wedge ",
+  "provisional": "carried"
+ },
+ {
+  "tag": "FT.65",
+  "title": "Coarse-grained degeneracies, register product, and the master loop list",
+  "tok_score": 0.3153,
+  "n_ids": 28,
+  "rare_ids": [
+   "Sigma_L",
+   "Sigma_P",
+   "kappa_0",
+   "Gamma_S",
+   "Theta_int",
+   "Z_2",
+   "m_hid"
+  ],
+  "n_rare": 7,
+  "rare_with_df": [
+   [
+    "Sigma_L",
+    1
+   ],
+   [
+    "Sigma_P",
+    1
+   ],
+   [
+    "kappa_0",
+    1
+   ],
+   [
+    "Gamma_S",
+    2
+   ],
+   [
+    "Theta_int",
+    6
+   ],
+   [
+    "Z_2",
+    8
+   ],
+   [
+    "m_hid",
+    21
+   ]
+  ],
+  "loci": [
+   {
+    "id": "T.FR.2.1",
+    "recall": 0.2592,
+    "n": 2,
+    "matched": [
+     "Sigma_P",
+     "m_hid"
+    ],
+    "hdr": [
+     "Sigma_P"
+    ]
+   },
+   {
+    "id": "D.FR.0.2",
+    "recall": 0.213,
+    "n": 2,
+    "matched": [
+     "Theta_int",
+     "m_hid"
+    ],
+    "hdr": [
+     "Theta_int",
+     "m_hid"
+    ]
+   },
+   {
+    "id": "T.HD.0.3",
+    "recall": 0.213,
+    "n": 2,
+    "matched": [
+     "Theta_int",
+     "m_hid"
+    ],
+    "hdr": [
+     "m_hid"
+    ]
+   }
+  ],
+  "tok_nearest": "D.HD.11.2",
+  "nearest_head": "\\mathfrak{u},\\mathbb{M},\\lambda^{(n)},W_n,\\mathcal{T}_0,\\Gamma_{\\mathrm{res}} \\mathfrak{u} \\in \\mathbb{R}_{>0} \\wedge \\mathbb{M} : \\mathbf{Set} \\wedge \\lambda^{(n)} : \\mathcal{S}^n \\to \\mathbb{M} \\wedge W_n : \\mathbb{Z} \\to \\tau \\wedge \\mathcal{T}_0, \\mathcal{",
+  "provisional": "folded"
+ },
+ {
+  "tag": "FT.76",
+  "title": "The Platonic pole-mass multiplets; the bounded-hierarchy ceiling",
+  "tok_score": 0.3156,
+  "n_ids": 13,
+  "rare_ids": [
+   "delta_v",
+   "Theta_R",
+   "D_S",
+   "m_hid"
+  ],
+  "n_rare": 4,
+  "rare_with_df": [
+   [
+    "delta_v",
+    4
+   ],
+   [
+    "Theta_R",
+    4
+   ],
+   [
+    "D_S",
+    9
+   ],
+   [
+    "m_hid",
+    21
+   ]
+  ],
+  "loci": [
+   {
+    "id": "T.HD.7.3",
+    "recall": 0.7117,
+    "n": 3,
+    "matched": [
+     "Theta_R",
+     "D_S",
+     "m_hid"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "T.HD.6.2",
+    "recall": 0.5271,
+    "n": 2,
+    "matched": [
+     "delta_v",
+     "D_S"
+    ],
+    "hdr": [
+     "D_S"
+    ]
+   },
+   {
+    "id": "T.HD.8.2",
+    "recall": 0.5271,
+    "n": 2,
+    "matched": [
+     "delta_v",
+     "D_S"
+    ],
+    "hdr": [
+     "D_S"
+    ]
+   }
+  ],
+  "tok_nearest": "D.QB.1.7",
+  "nearest_head": "W^\\pm,Z,A,B,M,\\Pi_{\\mathcal{C}} W^\\pm \\in \\mathfrak{su}(2)_{\\mathbb{C}} \\wedge Z, A \\in \\mathcal{K}_A \\wedge \\theta_W \\in \\mathbb{R} \\wedge q^i \\in \\mathcal{H}_{\\mathfrak{s}}^{(3)} \\wedge r_i \\in (\\mathcal{H}_{\\mathfrak{s}}^{(3)})^* \\wedge B, M \\in \\mathbb{C} ",
+  "provisional": "carried"
+ },
+ {
+  "tag": "FT.106",
+  "title": "Weight transport and the two-layer sector structure",
+  "tok_score": 0.3174,
+  "n_ids": 9,
+  "rare_ids": [
+   "C_4",
+   "v_Gamma",
+   "K_4",
+   "m_q",
+   "sum_R"
+  ],
+  "n_rare": 5,
+  "rare_with_df": [
+   [
+    "C_4",
+    1
+   ],
+   [
+    "v_Gamma",
+    2
+   ],
+   [
+    "K_4",
+    4
+   ],
+   [
+    "m_q",
+    6
+   ],
+   [
+    "sum_R",
+    7
+   ]
+  ],
+  "loci": [
+   {
+    "id": "D.FR.4.2",
+    "recall": 0.5656,
+    "n": 3,
+    "matched": [
+     "v_Gamma",
+     "m_q",
+     "sum_R"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "T.FR.3.2",
+    "recall": 0.3891,
+    "n": 2,
+    "matched": [
+     "v_Gamma",
+     "sum_R"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "T.QB.1.3",
+    "recall": 0.2416,
+    "n": 1,
+    "matched": [
+     "C_4"
+    ],
+    "hdr": []
+   }
+  ],
+  "tok_nearest": "T.AT.10.2",
+  "nearest_head": "\\mathcal{F}_0,\\gamma_{\\mathcal{F}_0},\\widehat{M} \\Bigl( \\{M \\in M_4(\\mathbb{C}) : \\forall i \\in \\{1,2,3\\}, [M, W_i^{\\mathrm{ext}}] = 0\\} = I_2 \\otimes M_2(\\mathbb{C}) \\wedge \\{A \\in M_2(\\mathbb{C}) : \\forall i \\in \\{1,2,3\\}, \\{A, \\sigma_i\\} = 0\\} = \\{0\\} \\Bigr",
+  "provisional": "folded"
+ },
+ {
+  "tag": "FT.56",
+  "title": "Native ladder rungs, the spin–orbit decomposition, and the missing map",
+  "tok_score": 0.3191,
+  "n_ids": 17,
+  "rare_ids": [
+   "d_12",
+   "c_2",
+   "H_q",
+   "c_1",
+   "sigma_i",
+   "sigma_e"
+  ],
+  "n_rare": 6,
+  "rare_with_df": [
+   [
+    "d_12",
+    2
+   ],
+   [
+    "c_2",
+    5
+   ],
+   [
+    "H_q",
+    7
+   ],
+   [
+    "c_1",
+    8
+   ],
+   [
+    "sigma_i",
+    9
+   ],
+   [
+    "sigma_e",
+    12
+   ]
+  ],
+  "loci": [
+   {
+    "id": "T.FR.1.1",
+    "recall": 0.5431,
+    "n": 3,
+    "matched": [
+     "d_12",
+     "c_2",
+     "c_1"
+    ],
+    "hdr": [
+     "d_12"
+    ]
+   },
+   {
+    "id": "D.HD.0.1",
+    "recall": 0.3336,
+    "n": 2,
+    "matched": [
+     "c_2",
+     "c_1"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "D.HD.11.1",
+    "recall": 0.3336,
+    "n": 2,
+    "matched": [
+     "c_2",
+     "c_1"
+    ],
+    "hdr": []
+   }
+  ],
+  "tok_nearest": "D.FR.1.2",
+  "nearest_head": "\\Psi,\\mathcal{U}^{(k)} \\Psi : \\{ c \\in \\mathcal{P}_\\circ : k(c) \\in \\tau \\} \\to \\mathbf{Set} \\wedge W_i^{(k)} \\in \\mathfrak{H}(\\mathrm{Sym}^k(\\mathcal{H}_{\\mathsf{v}})) \\wedge \\mathcal{U}_c^{(k)} \\in \\mathrm{End}(\\mathrm{Sym}^k(\\mathcal{H}_{\\mathsf{v}})) k(c) ",
+  "provisional": "folded"
+ },
+ {
+  "tag": "FT.39",
+  "title": "Confinement converse, singlet diagonal, and filter placement",
+  "tok_score": 0.3197,
+  "n_ids": 4,
+  "rare_ids": [
+   "T_a"
+  ],
+  "n_rare": 1,
+  "rare_with_df": [
+   [
+    "T_a",
+    9
+   ]
+  ],
+  "loci": [
+   {
+    "id": "D.AT.12.1",
+    "recall": 1.0,
+    "n": 1,
+    "matched": [
+     "T_a"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "D.BO.1.2",
+    "recall": 1.0,
+    "n": 1,
+    "matched": [
+     "T_a"
+    ],
+    "hdr": [
+     "T_a"
+    ]
+   },
+   {
+    "id": "D.BO.3.2",
+    "recall": 1.0,
+    "n": 1,
+    "matched": [
+     "T_a"
+    ],
+    "hdr": []
+   }
+  ],
+  "tok_nearest": "T.BO.1.5",
+  "nearest_head": "\\Pi_{\\mathcal{C}},F_{\\mathrm{S}}^\\Sigma \\Bigl( |\\mathcal{Q}_{\\mathrm{c}}(\\Sigma)| = 1 \\implies \\mathcal{C}(\\Sigma; C) = 0 \\Bigr) \\wedge \\Bigl( \\mathcal{C}(\\Sigma; C) = 0 \\implies F_{\\mathrm{S}}^\\Sigma(C) = 0 \\Bigr) \\wedge \\Bigl( \\mathcal{C}(\\Sigma; C) = 1 \\imp",
+  "provisional": "carried"
+ },
+ {
+  "tag": "BM.45",
+  "title": "The assembled reaction: the conservation table, the naming row, the final read, and the adjudication",
+  "tok_score": 0.3198,
+  "n_ids": 15,
+  "rare_ids": [
+   "Gamma_tr",
+   "partial_mu",
+   "Theta_int",
+   "m_nu",
+   "r_s",
+   "m_ell"
+  ],
+  "n_rare": 6,
+  "rare_with_df": [
+   [
+    "Gamma_tr",
+    3
+   ],
+   [
+    "partial_mu",
+    4
+   ],
+   [
+    "Theta_int",
+    6
+   ],
+   [
+    "m_nu",
+    6
+   ],
+   [
+    "r_s",
+    7
+   ],
+   [
+    "m_ell",
+    15
+   ]
+  ],
+  "loci": [
+   {
+    "id": "T.AT.0.1",
+    "recall": 0.4581,
+    "n": 3,
+    "matched": [
+     "Theta_int",
+     "r_s",
+     "m_ell"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "T.IT.2.2",
+    "recall": 0.4581,
+    "n": 3,
+    "matched": [
+     "m_nu",
+     "r_s",
+     "m_ell"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "D.IT.1.1",
+    "recall": 0.2972,
+    "n": 2,
+    "matched": [
+     "m_nu",
+     "m_ell"
+    ],
+    "hdr": []
+   }
+  ],
+  "tok_nearest": "D.HD.11.2",
+  "nearest_head": "\\mathfrak{u},\\mathbb{M},\\lambda^{(n)},W_n,\\mathcal{T}_0,\\Gamma_{\\mathrm{res}} \\mathfrak{u} \\in \\mathbb{R}_{>0} \\wedge \\mathbb{M} : \\mathbf{Set} \\wedge \\lambda^{(n)} : \\mathcal{S}^n \\to \\mathbb{M} \\wedge W_n : \\mathbb{Z} \\to \\tau \\wedge \\mathcal{T}_0, \\mathcal{",
+  "provisional": "folded"
+ },
+ {
+  "tag": "CT1.11a",
+  "title": "The involution table of the four sectors",
+  "tok_score": 0.3199,
+  "n_ids": 34,
+  "rare_ids": [
+   "F_W^+",
+   "F_W^-",
+   "F_Z",
+   "a_e",
+   "F_D^+",
+   "F_J^+",
+   "F_J^-",
+   "E_st",
+   "phi_e",
+   "sigma_2",
+   "Z_2",
+   "K_i"
+  ],
+  "n_rare": 16,
+  "rare_with_df": [
+   [
+    "F_W^+",
+    1
+   ],
+   [
+    "F_W^-",
+    1
+   ],
+   [
+    "F_Z",
+    1
+   ],
+   [
+    "a_e",
+    1
+   ],
+   [
+    "F_D^+",
+    2
+   ],
+   [
+    "F_J^+",
+    2
+   ],
+   [
+    "F_J^-",
+    2
+   ],
+   [
+    "E_st",
+    3
+   ],
+   [
+    "phi_e",
+    3
+   ],
+   [
+    "sigma_2",
+    7
+   ],
+   [
+    "Z_2",
+    8
+   ],
+   [
+    "K_i",
+    10
+   ]
+  ],
+  "loci": [
+   {
+    "id": "D.QB.1.5",
+    "recall": 0.4485,
+    "n": 6,
+    "matched": [
+     "F_W^+",
+     "F_W^-",
+     "F_Z",
+     "F_D^+",
+     "F_J^+",
+     "F_J^-"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "T.QB.1.4",
+    "recall": 0.2132,
+    "n": 3,
+    "matched": [
+     "F_D^+",
+     "F_J^+",
+     "F_J^-"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "T.BO.3.1",
+    "recall": 0.1968,
+    "n": 4,
+    "matched": [
+     "Z_2",
+     "K_i",
+     "J_i",
+     "E_0"
+    ],
+    "hdr": []
+   }
+  ],
+  "tok_nearest": "T.FR.6.3",
+  "nearest_head": "\\mathbb{Z}_2^4,\\mathrm{CPT}|_{\\mathcal{H}_\\omega} \\bigl( \\langle \\omega, C_{\\mathrm{op}}, P_{\\mathrm{op}}, \\Theta_{\\mathfrak{L}} \\rangle \\cong \\mathbb{Z}_2^4 \\bigr) \\wedge \\Bigl( \\forall C \\in \\mathfrak{C}(\\mathcal{R}) : w(C_{\\mathrm{op}} C) = (-1)^{|E_C|} w(C",
+  "provisional": "folded"
+ },
+ {
+  "tag": "FT.69",
+  "title": "Platonic amplitude census completed; the cycle-alternation lemma; one census correction",
+  "tok_score": 0.3223,
+  "n_ids": 12,
+  "rare_ids": [
+   "Z_byp",
+   "Z_lock",
+   "N_E1",
+   "N_E2",
+   "K_1",
+   "P_4",
+   "c_2",
+   "c_1"
+  ],
+  "n_rare": 8,
+  "rare_with_df": [
+   [
+    "Z_byp",
+    1
+   ],
+   [
+    "Z_lock",
+    1
+   ],
+   [
+    "N_E1",
+    2
+   ],
+   [
+    "N_E2",
+    2
+   ],
+   [
+    "K_1",
+    3
+   ],
+   [
+    "P_4",
+    3
+   ],
+   [
+    "c_2",
+    5
+   ],
+   [
+    "c_1",
+    8
+   ]
+  ],
+  "loci": [
+   {
+    "id": "T.FR.2.2",
+    "recall": 0.288,
+    "n": 2,
+    "matched": [
+     "Z_byp",
+     "Z_lock"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "D.FR.2.2",
+    "recall": 0.261,
+    "n": 2,
+    "matched": [
+     "N_E1",
+     "N_E2"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "T.FR.2.5",
+    "recall": 0.261,
+    "n": 2,
+    "matched": [
+     "N_E1",
+     "N_E2"
+    ],
+    "hdr": [
+     "N_E1",
+     "N_E2"
+    ]
+   }
+  ],
+  "tok_nearest": "T.FR.2.2",
+  "nearest_head": "Z_\\Gamma,\\operatorname{cov}_R \\Bigl( \\forall v \\in \\mathcal{C}_R : (-1)^{\\aleph_v} = \\sigma_{e_\\leftarrow(v)} \\sigma_{e_\\rightarrow(v)} \\Bigr) \\wedge \\Bigl( \\sum_{\\sigma \\in \\{\\pm 1\\}^R} (-1)^{|R|} \\Bigl(\\prod_{e \\in R} \\sigma_e\\Bigr) (-1)^{\\aleph(\\sigma, R)} ",
+  "provisional": "folded"
+ },
+ {
+  "tag": "FT.99",
+  "title": "The Platonic form factors, the dominance census, and the reduced-denominator record",
+  "tok_score": 0.3225,
+  "n_ids": 12,
+  "rare_ids": [
+   "K_1",
+   "C_3",
+   "m_hid"
+  ],
+  "n_rare": 3,
+  "rare_with_df": [
+   [
+    "K_1",
+    3
+   ],
+   [
+    "C_3",
+    4
+   ],
+   [
+    "m_hid",
+    21
+   ]
+  ],
+  "loci": [
+   {
+    "id": "T.FR.5.3",
+    "recall": 0.3921,
+    "n": 1,
+    "matched": [
+     "K_1"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "T.IT.3.2",
+    "recall": 0.3921,
+    "n": 1,
+    "matched": [
+     "K_1"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "T.QB.1.5",
+    "recall": 0.3921,
+    "n": 1,
+    "matched": [
+     "K_1"
+    ],
+    "hdr": []
+   }
+  ],
+  "tok_nearest": "T.BO.4.4",
+  "nearest_head": "\\mathfrak{S},\\mathfrak{h}_0 \\bigl( \\mathfrak{S}(Z[\\mathbf{F}_\\oplus, M_\\oplus]) \\neq \\emptyset \\bigr) \\wedge \\Bigl( \\forall \\lambda \\in \\mathbb{R}_{>0} : \\bigl( \\mathfrak{h}_0 \\mapsto \\lambda \\mathfrak{h}_0 \\implies Q \\mapsto \\lambda^{k_Q} Q \\wedge \\forall q \\",
+  "provisional": "folded"
+ },
+ {
+  "tag": "BM.71",
+  "title": "The opening-term census: the five routes, the neutron row under the bridge, and the six verdict rows",
+  "tok_score": 0.3232,
+  "n_ids": 22,
+  "rare_ids": [
+   "F_ellnu",
+   "p_2",
+   "varepsilon_crit",
+   "m_ell^2",
+   "Gamma_tr",
+   "m_EM",
+   "q_1",
+   "Delta_g",
+   "I_F",
+   "m_n",
+   "Q_beta",
+   "varepsilon_EM"
+  ],
+  "n_rare": 12,
+  "rare_with_df": [
+   [
+    "F_ellnu",
+    1
+   ],
+   [
+    "p_2",
+    1
+   ],
+   [
+    "varepsilon_crit",
+    2
+   ],
+   [
+    "m_ell^2",
+    3
+   ],
+   [
+    "Gamma_tr",
+    3
+   ],
+   [
+    "m_EM",
+    4
+   ],
+   [
+    "q_1",
+    4
+   ],
+   [
+    "Delta_g",
+    5
+   ],
+   [
+    "I_F",
+    6
+   ],
+   [
+    "m_n",
+    6
+   ],
+   [
+    "Q_beta",
+    8
+   ],
+   [
+    "varepsilon_EM",
+    17
+   ]
+  ],
+  "loci": [
+   {
+    "id": "T.HD.6.3",
+    "recall": 0.3252,
+    "n": 4,
+    "matched": [
+     "F_ellnu",
+     "varepsilon_crit",
+     "Q_beta",
+     "varepsilon_EM"
+    ],
+    "hdr": [
+     "varepsilon_crit",
+     "Q_beta"
+    ]
+   },
+   {
+    "id": "D.HD.6.1",
+    "recall": 0.2298,
+    "n": 3,
+    "matched": [
+     "varepsilon_crit",
+     "Delta_g",
+     "varepsilon_EM"
+    ],
+    "hdr": [
+     "varepsilon_crit",
+     "Delta_g"
+    ]
+   },
+   {
+    "id": "D.HD.5.1",
+    "recall": 0.2272,
+    "n": 3,
+    "matched": [
+     "Gamma_tr",
+     "q_1",
+     "varepsilon_EM"
+    ],
+    "hdr": [
+     "Gamma_tr",
+     "varepsilon_EM"
+    ]
+   }
+  ],
+  "tok_nearest": "T.BO.4.4",
+  "nearest_head": "\\mathfrak{S},\\mathfrak{h}_0 \\bigl( \\mathfrak{S}(Z[\\mathbf{F}_\\oplus, M_\\oplus]) \\neq \\emptyset \\bigr) \\wedge \\Bigl( \\forall \\lambda \\in \\mathbb{R}_{>0} : \\bigl( \\mathfrak{h}_0 \\mapsto \\lambda \\mathfrak{h}_0 \\implies Q \\mapsto \\lambda^{k_Q} Q \\wedge \\forall q \\",
+  "provisional": "folded"
+ },
+ {
+  "tag": "FT.141",
+  "title": "The rung-one chirality theorem: the $10/6$ grading is the chirality of the complete force complex",
+  "tok_score": 0.3236,
+  "n_ids": 32,
+  "rare_ids": [
+   "W_iPi",
+   "F_D^+",
+   "F_J^+",
+   "F_J^-",
+   "Sigma_tr",
+   "K_1",
+   "F_W",
+   "a_00",
+   "W_k",
+   "w_i",
+   "Z_2",
+   "H_omega"
+  ],
+  "n_rare": 16,
+  "rare_with_df": [
+   [
+    "W_iPi",
+    1
+   ],
+   [
+    "F_D^+",
+    2
+   ],
+   [
+    "F_J^+",
+    2
+   ],
+   [
+    "F_J^-",
+    2
+   ],
+   [
+    "Sigma_tr",
+    2
+   ],
+   [
+    "K_1",
+    3
+   ],
+   [
+    "F_W",
+    3
+   ],
+   [
+    "a_00",
+    5
+   ],
+   [
+    "W_k",
+    7
+   ],
+   [
+    "w_i",
+    7
+   ],
+   [
+    "Z_2",
+    8
+   ],
+   [
+    "H_omega",
+    8
+   ]
+  ],
+  "loci": [
+   {
+    "id": "T.QB.1.4",
+    "recall": 0.2922,
+    "n": 4,
+    "matched": [
+     "F_D^+",
+     "F_J^+",
+     "F_J^-",
+     "F_W"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "D.QB.1.1",
+    "recall": 0.283,
+    "n": 5,
+    "matched": [
+     "Sigma_tr",
+     "a_00",
+     "w_i",
+     "E_0",
+     "W_i"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "T.BO.3.1",
+    "recall": 0.2635,
+    "n": 5,
+    "matched": [
+     "W_k",
+     "Z_2",
+     "K_i",
+     "J_i",
+     "E_0"
+    ],
+    "hdr": []
+   }
+  ],
+  "tok_nearest": "T.IT.4.1",
+  "nearest_head": "\\mathcal{K},R_W,A_i,B_i,R_{\\mathrm{ref}} \\Bigl( \\forall N \\ge 3 : \\mathcal{K}(N) = \\frac{2}{N} \\wedge \\forall n \\in \\tau_+ : R_W(n) = \\frac{n + 1}{n} \\wedge \\Bigl(\\frac{R_W(k)}{\\mathcal{K}(k)} = \\frac{k + 1}{2} = 2 \\iff k = 3\\Bigr) \\Bigr) \\wedge \\Bigl( \\gamma_",
+  "provisional": "folded"
+ },
+ {
+  "tag": "FT.75",
+  "title": "Domain-relativity of the amplitude layer: lock revival, floor revival, parity, and the invariant bridge gap",
+  "tok_score": 0.3242,
+  "n_ids": 20,
+  "rare_ids": [
+   "n_in",
+   "n_out",
+   "C_L",
+   "L_Gamma",
+   "Sigma_P",
+   "N_E1",
+   "N_E2",
+   "langlerho_D^-",
+   "P_4",
+   "B_Gamma",
+   "rangle_Gamma",
+   "P_5"
+  ],
+  "n_rare": 14,
+  "rare_with_df": [
+   [
+    "n_in",
+    1
+   ],
+   [
+    "n_out",
+    1
+   ],
+   [
+    "C_L",
+    1
+   ],
+   [
+    "L_Gamma",
+    1
+   ],
+   [
+    "Sigma_P",
+    1
+   ],
+   [
+    "N_E1",
+    2
+   ],
+   [
+    "N_E2",
+    2
+   ],
+   [
+    "langlerho_D^-",
+    2
+   ],
+   [
+    "P_4",
+    3
+   ],
+   [
+    "B_Gamma",
+    3
+   ],
+   [
+    "rangle_Gamma",
+    3
+   ],
+   [
+    "P_5",
+    4
+   ]
+  ],
+  "loci": [
+   {
+    "id": "D.BO.4.1",
+    "recall": 0.2038,
+    "n": 3,
+    "matched": [
+     "langlerho_D^-",
+     "rangle_Gamma",
+     "f_adm"
+    ],
+    "hdr": [
+     "langlerho_D^-",
+     "rangle_Gamma",
+     "f_adm"
+    ]
+   },
+   {
+    "id": "D.FR.2.1",
+    "recall": 0.2003,
+    "n": 3,
+    "matched": [
+     "L_Gamma",
+     "B_Gamma",
+     "E_dir"
+    ],
+    "hdr": [
+     "B_Gamma"
+    ]
+   },
+   {
+    "id": "D.FR.2.2",
+    "recall": 0.1977,
+    "n": 3,
+    "matched": [
+     "N_E1",
+     "N_E2",
+     "E_dir"
+    ],
+    "hdr": []
+   }
+  ],
+  "tok_nearest": "T.FR.2.2",
+  "nearest_head": "Z_\\Gamma,\\operatorname{cov}_R \\Bigl( \\forall v \\in \\mathcal{C}_R : (-1)^{\\aleph_v} = \\sigma_{e_\\leftarrow(v)} \\sigma_{e_\\rightarrow(v)} \\Bigr) \\wedge \\Bigl( \\sum_{\\sigma \\in \\{\\pm 1\\}^R} (-1)^{|R|} \\Bigl(\\prod_{e \\in R} \\sigma_e\\Bigr) (-1)^{\\aleph(\\sigma, R)} ",
+  "provisional": "folded"
+ },
+ {
+  "tag": "BM.31",
+  "title": "The boundary-data comparison and the grammar verdict",
+  "tok_score": 0.3243,
+  "n_ids": 14,
+  "rare_ids": [
+   "E_varepsilon",
+   "E_ext",
+   "X_N",
+   "E_delta",
+   "Theta_int",
+   "g_delta",
+   "W_2",
+   "g_varepsilon",
+   "W_3"
+  ],
+  "n_rare": 9,
+  "rare_with_df": [
+   [
+    "E_varepsilon",
+    1
+   ],
+   [
+    "E_ext",
+    1
+   ],
+   [
+    "X_N",
+    2
+   ],
+   [
+    "E_delta",
+    2
+   ],
+   [
+    "Theta_int",
+    6
+   ],
+   [
+    "g_delta",
+    7
+   ],
+   [
+    "W_2",
+    7
+   ],
+   [
+    "g_varepsilon",
+    8
+   ],
+   [
+    "W_3",
+    15
+   ]
+  ],
+  "loci": [
+   {
+    "id": "T.HD.0.2",
+    "recall": 0.4952,
+    "n": 5,
+    "matched": [
+     "E_delta",
+     "W_2",
+     "g_delta",
+     "g_varepsilon",
+     "W_3"
+    ],
+    "hdr": [
+     "g_delta",
+     "g_varepsilon"
+    ]
+   },
+   {
+    "id": "D.HD.0.2",
+    "recall": 0.4034,
+    "n": 3,
+    "matched": [
+     "E_ext",
+     "E_varepsilon",
+     "E_delta"
+    ],
+    "hdr": [
+     "E_varepsilon",
+     "E_delta"
+    ]
+   },
+   {
+    "id": "T.IT.0.2",
+    "recall": 0.2716,
+    "n": 3,
+    "matched": [
+     "g_delta",
+     "g_varepsilon",
+     "W_3"
+    ],
+    "hdr": [
+     "g_delta",
+     "g_varepsilon"
+    ]
+   }
+  ],
+  "tok_nearest": "T.HD.13.1",
+  "nearest_head": "\\mathcal{H}_n,\\hat{P}_\\sigma,\\varepsilon \\Bigl( \\dim \\mathcal{H}_n(c_1, \\dots, c_n) = 2^n \\prod_{a=1}^{n}(|k_a| + 1) \\wedge \\forall \\sigma, \\tau \\in S_n : \\hat{P}_\\sigma \\hat{P}_\\tau = \\hat{P}_{\\sigma\\tau} \\wedge \\operatorname{Tr}\\bigl(\\hat{P}_\\sigma\\big|_{(\\m",
+  "provisional": "folded"
+ },
+ {
+  "tag": "FT.93",
+  "title": "The native Clifford census and the weak-chirality pincer (Tasks 1–3)",
+  "tok_score": 0.3243,
+  "n_ids": 53,
+  "rare_ids": [
+   "e_i",
+   "F_e",
+   "W_iPi",
+   "W_j",
+   "F_0",
+   "P_pm",
+   "nu_R",
+   "W_1",
+   "W_2",
+   "W_k",
+   "Z_2",
+   "sigma_i"
+  ],
+  "n_rare": 16,
+  "rare_with_df": [
+   [
+    "e_i",
+    1
+   ],
+   [
+    "F_e",
+    1
+   ],
+   [
+    "W_iPi",
+    1
+   ],
+   [
+    "W_j",
+    2
+   ],
+   [
+    "F_0",
+    4
+   ],
+   [
+    "P_pm",
+    4
+   ],
+   [
+    "nu_R",
+    4
+   ],
+   [
+    "W_1",
+    5
+   ],
+   [
+    "W_2",
+    7
+   ],
+   [
+    "W_k",
+    7
+   ],
+   [
+    "Z_2",
+    8
+   ],
+   [
+    "sigma_i",
+    9
+   ]
+  ],
+  "loci": [
+   {
+    "id": "T.QB.0.10",
+    "recall": 0.3181,
+    "n": 6,
+    "matched": [
+     "F_0",
+     "P_pm",
+     "sigma_i",
+     "I_4",
+     "W_i",
+     "I_2"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "T.FR.6.5",
+    "recall": 0.2905,
+    "n": 5,
+    "matched": [
+     "W_j",
+     "W_1",
+     "W_2",
+     "W_3",
+     "W_i"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "D.AT.10.1",
+    "recall": 0.2051,
+    "n": 4,
+    "matched": [
+     "F_0",
+     "sigma_i",
+     "W_i",
+     "I_2"
+    ],
+    "hdr": [
+     "F_0",
+     "W_i"
+    ]
+   }
+  ],
+  "tok_nearest": "T.QB.0.10",
+  "nearest_head": "\\mathfrak{F}_4 |\\mathfrak{F}_4| = 30 \\wedge \\Bigl( \\forall \\mathcal{F} \\in \\mathfrak{F}_4 : \\gamma_{\\mathcal{F}}^\\dagger = \\gamma_{\\mathcal{F}} \\wedge \\gamma_{\\mathcal{F}}^2 = I_4 \\wedge \\mathfrak{T}(\\gamma_{\\mathcal{F}}) = 0 \\wedge \\forall e \\in \\mathcal{F} :",
+  "provisional": "folded"
+ },
+ {
+  "tag": "BM.6",
+  "title": "The construction interfaces (specifications)",
+  "tok_score": 0.3246,
+  "n_ids": 4,
+  "rare_ids": [
+   "F_e",
+   "q_core"
+  ],
+  "n_rare": 2,
+  "rare_with_df": [
+   [
+    "F_e",
+    1
+   ],
+   [
+    "q_core",
+    5
+   ]
+  ],
+  "loci": [
+   {
+    "id": "D.AT.12.1",
+    "recall": 0.5678,
+    "n": 1,
+    "matched": [
+     "F_e"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "D.BO.2.2",
+    "recall": 0.4322,
+    "n": 1,
+    "matched": [
+     "q_core"
+    ],
+    "hdr": [
+     "q_core"
+    ]
+   },
+   {
+    "id": "D.FR.6.1",
+    "recall": 0.4322,
+    "n": 1,
+    "matched": [
+     "q_core"
+    ],
+    "hdr": []
+   }
+  ],
+  "tok_nearest": "T.FR.6.8",
+  "nearest_head": "\\delta_\\ell,\\tfrac{2}{3} \\Bigl( \\sum_{i=1}^{3} \\hat{E}^{ii} = 0 \\wedge \\dim_{\\mathbb{R}} \\operatorname{span}_{\\mathbb{R}}\\{\\hat{E}^{11}, \\hat{E}^{22}, \\hat{E}^{33}\\} = 3 - 1 = 2 \\Bigr) \\wedge \\Bigl( \\det\\bigl(x I_2 - P\\big|_{\\{\\sum x_i = 0\\}}\\bigr) = x^2 + x +",
+  "provisional": "folded"
+ },
+ {
+  "tag": "FT.98",
+  "title": "The polygon form factors: exact census, saturating growth, fifth negative",
+  "tok_score": 0.3248,
+  "n_ids": 9,
+  "rare_ids": [
+   "Z_byp",
+   "Z_lock",
+   "C_n"
+  ],
+  "n_rare": 3,
+  "rare_with_df": [
+   [
+    "Z_byp",
+    1
+   ],
+   [
+    "Z_lock",
+    1
+   ],
+   [
+    "C_n",
+    2
+   ]
+  ],
+  "loci": [
+   {
+    "id": "T.FR.2.2",
+    "recall": 0.6882,
+    "n": 2,
+    "matched": [
+     "Z_byp",
+     "Z_lock"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "D.AT.8.1",
+    "recall": 0.3118,
+    "n": 1,
+    "matched": [
+     "C_n"
+    ],
+    "hdr": [
+     "C_n"
+    ]
+   },
+   {
+    "id": "T.AT.8.3",
+    "recall": 0.3118,
+    "n": 1,
+    "matched": [
+     "C_n"
+    ],
+    "hdr": [
+     "C_n"
+    ]
+   }
+  ],
+  "tok_nearest": "T.BO.4.4",
+  "nearest_head": "\\mathfrak{S},\\mathfrak{h}_0 \\bigl( \\mathfrak{S}(Z[\\mathbf{F}_\\oplus, M_\\oplus]) \\neq \\emptyset \\bigr) \\wedge \\Bigl( \\forall \\lambda \\in \\mathbb{R}_{>0} : \\bigl( \\mathfrak{h}_0 \\mapsto \\lambda \\mathfrak{h}_0 \\implies Q \\mapsto \\lambda^{k_Q} Q \\wedge \\forall q \\",
+  "provisional": "carried"
+ },
+ {
+  "tag": "BM.75",
+  "title": "The weight–branch–core attachment: the unique bijection and the attached quark mass splitting",
+  "tok_score": 0.3273,
+  "n_ids": 20,
+  "rare_ids": [
+   "F_g",
+   "E_pm",
+   "Delta_1",
+   "isigma_2",
+   "q_core",
+   "Delta_g",
+   "m_q",
+   "D_S",
+   "sigma_3",
+   "varepsilon_EM",
+   "m_hid"
+  ],
+  "n_rare": 11,
+  "rare_with_df": [
+   [
+    "F_g",
+    1
+   ],
+   [
+    "E_pm",
+    2
+   ],
+   [
+    "Delta_1",
+    2
+   ],
+   [
+    "isigma_2",
+    3
+   ],
+   [
+    "q_core",
+    5
+   ],
+   [
+    "Delta_g",
+    5
+   ],
+   [
+    "m_q",
+    6
+   ],
+   [
+    "D_S",
+    9
+   ],
+   [
+    "sigma_3",
+    14
+   ],
+   [
+    "varepsilon_EM",
+    17
+   ],
+   [
+    "m_hid",
+    21
+   ]
+  ],
+  "loci": [
+   {
+    "id": "D.HD.6.1",
+    "recall": 0.4239,
+    "n": 5,
+    "matched": [
+     "F_g",
+     "Delta_g",
+     "D_S",
+     "varepsilon_EM",
+     "m_hid"
+    ],
+    "hdr": [
+     "Delta_g"
+    ]
+   },
+   {
+    "id": "D.HD.9.1",
+    "recall": 0.3289,
+    "n": 4,
+    "matched": [
+     "Delta_g",
+     "m_q",
+     "D_S",
+     "varepsilon_EM"
+    ],
+    "hdr": [
+     "Delta_g"
+    ]
+   },
+   {
+    "id": "T.HD.6.2",
+    "recall": 0.2835,
+    "n": 3,
+    "matched": [
+     "Delta_1",
+     "Delta_g",
+     "D_S"
+    ],
+    "hdr": [
+     "Delta_g",
+     "D_S"
+    ]
+   }
+  ],
+  "tok_nearest": "D.HD.8.1",
+  "nearest_head": "\\Delta T,Q_\\beta^{\\mathrm{spec}},\\mathsf{c},D(m),r_{\\mathrm{intra}},z_i,\\gamma_{\\mathrm{ch}},\\mathcal{R}_s,\\sigma_\\ell,\\sigma_\\nu \\Delta T : \\{0,1,2,3\\} \\to \\mathbb{Q}_{>0} \\wedge Q_\\beta^{\\mathrm{spec}} \\in \\mathbb{R} \\wedge \\mathsf{c} \\in \\mathbb{R}_{>0} \\we",
+  "provisional": "folded"
+ },
+ {
+  "tag": "EM.9a",
+  "title": "The closed-core charge read and the end-register count",
+  "tok_score": 0.3282,
+  "n_ids": 7,
+  "rare_ids": [
+   "N_charge",
+   "q_core",
+   "e_k",
+   "e_1",
+   "sigma_e",
+   "sigma_1"
+  ],
+  "n_rare": 6,
+  "rare_with_df": [
+   [
+    "N_charge",
+    1
+   ],
+   [
+    "q_core",
+    5
+   ],
+   [
+    "e_k",
+    8
+   ],
+   [
+    "e_1",
+    11
+   ],
+   [
+    "sigma_e",
+    12
+   ],
+   [
+    "sigma_1",
+    13
+   ]
+  ],
+  "loci": [
+   {
+    "id": "D.BO.2.2",
+    "recall": 0.6266,
+    "n": 4,
+    "matched": [
+     "q_core",
+     "e_k",
+     "e_1",
+     "sigma_e"
+    ],
+    "hdr": [
+     "q_core"
+    ]
+   },
+   {
+    "id": "T.BO.2.3",
+    "recall": 0.6266,
+    "n": 4,
+    "matched": [
+     "q_core",
+     "e_k",
+     "e_1",
+     "sigma_e"
+    ],
+    "hdr": [
+     "q_core"
+    ]
+   },
+   {
+    "id": "T.IT.5.1",
+    "recall": 0.4485,
+    "n": 3,
+    "matched": [
+     "e_k",
+     "e_1",
+     "sigma_e"
+    ],
+    "hdr": []
+   }
+  ],
+  "tok_nearest": "D.BO.2.2",
+  "nearest_head": "q_{\\mathrm{core}},Q_{\\mathrm{EM}} q_{\\mathrm{core}} : \\mathcal{P}_\\circ \\times \\mathcal{Q} \\to \\{-1,0,+1\\} \\wedge Q_{\\mathrm{EM}} : \\mathfrak{U}_\\star \\to \\mathbb{Z} \\forall c = (e_1, \\dots, e_k) \\in \\mathcal{P}_\\circ : \\bigl( s(e_1) = t(e_k) = v \\implies q_{\\",
+  "provisional": "carried"
+ },
+ {
+  "tag": "FT.77",
+  "title": "The SM-hierarchy audit: a bounded-hierarchy negative result",
+  "tok_score": 0.3287,
+  "n_ids": 13,
+  "rare_ids": [
+   "m_d",
+   "delta_v",
+   "Theta_R",
+   "m_hid"
+  ],
+  "n_rare": 4,
+  "rare_with_df": [
+   [
+    "m_d",
+    1
+   ],
+   [
+    "delta_v",
+    4
+   ],
+   [
+    "Theta_R",
+    4
+   ],
+   [
+    "m_hid",
+    21
+   ]
+  ],
+  "loci": [
+   {
+    "id": "T.HD.7.3",
+    "recall": 0.4213,
+    "n": 2,
+    "matched": [
+     "Theta_R",
+     "m_hid"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "T.FR.4.3",
+    "recall": 0.3218,
+    "n": 1,
+    "matched": [
+     "m_d"
+    ],
+    "hdr": []
+   },
+   {
+    "id": "D.FR.1.1",
+    "recall": 0.2569,
+    "n": 1,
+    "matched": [
+     "Theta_R"
+    ],
+    "hdr": []
+   }
+  ],
+  "tok_nearest": "D.FR.1.1",
+  "nearest_head": "\\tilde{\\omega},\\mathcal{U}^{\\mathrm{spin}},m_{\\mathrm{pole}}^2 e_a \\in \\mathcal{T}^1_0(M) \\wedge \\omega_\\mu{}^{ab} \\in \\mathcal{T}^0_1(M) \\wedge \\mathcal{U}_c^{\\mathrm{spin}} \\in \\mathrm{SU}(2) \\wedge \\Theta_R : \\mathcal{P}_\\circ \\to \\mathbb{R} \\wedge \\hat{\\mu",
+  "provisional": "folded"
+ },
+ {
+  "tag": "BM.41",
+  "title": "The decay vertex: the forced members, the two-body impossibility, and the Q-value sign theorem",
+  "tok_score": 0.3288,
+  "n_ids": 51,
+  "rare_ids": [
+   "m_n^2",
+   "m_p^2",
+   "s_pnu",
+   "E_p",
+   "m_i",
+   "E_ell",
+   "p_nu",
+   "E_i",
+   "m_ell^2",
+   "m_n",
+   "Theta_int",
+   "m_p"
+  ],
+  "n_rare": 15,
+  "rare_with_df": [
+   [
+    "m_n^2",
+    1
+   ],
+   [
+    "m_p^2",
+    1
+   ],
+   [
+    "s_pnu",
+    1
+   ],
+   [
+    "E_p",
+    1
+   ],
+   [
+    "m_i",
+    1
+   ],
+   [
+    "E_ell",
+    2
+   ],
+   [
+    "p_nu",
+    2
+   ],
+   [
+    "E_i",
+    2
+   ],
+   [
+    "m_ell^2",
+    3
+   ],
+   [
+    "m_n",
+    6
+   ],
+   [
+    "Theta_int",
+    6
+   ],
+   [
+    "m_p",
+    9
+   ]
+  ],
+  "loci": [
+   {
+    "id": "T.HD.4.3",
+    "recall": 0.6326,
+    "n": 9,
+    "matched": [
+     "E_p",
+     "m_n^2",
+     "m_p^2",
+     "s_pnu",
+     "E_ell",
+     "m_ell^2",
+     "m_n",
+     "m_p",
+     "m_ell"
+    ],
+    "hdr": [
+     "E_p",
+     "E_ell"
+    ]
+   },
+   {
+    "id": "D.IT.1.1",
+    "recall": 0.1904,
+    "n": 3,
+    "matched": [
+     "E_ell",
+     "m_ell^2",
+     "m_ell"
+    ],
+    "hdr": [
+     "E_ell"
+    ]
+   },
+   {
+    "id": "T.AT.0.1",
+    "recall": 0.161,
+    "n": 3,
+    "matched": [
+     "Theta_int",
+     "m_p",
+     "m_ell"
+    ],
+    "hdr": []
+   }
+  ],
+  "tok_nearest": "T.BO.4.4",
+  "nearest_head": "\\mathfrak{S},\\mathfrak{h}_0 \\bigl( \\mathfrak{S}(Z[\\mathbf{F}_\\oplus, M_\\oplus]) \\neq \\emptyset \\bigr) \\wedge \\Bigl( \\forall \\lambda \\in \\mathbb{R}_{>0} : \\bigl( \\mathfrak{h}_0 \\mapsto \\lambda \\mathfrak{h}_0 \\implies Q \\mapsto \\lambda^{k_Q} Q \\wedge \\forall q \\",
+  "provisional": "carried"
+ },
+ {
+  "tag": "BM.52",
+  "title": "The complete force operator and the sector-by-sector splitting census",
+  "tok_score": 0.3307,
+  "n_ids": 18,
+  "rare_ids": [
+   "F_RL",
+   "F_LR",
+   "K_3",
+   "m_EM",
+   "F_ext",
+   "F_M"
+  ],
+  "n_rare": 6,
+  "rare_with_df": [
+   [
+    "F_RL",
+    1
+   ],
+   [
+    "F_LR",
+    2
+   ],
+   [
+    "K_3",
+    3
+   ],
+   [
+    "m_EM",
+    4
+   ],
+   [
+    "F_ext",
+    5
+   ],
+   [
+    "F_M",
+    7
+   ]
+  ],
+  "loci": [
+   {
+    "id": "T.FR.6.2",
+    "recall": 0.532,
+    "n": 3,
+    "matched": [
+     "F_RL",
+     "F_LR",
+     "F_ext"
+    ],
+    "hdr": [
+     "F_LR",
+     "F_ext"
+    ]
+   },
+   {
+    "id": "T.FR.6.6",
+    "recall": 0.3325,
+    "n": 2,
+    "matched": [
+     "F_LR",
+     "F_ext"
+    ],
+    "hdr": [
+     "F_ext"
+    ]
+   },
+   {
+    "id": "T.AT.11.1",
+    "recall": 0.1684,
+    "n": 1,
+    "matched": [
+     "K_3"
+    ],
+    "hdr": []
+   }
+  ],
+  "tok_nearest": "T.BO.4.4",
+  "nearest_head": "\\mathfrak{S},\\mathfrak{h}_0 \\bigl( \\mathfrak{S}(Z[\\mathbf{F}_\\oplus, M_\\oplus]) \\neq \\emptyset \\bigr) \\wedge \\Bigl( \\forall \\lambda \\in \\mathbb{R}_{>0} : \\bigl( \\mathfrak{h}_0 \\mapsto \\lambda \\mathfrak{h}_0 \\implies Q \\mapsto \\lambda^{k_Q} Q \\wedge \\forall q \\",
+  "provisional": "folded"
+ }
+]

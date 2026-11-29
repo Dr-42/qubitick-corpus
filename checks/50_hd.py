@@ -1278,3 +1278,61 @@ def chk_hd165():
                   "off one breaks it, so the value is forced rather than tuned")
 check("T.HD.16.5 [the Koide ratio]", chk_hd165,
       blocks=['T.HD.16.5', 'T.FR.5.1', 'T.FR.5.3', 'D.HD.8.1'])
+
+
+# ---------- T.HD.16.6: one shape parameter per channel ----------
+def chk_hd166():
+    """T.HD.16.6: the intra-channel ratios depend on the step alone, so nothing per particle is free.
+
+    The claim is a parameter count, so the check is that the map from the step to
+    the two ratios is injective on the quarter-octant -- one number recovers the
+    whole shape -- and that the scale cancels. The channel steps really do differ,
+    so the three channels are three different shapes and not one shape relabelled.
+    """
+    def radii(delta):
+        return [sp.N(1 + sp.sqrt(2) * sp.cos(delta + sp.Rational(2, 3) * sp.pi * j), 30)
+                for j in range(3)]
+
+    # shape is a function of the step, and the scale cancels out of it
+    for d in (sp.Rational(1, 8), sp.Rational(2, 9), sp.Rational(2, 27), sp.Rational(1, 20)):
+        r = radii(d)
+        z = [x ** 2 for x in r]
+        for lam in (sp.Rational(1, 1000), sp.Integer(1), sp.Integer(10) ** 6):
+            m = [lam * x for x in z]
+            for i in range(3):
+                for j in range(3):
+                    if i == j:
+                        continue
+                    lhs = sp.N(m[i] / m[j], 30)
+                    rhs = sp.N((r[i] / r[j]) ** 2, 30)
+                    if abs(lhs - rhs) > 1e-22:
+                        return False, f"ratio {i}/{j} is not the radius ratio squared"
+
+    # the step is recoverable from the two ratios: the map is injective
+    grid = [sp.Rational(k, 400) * sp.pi / 12 for k in range(1, 60)]
+    seen = []
+    for d in grid:
+        r = radii(d)
+        seen.append((float(sp.N((r[1] / r[0]) ** 2, 25)), float(sp.N((r[2] / r[0]) ** 2, 25))))
+    for a in range(len(seen)):
+        for b in range(a + 1, len(seen)):
+            if abs(seen[a][0] - seen[b][0]) < 1e-12 and abs(seen[a][1] - seen[b][1]) < 1e-12:
+                return False, "two different steps give the same shape, so the count is short"
+
+    # the three channel steps really differ, so the three channels are three shapes
+    steps = (sp.Rational(1, 8), sp.Rational(2, 9), sp.Rational(2, 27))
+    if len(set(steps)) != 3:
+        return False, "the channel steps coincide"
+    if not (16 * steps[0] == 9 * steps[1] == 27 * steps[2] == 2):
+        return False, "the steps do not satisfy 16 d_nu = 9 d_l = 27 d_q = 2"
+    # the control for the factoring: equal steps must give equal shapes
+    r4 = radii(sp.Rational(2, 9))
+    r5 = radii(sp.Rational(2, 9))
+    if abs(float(sp.N((r4[1] / r4[0]) ** 2 - (r5[1] / r5[0]) ** 2, 25))) > 1e-22:
+        return False, "equal steps did not give equal shapes"
+    return True, ("the intra-channel ratio is the squared radius ratio and is invariant under any "
+                  "mass rescaling; the map from step to shape is injective on the quarter-octant, so "
+                  "one number per channel fixes the whole triple; the three channel steps differ, "
+                  "so the three spectra are three shapes rather than one shape relabelled")
+check("T.HD.16.6 [one shape per channel]", chk_hd166,
+      blocks=['T.HD.16.6', 'T.HD.8.5', 'T.FR.5.1', 'T.HD.16.5'])

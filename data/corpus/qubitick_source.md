@@ -488,7 +488,7 @@ D_\tau(n) \le C_{\mathfrak{q}} &\iff 2^{n+1} \le 16 \iff n \le 3 && [\text{T.BT.
 d_S(v) \ge 2 &\implies n_{E_{\mathcal{R}}}(v) \ge 4 \implies D_\tau(n_{E_{\mathcal{R}}}(v)) \ge 32 > 16 \implies O(n_{E_{\mathcal{R}}}(v)) > 0 && [\text{T.BT.3.2}] \quad \blacksquare
 \end{aligned}\]
 
-D.QB.1.1 [[g_{\mu\nu},\Upsilon,\mathfrak{h},\mathfrak{h}_0,\Omega,N_i]]
+D.QB.1.1 [g_{\mu\nu},\Upsilon,\mathfrak{h},\mathfrak{h}_0,\Omega,N_i]
 Type: \mathfrak{h} : E_{\mathcal{R}} \to \mathbb{R}_{>0} \wedge \mathfrak{h}_0 \in \mathfrak{h}(E_{\mathcal{R}}) \wedge X_{(+)} \in \mathcal{E}_{++} \wedge X_{(-)} \in \mathcal{E}_{+-} \wedge \bar{g}_{\mu\nu}, g_{\mu\nu}, \Omega, \Upsilon, G_N, \kappa \in \mathbb{R} \wedge \theta_{\mathrm{P4}} \in \mathbb{R}^8
 Sema: [\mathfrak{h}] := -\tfrac{1}{2} \wedge [\mathfrak{h}_0] = [\mathfrak{h}] \wedge (c = \hbar = k_B = 1) \wedge G_N := \frac{\mathfrak{h}_0^2}{4\ln 2} \wedge \kappa^2 := 8\pi G_N \wedge \theta_{\mathrm{P4}} := (g, g', h_0, c_W, \Lambda, \varkappa, \beta, \alpha_\Omega) \wedge X_{(+)} := a_{00} E_0 + q_{ij} E^{ij} \wedge q_{ij} = q_{ji} \wedge X_{(-)} := w_i W_i \wedge \Sigma_{\mathrm{tr}} := \delta^{ij} q_{ij} \wedge \hat{h}_{ij} := q_{ij} - \tfrac{1}{3}\delta_{ij}\Sigma_{\mathrm{tr}} \wedge h := \tfrac{1}{3}\Sigma_{\mathrm{tr}} \wedge N_i := \beta w_i \wedge \Omega := e^{\alpha_\Omega a_{00}} \wedge \bar{g}_{00} := -1 \wedge \bar{g}_{0i} := \varkappa N_i \wedge \bar{g}_{ij} := \delta_{ij} + \varkappa(\hat{h}_{ij} + \tfrac{1}{3}\delta_{ij}\Sigma_{\mathrm{tr}}) \wedge g_{\mu\nu} := \Omega^2 \bar{g}_{\mu\nu} \wedge \Upsilon := \ln \Omega \wedge \Upsilon_\mu := \bar{\nabla}_\mu \Upsilon
 
@@ -1612,7 +1612,7 @@ D.FR.7.1 [B,M,Q_k,W_k,g_\delta,g_\varepsilon]
 Type: B \in (\mathcal{H}_{\mathfrak{s}}^{(3)})^{\otimes 3} \wedge M \in \mathcal{H}_{\mathfrak{s}}^{(3)} \otimes (\mathcal{H}_{\mathfrak{s}}^{(3)})^* \wedge Q_k : \mathcal{P}_\circ^k \rightharpoonup \mathbb{Z} \wedge W_k : \mathbb{Z} \to \tau \wedge g_\delta, g_\varepsilon : \tau_+ \to \tau
 Sema: B(c_1, c_2, c_3) := \varepsilon_{ijk} c_1^i c_2^j c_3^k \wedge M(c, \bar{c}) := \delta^i{}_j c^j \bar{c}_i \wedge \Bigl( \mathcal{C}(\Sigma; C) = 1 \implies Q_k(c_1, \dots, c_k) := \sum_{i=1}^{k} q_{\mathrm{core}}(c_i) \Bigr) \wedge W_k(Q) := \bigl[ z^Q \bigr] (2 + z + z^{-1})^k \wedge g_\varepsilon(N) := \sum_{\substack{b \in \tau \\ 3b = N}} \frac{N!}{b!\, 6^b} \wedge g_\delta(N) := g(N) - g_\varepsilon(N)
 
-D.FR.7.2 [[\mathcal{E}_\varepsilon,\mathcal{E}_\delta,\Sigma_n,\Sigma_p,\Sigma_{\bar{p}},\Sigma_{\pi^0},\Sigma_{\pi^\pm}]]
+D.FR.7.2 [\mathcal{E}_\varepsilon,\mathcal{E}_\delta,\Sigma_n,\Sigma_p,\Sigma_{\bar{p}},\Sigma_{\pi^0},\Sigma_{\pi^\pm}]
 Type: \mathcal{E}_\varepsilon, \mathcal{E}_\delta, \mathcal{E}_{\mathrm{ext}} \subseteq \mathcal{P}(E_{\mathrm{dir}}(\Gamma)) \wedge \Sigma_n, \Sigma_p, \Sigma_{\bar{p}}, \Sigma_{\pi^0}, \Sigma_{\pi^\pm} : \mathbf{Set}
 Sema: \mathcal{E}_\varepsilon(\mathcal{X}) := \{ R \in \mathcal{E}(\mathcal{X}) : \mathrm{tp}_{\mathcal{C}}(R) = \varepsilon \} \wedge \mathcal{E}_\delta(\mathcal{X}) := \{ R \in \mathcal{E}(\mathcal{X}) : \mathrm{tp}_{\mathcal{C}}(R) = \delta \} \wedge \mathcal{E}_{\mathrm{ext}}(\mathcal{X}) := \mathcal{E}_\varepsilon(\mathcal{X}) \cup \mathcal{E}_\delta(\mathcal{X}) \wedge \Sigma_n := \{ B : Q_3(B) = 0 \} \wedge \Sigma_p := \{ B : Q_3(B) = +1 \} \wedge \Sigma_{\bar{p}} := \omega(\Sigma_p) \wedge \Sigma_{\pi^0} := \{ M : Q_2(M) = 0 \} \wedge \Sigma_{\pi^\pm} := \{ M : Q_2(M) = \pm 1 \}
 
@@ -2352,6 +2352,17 @@ z_i^{(\mathrm{ch})} = \bigl( r_i(\delta_{\mathrm{ch}}) \bigr)^2 &\implies \sum_{
 \forall \mathrm{ch} \in \{q,\nu,\ell\} : \delta_{\mathrm{ch}} \in \Bigl(0, \frac{\pi}{12}\Bigr) &\implies Q_r(\delta_{\mathrm{ch}}) = \frac{2}{3} && [\text{T.FR.5.3}] \\
 \sum_{j} m_j = \lambda \sum_{j} z_j \wedge \sum_{j} \sqrt{m_j} = \sqrt{\lambda}\sum_{j} \sqrt{z_j} &\implies \frac{\sum_j m_j}{\bigl( \sum_j \sqrt{m_j} \bigr)^2} = \frac{\sum_j z_j}{\bigl( \sum_j \sqrt{z_j} \bigr)^2} = Q_r(\delta_{\mathrm{ch}}) && [\text{T.HD.8.5}, \text{T.HD.16.4}] \\
 16\delta_\nu = 9\delta_\ell = 27\delta_q = 2 \wedge \delta_q < \delta_\nu < \delta_\ell &\implies Q_r(\delta_\nu) = Q_r(\delta_\ell) = Q_r(\delta_q) = \frac{2}{3} && [\text{T.FR.5.3}, \text{M.FR.1.1}] \quad \blacksquare
+\end{aligned}
+
+T.HD.16.6 [r_i,z_i^{(\mathrm{ch})},\delta_{\mathrm{ch}},m_i^{(\mathrm{ch})}]
+Stmt: \Bigl( m_i^{(\mathrm{ch})} = \lambda(\mathrm{ch})\, z_i^{(\mathrm{ch})} \wedge z_i^{(\mathrm{ch})} = \bigl( r_i(\delta_{\mathrm{ch}}) \bigr)^2 \wedge r_i(\delta) = 1 + \sqrt{2}\cos\Bigl( \delta + \frac{2\pi i}{3} \Bigr) \Bigr) \wedge \Bigl( \frac{m_i^{(\mathrm{ch})}}{m_j^{(\mathrm{ch})}} = \frac{z_i^{(\mathrm{ch})}}{z_j^{(\mathrm{ch})}} = \Bigl( \frac{r_i(\delta_{\mathrm{ch}})}{r_j(\delta_{\mathrm{ch}})} \Bigr)^2 \Bigr) \wedge \Bigl( \forall \mathrm{ch}, \mathrm{ch}' \in \{q,\nu,\ell\} : \delta_{\mathrm{ch}} = \delta_{\mathrm{ch}'} \implies \frac{m_i^{(\mathrm{ch})}}{m_j^{(\mathrm{ch})}} = \frac{m_i^{(\mathrm{ch}')}}{m_j^{(\mathrm{ch}')}} \Bigr) \wedge \Bigl( \frac{m_0^{(\mathrm{ch})} + m_1^{(\mathrm{ch})} + m_2^{(\mathrm{ch})}}{\bigl( \sqrt{m_0^{(\mathrm{ch})}} + \sqrt{m_1^{(\mathrm{ch})}} + \sqrt{m_2^{(\mathrm{ch})}} \bigr)^2} = \frac{2}{3} \Bigr) \wedge \Bigl( \bigl| \{ \delta_{\mathrm{ch}} : \mathrm{ch} \in \{q,\nu,\ell\} \} \bigr| = 3 \wedge \bigl| \{ \lambda(\mathrm{ch}) \} \bigr| = 3 \Bigr)
+Proof:
+\[\begin{aligned}
+z_i^{(\mathrm{ch})} = \bigl( r_i(\delta_{\mathrm{ch}}) \bigr)^2 &\implies \frac{z_i^{(\mathrm{ch})}}{z_j^{(\mathrm{ch})}} = \Bigl( \frac{r_i(\delta_{\mathrm{ch}})}{r_j(\delta_{\mathrm{ch}})} \Bigr)^2 && [\text{D.HD.8.1}] \\
+\frac{m_j^{(\nu)}}{m_i^{(\ell)}} = \frac{\sigma_\nu z_j^{(\nu)}}{\sigma_\ell z_i^{(\ell)}} &\implies m_i^{(\mathrm{ch})} = \lambda(\mathrm{ch})\, z_i^{(\mathrm{ch})} \implies \frac{m_i^{(\mathrm{ch})}}{m_j^{(\mathrm{ch})}} = \frac{z_i^{(\mathrm{ch})}}{z_j^{(\mathrm{ch})}} && [\text{T.HD.8.5}, \text{T.HD.16.4}] \\
+\delta_{\mathrm{ch}} = \delta_{\mathrm{ch}'} \wedge r_i(\delta) = 1 + \sqrt{2}\cos\Bigl( \delta + \frac{2\pi i}{3} \Bigr) &\implies r_i(\delta_{\mathrm{ch}}) = r_i(\delta_{\mathrm{ch}'}) \implies \frac{m_i^{(\mathrm{ch})}}{m_j^{(\mathrm{ch})}} = \frac{m_i^{(\mathrm{ch}')}}{m_j^{(\mathrm{ch}')}} && [\text{T.FR.5.1}] \\
+Q_r(\delta_{\mathrm{ch}}) = \frac{2}{3} \wedge m_i = \lambda z_i &\implies \frac{m_0 + m_1 + m_2}{\bigl( \sqrt{m_0} + \sqrt{m_1} + \sqrt{m_2} \bigr)^2} = Q_r(\delta_{\mathrm{ch}}) = \frac{2}{3} && [\text{T.HD.16.5}] \\
+16\delta_\nu = 9\delta_\ell = 27\delta_q = 2 &\implies \bigl| \{ \delta_{\mathrm{ch}} \} \bigr| = 3 \wedge \delta_{\mathrm{ch}} \ne \delta_{\mathrm{ch}'}\ (\mathrm{ch} \ne \mathrm{ch}') && [\text{T.FR.5.3}] \quad \blacksquare
 \end{aligned}
 
 D.AT.0.1 [G_\varepsilon,M,m_\ell,m_r,m_r^{(A,Z)}]

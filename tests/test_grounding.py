@@ -55,12 +55,12 @@ class TestGrounding(unittest.TestCase):
         self.assertEqual(backwards, [])
 
     def test_the_two_edge_sets_are_not_nested(self):
-        self.assertEqual(self.ground["symbol_only"], 3294)
-        self.assertEqual(self.ground["citation_only"], 960)
-        self.assertEqual(self.ground["symbol_pairs"], 3635)
-        self.assertEqual(self.ground["citation_pairs"], 1301)
-        self.assertEqual(self.ground["union_pairs"], 4595)
-        self.assertEqual(len(self.syms), 7581)
+        self.assertEqual(self.ground["symbol_only"], 3305)
+        self.assertEqual(self.ground["citation_only"], 962)
+        self.assertEqual(self.ground["symbol_pairs"], 3650)
+        self.assertEqual(self.ground["citation_pairs"], 1307)
+        self.assertEqual(self.ground["union_pairs"], 4612)
+        self.assertEqual(len(self.syms), 7631)
 
     # -------------------------------------------------------------- invariants
     def test_the_only_roots_are_the_two_atoms(self):
@@ -75,7 +75,7 @@ class TestGrounding(unittest.TestCase):
 
     def test_every_block_reaches_an_atom(self):
         self.assertEqual(self.ground["unreached"], [])
-        self.assertEqual(len(self.ground["reaching"]), 377)
+        self.assertEqual(len(self.ground["reaching"]), 378)
 
     def test_a_symbol_resolves_to_the_nearest_earlier_declarer(self):
         """A redeclared symbol points at the definition in force, not the first one."""

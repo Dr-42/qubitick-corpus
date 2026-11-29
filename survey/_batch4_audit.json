@@ -1,0 +1,371 @@
+{
+ "Def-H.14": {
+  "verdict": "folded",
+  "loci": [
+   "D.FR.0.3",
+   "D.QB.0.3",
+   "T.FR.0.3"
+  ],
+  "first": [
+   "D.QB.1.1",
+   "D.BO.0.6",
+   "T.BO.0.1"
+  ],
+  "survived": false,
+  "n_atoms": 33
+ },
+ "BM.16": {
+  "verdict": "folded",
+  "loci": [
+   "T.HD.2.2",
+   "T.HD.2.3",
+   "D.HD.2.1"
+  ],
+  "first": [
+   "D.HD.2.1",
+   "T.HD.2.2",
+   "T.AT.8.1"
+  ],
+  "survived": true,
+  "n_atoms": 28
+ },
+ "FT.21": {
+  "verdict": "folded",
+  "loci": [
+   "D.FR.0.4",
+   "T.FR.0.1",
+   "T.QB.1.2"
+  ],
+  "first": [
+   "D.FR.0.2",
+   "T.FR.0.2",
+   "D.FR.0.4"
+  ],
+  "survived": true,
+  "n_atoms": 22
+ },
+ "L5": {
+  "verdict": "folded",
+  "loci": [
+   "T.QB.2.7",
+   "T.QB.2.2",
+   "D.QB.2.2"
+  ],
+  "first": [
+   "T.QB.2.7",
+   "T.FR.2.4",
+   "D.QB.0.1"
+  ],
+  "survived": true,
+  "n_atoms": 41
+ },
+ "FT.49": {
+  "verdict": "folded-weak",
+  "loci": [
+   "D.QB.1.7"
+  ],
+  "first": [
+   "D.FR.0.2",
+   "T.HD.0.3",
+   "D.FR.0.4"
+  ],
+  "survived": false,
+  "n_atoms": 1
+ },
+ "BM.144": {
+  "verdict": "folded",
+  "loci": [
+   "T.HD.14.1",
+   "D.HD.14.1",
+   "T.HD.15.1"
+  ],
+  "first": [
+   "T.HD.15.1",
+   "D.HD.14.1",
+   "D.HD.15.1"
+  ],
+  "survived": false,
+  "n_atoms": 31
+ },
+ "BM.105": {
+  "verdict": "folded",
+  "loci": [
+   "T.HD.10.3",
+   "D.HD.10.1",
+   "T.HD.9.2"
+  ],
+  "first": [
+   "T.HD.10.3",
+   "D.HD.10.1",
+   "D.HD.9.1"
+  ],
+  "survived": true,
+  "n_atoms": 18
+ },
+ "FT.105": {
+  "verdict": "folded",
+  "loci": [
+   "D.FR.4.2",
+   "D.FR.4.1",
+   "T.HD.11.3"
+  ],
+  "first": [
+   "T.FR.2.2",
+   "T.QB.1.3",
+   "T.AT.12.3"
+  ],
+  "survived": false,
+  "n_atoms": 5
+ },
+ "CT4.11": {
+  "verdict": "folded",
+  "loci": [
+   "T.BO.4.4",
+   "D.BO.4.2",
+   "T.QB.1.7"
+  ],
+  "first": [
+   "D.BO.4.2",
+   "T.BO.4.4",
+   "T.QB.1.7"
+  ],
+  "survived": true,
+  "n_atoms": 28
+ },
+ "CT4.1": {
+  "verdict": "folded",
+  "loci": [
+   "D.QB.1.5",
+   "T.BO.4.1",
+   "T.QB.0.15"
+  ],
+  "first": [
+   "D.QB.1.5",
+   "T.QB.0.15",
+   "T.AT.7.1"
+  ],
+  "survived": true,
+  "n_atoms": 20
+ },
+ "CT2.5": {
+  "verdict": "folded",
+  "loci": [
+   "T.BO.0.5",
+   "D.QB.1.6",
+   "D.IT.4.1"
+  ],
+  "first": [
+   "T.BO.0.5",
+   "D.BO.1.2",
+   "D.FR.1.1"
+  ],
+  "survived": true,
+  "n_atoms": 31
+ },
+ "EM.21": {
+  "verdict": "folded",
+  "loci": [
+   "T.BO.4.4",
+   "T.HD.12.3",
+   "T.AT.11.3"
+  ],
+  "first": [
+   "D.BO.0.5",
+   "D.BO.2.4",
+   "D.QB.1.3"
+  ],
+  "survived": false,
+  "n_atoms": 9
+ },
+ "FT.92": {
+  "verdict": "folded",
+  "loci": [
+   "D.QB.0.2",
+   "T.QB.0.7",
+   "T.BO.3.1"
+  ],
+  "first": [
+   "T.QB.0.7",
+   "T.BO.3.1",
+   "T.FR.3.1"
+  ],
+  "survived": false,
+  "n_atoms": 42
+ },
+ "FT.138": {
+  "verdict": "folded",
+  "loci": [
+   "D.HD.8.1",
+   "T.HD.8.2",
+   "T.HD.7.2"
+  ],
+  "first": [
+   "T.HD.8.2",
+   "T.HD.6.2",
+   "T.FR.6.8"
+  ],
+  "survived": false,
+  "n_atoms": 30
+ },
+ "BM.125": {
+  "verdict": "folded",
+  "loci": [
+   "D.BO.3.2",
+   "T.HD.12.3",
+   "D.HD.7.1"
+  ],
+  "first": [
+   "T.HD.12.3",
+   "D.FR.1.1",
+   "D.HD.8.1"
+  ],
+  "survived": false,
+  "n_atoms": 24
+ },
+ "BM.74": {
+  "verdict": "folded",
+  "loci": [
+   "T.FR.1.3",
+   "T.HD.4.4",
+   "T.HD.12.3"
+  ],
+  "first": [
+   "T.FR.6.2",
+   "T.FR.6.6",
+   "D.FR.1.1"
+  ],
+  "survived": false,
+  "n_atoms": 11
+ },
+ "FT.28": {
+  "verdict": "folded",
+  "loci": [
+   "D.BO.2.2",
+   "T.BO.2.3"
+  ],
+  "first": [
+   "D.FR.0.4",
+   "D.BO.2.2",
+   "T.BO.2.3"
+  ],
+  "survived": true,
+  "n_atoms": 4
+ },
+ "CT2.4": {
+  "verdict": "folded",
+  "loci": [
+   "T.BO.0.5",
+   "D.QB.1.5",
+   "T.FR.0.4"
+  ],
+  "first": [
+   "T.BO.0.5",
+   "T.FR.0.4",
+   "T.AT.11.1"
+  ],
+  "survived": true,
+  "n_atoms": 34
+ },
+ "BM.145": {
+  "verdict": "folded",
+  "loci": [
+   "D.QB.1.5",
+   "T.BO.0.5",
+   "D.BO.0.3"
+  ],
+  "first": [
+   "D.QB.1.5",
+   "T.QB.1.4",
+   "D.QB.1.1"
+  ],
+  "survived": true,
+  "n_atoms": 52
+ },
+ "FT.108": {
+  "verdict": "folded",
+  "loci": [
+   "T.FR.4.3",
+   "D.FR.4.2",
+   "T.HD.12.2"
+  ],
+  "first": [
+   "T.FR.4.3",
+   "D.FR.4.2",
+   "T.FR.3.2"
+  ],
+  "survived": true,
+  "n_atoms": 36
+ },
+ "Def-H.33": {
+  "verdict": "folded",
+  "loci": [
+   "D.FR.6.1",
+   "T.FR.6.1"
+  ],
+  "first": [
+   "D.FR.6.1",
+   "T.FR.6.1",
+   "T.FR.6.2"
+  ],
+  "survived": true,
+  "n_atoms": 78
+ },
+ "BM.54": {
+  "verdict": "folded",
+  "loci": [
+   "T.HD.3.1",
+   "T.HD.6.1",
+   "D.AT.3.1"
+  ],
+  "first": [
+   "T.AT.1.1",
+   "T.AT.2.1",
+   "T.AT.4.1"
+  ],
+  "survived": false,
+  "n_atoms": 16
+ },
+ "Def-H.27": {
+  "verdict": "folded",
+  "loci": [
+   "D.AT.10.1",
+   "T.BO.0.12",
+   "D.FR.0.2"
+  ],
+  "first": [
+   "D.QB.1.4",
+   "T.BO.2.4",
+   "T.HD.6.1"
+  ],
+  "survived": false,
+  "n_atoms": 13
+ },
+ "BM.90": {
+  "verdict": "folded",
+  "loci": [
+   "D.HD.8.1"
+  ],
+  "first": [
+   "T.HD.6.2",
+   "T.HD.7.3",
+   "D.HD.6.1"
+  ],
+  "survived": false,
+  "n_atoms": 7
+ },
+ "FT.156": {
+  "verdict": "folded",
+  "loci": [
+   "T.BT.3.3",
+   "T.QB.0.1",
+   "D.QB.1.1"
+  ],
+  "first": [
+   "T.FR.6.5",
+   "D.QB.1.1",
+   "T.FR.6.7"
+  ],
+  "survived": false,
+  "n_atoms": 17
+ }
+}

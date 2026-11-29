@@ -1,0 +1,231 @@
+selected 60 of 161
+§Cal-2     absent   tok=0.000 rarenames= 0 []
+      == nearest None: 
+§Cal-BM    absent   tok=0.000 rarenames= 0 []
+      == nearest None: 
+§Cal-F     absent   tok=0.000 rarenames= 0 []
+      == nearest None: 
+FT.63      folded   tok=0.227 rarenames=12 ['kappa_0', 'Hol_int', 'Gamma_S', 'beta_1']
+      -> D.FR.0.2     rec=0.24 n=3 Hol_int[1] I_hid[4] m_hid[21]  HDR:m_hid
+      -> T.HD.7.3     rec=0.21 n=3 Theta_R[4] D_S[9] m_hid[21]
+      -> D.FR.0.4     rec=0.17 n=2 K_Sigma[3] I_hid[4]  HDR:K_Sigma
+FT.68      folded   tok=0.240 rarenames=17 ['Z_byp', 'Z_lock', 'E_tot', 'P_n']
+      -> T.FR.2.2     rec=0.31 n=5 Z_byp[1] Z_lock[1] n_in[1] n_out[1] Z_Gamma[3]  HDR:Z_Gamma
+      -> D.FR.2.1     rec=0.15 n=3 B_Gamma[3] Z_Gamma[3] E_dir[9]  HDR:B_Gamma,Z_Gamma
+      -> T.FR.2.3     rec=0.12 n=2 P_n[1] B_Gamma[3]
+FT.55      folded   tok=0.244 rarenames= 5 ['Hol_int', 'd_12', 'Theta_R', 'k_1']
+      -> T.FR.1.3     rec=0.56 n=3 Theta_R[4] k_1[4] k_2[4]
+      -> T.HD.11.2    rec=0.37 n=2 k_1[4] k_2[4]
+      -> T.HD.13.2    rec=0.37 n=2 k_1[4] k_2[4]
+FT.97      folded   tok=0.262 rarenames= 5 ['c_w', 'S_w', 'k_v', 'sum_R']
+      -> D.FR.3.1     rec=0.57 n=3 S_w[1] sum_R[7] sum_v[8]  HDR:S_w
+      -> D.FR.2.1     rec=0.36 n=2 k_v[4] sum_R[7]
+      -> D.FR.4.2     rec=0.36 n=2 k_v[4] sum_R[7]
+FT.91      folded   tok=0.265 rarenames= 2 ['Z_Gamma', 'F_M']
+      -> D.FR.2.1     rec=0.55 n=1 Z_Gamma[3]  HDR:Z_Gamma
+      -> D.FR.2.2     rec=0.55 n=1 Z_Gamma[3]  HDR:Z_Gamma
+      -> T.FR.2.2     rec=0.55 n=1 Z_Gamma[3]  HDR:Z_Gamma
+FT.60      folded   tok=0.266 rarenames=10 ['I_k+1', 'T_m', 'kappa_0', 'd_12']
+      -> T.FR.1.3     rec=0.48 n=5 I_k+1[1] Theta_R[4] k_1[4] k_2[4] W_i[20]  HDR:W_i
+      -> T.FR.1.1     rec=0.24 n=2 kappa_0[1] d_12[2]  HDR:kappa_0,d_12
+      -> T.HD.11.2    rec=0.20 n=2 k_1[4] k_2[4]
+FT.90      folded   tok=0.270 rarenames= 7 ['I_oleftarrowSi', 'Pi_v', 'q_core', 'Theta_int']
+      -> D.FR.0.2     rec=0.42 n=3 Pi_v[3] Theta_int[6] m_hid[21]  HDR:Pi_v,Theta_int,m_hid
+      -> T.HD.0.3     rec=0.42 n=3 Pi_v[3] Theta_int[6] m_hid[21]  HDR:m_hid
+      -> T.FR.0.3     rec=0.31 n=2 Pi_v[3] Theta_int[6]  HDR:Pi_v
+BM.67      folded   tok=0.275 rarenames=19 ['F_EM', 'N_pi', 'gamma_1', 'gamma_2']
+      -> T.HD.7.2     rec=0.23 n=4 N_pi[1] gamma_1[1] gamma_2[1] D_S[9]  HDR:D_S
+      -> T.HD.7.3     rec=0.13 n=3 Theta_R[4] Z_2[8] D_S[9]
+      -> D.QB.1.5     rec=0.12 n=2 F_EM[1] F_G[2]
+FT.94      folded   tok=0.275 rarenames= 3 ['m_A^2', 'F_H', 'log_2']
+      -> T.BO.3.3     rec=0.38 n=1 m_A^2[1]
+      -> D.QB.1.5     rec=0.35 n=1 F_H[2]
+      -> T.QB.1.4     rec=0.35 n=1 F_H[2]
+FT.96      absent   tok=0.277 rarenames= 0 []
+      == nearest D.FR.2.2: Z_\Gamma^{E1},Z_\Gamma^{E2},\Omega_{\mathcal{O}},m_A,m_B N_{E1}, N_{E2} : \mathcal{P}(E_{\mathrm{dir}}(\Gamma)) \to \tau \wedge Z_\Gamma^{E1}, Z_\Gamm
+BM.108     folded   tok=0.283 rarenames=13 ['Q_EM', 'mu_CP', 'K_1', 'W_n']
+      -> T.BO.2.3     rec=0.29 n=4 Q_EM[2] q_core[5] q_EM[15] P_R[16]  HDR:Q_EM,q_core,q_EM
+      -> D.BO.2.2     rec=0.23 n=3 Q_EM[2] q_core[5] q_EM[15]  HDR:Q_EM,q_core
+      -> D.HD.2.1     rec=0.20 n=3 V_eff[5] r_s[7] m_hid[21]  HDR:V_eff,r_s
+CT3.22a    carried  tok=0.284 rarenames= 3 ['alpha_EM', 'sum_substack', 'T_a']
+      -> T.FR.0.5     rec=0.65 n=2 alpha_EM[3] T_a[9]
+      -> D.BO.2.1     rec=0.37 n=1 alpha_EM[3]  HDR:alpha_EM
+      -> T.BO.2.1     rec=0.37 n=1 alpha_EM[3]  HDR:alpha_EM
+BM.8       folded   tok=0.287 rarenames=23 ['U_ij', 'H_1', 'X_j', 'T_ell']
+      -> T.FR.6.5     rec=0.38 n=9 U_ij[1] X_j[1] W_j[2] W_1[5] a_00[5] W_2[7]  HDR:U_ij
+      -> D.QB.1.1     rec=0.24 n=6 q_ij[3] N_i[4] a_00[5] w_i[7] E_0[16] W_i[20]
+      -> T.HD.1.2     rec=0.16 n=4 T_ell[2] D_ell[3] E_0[16] sum_j[22]  HDR:D_ell
+FT.50      folded   tok=0.289 rarenames= 8 ['K_2', 'c_i', 'd_12', 'E_i']
+      -> T.QB.1.5     rec=0.28 n=2 K_2[1] K_1[3]
+      -> T.HD.7.3     rec=0.18 n=2 Z_2[8] m_hid[21]
+      -> D.HD.0.1     rec=0.15 n=1 c_i[1]
+FT.73      folded   tok=0.292 rarenames=16 ['K_2', 'Z_4', 'n_i', 'beta_1']
+      -> T.HD.7.3     rec=0.16 n=3 Theta_R[4] m_pole[7] m_hid[21]
+      -> D.FR.1.1     rec=0.12 n=2 Theta_R[4] m_pole[7]  HDR:m_pole
+      -> T.FR.1.3     rec=0.12 n=2 Theta_R[4] m_pole[7]  HDR:m_pole
+FT.44      carried  tok=0.297 rarenames= 2 ['Sigma_L', 'm_hid']
+      -> T.HD.15.3    rec=0.66 n=1 Sigma_L[1]  HDR:Sigma_L
+      -> D.FR.0.2     rec=0.34 n=1 m_hid[21]  HDR:m_hid
+      -> D.HD.11.2    rec=0.34 n=1 m_hid[21]
+Def-H.22   folded   tok=0.299 rarenames= 8 ['w_e', 'iota_Sigma', 'iota_n', 'e_j']
+      -> T.BO.2.3     rec=0.44 n=4 e_j[5] q_core[5] e_1[11] sigma_e[12]  HDR:q_core
+      -> D.FR.0.3     rec=0.44 n=3 w_e[1] iota_Sigma[2] iota_n[3]  HDR:iota_Sigma
+      -> D.BO.2.2     rec=0.32 n=3 q_core[5] e_1[11] sigma_e[12]  HDR:q_core
+BM.123     folded   tok=0.300 rarenames= 7 ['S_raw', 'varepsilon_eff', 'Gamma_tr', 'T_0']
+      -> D.HD.11.2    rec=0.39 n=3 Gamma_tr[3] T_0[7] varepsilon_q[22]  HDR:T_0
+      -> D.HD.5.1     rec=0.36 n=3 Gamma_tr[3] varepsilon_EM[17] varepsilon_q[22]  HDR:Gamma_tr,varepsilon_EM
+      -> D.HD.9.1     rec=0.30 n=2 varepsilon_eff[1] varepsilon_EM[17]
+FT.107     absent   tok=0.300 rarenames= 0 []
+      == nearest T.AT.12.3: \Sigma_{(ij)},\Pi_k,\mathfrak{D}_{\mathrm{floor}} \Bigl( \forall n \in \tau_{\ge 2} : \operatorname{End}_{\mathrm{SU}(2)}\bigl((\mathbb{C}^2)^{\otimes
+FT.64      folded   tok=0.300 rarenames= 4 ['kappa_0', 'Gamma_S', 'Theta_int', 'Z_2']
+      -> T.FR.1.1     rec=0.30 n=1 kappa_0[1]  HDR:kappa_0
+      -> D.FR.2.1     rec=0.27 n=1 Gamma_S[2]  HDR:Gamma_S
+      -> T.AT.8.2     rec=0.27 n=1 Gamma_S[2]
+FT.95      folded   tok=0.300 rarenames= 3 ['q_core', 'sum_R', 'Z_2']
+      -> D.BO.2.2     rec=0.35 n=1 q_core[5]  HDR:q_core
+      -> D.FR.6.1     rec=0.35 n=1 q_core[5]
+      -> D.HD.0.1     rec=0.35 n=1 q_core[5]
+FT.70      folded   tok=0.300 rarenames= 9 ['L_Gamma', 'm_eff', 'F_Gamma', 'B_Gamma']
+      -> D.FR.2.1     rec=0.46 n=4 L_Gamma[1] F_Gamma[2] B_Gamma[3] k_v[4]  HDR:F_Gamma,B_Gamma
+      -> T.FR.2.3     rec=0.34 n=3 F_Gamma[2] B_Gamma[3] max_v[3]
+      -> T.AT.11.2    rec=0.21 n=2 max_v[3] k_v[4]
+Def-BM.13  folded   tok=0.302 rarenames=24 ['Sigma_cl', 'm_B', 'q_i', 'sigma_s']
+      -> D.HD.9.1     rec=0.30 n=7 q_3[2] q_i[2] q_1[4] q_2[4] prod_i[5] m_q[6]
+      -> D.QB.1.4     rec=0.25 n=6 sigma_s[2] sigma_t[2] aleph_v[4] f_v[6] sigma_e[12] q_EM[15]  HDR:f_v,q_EM
+      -> T.HD.6.1     rec=0.24 n=7 aleph_v[4] f_v[6] e_k[8] e_1[11] q_EM[15] varepsilon_EM[17]  HDR:aleph_v
+Def-EM.20  folded   tok=0.304 rarenames= 4 ['alpha_pq', 'ialpha_e', 'alpha_e', 'varepsilon_q']
+      -> D.QB.0.4     rec=0.47 n=2 alpha_pq[1] varepsilon_q[22]
+      -> D.QB.1.4     rec=0.28 n=1 ialpha_e[2]
+      -> T.IT.5.1     rec=0.28 n=1 ialpha_e[2]
+FT.87      folded   tok=0.304 rarenames= 8 ['Theta_R^2', 'Z_byp', 'mTheta_R', 'd_12']
+      -> D.FR.6.1     rec=0.30 n=3 q_core[5] P_L[8] P_R[16]
+      -> T.FR.6.1     rec=0.29 n=3 P_L[8] Z_2[8] P_R[16]
+      -> D.HD.12.1    rec=0.24 n=2 mTheta_R[1] P_R[16]
+FT.84      folded   tok=0.304 rarenames= 2 ['F_H', 'm_W']
+      -> D.QB.1.5     rec=0.50 n=1 F_H[2]
+      -> T.BO.3.3     rec=0.50 n=1 m_W[2]  HDR:m_W
+      -> T.BO.3.4     rec=0.50 n=1 m_W[2]
+FT.156     folded   tok=0.306 rarenames=24 ['U_ij', 'X_j', 'Z_2^4', 'alpha_Omega']
+      -> T.FR.6.5     rec=0.37 n=9 U_ij[1] X_j[1] X_i[3] W_1[5] a_00[5] W_2[7]  HDR:U_ij
+      -> D.QB.1.1     rec=0.35 n=9 alpha_Omega[1] q_ij[3] N_i[4] a_00[5] delta_ij[5] w_i[7]  HDR:g_munu
+      -> T.FR.6.7     rec=0.19 n=5 F_W[3] g_0i[3] w_i[7] E_0[16] W_i[20]  HDR:F_W,g_0i
+FT.62      folded   tok=0.307 rarenames= 8 ['v_1', 'Sigma_L', 'Sigma_P', 'I_hid']
+      -> D.FR.0.4     rec=0.35 n=3 I_hid[4] Theta_int[6] f_v[6]
+      -> D.FR.0.2     rec=0.31 n=3 I_hid[4] Theta_int[6] m_hid[21]  HDR:Theta_int,m_hid
+      -> T.HD.0.3     rec=0.31 n=3 I_hid[4] Theta_int[6] m_hid[21]  HDR:m_hid
+FT.61      folded   tok=0.308 rarenames=12 ['gamma_A', 'gamma_B', 'kappa_0', 'ipikappa_e']
+      -> T.FR.1.5     rec=0.36 n=4 gamma_A[1] gamma_B[1] ind_B[2] I_2[27]  HDR:ind_B
+      -> T.FR.1.1     rec=0.17 n=2 kappa_0[1] g_munu[15]  HDR:kappa_0
+      -> D.BO.2.2     rec=0.15 n=2 q_core[5] sigma_e[12]  HDR:q_core
+FT.41      folded   tok=0.308 rarenames= 3 ['N_charge', 'e_2', 'log_2']
+      -> T.FR.0.3     rec=0.39 n=1 N_charge[1]
+      -> D.BT.0.6     rec=0.33 n=1 e_2[3]
+      -> D.QB.0.3     rec=0.33 n=1 e_2[3]
+Def-H.32   folded   tok=0.312 rarenames=17 ['nu_Gamma', 'n_in', 'n_out', 'x_pm']
+      -> D.FR.4.2     rec=0.49 n=8 x_pm[1] sum_Gamma[2] v_Gamma[2] y_d[2] z_d[2] G_B[3]  HDR:G_B
+      -> T.FR.2.2     rec=0.24 n=4 n_in[1] n_out[1] sum_sigma[8] sigma_e[12]
+      -> D.FR.2.1     rec=0.14 n=3 sum_sigma[8] E_dir[9] sigma_e[12]
+FT.59      folded   tok=0.312 rarenames= 8 ['w_e', 'J_j', 'iota_Sigma', 'iota_n']
+      -> D.FR.0.3     rec=0.43 n=3 w_e[1] iota_Sigma[2] iota_n[3]  HDR:iota_Sigma
+      -> D.QB.1.5     rec=0.26 n=2 F_D^-[3] iota_n[3]
+      -> T.BO.4.1     rec=0.26 n=2 F_D^-[3] iota_n[3]  HDR:F_D^-,iota_n
+FT.120     folded   tok=0.312 rarenames= 5 ['m_1', 'm_d', 'm_i', 'delta_ell']
+      -> T.FR.4.3     rec=0.22 n=1 m_d[1]
+      -> T.FR.6.4     rec=0.22 n=1 m_1[1]
+      -> T.HD.8.5     rec=0.22 n=1 m_i[1]
+FT.104     folded   tok=0.313 rarenames= 8 ['m_1', 'V_3', 'W_Gamma', 'V_1']
+      -> D.FR.4.1     rec=0.35 n=3 W_Gamma[3] V_1[4] varepsilon_q[22]  HDR:W_Gamma
+      -> D.HD.14.1    rec=0.22 n=2 p_0[4] m_hid[21]
+      -> T.HD.14.3    rec=0.22 n=2 p_0[4] m_hid[21]
+BM.126     folded   tok=0.313 rarenames= 8 ['varepsilon_i', 'x_pm', 'Gamma_tr', 'delta_v']
+      -> D.HD.11.2    rec=0.42 n=4 Gamma_tr[3] D_S[9] m_hid[21] varepsilon_q[22]
+      -> D.HD.5.1     rec=0.31 n=3 Gamma_tr[3] m_hid[21] varepsilon_q[22]  HDR:Gamma_tr
+      -> T.HD.5.1     rec=0.31 n=3 Gamma_tr[3] m_hid[21] varepsilon_q[22]  HDR:Gamma_tr
+FT.80      carried  tok=0.314 rarenames= 1 ['F_M']
+      -> D.BO.2.1     rec=1.00 n=1 F_M[7]
+      -> D.FR.0.4     rec=1.00 n=1 F_M[7]
+      -> D.QB.1.5     rec=1.00 n=1 F_M[7]
+FT.65      folded   tok=0.315 rarenames= 7 ['Sigma_L', 'Sigma_P', 'kappa_0', 'Gamma_S']
+      -> T.FR.2.1     rec=0.26 n=2 Sigma_P[1] m_hid[21]  HDR:Sigma_P
+      -> D.FR.0.2     rec=0.21 n=2 Theta_int[6] m_hid[21]  HDR:Theta_int,m_hid
+      -> T.HD.0.3     rec=0.21 n=2 Theta_int[6] m_hid[21]  HDR:m_hid
+FT.76      carried  tok=0.316 rarenames= 4 ['delta_v', 'Theta_R', 'D_S', 'm_hid']
+      -> T.HD.7.3     rec=0.71 n=3 Theta_R[4] D_S[9] m_hid[21]
+      -> T.HD.6.2     rec=0.53 n=2 delta_v[4] D_S[9]  HDR:D_S
+      -> T.HD.8.2     rec=0.53 n=2 delta_v[4] D_S[9]  HDR:D_S
+FT.106     folded   tok=0.317 rarenames= 5 ['C_4', 'v_Gamma', 'K_4', 'm_q']
+      -> D.FR.4.2     rec=0.57 n=3 v_Gamma[2] m_q[6] sum_R[7]
+      -> T.FR.3.2     rec=0.39 n=2 v_Gamma[2] sum_R[7]
+      -> T.QB.1.3     rec=0.24 n=1 C_4[1]
+FT.56      folded   tok=0.319 rarenames= 6 ['d_12', 'c_2', 'H_q', 'c_1']
+      -> T.FR.1.1     rec=0.54 n=3 d_12[2] c_2[5] c_1[8]  HDR:d_12
+      -> D.HD.0.1     rec=0.33 n=2 c_2[5] c_1[8]
+      -> D.HD.11.1    rec=0.33 n=2 c_2[5] c_1[8]
+FT.39      carried  tok=0.320 rarenames= 1 ['T_a']
+      -> D.AT.12.1    rec=1.00 n=1 T_a[9]
+      -> D.BO.1.2     rec=1.00 n=1 T_a[9]  HDR:T_a
+      -> D.BO.3.2     rec=1.00 n=1 T_a[9]
+BM.45      folded   tok=0.320 rarenames= 6 ['Gamma_tr', 'partial_mu', 'Theta_int', 'm_nu']
+      -> T.AT.0.1     rec=0.46 n=3 Theta_int[6] r_s[7] m_ell[15]
+      -> T.IT.2.2     rec=0.46 n=3 m_nu[6] r_s[7] m_ell[15]
+      -> D.IT.1.1     rec=0.30 n=2 m_nu[6] m_ell[15]
+CT1.11a    folded   tok=0.320 rarenames=16 ['F_W^+', 'F_W^-', 'F_Z', 'a_e']
+      -> D.QB.1.5     rec=0.45 n=6 F_W^+[1] F_W^-[1] F_Z[1] F_D^+[2] F_J^+[2] F_J^-[2]
+      -> T.QB.1.4     rec=0.21 n=3 F_D^+[2] F_J^+[2] F_J^-[2]
+      -> T.BO.3.1     rec=0.20 n=4 Z_2[8] K_i[10] J_i[11] E_0[16]
+FT.69      folded   tok=0.322 rarenames= 8 ['Z_byp', 'Z_lock', 'N_E1', 'N_E2']
+      -> T.FR.2.2     rec=0.29 n=2 Z_byp[1] Z_lock[1]
+      -> D.FR.2.2     rec=0.26 n=2 N_E1[2] N_E2[2]
+      -> T.FR.2.5     rec=0.26 n=2 N_E1[2] N_E2[2]  HDR:N_E1,N_E2
+FT.99      folded   tok=0.323 rarenames= 3 ['K_1', 'C_3', 'm_hid']
+      -> T.FR.5.3     rec=0.39 n=1 K_1[3]
+      -> T.IT.3.2     rec=0.39 n=1 K_1[3]
+      -> T.QB.1.5     rec=0.39 n=1 K_1[3]
+BM.71      folded   tok=0.323 rarenames=12 ['F_ellnu', 'p_2', 'varepsilon_crit', 'm_ell^2']
+      -> T.HD.6.3     rec=0.33 n=4 F_ellnu[1] varepsilon_crit[2] Q_beta[8] varepsilon_EM[17]  HDR:varepsilon_crit,Q_beta
+      -> D.HD.6.1     rec=0.23 n=3 varepsilon_crit[2] Delta_g[5] varepsilon_EM[17]  HDR:varepsilon_crit,Delta_g
+      -> D.HD.5.1     rec=0.23 n=3 Gamma_tr[3] q_1[4] varepsilon_EM[17]  HDR:Gamma_tr,varepsilon_EM
+FT.141     folded   tok=0.324 rarenames=16 ['W_iPi', 'F_D^+', 'F_J^+', 'F_J^-']
+      -> T.QB.1.4     rec=0.29 n=4 F_D^+[2] F_J^+[2] F_J^-[2] F_W[3]
+      -> D.QB.1.1     rec=0.28 n=5 Sigma_tr[2] a_00[5] w_i[7] E_0[16] W_i[20]
+      -> T.BO.3.1     rec=0.26 n=5 W_k[7] Z_2[8] K_i[10] J_i[11] E_0[16]
+FT.75      folded   tok=0.324 rarenames=14 ['n_in', 'n_out', 'C_L', 'L_Gamma']
+      -> D.BO.4.1     rec=0.20 n=3 langlerho_D^-[2] rangle_Gamma[3] f_adm[4]  HDR:langlerho_D^-,rangle_Gamma,f_adm
+      -> D.FR.2.1     rec=0.20 n=3 L_Gamma[1] B_Gamma[3] E_dir[9]  HDR:B_Gamma
+      -> D.FR.2.2     rec=0.20 n=3 N_E1[2] N_E2[2] E_dir[9]
+BM.31      folded   tok=0.324 rarenames= 9 ['E_varepsilon', 'E_ext', 'X_N', 'E_delta']
+      -> T.HD.0.2     rec=0.50 n=5 E_delta[2] W_2[7] g_delta[7] g_varepsilon[8] W_3[15]  HDR:g_delta,g_varepsilon
+      -> D.HD.0.2     rec=0.40 n=3 E_ext[1] E_varepsilon[1] E_delta[2]  HDR:E_varepsilon,E_delta
+      -> T.IT.0.2     rec=0.27 n=3 g_delta[7] g_varepsilon[8] W_3[15]  HDR:g_delta,g_varepsilon
+FT.93      folded   tok=0.324 rarenames=16 ['e_i', 'F_e', 'W_iPi', 'W_j']
+      -> T.QB.0.10    rec=0.32 n=6 F_0[4] P_pm[4] sigma_i[9] I_4[17] W_i[20] I_2[27]
+      -> T.FR.6.5     rec=0.29 n=5 W_j[2] W_1[5] W_2[7] W_3[15] W_i[20]
+      -> D.AT.10.1    rec=0.21 n=4 F_0[4] sigma_i[9] W_i[20] I_2[27]  HDR:F_0,W_i
+BM.6       folded   tok=0.325 rarenames= 2 ['F_e', 'q_core']
+      -> D.AT.12.1    rec=0.57 n=1 F_e[1]
+      -> D.BO.2.2     rec=0.43 n=1 q_core[5]  HDR:q_core
+      -> D.FR.6.1     rec=0.43 n=1 q_core[5]
+FT.98      carried  tok=0.325 rarenames= 3 ['Z_byp', 'Z_lock', 'C_n']
+      -> T.FR.2.2     rec=0.69 n=2 Z_byp[1] Z_lock[1]
+      -> D.AT.8.1     rec=0.31 n=1 C_n[2]  HDR:C_n
+      -> T.AT.8.3     rec=0.31 n=1 C_n[2]  HDR:C_n
+BM.75      folded   tok=0.327 rarenames=11 ['F_g', 'E_pm', 'Delta_1', 'isigma_2']
+      -> D.HD.6.1     rec=0.42 n=5 F_g[1] Delta_g[5] D_S[9] varepsilon_EM[17] m_hid[21]  HDR:Delta_g
+      -> D.HD.9.1     rec=0.33 n=4 Delta_g[5] m_q[6] D_S[9] varepsilon_EM[17]  HDR:Delta_g
+      -> T.HD.6.2     rec=0.28 n=3 Delta_1[2] Delta_g[5] D_S[9]  HDR:Delta_g,D_S
+EM.9a      carried  tok=0.328 rarenames= 6 ['N_charge', 'q_core', 'e_k', 'e_1']
+      -> D.BO.2.2     rec=0.63 n=4 q_core[5] e_k[8] e_1[11] sigma_e[12]  HDR:q_core
+      -> T.BO.2.3     rec=0.63 n=4 q_core[5] e_k[8] e_1[11] sigma_e[12]  HDR:q_core
+      -> T.IT.5.1     rec=0.45 n=3 e_k[8] e_1[11] sigma_e[12]
+FT.77      folded   tok=0.329 rarenames= 4 ['m_d', 'delta_v', 'Theta_R', 'm_hid']
+      -> T.HD.7.3     rec=0.42 n=2 Theta_R[4] m_hid[21]
+      -> T.FR.4.3     rec=0.32 n=1 m_d[1]
+      -> D.FR.1.1     rec=0.26 n=1 Theta_R[4]
+BM.41      carried  tok=0.329 rarenames=15 ['m_n^2', 'm_p^2', 's_pnu', 'E_p']
+      -> T.HD.4.3     rec=0.63 n=9 E_p[1] m_n^2[1] m_p^2[1] s_pnu[1] E_ell[2] m_ell^2[3]  HDR:E_p,E_ell
+      -> D.IT.1.1     rec=0.19 n=3 E_ell[2] m_ell^2[3] m_ell[15]  HDR:E_ell
+      -> T.AT.0.1     rec=0.16 n=3 Theta_int[6] m_p[9] m_ell[15]
+BM.52      folded   tok=0.331 rarenames= 6 ['F_RL', 'F_LR', 'K_3', 'm_EM']
+      -> T.FR.6.2     rec=0.53 n=3 F_RL[1] F_LR[2] F_ext[5]  HDR:F_LR,F_ext
+      -> T.FR.6.6     rec=0.33 n=2 F_LR[2] F_ext[5]  HDR:F_ext
+      -> T.AT.11.1    rec=0.17 n=1 K_3[3]
