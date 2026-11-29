@@ -133,9 +133,9 @@ class TestMcpServer(unittest.TestCase):
 
     def test_impact_counts_the_reverse_closure(self):
         union = self.call("qbit_impact", {"id": "A.1"})
-        self.assertIn("360 blocks rest on A.1", union)          # over both edge sets
+        self.assertIn("363 blocks rest on A.1", union)          # over both edge sets
         cited = self.call("qbit_impact", {"id": "A.1", "via": "citation"})
-        self.assertIn("166 blocks rest on A.1", cited)          # citations alone
+        self.assertIn("169 blocks rest on A.1", cited)          # citations alone
         self.assertIn("checks that would need re-running", union)
 
     def test_path_names_the_row_each_step_is_made_in(self):
@@ -169,7 +169,7 @@ class TestMcpServer(unittest.TestCase):
 
     def test_checks_report_the_binding(self):
         text = self.call("qbit_checks")
-        self.assertIn("162 checks", text)
+        self.assertIn("165 checks", text)
         self.assertIn("no check names T.BT.1.1",
                       self.call("qbit_checks", {"id": "T.BT.1.1"}))
 
@@ -178,19 +178,19 @@ class TestMcpServer(unittest.TestCase):
         self.assertIn("capacity law", text)
         self.assertIn("log2 G", text)
         one = self.call("qbit_ledger", {"id": "M.BT.3.1"})
-        self.assertIn("n=84", one)
-        self.assertIn("cited by 84", one)
+        self.assertIn("n=85", one)
+        self.assertIn("cited by 85", one)
 
     def test_validate_is_clean(self):
         text = self.call("qbit_validate")
-        self.assertIn("362", text)
-        self.assertIn("1855", text)
-        self.assertIn("1016", text)
+        self.assertIn("365", text)
+        self.assertIn("1876", text)
+        self.assertIn("1021", text)
         self.assertIn("dangling citations  0", text)
         self.assertIn("emit(db) == markdown  True", text)
-        self.assertIn("3455 symbol pairs", text)
+        self.assertIn("3479 symbol pairs", text)
         self.assertIn("roots               A.1, A.2", text)
-        self.assertIn("reaching an atom    362 of 362", text)
+        self.assertIn("reaching an atom    365 of 365", text)
         self.assertIn("definitions with an edge  117 of 117", text)
         self.assertIn("verdict: clean", text)
 

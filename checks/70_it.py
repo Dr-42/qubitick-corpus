@@ -772,3 +772,68 @@ def chk_beta():
         return False, "the dilution factor does not approach one"
     return True, "unit/chargeless nuclei; kernel split 1/3, 2/3; trace 1; norm invariant; dilution monotone to one"
 check("T.IT.6.2 [nuclei, beta kernel, dilution factor]", chk_beta, blocks=['T.IT.6.2'])
+
+
+# ---------- T.IT.6.3: the neutron and the proton differ by discriminant ----------
+def chk_it063():
+    N, Z = sp.symbols('N Z')
+    def Mnuc(n, z):
+        return sp.Matrix([[n, sp.conjugate(z)], [z, 1]])
+    for (n, z) in [(1, 0), (0, 1), (2, 1), (3, 1)]:
+        M = sp.Matrix([[n, z], [z, 1]])
+        tr, det = M.trace(), M.det()
+        if sp.simplify(tr - (n+1)) != 0 or sp.simplify(det - (n - z**2)) != 0:
+            return False, f"tr/det at ({n},{z})"
+        if sp.simplify(tr**2 - 4*det - ((n-1)**2 + 4*z**2)) != 0:
+            return False, f"disc at ({n},{z})"
+    # neutron: disc 0, repeated eigenvalue
+    M1 = sp.Matrix([[1, 0], [0, 1]])
+    if M1.eigenvals() != {sp.Integer(1): 2}:
+        return False, f"neutron spectrum {M1.eigenvals()}"
+    # proton: disc 5, eigenvalues the golden pair
+    M0 = sp.Matrix([[0, 1], [1, 1]])
+    phi = (1 + sp.sqrt(5))/2
+    ev = sorted(M0.eigenvals().keys(), key=lambda x: sp.re(x))
+    want = sorted([phi, -1/phi], key=lambda x: sp.re(x))
+    if any(sp.simplify(a-b) != 0 for a, b in zip(ev, want)):
+        return False, f"proton spectrum {ev}"
+    # the ladder
+    lad = [sp.Integer((n-1)**2 + 4) for n in range(5)]
+    if lad != [5, 4, 5, 8, 13]:
+        return False, f"ladder {lad}"
+    # the carriers
+    if sp.simplify(2*sp.cos(sp.pi/5) - phi) != 0:
+        return False, "2cos(pi/5) != phi"
+    if sp.simplify((2*sp.cos(sp.pi/10))**2 - (2 + phi)) != 0:
+        return False, "2cos(pi/10)^2 != 2+phi"
+    if sp.simplify(1 + phi**2 - (2 + phi)) != 0:
+        return False, "1+phi^2 != 2+phi"
+    c10 = sp.cos(sp.pi/10)
+    if sp.simplify(16*c10**4 - 20*c10**2 + 5) != 0:
+        return False, "pentagon quartic at cos(pi/10)"
+    return True, "disc 0 (1,1) for the neutron; disc 5 and {phi,-1/phi} for the proton; ladder (5,4,5,8,13); sqrt5 = sqrt(disc)"
+check("T.IT.6.3 [the nucleon discriminant]", chk_it063, blocks=['T.IT.6.3'])
+
+# ---------- T.IT.6.4: isospectral with the beta split, by a reflection ----------
+def chk_it064():
+    M = sp.Matrix([[0, 1], [1, 1]])
+    D = sp.Matrix([[1, -1], [-1, 0]])
+    x = sp.symbols('x')
+    cp = lambda A: sp.expand((x*sp.eye(2) - A).det())
+    if sp.simplify(cp(M) - cp(D)) != 0:
+        return False, f"char polys {cp(M)} vs {cp(D)}"
+    if cp(D) != sp.expand(x**2 - x - 1):
+        return False, f"char poly {cp(D)}"
+    U = sp.Matrix([[2, 1], [1, -2]])/sp.sqrt(5)
+    if sp.simplify(U.T - U) != sp.Matrix([[0, 0], [0, 0]]):
+        return False, "U not symmetric"
+    if sp.simplify(U*U - sp.eye(2)) != sp.zeros(2, 2):
+        return False, "U^2 != I"
+    if sp.simplify(U.det() + 1) != 0:
+        return False, "det U != -1"
+    if sp.simplify(U.trace()) != 0:
+        return False, "tr U != 0"
+    if sp.simplify(U*M*U - D) != sp.zeros(2, 2):
+        return False, "U M U != DeltaM_beta"
+    return True, "M_nuc(0,1) and DeltaM_beta share x^2-x-1; U is a symmetric involution with det -1, tr 0, and conjugates one into the other"
+check("T.IT.6.4 [isospectral by a reflection]", chk_it064, blocks=['T.IT.6.4'])

@@ -946,6 +946,12 @@ The reversal reverses each edge without moving either endpoint, so a region keep
 
 ---
 
+**T.FR.7.5** $B,\mathbb{F},O(n),n_{\max}$ — **The Four-Node Floor** · Phys.
+
+An antisymmetric triple vanishes whenever two of its legs land on the same node, so a sealed antisymmetric vertex needs three distinct neighbours and at least four nodes — and four is the unique minimum, because two has one neighbour and three is odd. That fixes the card of each floor: the tetrahedron has four nodes of degree three and the cube eight of degree three, both exactly at the ceiling, while the octahedron has six nodes of degree four and sits over it, so its overflow is positive and it is locked. It also identifies two counts that arrive by different routes: the minimum cover's weight is four to the number of covers, which at two covers is sixteen — the same sixteen the octet count reaches from the triples, and the same sixteen as the capacity.
+
+---
+
 ## HD — Hadronic Strata: Strata 4 at Era 1
 **M.HD.8.1** $\mathrm{NT}$ — **Unique Factorisation** · Math.
 
@@ -1234,6 +1240,16 @@ The two currencies of the corpus: four baryon-side symbols — the interior ener
 **T.HD.16.1** $\mathfrak{A}_B,\mathfrak{A}_\ell,\mathrm{Form},\mu$ — **No Common Currency** · Phys.
 
 The two alphabets are disjoint and so are the expressions either one can form, which is why the reduced mass belongs to neither: it is additive in the inverse masses, so it needs two sources of mass and cannot be built from one. Every sealed hadron's mass is written in the baryon alphabet alone, so no composite of the hadronic seals is an atom — an atom is the first instrument that carries both currencies, and that is where the next stratum begins.
+
+---
+
+**T.IT.6.3** $M_{\mathrm{nuc}},\varphi_{\mathrm{g}}$ — **Nucleon Discriminant** · Phys.
+
+The neutron and the proton differ by discriminant, not by size. At one neutron and no charge the mass matrix is the identity: discriminant zero, one repeated eigenvalue, nothing traceless. At one proton's charge it is the half-sum of the identity and two Pauli terms: discriminant five, two distinct irrational eigenvalues, and they are the golden pair — the larger root is the golden ratio and the smaller its negative reciprocal. The general row is a quadratic in the neutron count whose discriminant is the square-plus-four ladder, five, four, five, eight, thirteen. And the square root of five is the proton's own discriminant, which is why the pentagon's cosine and the nucleon's eigenvalue normalisation are the same number.
+
+**T.IT.6.4** $\Delta M_\beta,M_{\mathrm{nuc}},U_\beta,\varphi_{\mathrm{g}}$ — **Isospectral** · Phys.
+
+The beta-decay mass split has the same characteristic polynomial as the proton's mass matrix, and the reason is exact: the matrix that carries one to the other is a symmetric involution with unit square, determinant minus one and zero trace — a reflection, not a rotation. It is normalised by the inverse square root of five, which is unavoidable between two isospectral Hermitian matrices with that discriminant. So the golden pair is not the proton's private spectrum; the decay split carries the same one.
 
 ---
 

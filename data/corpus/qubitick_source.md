@@ -1617,6 +1617,15 @@ P_{(123)} \in S_3 \cap \mathrm{SU}(3) = A_3 \wedge \mathrm{Ad}_{P_{(123)}}(P_{(1
 \partial_{\mathrm{c}}(\Sigma; C) = \emptyset \implies \mathcal{C}(\Sigma; C) = 1 &\implies \Sigma \in \mathcal{E}_\varepsilon \cup \mathcal{E}_\delta && [\text{T.FR.7.1}, \text{D.FR.7.2}] \quad \blacksquare
 \end{aligned}
 
+T.FR.7.5 [B,\mathbb{F},O(n),n_{\max}]
+Stmt: \Bigl( \forall \Sigma, \forall C : \mathcal{C}(\Sigma; C) = 1 \wedge \Sigma \in \mathcal{E}_\varepsilon \implies |V(\Sigma)| \ge 4 \Bigr) \wedge \Bigl( \bigl(|V|, |E|, d\bigr)_{K_4} = (4,6,3) \wedge \bigl(|V|, |E|, d\bigr)_{Q_3} = (8,12,3) \wedge \bigl(|V|, |E|, d\bigr)_{O_6} = (6,12,4) \Bigr) \wedge \Bigl( d \le n_{\max} = 3 \iff O(n) = 0 \wedge d(O_6) = 4 > 3 \implies O\bigl(d(O_6)\bigr) > 0 \Bigr) \wedge \Bigl( |R| = 2|C_R| \wedge |C_R| = 2 \implies 4^{|C_R|} = 16 = \mathsf{n}^{(\varepsilon)} = C_{\mathfrak{q}} \Bigr)
+Proof:
+\[\begin{aligned}
+\varepsilon_{ijk} = 0 \wedge i = j &\implies B(c_1, c_2, c_3) = 0 \implies |V| \ge 4 \wedge \bigl(|V|, |E|, d\bigr) \in \{(4,6,3), (8,12,3), (6,12,4)\} && [\text{D.FR.7.1}, \text{D.FR.4.1}] \\
+d \le 3 = n_{\max} &\iff D_\tau(n) \le 16 = C_{\mathfrak{q}} \iff O(n) = 0 \wedge d(O_6) = 4 > 3 \implies D_\tau(4) = 32 > 16 && [\text{T.BT.3.2}, \text{T.BO.4.1}] \\
+|R| = 2|C_R| \wedge |C_R| = 2 &\implies 4^{|C_R|} = 16 = \mathsf{n}^{(\varepsilon)} = C_{\mathfrak{q}} && [\text{T.FR.2.2}, \text{T.FR.2.6}, \text{T.FR.7.4}] \quad \blacksquare
+\end{aligned}
+
 D.HD.1.1 [T_\ell,D_\ell,\mathcal{L}_\phi,T^{\mathrm{H}},T^{\mathrm{C}},Z_N,X_N,\hat{L}_z]
 Type: T_\ell, D_\ell : \mathbb{Q}[x, \ell] \to \mathbb{Q}[x, \ell] \wedge \mathcal{L}_\phi \in C^\infty(M) \wedge T^{\mathrm{H}}_{\mu\nu}, T^{\mathrm{C}}_{\mu\nu} \in \mathcal{T}^0_2(M) \wedge Z_N, X_N \in \mathrm{U}(N) \wedge \hat{L}_z : C^\infty(S^1) \to C^\infty(S^1)
 Sema: (T_\ell f)(x) := f(x + \ell) \wedge (D_\ell f)(x) := \frac{f(x + \ell) - f(x)}{\ell} \wedge \mathcal{L}_\phi := -\tfrac{1}{2} g^{\alpha\beta}\partial_\alpha\phi\,\partial_\beta\phi - \tfrac{1}{2} m^2 \phi^2 \wedge T^{\mathrm{H}}_{\mu\nu} := \partial_\mu\phi\,\partial_\nu\phi + g_{\mu\nu}\mathcal{L}_\phi \wedge T^{\mathrm{C}}_{\mu\nu} := \frac{\partial\mathcal{L}_\phi}{\partial(\partial^\mu\phi)}\partial_\nu\phi - g_{\mu\nu}\mathcal{L}_\phi \wedge Z_N |k\rangle := \zeta_N^k |k\rangle \wedge X_N |k\rangle := |k + 1 \bmod N\rangle \wedge \hat{L}_z := -i\partial_\theta
@@ -2716,3 +2725,23 @@ Proof:
 \Delta M_\beta = \begin{pmatrix} 1 & -1 \\ -1 & 0 \end{pmatrix} = \tfrac{1}{2}(\sigma_0 + \sigma_3) - \sigma_1 &\implies \|A_\beta\|_F^2 = 1 \wedge \|B_\beta\|_F^2 = 2 \implies \Bigl(\frac{1}{3}, \frac{2}{3}\Bigr) \wedge \mathfrak{T}(\Delta M_\beta) = 1 && [\text{D.IT.6.1}, \text{M.BT.3.1}] \\
 \mathfrak{T}(\sigma_0) = 2 \wedge (M + \lambda\sigma_0)_0 = M_0 &\wedge r_{\mathrm{dil}}'(B) = \frac{\ln 15 + 3 N w\mathsf{g}\varepsilon_{\mathrm{EM}}\ln 2 - \ln 20}{(B + \ln 15 + 3 N w\mathsf{g}\varepsilon_{\mathrm{EM}}\ln 2)^2} < 0 && [\text{D.IT.6.1}, \text{M.QB.2.2}] \quad \blacksquare
 \end{aligned}\]
+
+T.IT.6.3 [M_{\mathrm{nuc}},\varphi_{\mathrm{g}}]
+Stmt: \Bigl( M_{\mathrm{nuc}}(1,0) = \sigma_0 \wedge \operatorname{disc} M_{\mathrm{nuc}}(1,0) = 0 \wedge \operatorname{spec} M_{\mathrm{nuc}}(1,0) = \{1, 1\} \Bigr) \wedge \Bigl( M_{\mathrm{nuc}}(0,1) = \tfrac{1}{2}\sigma_0 + \sigma_1 - \tfrac{1}{2}\sigma_3 \wedge \operatorname{disc} M_{\mathrm{nuc}}(0,1) = 5 \wedge \operatorname{spec} M_{\mathrm{nuc}}(0,1) = \{\varphi_{\mathrm{g}}, -1/\varphi_{\mathrm{g}}\} \Bigr) \wedge \Bigl( \forall N \in \tau : \operatorname{spec} M_{\mathrm{nuc}}(N,1) = \Bigl\{ \tfrac{1}{2}\bigl((N+1) \pm \sqrt{(N-1)^2 + 4}\bigr) \Bigr\} \wedge \bigl((N-1)^2 + 4\bigr)_{N=0}^{4} = (5, 4, 5, 8, 13) \Bigr) \wedge \Bigl( \varphi_{\mathrm{g}} := \tfrac{1}{2}(1 + \sqrt{5}) \wedge \sqrt{5} = \sqrt{\operatorname{disc} M_{\mathrm{nuc}}(0,1)} \wedge 2\cos(\pi/5) = \varphi_{\mathrm{g}} \wedge 2\cos(\pi/10) = \sqrt{2 + \varphi_{\mathrm{g}}} \wedge 1 + \varphi_{\mathrm{g}}^2 = 2 + \varphi_{\mathrm{g}} \wedge 16\cos^4(\pi/10) - 20\cos^2(\pi/10) + 5 = 0 \Bigr)
+Proof:
+\[\begin{aligned}
+\operatorname{disc} M_{\mathrm{nuc}}(1,0) = 0 + 4\cdot 0 = 0 &\wedge \operatorname{disc} M_{\mathrm{nuc}}(0,1) = 1 + 4 = 5 && [\text{T.IT.6.1}, \text{D.IT.6.1}] \\
+\lambda^2 - (N+1)\lambda + (N - |Z|^2) = 0 \wedge |Z| = 1 &\implies \lambda_\pm = \tfrac{1}{2}\bigl((N+1) \pm \sqrt{(N-1)^2 + 4}\bigr) && [\text{T.IT.6.1}, \text{M.QB.2.2}] \\
+\operatorname{disc} = 5 \wedge \varphi_{\mathrm{g}} + (-1/\varphi_{\mathrm{g}}) = 1 \wedge \varphi_{\mathrm{g}}(-1/\varphi_{\mathrm{g}}) = -1 &\implies \lambda^2 - \lambda - 1 = (x - \varphi_{\mathrm{g}})(x + 1/\varphi_{\mathrm{g}}) && [\text{T.IT.6.1}, \text{M.QB.2.2}] \\
+2\cos(\pi/5) = \varphi_{\mathrm{g}} \wedge 2\cos(\pi/10) = \sqrt{2 + \varphi_{\mathrm{g}}} \wedge 1 + \varphi_{\mathrm{g}}^2 = 2 + \varphi_{\mathrm{g}} &\implies \sqrt{5} = \sqrt{\operatorname{disc} M_{\mathrm{nuc}}(0,1)} && [\text{T.HD.8.2}, \text{T.HD.11.3}] \quad \blacksquare
+\end{aligned}
+
+T.IT.6.4 [\Delta M_\beta,M_{\mathrm{nuc}},U_\beta,\varphi_{\mathrm{g}}]
+Stmt: \Bigl( \mathfrak{T}(\Delta M_\beta) = 1 \wedge \det\Delta M_\beta = -1 \wedge \operatorname{charpoly}(\Delta M_\beta) = \operatorname{charpoly}(M_{\mathrm{nuc}}(0,1)) = \lambda^2 - \lambda - 1 \Bigr) \wedge \Bigl( U_\beta := \frac{1}{\sqrt{5}}\begin{pmatrix} 2 & 1 \\ 1 & -2 \end{pmatrix} \wedge U_\beta^{\mathrm{T}} = U_\beta \wedge U_\beta^2 = I_2 \wedge \det U_\beta = -1 \wedge \mathfrak{T}(U_\beta) = 0 \Bigr) \wedge \Bigl( U_\beta M_{\mathrm{nuc}}(0,1) U_\beta = \Delta M_\beta \Bigr) \wedge \Bigl( \operatorname{spec}\Delta M_\beta = \{\varphi_{\mathrm{g}}, -1/\varphi_{\mathrm{g}}\} \Bigr)
+Proof:
+\[\begin{aligned}
+\mathfrak{T}(\Delta M_\beta) = 1 \wedge \det\Delta M_\beta = 0 - 1 = -1 &\implies \operatorname{charpoly}(\Delta M_\beta) = \lambda^2 - \lambda - 1 = \operatorname{charpoly}(M_{\mathrm{nuc}}(0,1)) && [\text{D.IT.6.1}, \text{T.IT.6.3}] \\
+U_\beta^{\mathrm{T}} U_\beta = \tfrac{1}{5}\begin{pmatrix} 5 & 0 \\ 0 & 5 \end{pmatrix} = I_2 \wedge U_\beta^2 = I_2 &\wedge \det U_\beta = \tfrac{1}{5}(-4 - 1) = -1 \wedge \mathfrak{T}(U_\beta) = 0 && [\text{M.BT.3.1}] \\
+U_\beta M_{\mathrm{nuc}}(0,1) U_\beta = \tfrac{1}{5}\begin{pmatrix} 2 & 1 \\ 1 & -2 \end{pmatrix}\begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix}\begin{pmatrix} 2 & 1 \\ 1 & -2 \end{pmatrix} = \begin{pmatrix} 1 & -1 \\ -1 & 0 \end{pmatrix} &= \Delta M_\beta && [\text{T.IT.6.2}, \text{M.BT.3.1}] \\
+\operatorname{charpoly}(\Delta M_\beta) = \operatorname{charpoly}(M_{\mathrm{nuc}}(0,1)) \implies \operatorname{spec}\Delta M_\beta = \operatorname{spec} M_{\mathrm{nuc}}(0,1) = \{\varphi_{\mathrm{g}}, -1/\varphi_{\mathrm{g}}\} && [\text{T.IT.6.3}] \quad \blacksquare
+\end{aligned}

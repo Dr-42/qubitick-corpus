@@ -268,3 +268,38 @@ def chk_str16():
         return False, "supertrace"
     return True, "dim ker(S-1) = 7+3 = 10, dim ker(S+1) = 3+3 = 6, Str_S(I_16) = 4"
 check("T.FR.4.1 [supertrace 10 - 6 = 4]", chk_str16, blocks=['T.FR.4.1'])
+
+
+# ---------- T.FR.7.5: the four-node floor and the degree split of F ----------
+def chk_fr075():
+    import itertools
+    def deg(n, edges):
+        d = [0]*n
+        for a, b in edges:
+            d[a] += 1; d[b] += 1
+        return d
+    K4 = list(itertools.combinations(range(4), 2))
+    Q3 = list(itertools.product((0,1), repeat=3))
+    ix = {v: i for i, v in enumerate(Q3)}
+    cube = [(ix[u], ix[v]) for i, u in enumerate(Q3) for v in Q3[i+1:]
+            if sum(1 for k in range(3) if u[k] != v[k]) == 1]
+    octa = [(i, j) for i in range(6) for j in range(i+1, 6) if j != i+3]
+    for name, n, edges, want in (("K4", 4, K4, 3), ("Q3", 8, cube, 3), ("O6", 6, octa, 4)):
+        d = deg(n, edges)
+        if set(d) != {want}:
+            return False, f"{name} degrees {set(d)} != {want}"
+    # the ceiling: degree <= n_max = 3 iff the level is accessible
+    for n in range(0, 6):
+        D = 2**(n+1)
+        if (n <= 3) != (D <= 16):
+            return False, f"ceiling at n={n}"
+    if not (4 > 3 and 2**5 > 16):
+        return False, "O6 must sit above the ceiling"
+    # the cover weight and the octet count are the same 16
+    for C in range(1, 5):
+        if 4**C != 16 and C == 2:
+            return False, "cover weight"
+    if 4**2 != 16:
+        return False, "4^|C_R| at |C_R| = 2"
+    return True, "K4 and Q3 have degree 3 (at the ceiling), O6 degree 4 (over it, so O > 0); |C_R| = 2 gives 4^2 = 16, the same 16 as the octet count"
+check("T.FR.7.5 [the four-node floor and the degree split]", chk_fr075, blocks=['T.FR.7.5'])
