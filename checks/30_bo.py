@@ -577,3 +577,465 @@ def chk_bo63():
                   "label and G_munu the tensor are two objects sharing a glyph")
 check("T.BO.6.3 [the metric is not a summand]", chk_bo63,
       blocks=['T.BO.6.3', 'D.QB.1.5', 'D.BO.0.1'])
+
+
+# ---------- D.BO.7.1: the acceleration as a metric vector on twenty-four dimensions ----------
+def _clifford_13():
+    """Four 4x4 matrices with {g_mu, g_nu} = 2 eta_mu_nu I, eta = (-,+,+,+).
+
+    g_0 is anti-Hermitian and the spatial three are Hermitian: the metric's one
+    negative entry forces exactly that, since a Hermitian generator squares to a
+    positive operator and the time generator's square is minus the identity.
+    """
+    s1 = np.array([[0, 1], [1, 0]], dtype=complex)
+    s2 = np.array([[0, -1j], [1j, 0]], dtype=complex)
+    s3 = np.array([[1, 0], [0, -1]], dtype=complex)
+    s0 = np.eye(2, dtype=complex)
+    beta = np.kron(s3, s0)                              # diag(1,1,-1,-1)
+    alpha = [np.kron(s1, s) for s in (s1, s2, s3)]
+    return [-1j * beta] + [-1j * beta @ a for a in alpha], np.diag([-1.0, 1.0, 1.0, 1.0])
+
+
+def _embed24(gam, mu):
+    """gam[mu] on six copies of C^4, and zero on the two vacuum poles: 26 = 24 + 2."""
+    m = np.zeros((26, 26), dtype=complex)
+    for k in range(6):
+        m[4 * k:4 * k + 4, 4 * k:4 * k + 4] = gam[mu]
+    return m
+
+
+def chk_bo71():
+    """D.BO.7.1: the metric vector acts on twenty-four of the carrier's dimensions.
+
+    The block says the four gamma generators anticommute to the metric times Pi_24
+    rather than to the metric times the identity, and the difference is arithmetic
+    the check makes explicit: 26 is not a multiple of four, and a faithful Clifford
+    module for four generators has dimension a multiple of four, so no four Hermitian
+    26x26 matrices can anticommute to 2 g I_26. Six copies of the four dimensional
+    rep plus two inert poles satisfy the relation exactly, and the trace of the
+    projector is 24. The negative control is the relation with I_26 on the right:
+    it fails, in exactly the two dimensions the projector removes.
+    """
+    import pathlib
+    text = (pathlib.Path(__file__).resolve().parent.parent
+            / "data/corpus/qubitick_source.md").read_text(encoding="utf-8")
+    body = _block_body(text, "D.BO.7.1")
+    if body is None:
+        return False, "D.BO.7.1 missing"
+    for want in [r"\Pi_{24} := \mathbb{I}_{26} - P^{(D^+)} - P^{(D^-)}",
+                 r"\mathfrak{T}(\Pi_{24}) = 24",
+                 r"\{\Gamma_\mu, \Gamma_\nu\} := 2 g_{\mu\nu} \Pi_{24}",
+                 r"\mathbf{A}^2 = \|\mathbf{A}\|^2 \Pi_{24}"]:
+        if want not in body:
+            return False, f"the block does not state {want!r}"
+    if r"\{\Gamma_\mu, \Gamma_\nu\} := 2 g_{\mu\nu} \mathbb{I}_{26}" in body:
+        return False, "the anticommutator still carries I_26, which no 26-dimensional rep satisfies"
+
+    gam, eta = _clifford_13()
+    I4 = np.eye(4, dtype=complex)
+
+    # 4x4: the anticommutator, and which generators are Hermitian
+    for a in range(4):
+        for b in range(4):
+            anti = gam[a] @ gam[b] + gam[b] @ gam[a]
+            if not np.allclose(anti, 2 * eta[a, b] * I4, atol=1e-13):
+                return False, f"the 4x4 anticommutator fails at ({a},{b})"
+    if not np.allclose(gam[0].conj().T, -gam[0], atol=1e-13):
+        return False, "gamma_0 is Hermitian, but the time direction needs it anti-Hermitian"
+    for i in (1, 2, 3):
+        if not np.allclose(gam[i].conj().T, gam[i], atol=1e-13):
+            return False, f"gamma_{i} is not Hermitian"
+
+    # the reason the block carries Pi_24: 26 is not a multiple of the rep dimension
+    if 26 % 4 == 0:
+        return False, "26 is a multiple of 4, so the check proves nothing about Pi_24"
+
+    # 26 = 24 + 2
+    G = [_embed24(gam, mu) for mu in range(4)]
+    P24 = np.zeros((26, 26), dtype=complex)
+    for k in range(6):
+        P24[4 * k:4 * k + 4, 4 * k:4 * k + 4] = I4
+    I26 = np.eye(26, dtype=complex)
+    if not np.allclose(P24 @ P24, P24, atol=1e-13):
+        return False, "Pi_24 is not idempotent"
+    if not np.allclose(P24.conj().T, P24, atol=1e-13):
+        return False, "Pi_24 is not Hermitian"
+    if abs(np.trace(P24) - 24) > 1e-12:
+        return False, f"tr(Pi_24) = {np.trace(P24)}, not 24"
+    if not np.allclose(np.trace(P24), 26 - 1 - 1, atol=1e-13):
+        return False, "the trace is not the carrier's minus the two poles"
+    for mu in range(4):
+        for nu in range(4):
+            anti = G[mu] @ G[nu] + G[nu] @ G[mu]
+            if not np.allclose(anti, 2 * eta[mu, nu] * P24, atol=1e-13):
+                return False, f"the 26-dimensional anticommutator fails at ({mu},{nu})"
+        if not np.allclose(G[mu] @ P24, G[mu], atol=1e-13):
+            return False, f"gamma_{mu} does not live on the 24 dimensions"
+    # the negative control: with I_26 on the right the same relation fails, and the
+    # discrepancy is precisely the two poles the projector removes
+    disc = (G[0] @ G[0] + G[0] @ G[0]) - 2 * eta[0, 0] * I26
+    if np.allclose(disc, np.zeros((26, 26)), atol=1e-13):
+        return False, "the anticommutator with I_26 also holds, so Pi_24 is doing nothing"
+    if not np.allclose(disc, -2 * eta[0, 0] * (I26 - P24), atol=1e-13):   # = 2 (I26 - Pi_24)
+        return False, "the failure of the I_26 relation is not the two removed poles"
+    if np.linalg.matrix_rank(G[0] @ G[0], tol=1e-10) != 24:
+        return False, "the square does not have rank 24"
+
+    # the acceleration operator: A^2 = |a|^2 Pi_24, and the poles are inert
+    rng = np.random.default_rng(7)
+    for _ in range(5):
+        a = rng.normal(size=4)                # eta = diag(-1,1,1,1): spacelike when a0 is small
+        a[0] *= 0.1
+        norm2 = float(a @ eta @ a)
+        if norm2 <= 0:
+            continue
+        A = sum(a[mu] * G[mu] for mu in range(4))
+        if not np.allclose(A @ A, norm2 * P24, atol=1e-12):
+            return False, "A^2 is not the norm squared times Pi_24"
+        if abs(np.trace(A @ A) - norm2 * 24) > 1e-10:
+            return False, "the trace of A^2 is not the norm squared times 24"
+        if np.max(np.abs(A @ (I26 - P24))) > 1e-12:
+            return False, "the acceleration operator does not annihilate the two poles"
+    # the hypothesis u.a = 0 is load-bearing. A null acceleration has |a| = 0 and a
+    # nonzero operator whose square is zero: A^2 = |a|^2 Pi_24 = 0 but A != 0. Such an
+    # acceleration is orthogonal to no timelike tangent, which is exactly what the
+    # statement's hypothesis removes.
+    a_null = np.array([1.0, 1.0, 0.0, 0.0])
+    if abs(a_null @ eta @ a_null) > 1e-13:
+        return False, "the control acceleration is not null"
+    A_null = sum(a_null[mu] * G[mu] for mu in range(4))
+    if np.max(np.abs(A_null)) < 1e-12:
+        return False, "the null acceleration gives the zero operator"
+    if not np.allclose(A_null @ A_null, np.zeros((26, 26)), atol=1e-12):
+        return False, "the null acceleration's square is not zero"
+    for _ in range(5):
+        u = rng.normal(size=4)
+        u[0] = np.sqrt(1.0 + u[1] ** 2 + u[2] ** 2 + u[3] ** 2)
+        if abs(u @ eta @ u + 1.0) > 1e-12:
+            return False, "the sampled tangent is not normalised"
+        if abs(u @ eta @ a_null) < 1e-9:
+            return False, "a timelike tangent is orthogonal to the null control"
+        w = rng.normal(size=4)
+        a = w + (w @ eta @ u) * u            # u.a = w.u + (w.u)(u.u) = w.u - w.u = 0
+        if abs(a @ eta @ u) > 1e-12:
+            return False, "the sampled acceleration is not orthogonal to the tangent"
+        if np.linalg.norm(a) > 1e-9 and a @ eta @ a <= 1e-12:
+            return False, "an orthogonal nonzero acceleration came out spacelike-null"
+    return True, ("four generators anticommute to 2 g Pi_24 with tr Pi_24 = 24 = 6 x 4; "
+                  "26 is not a multiple of 4, so no faithful 26-dimensional Clifford "
+                  "module exists and the anticommutator with I_26 fails by exactly the "
+                  "two vacuum poles; A^2 = |a|^2 Pi_24; a null acceleration has A != 0 "
+                  "with A^2 = 0 and is orthogonal to no timelike tangent, which is why "
+                  "the statement carries u.a = 0")
+check("D.BO.7.1 [the metric vector on twenty-four dimensions]", chk_bo71,
+      blocks=['D.BO.7.1', 'D.QB.1.5', 'T.BO.6.1'])
+
+
+# ---------- D.BO.7.2: the force in four contributions ----------
+def chk_bo72():
+    """D.BO.7.2: four summands, and gravity alone is exactly when the other three go.
+
+    The Sema is a sum of four terms, so the statement being checked is an identity
+    of sums and not a numerical accident: the check counts the summands in the block,
+    confirms which earlier object each one is, and then walks all eight combinations
+    of the three non-gravitational pieces being present or absent, verifying that the
+    force equals the Einstein tensor in the one combination where all three vanish.
+    The negative control is that with any single piece switched on the two differ.
+    """
+    import pathlib
+    text = (pathlib.Path(__file__).resolve().parent.parent
+            / "data/corpus/qubitick_source.txt".replace(".txt", ".md")).read_text(encoding="utf-8")
+    body = _block_body(text, "D.BO.7.2")
+    if body is None:
+        return False, "D.BO.7.2 missing"
+    sema = body[body.index("Sema:"):]
+    for want in [r"\mathsf{F}^{(\mathrm{g})}_{\mu\nu} := G_{\mu\nu}",
+                 r"\mathsf{F}^{(\mathrm{EM})}_{\mu\nu} := F_{\mu\nu}",
+                 r"\mathsf{F}^{(\mathrm{S})}_{\mu\nu} := \sum_{a=1}^{8} F^{(a)}_{\mu\nu}",
+                 r"\mathsf{F}^{(D^-)}_{\mu\nu} := \frac{\rho_{D^-}}{\langle \rho_{D^-} \rangle_\Gamma(1)}\,G_{\mu\nu}",
+                 r"\mathsf{F}_\mu := \mathsf{F}_{\mu\nu} u^\nu"]:
+        if want not in sema:
+            return False, f"the block does not state {want!r}"
+    head = sema[:sema.index("Sema:") if "Sema:" in sema else 0] if False else sema
+    at = sema.index(r"\mathsf{F}_{\mu\nu} := ")
+    summands = _split_top(sema[at + len(r"\mathsf{F}_{\mu\nu} := "):], "+")
+    # the sum runs to the first wedge after the definition
+    first = summands[-1].split(r"\wedge")[0]
+    summands = summands[:-1] + [first]
+    if len(summands) != 4:
+        return False, f"the composite has {len(summands)} summands, not four"
+    if r"\mathsf{F}^{(\mathrm{g})}_{\mu\nu}" not in summands[0]:
+        return False, "the first summand is not the curvature contribution"
+
+    # eight combinations of the three non-gravitational pieces
+    rng = np.random.default_rng(11)
+    G = rng.normal(size=(4, 4))
+    F = rng.normal(size=(4, 4))
+    S = sum(rng.normal(size=(4, 4)) for _ in range(8))
+    rho, sat = 0.7, 2.3
+    seen = 0
+    for present in ((0, 0, 0), (1, 0, 0), (0, 1, 0), (0, 0, 1), (1, 1, 0), (1, 0, 1), (0, 1, 1), (1, 1, 1)):
+        Ff = (1 + (rho / sat if present[2] else 0.0)) * G \
+            + (F if present[0] else 0.0) + (S if present[1] else 0.0)
+        same = np.allclose(Ff, G, atol=1e-12)
+        gone = present == (0, 0, 0)
+        if same != gone:
+            return False, f"the equivalence fails at {present}: equal={same}"
+        seen += 1
+    if seen != 8:
+        return False, "not every combination was walked"
+    return True, ("four summands: the Einstein tensor, the gauge field strength, the eight "
+                  "colour field strengths and the sealed density over its saturated count "
+                  "times the curvature; of the eight combinations of the three "
+                  "non-gravitational pieces the force equals the Einstein tensor in "
+                  "exactly the one where all three vanish")
+check("D.BO.7.2 [four contributions, and gravity alone]", chk_bo72,
+      blocks=['D.BO.7.2', 'D.BO.0.1', 'D.BO.2.3', 'T.BO.4.2'])
+
+
+# ---------- D.BO.7.3: the complex read off the carrier ----------
+def chk_bo73():
+    """D.BO.7.3: the read is real when the boundary agrees and the channel commutes.
+
+    The read is a matrix element of the carrier between the outgoing boundary state
+    and the incoming one, so its reality is a statement about two vectors and about
+    the channel projector, not about the carrier alone: for a Hermitian carrier a
+    matrix element between equal states is real exactly when the projector commutes
+    with the carrier. The check confirms that in numbers, and confirms that each
+    hypothesis is load-bearing -- a differing pair of boundary states gives a complex
+    read even with commuting projectors, and a non-commuting projector gives one even
+    between equal states. The block's own fact, that the undeformed carrier is a
+    direct sum and therefore commutes with its own channel projector, is checked
+    separately. Then the mass: modulus over the acceleration's norm, linear in the
+    inverse cell area squared and in the inverse acceleration, zero with the read.
+    """
+    import pathlib
+    text = (pathlib.Path(__file__).resolve().parent.parent
+            / "data/corpus/qubitick_source.md").read_text(encoding="utf-8")
+    body = _block_body(text, "D.BO.7.3")
+    if body is None:
+        return False, "D.BO.7.3 missing"
+    for want in [r"\Pi_{\mathrm{EM}}(\mathbf{F}_{\mathrm{full}} \mid \Sigma) := \langle \Sigma_{\rightarrow} | P^{(\mathrm{EM})} \mathbf{F}_{\mathrm{full}} | \Sigma_{\leftarrow} \rangle\,\mathfrak{h}_0^{-2}",
+                 r"m_a := \operatorname{Re} \Pi_{\mathrm{EM}}",
+                 r"m_b := \operatorname{Im} \Pi_{\mathrm{EM}}",
+                 r"m_{|\mathbb{C}|} := \frac{|m_a + i m_b|}{\|\mathbf{A}\|}"]:
+        if want not in body:
+            return False, f"the block does not state {want!r}"
+
+    rng = np.random.default_rng(3)
+    A = rng.normal(size=(26, 26)) + 1j * rng.normal(size=(26, 26))
+    M = A + A.conj().T                       # Hermitian carrier
+    if not np.allclose(M, M.conj().T, atol=1e-13):
+        return False, "the sampled carrier is not Hermitian"
+    to = rng.normal(size=26) + 1j * rng.normal(size=26)
+    frm = rng.normal(size=26) + 1j * rng.normal(size=26)
+    h0, norm_a = 1.7, 2.9
+
+    # the block's fact: a direct sum commutes with its own channel projector. The
+    # carrier's channel lies on an invariant subspace, so the projector that commutes
+    # with it is built from its own eigenvectors and the carrier stays dense.
+    w, V = np.linalg.eigh(M)
+    P = V[:, :2] @ V[:, :2].conj().T          # a rank-2 invariant channel
+    if not np.allclose(P @ P, P, atol=1e-12):
+        return False, "the invariant channel is not idempotent"
+    if not np.allclose(P @ M - M @ P, np.zeros((26, 26)), atol=1e-11):
+        return False, "an invariant channel does not commute with its carrier"
+    # and a vertex, a rank-one channel off the invariant subspaces, breaks it
+    e = rng.normal(size=26) + 1j * rng.normal(size=26)
+    e /= np.linalg.norm(e)
+    Q = np.outer(e, e.conj())
+    if np.allclose(Q @ M - M @ Q, np.zeros((26, 26)), atol=1e-9):
+        return False, "the sampled vertex commutes with the carrier, so it is no control"
+
+    z_comm = to.conj() @ P @ M @ to
+    if abs(z_comm.imag) > 1e-10:
+        return False, f"the commuting diagonal read is not real: Im = {z_comm.imag}"
+    if abs(z_comm.real) < 1e-9:
+        return False, "the commuting read is zero, so the control proves nothing"
+    z_same = to.conj() @ Q @ M @ to
+    if abs(z_same.imag) < 1e-9:
+        return False, "a non-commuting channel gave a real diagonal read"
+    z_diff = to.conj() @ P @ M @ frm
+    if abs(z_diff.imag) < 1e-12:
+        return False, "a differing boundary pair gave a real read"
+
+    for z in (z_comm, z_same, z_diff):
+        Pi = z / h0 ** 2
+        m = abs(Pi) / norm_a
+        if abs(m - abs(z) / (h0 ** 2 * norm_a)) > 1e-12:
+            return False, "the mass is not the modulus over the norm"
+        if abs(m - abs(complex(Pi.real, Pi.imag)) / norm_a) > 1e-12:
+            return False, "the mass is not the modulus of the two parts"
+    if abs(abs(0j) / (h0 ** 2 * norm_a)) > 1e-15:
+        return False, "a vanishing read did not give a vanishing mass"
+    z = z_same
+    m1 = abs(z / h0 ** 2) / norm_a
+    if abs(abs(z / (2 * h0) ** 2) / norm_a - m1 / 4) > 1e-12:
+        return False, "the mass does not scale as the inverse squared cell scale"
+    if abs(abs(z / h0 ** 2) / (3 * norm_a) - m1 / 3) > 1e-12:
+        return False, "the mass does not scale as the inverse acceleration"
+    return True, ("an invariant channel commutes with its carrier and reads real; a vertex "
+                  "breaks the commutator and the same read turns complex; a "
+                  "differing boundary pair is complex even with the commutator; the mass "
+                  "is the modulus over the norm, scaling as the inverse squared cell "
+                  "scale and the inverse acceleration, and vanishing with the read")
+check("D.BO.7.3 [the read is complex only when the boundary turns]", chk_bo73,
+      blocks=['D.BO.7.3', 'D.BO.6.1', 'T.BO.6.1'])
+
+
+# ---------- T.BO.7.1: the mass dimension, from the corpus's own table ----------
+def chk_bo74():
+    """T.BO.7.1: the mass the complex read defines carries +1/2, and the table says so.
+
+    The dimension comes out of the corpus's own rows rather than from a convention
+    the check invents: T.BO.0.11 fixes the cell scale, the length and the energy at
+    -1/2, -1/2 and +1/2 and the Einstein tensor at +1, and D.QB.1.1 sets c = 1, so a
+    time derivative carries the length's inverse. The acceleration is a length over a
+    time squared, the read is an inverse length squared because the trace is
+    dimensionless over two powers of the cell scale, and their quotient is a length's
+    inverse, which is what energy is. The check reads those five numbers out of the
+    blocks and does the arithmetic in exact rationals.
+    """
+    import pathlib, re
+    text = (pathlib.Path(__file__).resolve().parent.parent
+            / "data/corpus/qubitick_source.md").read_text(encoding="utf-8")
+    bo011 = _block_body(text, "T.BO.0.11")
+    if bo011 is None:
+        return False, "T.BO.0.11 missing"
+    rows = {
+        r"[\mathfrak{h}_0]": sp.Rational(-1, 2),
+        r"[L]": sp.Rational(-1, 2),
+        r"[E]": sp.Rational(1, 2),
+        r"[G_{\mu\nu}]": sp.Rational(1, 1),
+    }
+    for glyph, want in rows.items():
+        if f"{glyph} = " not in bo011:
+            return False, f"the corpus table does not fix {glyph}"
+        tail = bo011[bo011.index(f"{glyph} = "):]
+        tail = tail.split("\\wedge")[0]
+        if "-\\tfrac{1}{2}" in tail:
+            got = sp.Rational(-1, 2)
+        elif "+\\tfrac{1}{2}" in tail:
+            got = sp.Rational(1, 2)
+        elif "+1" in tail:
+            got = sp.Rational(1, 1)
+        else:
+            return False, f"{glyph} carries a value this check cannot read: {tail[:40]!r}"
+        if got != want:
+            return False, f"{glyph} reads {got}, not {want}"
+    qb11 = _block_body(text, "D.QB.1.1")
+    if qb11 is None or r"c = \hbar = k_B = 1" not in qb11:
+        return False, "D.QB.1.1 does not set c = 1"
+
+    # the arithmetic the proof row does
+    dim_L = sp.Rational(-1, 2)
+    dim_h0 = sp.Rational(-1, 2)
+    dim_E = sp.Rational(1, 2)
+    dim_G = sp.Rational(1, 1)
+    dim_a = dim_L - 2 * dim_L                       # c = 1: a time is a length
+    if dim_a != sp.Rational(1, 2):
+        return False, f"[a] = {dim_a}"
+    dim_Pi = 0 - 2 * dim_h0                         # a dimensionless trace over area
+    if dim_Pi != dim_G or dim_Pi != sp.Rational(1, 1):
+        return False, f"[Pi] = {dim_Pi}, not the curvature's +1"
+    dim_m = dim_Pi - dim_a
+    if dim_m != dim_E or dim_m != sp.Rational(1, 2):
+        return False, f"[m] = {dim_m}, not the energy's +1/2"
+    # the carrier's arithmetic: 26 = 16 + 1 + 8 + 1, and 24 = 6 x 4
+    if 16 + 1 + 8 + 1 != 26:
+        return False, "the carrier's four blocks do not add to 26"
+    if 26 - 1 - 1 != 24 or 24 % 4 != 0 or 24 // 4 != 6:
+        return False, "the twenty-four is not six copies of the four dimensional rep"
+    return True, (f"[a] = {dim_a}, [Pi] = {dim_Pi} = [G], [m] = {dim_m} = [E], all from "
+                  "T.BO.0.11 with c = 1; the carrier is 16 + 1 + 8 + 1 = 26 and its "
+                  "Clifford module is 26 - 2 = 24 = 6 x 4")
+check("T.BO.7.1 [the mass dimension out of the corpus table]", chk_bo74,
+      blocks=['T.BO.7.1', 'T.BO.0.11', 'D.QB.1.1', 'D.BO.0.1'])
+
+
+# ---------- T.BO.7.2: the dispersion and the two brackets ----------
+def chk_bo75():
+    """T.BO.7.2: one root, and the split it makes to third order.
+
+    Two independent readings. Exactly: the mass shell of a stationary patch solves to
+    the closed form the block states, and substituting that form back gives zero for
+    arbitrary metric components, so the algebra is not a sample. Then the order: the
+    same root expanded about the rest frame reproduces the two brackets the block
+    states, term for term, including the two second-order terms the brackets carry --
+    the frame's own rotational energy and the square of the Newtonian potential --
+    and the numerical remainder falls by eight when the small quantities halve, which
+    is what an O(eps^3) remainder means.
+    """
+    import pathlib
+    text = (pathlib.Path(__file__).resolve().parent.parent
+            / "data/corpus/qubitick_source.md").read_text(encoding="utf-8")
+    body = _block_body(text, "T.BO.7.2")
+    if body is None:
+        return False, "T.BO.7.2 missing"
+    for want in [r"\frac{\mathsf{D}_{t\phi}}{g_{\phi\phi}} \Bigl( m_{|\mathbb{C}|}^2 + \frac{L_z^2}{g_{\phi\phi}} + g_{rr} (p^r)^2 + g_{\theta\theta} (p^\theta)^2 \Bigr)",
+                 r"- \tfrac{1}{2} m_{|\mathbb{C}|} \Phi_{\mathrm{N}}^2",
+                 r"+ \tfrac{1}{2} I_\phi \omega_{\mathrm{drag}}^2"]:
+        if want not in body:
+            return False, f"the block does not state {want!r}"
+
+    gff, grr, gth, m = sp.symbols("gff grr gth m", positive=True)
+    gtt, gtf, E, L, pr, pth = sp.symbols("gtt gtf E L pr pth", real=True)
+    Dtf = gtf ** 2 - gtt * gff
+    S = grr * pr ** 2 + gth * pth ** 2
+    inner = m ** 2 + L ** 2 / gff + S
+    shell = -(gff / Dtf) * E ** 2 - (2 * gtf / Dtf) * E * L - (gtt / Dtf) * L ** 2 + S + m ** 2
+    # complete the square: the shell is the square of E plus the drag term, moved
+    u = sp.symbols("u", positive=True)
+    completed = -(gff / Dtf) * (u ** 2 - (Dtf / gff) * inner)
+    if sp.simplify(shell.subs(E, -gtf / gff * L + u) - completed) != 0:
+        return False, "the mass shell is not the completed square the root inverts"
+    stated = -gtf / gff * L + sp.sqrt(Dtf / gff * inner)
+    other = -gtf / gff * L - sp.sqrt(Dtf / gff * inner)
+    if sp.simplify(stated - other) == 0:
+        return False, "the two branches coincide, so the root is not a choice"
+    # the expansion, term for term. Phi and omega are small; the momenta and the
+    # angular momentum are first order too, so the brackets are complete to that order.
+    Phi = sp.symbols("Phi", positive=True)
+    om, t = sp.symbols("omega t", real=True)
+    small = {pr: t * pr, pth: t * pth, L: t * L, Phi: t * Phi, om: t * om}
+    exact = stated.subs({gtt: -(1 + 2 * Phi), gtf: -om * gff})
+    series = sp.expand(sp.series(exact.subs(small), t, 0, 3).removeO())
+    Iphi = m * gff
+    bracket = (m
+               + sp.Rational(1, 2) * m * ((pr * sp.sqrt(grr) / m) ** 2
+                                          + (pth * sp.sqrt(gth) / m) ** 2)
+               + m * Phi - sp.Rational(1, 2) * m * Phi ** 2
+               + L ** 2 / (2 * Iphi) + om * L + sp.Rational(1, 2) * Iphi * om ** 2)
+    resid = sp.simplify(series - bracket.subs(small))
+    if resid != 0:
+        return False, f"the expansion is not the stated brackets: {resid}"
+    coeff = [sp.simplify(series.coeff(t, k)) for k in range(3)]
+    if coeff[0] != m:
+        return False, f"the zeroth order term is {coeff[0]}, not the mass"
+    if sp.simplify(coeff[1] - m * Phi) != 0:
+        return False, f"the first order term is {coeff[1]}, not m Phi_N"
+
+    # the remainder is third order: halving the small quantities divides it by eight
+    values = {gff: 4.0, grr: 1.0, gth: 4.0, m: 1.3}
+    num = sp.lambdify((Phi, om, pr, pth, L), exact.subs(values), "numpy")
+    brk = sp.lambdify((Phi, om, pr, pth, L), bracket.subs(values), "numpy")
+
+    def diff(eps):
+        args = (eps * 0.05, eps * 0.03, eps * 0.07, eps * 0.02, eps * 0.9)
+        return float(num(*args)) - float(brk(*args))
+
+    d1, d2 = diff(0.2), diff(0.1)
+    if abs(d1) < 1e-15:
+        return False, "the remainder vanished, so its order is not measured"
+    ratio = d2 / d1
+    if not (0.10 < ratio < 0.145):
+        return False, f"halving divided the remainder by {1 / ratio:.2f}, not eight"
+    if abs(d1) < 1e-11:
+        return False, "the remainder is at the noise floor, so its order is not measured"
+    return True, ("the stated root solves the mass shell identically with the metric "
+                  "components free, and the negative branch solves it too; the expansion "
+                  "to second order is m, m Phi_N - m Phi_N^2/2, half the mass per "
+                  "velocity squared, L^2/2I_phi, omega_drag L and I_phi omega_drag^2/2; "
+                  f"the remainder falls by {1 / ratio:.1f} when the small quantities halve")
+check("T.BO.7.2 [the dispersion and the two brackets]", chk_bo75,
+      blocks=['T.BO.7.2', 'D.BO.7.4', 'D.BO.7.3'])

@@ -698,6 +698,42 @@ The carrier is nine sector operators on a finite-dimensional space, and the larg
 ---
 ---
 
+**D.BO.7.1** $a^\mu,a_\mu,\Gamma_\mu,\mathbf{A}$ — **Acceleration As A Metric Vector** · Phys.
+
+The acceleration is the covariant derivative of the worldline's tangent, so it carries one vector index and lies in the three-dimensional slice the velocity is orthogonal to. Written in the carrier's own basis one index becomes one matrix: the four gamma generators anticommute to the metric times the projector off the two vacuum poles, and contracting them with the acceleration gives a single operator whose square is the acceleration's norm squared times that same projector. The projector is what makes the relation satisfiable — a faithful Clifford module for four generators has dimension a multiple of four, and the carrier's twenty-six is one short of a multiple, so the two poles stay inert at twenty-four dimensions. The operator acts on the force matrix by commutator, which is what a metric vector does to an endomorphism.
+
+---
+
+**D.BO.7.2** $\mathsf{F},\mathsf{F}^{(\mathrm{g})},\mathsf{F}^{(\mathrm{EM})},\mathsf{F}^{(\mathrm{S})},\mathsf{F}^{(D^-)},\mathsf{F}_\mu,F^{(a)}_{\mu\nu}$ — **The Force In Four Contributions** · Phys.
+
+The force is one two-form assembled from four: the Einstein tensor, which is curvature; the gauge field strength of the photon line; the sum of the eight colour field strengths; and the sealed rung's share, which is its density measured against its own saturated count and multiplied back into the curvature term. The force one-form is that two-form contracted with the worldline tangent. Gravity alone occupies the sum exactly when the photon strength, the colour sum and the sealed density all vanish.
+
+---
+
+**D.BO.7.3** $\Pi_{\mathrm{EM}},m_a,m_b,m_{|\mathbb{C}|}$ — **The Complex Read And The Mass** · Phys.
+
+The read comes off the assembled carrier between the two boundary states of a surface — the outgoing state on the left, the incoming one on the right — so a surface whose edges all turn the same way reads a real number and a surface that turns reads a pair, its real part and its imaginary part. Mass is the modulus of that pair divided by the norm of the acceleration operator: force over acceleration, with the reciprocal of the cell area standing in front so the read carries +1 and the quotient lands on +1/2.
+
+---
+
+**D.BO.7.4** $\mathsf{D}_{t\phi},\omega_{\mathrm{drag}},I_\phi,\Phi_{\mathrm{N}},v^r,v^\theta$ — **The Stationary Patch Scales** · Math.
+
+The four numbers a stationary patch needs before the dispersion can be split: the $(t,\phi)$ determinant, the drag frequency read as minus the shift over the $\phi\phi$ component, the moment of inertia as the mass times that component, and the Newtonian potential read off the $tt$ component as minus half of one plus it. The two velocities are the momenta divided by the mass and lifted with their own metric components, so each contributes exactly a half mass times its square.
+
+---
+
+**T.BO.7.1** $m_a,m_b,m_{|\mathbb{C}|},\Pi_{\mathrm{EM}}$ — **The Mass Dimension And The Sealed Weight** · Math.
+
+The acceleration operator's square is its norm squared on twenty-four of the twenty-six carrier dimensions, the projector's trace being one short of the carrier's own by the two vacuum poles it removes, and the four gamma generators above it are one anti-Hermitian and three Hermitian, which is what the metric's signature makes them. The mass the read defines carries $+1/2$, the dimension energy carries: the read is dimensionless over two powers of the cell scale, which is $+1$, and the acceleration is $+1/2$, so their quotient is $+1/2$. The modulus is nonnegative and vanishes exactly when both parts do. The read is real when the surface's edges turn together, since the carrier is Hermitian. Both the force one-form and the acceleration are orthogonal to the worldline, and gravity alone occupies the force record exactly when the photon field, the colour sum and the sealed density vanish.
+
+---
+
+**T.BO.7.2** $m_{|\mathbb{C}|},E,\omega_{\mathrm{drag}},I_\phi,\Phi_{\mathrm{N}}$ — **The Dispersion And Its Two Brackets** · Phys.
+
+The mass shell solves to one positive root: the drag frequency times the angular momentum, plus the square root of the $(t,\phi)$ determinant over the $\phi\phi$ component times the mass squared, the angular momentum squared over that component, and the two momenta lifted. Expanded to third order in the small quantities, that root is the rest mass, the Newtonian potential it feels and its own second-order correction, half the mass times each velocity squared, the angular momentum squared over twice the moment of inertia, the drag frequency times the angular momentum, and the frame's own rotational energy — the two brackets the energy statement writes, each carrying the second-order term its own factor supplies.
+
+---
+
 ## FR — Fermionic Strata: Strata 3 at Era 1
 **M.FR.1.1** $\mathrm{AL}$ — **Tower Law** · Math.
 
