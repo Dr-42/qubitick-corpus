@@ -1221,6 +1221,48 @@ w_{\mathrm{vac}} = -\tfrac{1}{2} \iff x_{D^+} = \tfrac{1}{2} \iff \rho_{D^+} = \
 [\Lambda] = +1 \wedge [\kappa^2] = -1 \wedge [\mathfrak{h}_0] = -\tfrac{1}{2} \wedge [\langle \rho_{D^-} \rangle_\Gamma] = 0 &\implies [\rho_{\mathrm{vac}}] = +2 = [\mathfrak{h}_0^{-4}] = [T_{\mu\nu}] && [\text{T.BO.0.11}, \text{D.BO.7.5}] \quad \blacksquare
 \end{aligned}\]
 
+D.BO.8.1 [\mathrm{Prop}_\infty,\mathfrak{D}_{\mathrm{yn}},\varrho_A,\mathrm{rg}_A,m_{(A)}]
+Type: \mathrm{Prop}_\infty : \mathfrak{I}_{\mathbf{F}} \to \{\mathrm{true}, \mathrm{false}\} \wedge \mathfrak{D}_{\mathrm{yn}} \subseteq \mathfrak{I}_{\mathbf{F}} \wedge \varrho_A \in \tau \wedge \mathrm{rg}_A, m_{(A)} \in \mathbb{R}_{\ge 0} \wedge F^{(A)}_{\mu\nu} \in \mathcal{T}^0_2(M)\ (A \in \mathfrak{I}_{\mathbf{F}})
+Sema: m_{(A)}^2 := \operatorname{pole}\bigl(Z_n^{(A)}\bigr) \wedge Z_n^{(A)} := \langle \psi_1 | P^{(A)} \bigl((1 + i\varepsilon)I - \mathbf{F}_M^{(n)}\bigr)^{-1} P^{(A)} | \psi_0 \rangle \wedge m_{(\mathrm{EM})} := m_A \wedge \varrho_A := \dim_{\mathbb{R}} \mathcal{K}^{(A)} \wedge \mathfrak{D}_{\mathrm{yn}} := \bigl\{ A \in \mathfrak{I}_{\mathbf{F}} : F^{(A)}_{\mu\nu} \not\equiv 0 \bigr\} \wedge \mathrm{rg}_A := \frac{1}{m_{(A)}} \wedge \mathrm{Prop}_\infty(A) :\iff \bigl( m_{(A)}^2 = 0 \wedge \varrho_A = 1 \wedge A \in \mathfrak{D}_{\mathrm{yn}} \bigr)
+
+T.BO.8.1 [\mathfrak{D}_{\mathrm{yn}},\varrho_A]
+Stmt: \Bigl( \mathfrak{D}_{\mathrm{yn}} = \{ \mathrm{EM}, \mathrm{S} \} \Bigr) \wedge \Bigl( \bigl( \varrho_{J^+}, \varrho_{J^-}, \varrho_G, \varrho_W, \varrho_H, \varrho_{D^+}, \varrho_{\mathrm{EM}}, \varrho_{\mathrm{S}}, \varrho_{D^-} \bigr) = (3, 3, 5, 3, 1, 1, 1, 8, 1) \Bigr) \wedge \Bigl( \sum_{A \in \mathfrak{I}_{\mathbf{F}}} \varrho_A = 3 + 3 + 5 + 3 + 1 + 1 + 1 + 8 + 1 = 26 = \dim_{\mathbb{R}} \mathcal{K}_A \Bigr)
+Proof:
+\[\begin{aligned}
+\mathsf{F}_{\mu\nu} = \mathsf{F}^{(\mathrm{g})}_{\mu\nu} + \mathsf{F}^{(\mathrm{EM})}_{\mu\nu} + \mathsf{F}^{(\mathrm{S})}_{\mu\nu} + \mathsf{F}^{(D^-)}_{\mu\nu} &\implies \bigl( F^{(A)}_{\mu\nu} \not\equiv 0 \iff A \in \{ \mathrm{EM}, \mathrm{S} \} \bigr) && [\text{D.BO.7.2}, \text{T.BO.0.8}] \\
+F_{D^+} = \Lambda\,\mathbb{I} \wedge T^{\to(D^+)}_{\mu\nu} = 0 &\implies D^+ \notin \mathfrak{D}_{\mathrm{yn}} && [\text{D.QB.1.5}, \text{T.BO.0.9}] \\
+\forall n \le 3 : \mathcal{P}_M^{(n)} F_{D^-} \mathcal{P}_M^{(n)} = 0 \wedge \mathsf{F}^{(D^-)}_{\mu\nu} = \frac{\rho_{D^-}}{\langle \rho_{D^-} \rangle_\Gamma(1)} G_{\mu\nu} &\implies T^{\to(D^-)}_{\mu\nu} = 0 \implies D^- \notin \mathfrak{D}_{\mathrm{yn}} && [\text{T.BO.4.2}, \text{D.BO.7.2}] \\
+F_G \oplus F_H \oplus F_{D^+} = \mathbf{F}_{(+,\mathcal{R})} \wedge F_{W^+} \oplus F_{W^-} \oplus F_Z = \mathbf{F}_{(-,\mathcal{R})} &\implies \mathfrak{D}_{\mathrm{yn}} = \{ \mathrm{EM}, \mathrm{S} \} && [\text{D.QB.1.5}, \text{T.QB.1.5}] \\
+\bigl( \dim_{\mathbb{R}} F_{J^+}, \dim_{\mathbb{R}} F_{J^-}, \dim_{\mathbb{R}} F_G, \dim_{\mathbb{R}} F_W, \dim_{\mathbb{R}} F_H, \dim_{\mathbb{R}} F_{D^+} \bigr) = (3, 3, 5, 3, 1, 1) &\implies \bigl( \varrho_{J^+}, \varrho_{J^-}, \varrho_G, \varrho_W, \varrho_H, \varrho_{D^+} \bigr) = (3, 3, 5, 3, 1, 1) && [\text{T.QB.1.4}] \\
+Y_{\mathrm{A}} = \mathcal{P}^{(\mathrm{EM})} \wedge \operatorname{rk}(Y_{\mathrm{A}}) = \mathfrak{T}(Y_{\mathrm{A}}) = 1 &\implies \varrho_{\mathrm{EM}} = \operatorname{rk}(\mathcal{P}^{(\mathrm{EM})}) = 1 && [\text{D.BO.2.1}, \text{T.BO.2.1}] \\
+\iota_3(\mathfrak{su}(3)) = \mathcal{K}^{(\mathrm{S})} \wedge 16 + 1 + 8 + 1 = 26 &\implies \varrho_{\mathrm{S}} = 8 \wedge \varrho_{D^-} = 26 - 16 - 1 - 8 = 1 && [\text{D.QB.1.5}, \text{T.BO.6.1}] \\
+3 + 3 + 5 + 3 + 1 + 1 + 1 + 8 + 1 = 26 &\implies \sum_{A \in \mathfrak{I}_{\mathbf{F}}} \varrho_A = \dim_{\mathbb{R}} \mathcal{K}_A && [\text{T.QB.1.4}, \text{T.BO.6.1}] \quad \blacksquare
+\end{aligned}\]
+
+T.BO.8.2 [\mathrm{Prop}_\infty,\mathrm{rg}_A]
+Stmt: \Bigl( \bigl\{ A \in \mathfrak{I}_{\mathbf{F}} : \mathrm{Prop}_\infty(A) \bigr\} = \{ \mathrm{EM} \} \Bigr) \wedge \Bigl( \mathrm{rg}_{\mathrm{EM}} = +\infty \wedge \varrho_{\mathrm{EM}} = 1 \Bigr) \wedge \Bigl( m_{(\mathrm{W})}^2 > 0 \wedge m_{(\mathrm{H})}^2 > 0 \wedge m_{(\mathrm{S})} = m_g = 0 \wedge \varrho_{\mathrm{S}} = 8 \Bigr) \wedge \Bigl( \varrho_{J^+} = \varrho_{J^-} = 3 \wedge \varrho_G = 5 \wedge D^+, D^- \notin \mathfrak{D}_{\mathrm{yn}} \Bigr)
+Proof:
+\[\begin{aligned}
+m_{(\mathrm{EM})} = m_A \wedge m_A^2 = 0 \wedge \varrho_{\mathrm{EM}} = 1 \wedge \mathrm{EM} \in \mathfrak{D}_{\mathrm{yn}} &\implies \mathrm{Prop}_\infty(\mathrm{EM}) && [\text{D.BO.8.1}, \text{T.BO.3.3}, \text{T.BO.8.1}] \\
+\varrho_{\mathrm{S}} = 8 \neq 1 &\implies \neg\mathrm{Prop}_\infty(\mathrm{S}) && [\text{T.BO.8.1}] \\
+m_W^2 > 0 \wedge m_Z^2 > 0 &\implies m_{(\mathrm{W})}^2 > 0 \implies \neg\mathrm{Prop}_\infty(\mathrm{W}) && [\text{T.BO.3.3}] \\
+m_H^2 > 0 &\implies \neg\mathrm{Prop}_\infty(\mathrm{H}) && [\text{T.BO.3.4}] \\
+\bigl( \varrho_{J^+}, \varrho_{J^-}, \varrho_G \bigr) = (3, 3, 5) \wedge 3 \neq 1 \wedge 5 \neq 1 &\implies \neg\mathrm{Prop}_\infty(A)\ \bigl( A \in \{ J^+, J^-, G \} \bigr) && [\text{T.BO.8.1}] \\
+D^+, D^- \notin \mathfrak{D}_{\mathrm{yn}} &\implies \neg\mathrm{Prop}_\infty(D^+) \wedge \neg\mathrm{Prop}_\infty(D^-) && [\text{T.BO.8.1}] \\
+\bigl\{ \mathrm{EM}, \mathrm{S}, \mathrm{W}, \mathrm{H}, J^+, J^-, G, D^+, D^- \bigr\} = \mathfrak{I}_{\mathbf{F}} &\implies \bigl\{ A : \mathrm{Prop}_\infty(A) \bigr\} = \{ \mathrm{EM} \} && [\text{D.BO.8.1}] \quad \blacksquare
+\end{aligned}\]
+
+T.BO.8.3 [N_{\mathrm{pol}},\mathrm{rg}_{\mathrm{EM}}]
+Stmt: \Bigl( \forall A \in \mathfrak{I}_{\mathbf{F}}, \forall k^\mu : k^\mu \neq 0 \wedge k^\mu k_\mu = m_{(A)}^2 \implies N_{\mathrm{pol}}(A) := \dim\bigl( k^\perp / \operatorname{span}\{k\} \bigr) = 4 - 1 - \mathbf{1}_{m_{(A)} = 0} \Bigr) \wedge \Bigl( N_{\mathrm{pol}}(\mathrm{EM}) = N_{\mathrm{pol}}(\mathrm{S}) = 2 \wedge N_{\mathrm{pol}}(\mathrm{W}) = N_{\mathrm{pol}}(\mathrm{H}) = 3 \Bigr) \wedge \Bigl( N_{\mathrm{pol}}(\mathrm{EM})\,\varrho_{\mathrm{EM}} = 2 \Bigr) \wedge \Bigl( \mathrm{rg}_{\mathrm{EM}} = +\infty \Bigr)
+Proof:
+\[\begin{aligned}
+k^\mu k_\mu = 0 \wedge k^\mu = (1, 0, 0, 1) &\implies \dim k^\perp = 3 \wedge \dim\bigl( k^\perp / \operatorname{span}\{k\} \bigr) = 3 - 1 = 2 && [\text{T.BO.3.4}] \\
+k^\mu k_\mu = m^2 > 0 \wedge k^\mu = (m, 0, 0, 0) &\implies \dim k^\perp = 3 \wedge k \notin k^\perp \implies \dim\bigl( k^\perp / \operatorname{span}\{k\} \bigr) = 3 && [\text{T.BO.3.4}] \\
+m_{(\mathrm{EM})}^2 = 0 \wedge m_{(\mathrm{S})}^2 = 0 \wedge m_{(\mathrm{W})}^2 > 0 \wedge m_{(\mathrm{H})}^2 > 0 &\implies N_{\mathrm{pol}}(\mathrm{EM}) = N_{\mathrm{pol}}(\mathrm{S}) = 2 \wedge N_{\mathrm{pol}}(\mathrm{W}) = N_{\mathrm{pol}}(\mathrm{H}) = 3 && [\text{T.BO.8.2}] \\
+\varrho_{\mathrm{EM}} = 1 \wedge N_{\mathrm{pol}}(\mathrm{EM}) = 2 &\implies N_{\mathrm{pol}}(\mathrm{EM})\,\varrho_{\mathrm{EM}} = 2 && [\text{T.BO.8.1}] \\
+m_{(\mathrm{EM})} = 0 \wedge \mathrm{rg}_{\mathrm{EM}} = \frac{1}{m_{(\mathrm{EM})}} &\implies \mathrm{rg}_{\mathrm{EM}} = +\infty && [\text{D.BO.8.1}] \quad \blacksquare
+\end{aligned}\]
+
 D.FR.0.1 [\gamma(o,\Sigma),I_{o\leftarrow\Sigma},\mathcal{F},\mathcal{F}_\rho]
 Type: \gamma : \mathcal{Q} \times \mathcal{P}(\mathcal{Q}) \to \mathcal{P}(E_{\mathcal{R}}) \wedge \Delta\ell, \Delta t, I_{o\leftarrow\Sigma}, \mathcal{F}, \mathcal{F}_{\mathrm{p}}, \mathcal{F}_\rho : \mathcal{P}(E_{\mathcal{R}}) \to \mathbb{R}_{\ge 0}
 Sema: o \notin \Sigma \implies \gamma(o, \Sigma) := \{ e \in E_{\mathcal{R}} : \{s(e), t(e)\} \cap \{o\} \neq \emptyset \wedge \{s(e), t(e)\} \cap \Sigma \neq \emptyset \} \cup \bigcup_{P \in \mathcal{P}_{\mathcal{R}}(o, \Sigma; \mathcal{Q} \setminus \Sigma)} E(P) \wedge \Delta\ell(\gamma) := \int_\gamma \Omega\sqrt{\bar{g}_{ij}\,dx^i dx^j} \wedge \Delta t(\gamma) := \int_\gamma \Omega\,dx^0 \wedge I_{o\leftarrow\Sigma}(\gamma) := \sup\bigl\{ \mathsf{E}_\to(\gamma') : \gamma' \subseteq \gamma \wedge \gamma' \in \mathcal{P}_\to \bigr\} \wedge \mathcal{F}(\gamma) := \frac{I_{o\leftarrow\Sigma}(\gamma)}{\delta\tau(\gamma)} \wedge \mathcal{F}_{\mathrm{p}}(\gamma) := \frac{I_{o\leftarrow\Sigma}(\gamma)}{\Delta t(\gamma)} \wedge A_\perp(\gamma) := N_\perp(\gamma)\,\mathfrak{h}_0^2 \wedge \mathcal{F}_\rho(\gamma) := \frac{\mathcal{F}(\gamma)}{A_\perp(\gamma)}

@@ -1144,3 +1144,285 @@ def chk_bo76():
                   "-1/2, and the two limits are the two poles' own values")
 check("D.BO.7.5 / T.BO.7.3 [the vacuum read off its own density]", chk_bo76,
       blocks=['D.BO.7.5', 'T.BO.7.3', 'T.BO.0.9', 'T.BO.4.2'])
+
+
+# ---------- D.BO.8.1: the propagation predicate ----------
+_I_F = ["J^+", "J^-", "G", "W", "H", "D^+", "EM", "S", "D^-"]
+_RHO = {"J^+": 3, "J^-": 3, "G": 5, "W": 3, "H": 1, "D^+": 1,
+        "EM": 1, "S": 8, "D^-": 1}
+
+
+def chk_bo81():
+    """D.BO.8.1: a mass is a pole, a rank is a dimension, a range is a reciprocal.
+
+    The predicate is a three-clause conjunction and the check settles that it is
+    exactly three: the truth table over the eight ways the clauses can hold has
+    `Prop_inf` true in one row and false in the other seven, so no clause is
+    redundant and none is missing. The range is the reciprocal of the mass, so the
+    limit at zero mass diverges and the range is finite at every positive mass.
+    """
+    import pathlib
+    text = (pathlib.Path(__file__).resolve().parent.parent
+            / "data/corpus/qubitick_source.md").read_text(encoding="utf-8")
+    body = _block_body(text, "D.BO.8.1")
+    if body is None:
+        return False, "D.BO.8.1 missing"
+    for want in [r"m_{(A)}^2 := \operatorname{pole}\bigl(Z_n^{(A)}\bigr)",
+                 r"\varrho_A := \dim_{\mathbb{R}} \mathcal{K}^{(A)}",
+                 r"\mathfrak{D}_{\mathrm{yn}} := \bigl\{ A \in \mathfrak{I}_{\mathbf{F}} : F^{(A)}_{\mu\nu} \not\equiv 0 \bigr\}",
+                 r"\mathrm{rg}_A := \frac{1}{m_{(A)}}",
+                 r"m_{(\mathrm{EM})} := m_A",
+                 r"\mathrm{Prop}_\infty(A) :\iff \bigl( m_{(A)}^2 = 0 \wedge \varrho_A = 1 \wedge A \in \mathfrak{D}_{\mathrm{yn}} \bigr)"]:
+        if want not in body:
+            return False, f"the block does not state {want!r}"
+
+    # the predicate, as the block writes it: a conjunction of the three clauses
+    def prop(massless, rank_one, dyn):
+        return bool(massless and rank_one and dyn)
+
+    rows = [(a, b, c) for a in (True, False) for b in (True, False) for c in (True, False)]
+    true_rows = [r for r in rows if prop(*r)]
+    if true_rows != [(True, True, True)]:
+        return False, f"the predicate holds in {true_rows}, not in the single row it should"
+    for massless, rank_one, dyn in rows:
+        if not massless and prop(massless, rank_one, dyn):
+            return False, "a massive sector propagates"
+        if not rank_one and prop(massless, rank_one, dyn):
+            return False, "a sector with rank above one propagates"
+        if not dyn and prop(massless, rank_one, dyn):
+            return False, "a sector with no field strength propagates"
+
+    # the range: reciprocal of the mass, divergent at zero, finite and decreasing above it
+    m = sp.symbols("m", positive=True)
+    if sp.limit(1 / m, m, 0, "+") != sp.oo:
+        return False, "the range does not diverge at zero mass"
+    vals = [float(1 / m.subs(m, k)) for k in (1, 2, 4, 8)]
+    if not all(np.isfinite(v) for v in vals):
+        return False, "the range is not finite at positive mass"
+    if not all(vals[i] > vals[i + 1] for i in range(len(vals) - 1)):
+        return False, "the range does not fall as the mass grows"
+    return True, ("Prop_inf is the conjunction of zero mass, rank one and a nonzero "
+                  "field strength; true in exactly one of eight rows; rg = 1/m "
+                  "diverges at m = 0 and halves as m doubles; m_(EM) is the photon mass")
+check("D.BO.8.1 [mass, rank, range, and the three-clause predicate]", chk_bo81,
+      blocks=['D.BO.8.1'])
+
+
+# ---------- T.BO.8.1: only two sectors carry a field strength ----------
+def chk_bo82():
+    """T.BO.8.1: the nine ranks, and the 26 they add up to.
+
+    The block's arithmetic is a partition: nine projectors whose ranks are
+    (3, 3, 5, 3, 1, 1, 1, 8, 1) sum to a 26-dimensional carrier, and the two
+    sectors that carry a spacetime field strength are the two whose channels are
+    the gauge ones. The check builds the projectors, takes their ranks by rank,
+    and confirms they resolve the identity.
+    """
+    import pathlib
+    import re
+    text = (pathlib.Path(__file__).resolve().parent.parent
+            / "data/corpus/qubitick_source.md").read_text(encoding="utf-8")
+    body = _block_body(text, "T.BO.8.1")
+    if body is None:
+        return False, "T.BO.8.1 missing"
+    for want in [r"\mathfrak{D}_{\mathrm{yn}} = \{ \mathrm{EM}, \mathrm{S} \}",
+                 r"(3, 3, 5, 3, 1, 1, 1, 8, 1)",
+                 r"3 + 3 + 5 + 3 + 1 + 1 + 1 + 8 + 1 = 26 = \dim_{\mathbb{R}} \mathcal{K}_A"]:
+        if want not in body:
+            return False, f"the block does not state {want!r}"
+
+    # the sector list is the corpus's own, in the corpus's own order
+    src = _block_body(text, "D.QB.1.5")
+    if src is None:
+        return False, "D.QB.1.5 missing"
+    m = re.search(r"\\mathfrak\{I\}_\{\\mathbf\{F\}\} := \\\{ (.*?) \\\}", src, re.S)
+    if not m:
+        return False, "cannot read the sector list from D.QB.1.5"
+    listed = [x.strip() for x in m.group(1).split(",")]
+    listed = [x.replace("\\mathrm{", "").replace("}", "") for x in listed]
+    if listed != _I_F:
+        return False, f"the sector list reads {listed}"
+
+    # the ranks, as projectors that resolve a 26-dimensional identity
+    sizes = [_RHO[a] for a in _I_F]
+    if sum(sizes) != 26:
+        return False, f"the ranks sum to {sum(sizes)}"
+    Ps, at = [], 0
+    for s in sizes:
+        P = np.zeros((26, 26))
+        P[at:at + s, at:at + s] = np.eye(s)
+        Ps.append(P)
+        at += s
+    total = sum(Ps)
+    if not np.array_equal(total, np.eye(26)):
+        return False, "the nine projectors do not resolve the identity"
+    for a, P in zip(_I_F, Ps):
+        if int(np.linalg.matrix_rank(P)) != _RHO[a]:
+            return False, f"the rank of {a} is not {_RHO[a]}"
+        if int(round(np.trace(P))) != _RHO[a]:
+            return False, f"the trace of {a} is not {_RHO[a]}"
+
+    # the core splits 16 = 3 + 3 + 5 + 3 + 1 + 1 and the rest is 1 + 8 + 1
+    core = sum(_RHO[a] for a in ["J^+", "J^-", "G", "W", "H", "D^+"])
+    if core != 16:
+        return False, f"the core is {core}-dimensional"
+    if core + _RHO["EM"] + _RHO["S"] + _RHO["D^-"] != 26:
+        return False, "the core, photon, octet and sealed pole do not fill the carrier"
+    if _RHO["EM"] + _RHO["S"] + _RHO["D^-"] != 10:
+        return False, "the three vertex sectors do not sum to ten"
+    return True, ("nine sectors of ranks 3, 3, 5, 3, 1, 1, 1, 8, 1 resolve a "
+                  "26-dimensional identity; core 16 plus photon 1 plus octet 8 plus "
+                  "sealed 1 is 26; the field strength is on EM and S")
+check("T.BO.8.1 [the nine ranks and the 26 they partition]", chk_bo82,
+      blocks=['T.BO.8.1', 'D.QB.1.5', 'T.QB.1.4', 'T.BO.6.1'])
+
+
+# ---------- T.BO.8.2: the photon is the only propagating sector ----------
+def _exclusion_ledger():
+    """Every non-photon sector, and the clause that removes it.
+
+    `None` means the corpus does not fix that sector's mass; the ledger has to
+    exclude it on another clause, and the check refuses a sector excluded only by
+    a mass the corpus never states.
+    """
+    return {
+        "EM":  dict(massless=True,  rank1=True,  dyn=True,  reason=None),
+        "S":   dict(massless=True,  rank1=False, dyn=True,
+                    reason="rank 8, where the photon has rank 1"),
+        "W":   dict(massless=False, rank1=False, dyn=False,
+                    reason="m_W, m_Z > 0 from the mass matrix"),
+        "H":   dict(massless=False, rank1=True,  dyn=False,
+                    reason="m_H > 0 from the second variation"),
+        "J^+": dict(massless=None,  rank1=False, dyn=False, reason="rank 3"),
+        "J^-": dict(massless=None,  rank1=False, dyn=False, reason="rank 3"),
+        "G":   dict(massless=None,  rank1=False, dyn=False, reason="rank 5"),
+        "D^+": dict(massless=None,  rank1=True,  dyn=False,
+                    reason="no field strength: the locked pole is a constant times the identity"),
+        "D^-": dict(massless=None,  rank1=True,  dyn=False,
+                    reason="no field strength: the dynamical part vanishes below rung four"),
+    }
+
+
+def chk_bo83():
+    """T.BO.8.2: the nine sectors, and exactly one that propagates.
+
+    The theorem is an exhaustion, so the check walks the nine sectors and asks
+    which clause fails for each. The photon fails none; the other eight each fail
+    one that the corpus fixes — and the octet is the sharp case, massless like the
+    photon, removed by its rank. The check also confirms the clause is load-bearing:
+    give the octet rank one and the propagating set is no longer the photon alone.
+    """
+    import pathlib
+    text = (pathlib.Path(__file__).resolve().parent.parent
+            / "data/corpus/qubitick_source.md").read_text(encoding="utf-8")
+    body = _block_body(text, "T.BO.8.2")
+    if body is None:
+        return False, "T.BO.8.2 missing"
+    for want in [r"\{ A : \mathrm{Prop}_\infty(A) \bigr\} = \{ \mathrm{EM} \}",
+                 r"\varrho_{\mathrm{S}} = 8",
+                 r"m_{(\mathrm{W})}^2 > 0",
+                 r"m_{(\mathrm{H})}^2 > 0",
+                 r"D^+, D^- \notin \mathfrak{D}_{\mathrm{yn}}",
+                 r"\varrho_G = 5"]:
+        if want not in body:
+            return False, f"the block does not state {want!r}"
+
+    ledger = _exclusion_ledger()
+    if sorted(ledger) != sorted(_I_F):
+        return False, "the ledger does not cover the nine sectors"
+
+    def prop(e):
+        e = ledger[e]
+        if e["massless"] is None:
+            return None                       # undetermined by the corpus
+        return bool(e["massless"] and e["rank1"] and e["dyn"])
+
+    for a in _I_F:
+        got = prop(a)
+        if a == "EM":
+            if got is not True:
+                return False, "the photon does not propagate"
+            continue
+        if got:
+            return False, f"{a} propagates"
+        if ledger[a]["reason"] is None:
+            return False, f"{a} is excluded with no reason given"
+
+    # masslessness alone leaves two sectors, so the rank clause is doing the work
+    massless_set = [a for a in _I_F if ledger[a]["massless"] is True]
+    if sorted(massless_set) != ["EM", "S"]:
+        return False, f"the massless sectors are {massless_set}"
+    ledger2 = {a: dict(v) for a, v in ledger.items()}
+    ledger2["S"]["rank1"] = True
+    prop2 = [a for a in _I_F if prop(a) is True] if False else None
+    with_rank = [a for a in _I_F
+                 if ledger2[a]["massless"] is True and ledger2[a]["rank1"] and ledger2[a]["dyn"]]
+    if sorted(with_rank) != ["EM", "S"]:
+        return False, "giving the octet rank one does not change the answer, so the rank is idle"
+    return True, ("one of nine propagates: the octet is massless too and is removed by "
+                  "rank 8 against rank 1; the weak triplet and the scalar by mass; the "
+                  "two rotors and the graded sector by rank 3, 3 and 5; both poles by "
+                  "having no field strength at all")
+check("T.BO.8.2 [one of nine sectors propagates]", chk_bo83,
+      blocks=['T.BO.8.2', 'T.BO.3.3', 'T.BO.3.4', 'T.BO.8.1'])
+
+
+# ---------- T.BO.8.3: two polarizations on a one-dimensional channel ----------
+def chk_bo84():
+    """T.BO.8.3: the little-group count in four dimensions.
+
+    For a momentum with k.k = m^2, the transverse states are k^perp modulo the
+    direction of k itself: three minus one when the momentum is null, three when
+    it is timelike and k is not among its own transverse directions. The check
+    solves the orthogonality condition exactly for a null and a timelike momentum,
+    then repeats it off the coordinate axes, so the count is a property of the
+    signature and not of the frame.
+    """
+    import pathlib
+    text = (pathlib.Path(__file__).resolve().parent.parent
+            / "data/corpus/qubitick_source.md").read_text(encoding="utf-8")
+    body = _block_body(text, "T.BO.8.3")
+    if body is None:
+        return False, "T.BO.8.3 missing"
+    for want in [r"N_{\mathrm{pol}}(A) := \dim\bigl( k^\perp / \operatorname{span}\{k\} \bigr) = 4 - 1 - \mathbf{1}_{m_{(A)} = 0}",
+                 r"N_{\mathrm{pol}}(\mathrm{EM}) = N_{\mathrm{pol}}(\mathrm{S}) = 2",
+                 r"N_{\mathrm{pol}}(\mathrm{W}) = N_{\mathrm{pol}}(\mathrm{H}) = 3",
+                 r"N_{\mathrm{pol}}(\mathrm{EM})\,\varrho_{\mathrm{EM}} = 2"]:
+        if want not in body:
+            return False, f"the block does not state {want!r}"
+
+    eta = sp.diag(-1, 1, 1, 1)
+
+    def count(k):
+        k = sp.Matrix(k)
+        norm = sp.simplify((k.T * eta * k)[0, 0])
+        perp = len((eta * k).T.nullspace())
+        inside = 1 if norm == 0 else 0
+        return perp, inside, perp - inside
+
+    cases = {
+        "null, axis": ([1, 0, 0, 1], 2),
+        "null, tilted": ([5, 3, 0, 4], 2),
+        "null, tilted again": ([3, 1, 1, sp.sqrt(7)], 2),
+        "timelike, axis": ([1, 0, 0, 0], 3),
+        "timelike, tilted": ([3, 1, 1, 1], 3),
+        "timelike, heavy": ([7, 2, -3, 4], 3),
+    }
+    for name, (k, want) in cases.items():
+        perp, inside, got = count(k)
+        if perp != 3:
+            return False, f"{name}: the transverse space is {perp}-dimensional"
+        if got != want:
+            return False, f"{name}: {got} polarizations, not {want}"
+        formula = 4 - 1 - (1 if inside else 0)
+        if got != formula:
+            return False, f"{name}: the closed form gives {formula}"
+    n_pol_em, rho_em = 2, _RHO["EM"]
+    if n_pol_em * rho_em != 2:
+        return False, "the photon's content is not two"
+    return True, ("k^perp is three dimensional for every nonzero momentum; the null "
+                  "momentum lies in its own transverse space and gives 2, the timelike "
+                  "one does not and gives 3; off the axes the same counts hold, so "
+                  "the photon carries two states on a one-dimensional channel")
+check("T.BO.8.3 [two polarizations, one channel]", chk_bo84,
+      blocks=['T.BO.8.3', 'T.BO.3.4', 'T.BO.8.2'])

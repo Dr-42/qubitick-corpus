@@ -752,6 +752,30 @@ The shares add to one, the equation of state is minus the locked share and there
 Degrees multiply along a tower of fields, so adjoining a generator costs its degree and the costs multiply.
 
 
+**D.BO.8.1** $\mathrm{Prop}_\infty,\mathfrak{D}_{\mathrm{yn}},\varrho_A,\mathrm{rg}_A,m_{(A)}$ — **The Propagation Predicate** · Phys.
+
+Four quantities read off the carrier. A sector's mass is the pole of its own two-point function, the resolvent of the force matrix projected onto that sector's channel — the corpus's own rule for what a mass is, applied sector by sector. Its rank is the dimension of its channel. The dynamical sectors are the ones whose spacetime field strength is not identically zero. Its range is the reciprocal of its mass, infinite exactly at zero mass. A sector propagates to infinity when all three hold at once: the pole sits at zero, the channel is one-dimensional, and the field strength is there to carry it. On the photon's channel the pole is the corpus's photon mass.
+
+---
+
+**T.BO.8.1** $\mathfrak{D}_{\mathrm{yn}},\varrho_A$ — **Only Two Sectors Carry A Field Strength** · Math.
+
+Of the nine sectors, two carry a spacetime two-form: the photon line and the octet. The locked pole is the cosmological constant times the identity, so it contributes no field strength and no dynamical stress; the sealed pole is proportional to the Einstein tensor, which sits in the stress tensor as dust with the dynamical part zero at every rung the axioms fix; the remaining six are operator blocks on the carrier, not tensors on the manifold. The nine ranks are $3, 3, 5, 3, 1, 1, 1, 8, 1$ — the two rotor sectors, the graded sector, the weak triplet, the scalar, the locked pole, the photon, the octet and the sealed pole — and they sum to $26$, the carrier's dimension, so the rank bookkeeping accounts for every direction.
+
+---
+
+**T.BO.8.2** $\mathrm{Prop}_\infty,\mathrm{rg}_A$ — **The Photon Is The Only Propagating Sector** · Math.
+
+The photon is the only one, and the proof is an exhaustion of the nine sectors. The octet is massless and fails the rank: eight directions where the photon has one, so its channel has room to hide and no single mode to carry. The weak triplet and the scalar are massive, so their ranges are finite. The two rotor sectors and the graded sector have ranks three, three and five. The locked and sealed poles have no field strength at all. The photon has zero mass, a one-dimensional channel and a nonvanishing field strength, so its range is infinite: it is the only sector whose two-point function has its pole at zero momentum.
+
+---
+
+**T.BO.8.3** $N_{\mathrm{pol}},\mathrm{rg}_{\mathrm{EM}}$ — **Two Polarizations On A One-Dimensional Channel** · Phys.
+
+The little group in four dimensions counts the transverse states: three in $k^\perp$ less the direction of $k$ itself when the momentum is null, leaving two; three when the momentum is timelike, since $k$ then lies outside $k^\perp$ and nothing is removed. The photon and the octet both sit at two, the weak triplet and the scalar at three. Multiplying the photon's two polarizations by its one-dimensional channel gives the two transverse states it carries — the content that reaches infinity, and the reason its range is written as a divergence rather than a length.
+
+---
+
 **D.FR.0.1** $\gamma(o,\Sigma),I_{o\leftarrow\Sigma},\mathcal{F},\mathcal{F}_\rho$ — **Observation Path** · Phys.
 
 An observer outside a region is joined to it by the registered edges crossing the boundary together with the paths that stay outside. Along that path the length and the time are the lapse-weighted integrals, the information carried is the largest open-path energy among its sub-paths, the flux is that information per tick, and the density divides the flux by the transverse area in ticks squared.
