@@ -776,6 +776,48 @@ The little group in four dimensions counts the transverse states: three in $k^\p
 
 ---
 
+**M.BO.9.1** $\mathrm{IH}$ — **The Ihara Zeta** · Math.
+
+A graph's zeta counts its closed walks without back-tracking, one factor per prime cycle: the product over primitive cycles of $(1-u^{\nu(P)})^{-1}$. Ihara's determinant formula turns that product into a polynomial in $u$ — $(1-u^2)^{r_\Gamma-1}\det(\mathbb{I}-\mathsf{A}u+\mathsf{Q}u^2)$, with $r_\Gamma$ the rank of the fundamental group and $\mathsf{Q}$ the valency matrix minus the identity — so the zeta is rational and its logarithmic derivative is the generating function of the closed-walk counts. This is the object that continues a sum over cycle lengths. It is not the Riemann zeta: its argument $u$ is a length variable, its pole sits at the reciprocal of the graph's growth rate, and its functional symmetry runs $u\mapsto 1/(qu)$, not $s\mapsto 1-s$.
+
+---
+
+**D.BO.9.1** $\mathsf{T},V_{\mathsf{T}},N_{\mathsf{T}},\zeta_{\mathsf{T}},\mathsf{S},\boxplus,u_\star,\deg_\Gamma$ — **The Sealed Rung Tower And Its Zeta** · Phys.
+
+The tower above the seal, as a graph whose vertices are the rungs $n\ge 4$ and whose rung-$n$ closed-walk count is the capacity overflow, $2^{n+1}-C_{\mathfrak{q}}$ — zero at $n=3$, $C_{\mathfrak{q}}$ at $n=4$, and doubling after that. Its zeta is built the Ihara way, from those counts, and closes to $(1-u)^{C_{\mathfrak{q}}}(1-2u)^{-2}$: a sixteenth-order zero at $u=1$, a double pole at $u=\tfrac12$. The cumulative $\mathsf{S}$ is the partial sum of the counts, and the big oplus of the sealed block is that sum continued — the finite part of $\partial_u\log\zeta_{\mathsf{T}}$ at the tower's Ihara radius $u_\star=1/(\deg_\Gamma-1)$, not a truncation at $n=4$.
+
+---
+
+**D.BO.9.2** $F_\star,F_n,\mathcal{K}^{(D^-)}$ — **The Sealed Operator Is One Operator** · Phys.
+
+The sealed block sits on a one-dimensional channel, so the direct sum over the rungs above the seal collapses: it is not a tower of distinct operators but one operator, repeated. That is the indeterminacy — a vertex at $n=4$ and a vertex at $n=10^6$ are the same operator, and no experiment distinguishes them, because the carrier has a single direction at that pole. Being unitary Hermitian on a one-dimensional space, its square is the identity and its value is a sign. The magnitude of the sum is not in the operator; it is in the zeta, and the operator carries the sign.
+
+---
+
+**T.BO.9.1** $\mathsf{S},N_{\mathsf{T}},\zeta_{\mathsf{T}},\boxplus$ — **The Cumulative Sum, Not The Boundary** · Math.
+
+The truncated sum is $4(2^N-4N+4)$: $16$ at $N=4$, and strictly increasing after it, so the strict reading — everything at the seal, nothing above — is $C_{\mathfrak{q}}$ and nothing more. The cumulative reading does not stop: the zeta's logarithmic derivative has a simple pole at $u=\tfrac12$ with finite part exactly $-2C_{\mathfrak{q}}$. So the continuation is $-32$, and because the operator is a sign and the zeta is a magnitude, the sign is forced to $-1$. The seal contributes a definite finite number instead of an open-ended sum, and the number is the capacity twice over.
+
+---
+
+**T.BO.9.2** $u_\star,\deg_\Gamma,\zeta_{\mathsf{T}}$ — **The Ihara Radius Meets The Colour Degree** · Math.
+
+For a $\deg_\Gamma$-regular graph the Ihara determinant factors at the top eigenvalue into $(1-u)(1-(\deg_\Gamma-1)u)$, so the radius is $1/(\deg_\Gamma-1)$. At degree three that is $\tfrac12$ — the same $\tfrac12$ as the tower's doubling rate. The two numbers coincide exactly when the graph's degree is the colour count, and nowhere else. So the seal's pole is where the rung growth and the colour degree agree, and the cubic case is the one where a simple pole of the graph's zeta and the double pole of the tower's zeta sit at the same place.
+
+---
+
+**T.BO.9.3** $\mathbf{F}_{\mathrm{full}},\mathbf{F}_{\mathrm{core}},\mathsf{U},\mathbf{V}$ — **The Vertices Are A Conjugation, Not A Sum** · Phys.
+
+Take the force matrix to be unitary and Hermitian. Then it is a conjugation of the block-diagonal one, and every consequence follows without a vertex term: the square is the identity, the dagger is itself, and each sector block is an involution. The additive form is the linearisation, $O(\|\mathbf{V}\|^2)$ accurate, and it is not unitary: squaring it leaves $\mathbf{V}\mathbf{V}^\dagger$ plus its transpose, whose trace is twice the Frobenius norm squared and vanishes only with the vertex. So writing the interfaces as a sum is an approximation that breaks unitarity exactly at second order in the coupling — which is the order at which a complex mass appears. The conjugation keeps both: the off-diagonal blocks survive, $[P^{(\mathrm{EM})},\mathbf{F}_{\mathrm{full}}]$ stays nonzero, and the square stays the identity.
+
+---
+
+**T.BO.9.4** $F_\star,\Lambda_\star,\rho_{D^+},\rho_{D^-}$ — **The Dimension Ledger Of The Two Poles** · Phys.
+
+Everything in the force matrix is dimensionless, and the mass read's $h_0^{-2}$ is what turns it into a curvature: $\mathbf{F}_{\mathrm{full}}$ has dimension zero, and the read carries $+1$, the dimension of $G_{\mu\nu}$. The sealed block already satisfies this, being a sign. The vacuum pole does not, as written: $\Lambda$ has dimension $+1$, so $\Lambda\mathbb{I}$ cannot sit in a dimensionless matrix. The bridge is $\Lambda_\star=\Lambda h_0^2$, dimensionless — and because an involution's block is a sign, $\Lambda_\star^2=1$. Positivity of the vacuum density picks $+1$, which fixes $\Lambda=h_0^{-2}$ exactly: the cosmological constant is the Planck scale squared, not a free parameter. Both densities then land on $+2$, the dimension of the stress tensor, one from $\Lambda/\kappa^2$ and one from the sealed count times $h_0^{-4}$.
+
+---
+
 **D.FR.0.1** $\gamma(o,\Sigma),I_{o\leftarrow\Sigma},\mathcal{F},\mathcal{F}_\rho$ — **Observation Path** · Phys.
 
 An observer outside a region is joined to it by the registered edges crossing the boundary together with the paths that stay outside. Along that path the length and the time are the lapse-weighted integrals, the information carried is the largest open-path energy among its sub-paths, the flux is that information per tick, and the density divides the flux by the transverse area in ticks squared.

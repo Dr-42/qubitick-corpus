@@ -1,258 +1,272 @@
 {
- "10.1007/978-1-4612-1928-6": {
-  "authors": [
-   "B. Fine",
-   "G. Rosenberger"
-  ],
-  "container": "Undergraduate Texts in Mathematics",
-  "doi": "10.1007/978-1-4612-1928-6",
-  "issue": "",
-  "page": "",
-  "publisher": "Springer New York",
-  "title": "The Fundamental Theorem of Algebra",
-  "type": "book",
-  "volume": "",
-  "year": "1997"
- },
- "10.1007/978-1-4612-4176-8": {
-  "authors": [
-   "J. J. Rotman"
-  ],
-  "container": "Graduate Texts in Mathematics",
-  "doi": "10.1007/978-1-4612-4176-8",
-  "issue": "",
-  "page": "",
-  "publisher": "Springer New York",
-  "title": "An Introduction to the Theory of Groups",
-  "type": "book",
-  "volume": "",
-  "year": "1995"
- },
- "10.1007/978-1-4613-0041-0": {
-  "authors": [
-   "S. Lang"
-  ],
-  "container": "Graduate Texts in Mathematics",
-  "doi": "10.1007/978-1-4613-0041-0",
-  "issue": "",
-  "page": "",
-  "publisher": "Springer New York",
-  "title": "Algebra",
-  "type": "book",
-  "volume": "",
-  "year": "2002"
- },
- "10.1007/978-3-642-49888-6": {
-  "authors": [
-   "A. Kolmogoroff"
-  ],
-  "container": "",
-  "doi": "10.1007/978-3-642-49888-6",
-  "issue": "",
-  "page": "",
-  "publisher": "Springer Berlin Heidelberg",
-  "title": "Grundbegriffe der Wahrscheinlichkeitsrechnung",
-  "type": "book",
-  "volume": "",
-  "year": "1933"
- },
- "10.1007/978-3-642-59315-4": {
-  "authors": [
-   "N. Bourbaki",
-   "P. Spain"
-  ],
-  "container": "",
-  "doi": "10.1007/978-3-642-59315-4",
-  "issue": "",
-  "page": "",
-  "publisher": "Springer Berlin Heidelberg",
-  "title": "Elements of Mathematics Functions of a Real Variable",
-  "type": "book",
-  "volume": "",
-  "year": "2004"
- },
- "10.1007/bf01397326": {
-  "authors": [
-   "W. Pauli"
-  ],
-  "container": "Zeitschrift für Physik",
-  "doi": "10.1007/bf01397326",
-  "issue": "9-10",
-  "page": "601-623",
-  "publisher": "Springer Science and Business Media LLC",
-  "title": "Zur Quantenmechanik des magnetischen Elektrons",
-  "type": "journal-article",
-  "volume": "43",
-  "year": "1927"
- },
- "10.1007/bf01449999": {
-  "authors": [
-   "E. Zermelo"
-  ],
-  "container": "Mathematische Annalen",
-  "doi": "10.1007/bf01449999",
-  "issue": "2",
-  "page": "261-281",
-  "publisher": "Springer Science and Business Media LLC",
-  "title": "Untersuchungen über die Grundlagen der Mengenlehre. I",
-  "type": "journal-article",
-  "volume": "65",
-  "year": "1908"
- },
- "10.1007/bf02418571": {
-  "authors": [
-   "J. L. W. V. Jensen"
-  ],
-  "container": "Acta Mathematica",
-  "doi": "10.1007/bf02418571",
-  "issue": "0",
-  "page": "175-193",
-  "publisher": "International Press of Boston",
-  "title": "Sur les fonctions convexes et les inégalités entre les valeurs moyennes",
-  "type": "journal-article",
-  "volume": "30",
-  "year": "1906"
- },
- "10.1016/b978-0-08-049646-7.50007-2": {
-  "authors": [
-   "H. B. Enderton"
-  ],
-  "container": "A Mathematical Introduction to Logic",
-  "doi": "10.1016/b978-0-08-049646-7.50007-2",
-  "issue": "",
-  "page": "11-66",
-  "publisher": "Elsevier",
-  "title": "Sentential Logic",
-  "type": "book-chapter",
-  "volume": "",
-  "year": "2001"
- },
- "10.1017/9781009262538": {
-  "authors": [
-   "R. Stanley"
-  ],
-  "container": "",
-  "doi": "10.1017/9781009262538",
-  "issue": "",
-  "page": "",
-  "publisher": "Cambridge University Press",
-  "title": "Enumerative Combinatorics",
-  "type": "monograph",
-  "volume": "",
-  "year": "2023"
- },
- "10.1017/cbo9781139020411": {
-  "authors": [
-   "R. A. Horn",
-   "C. R. Johnson"
-  ],
-  "container": "",
-  "doi": "10.1017/cbo9781139020411",
-  "issue": "",
-  "page": "",
-  "publisher": "Cambridge University Press",
-  "title": "Matrix Analysis",
-  "type": "monograph",
-  "volume": "",
-  "year": "2012"
- },
- "10.1017/cbo9781139237314": {
-  "authors": [
-   "R. Dedekind"
-  ],
-  "container": "",
-  "doi": "10.1017/cbo9781139237314",
-  "issue": "",
-  "page": "",
-  "publisher": "Cambridge University Press",
-  "title": "Was sind und was sollen die Zahlen?",
-  "type": "monograph",
-  "volume": "",
-  "year": "2012"
- },
- "10.1063/1.1665613": {
-  "authors": [
-   "D. Lovelock"
-  ],
-  "container": "Journal of Mathematical Physics",
-  "doi": "10.1063/1.1665613",
-  "issue": "3",
-  "page": "498-501",
-  "publisher": "AIP Publishing",
-  "title": "The Einstein Tensor and Its Generalizations",
-  "type": "journal-article",
-  "volume": "12",
-  "year": "1971"
- },
- "10.1090/s0002-9947-1909-1500832-1": {
-  "authors": [
-   "I. Schur"
-  ],
-  "container": "Transactions of the American Mathematical Society",
-  "doi": "10.1090/s0002-9947-1909-1500832-1",
-  "issue": "2",
-  "page": "159-175",
-  "publisher": "American Mathematical Society (AMS)",
-  "title": "Beiträge zur Theorie der Gruppen linearer homogener Substitutionen",
-  "type": "journal-article",
-  "volume": "10",
-  "year": "1909"
- },
- "10.1090/s0002-9947-1936-1501865-8": {
-  "authors": [
-   "M. H. Stone"
-  ],
-  "container": "Transactions of the American Mathematical Society",
-  "doi": "10.1090/s0002-9947-1936-1501865-8",
-  "issue": "1",
-  "page": "37-111",
-  "publisher": "American Mathematical Society (AMS)",
-  "title": "The theory of representations for Boolean algebras",
-  "type": "journal-article",
-  "volume": "40",
-  "year": "1936"
- },
- "10.1093/oso/9780199219858.003.0012": {
-  "authors": [
-   "G. H. Hardy",
-   "E. M. Wright"
-  ],
-  "container": "An Introduction To The Theory Of Numbers",
-  "doi": "10.1093/oso/9780199219858.003.0012",
-  "issue": "",
-  "page": "229-244",
-  "publisher": "Oxford University PressOxford",
-  "title": "The Fundamental Theorem Of Arithmetic",
-  "type": "book-chapter",
-  "volume": "",
-  "year": "2008"
- },
- "10.2307/1968346": {
-  "authors": [
-   "A. Haar"
-  ],
-  "container": "The Annals of Mathematics",
-  "doi": "10.2307/1968346",
-  "issue": "1",
-  "page": "147",
-  "publisher": "JSTOR",
-  "title": "Der Massbegriff in der Theorie der Kontinuierlichen Gruppen",
-  "type": "journal-article",
-  "volume": "34",
-  "year": "1933"
- },
- "10.2307/1969302": {
-  "authors": [
-   "S.-S. Chern"
-  ],
-  "container": "The Annals of Mathematics",
-  "doi": "10.2307/1969302",
-  "issue": "4",
-  "page": "747",
-  "publisher": "JSTOR",
-  "title": "A Simple Intrinsic Proof of the Gauss-Bonnet Formula for Closed Riemannian Manifolds",
-  "type": "journal-article",
-  "volume": "45",
-  "year": "1944"
- }
+  "10.1007/978-1-4612-1928-6": {
+    "authors": [
+      "B. Fine",
+      "G. Rosenberger"
+    ],
+    "container": "Undergraduate Texts in Mathematics",
+    "doi": "10.1007/978-1-4612-1928-6",
+    "issue": "",
+    "page": "",
+    "publisher": "Springer New York",
+    "title": "The Fundamental Theorem of Algebra",
+    "type": "book",
+    "volume": "",
+    "year": "1997"
+  },
+  "10.1007/978-1-4612-4176-8": {
+    "authors": [
+      "J. J. Rotman"
+    ],
+    "container": "Graduate Texts in Mathematics",
+    "doi": "10.1007/978-1-4612-4176-8",
+    "issue": "",
+    "page": "",
+    "publisher": "Springer New York",
+    "title": "An Introduction to the Theory of Groups",
+    "type": "book",
+    "volume": "",
+    "year": "1995"
+  },
+  "10.1007/978-1-4613-0041-0": {
+    "authors": [
+      "S. Lang"
+    ],
+    "container": "Graduate Texts in Mathematics",
+    "doi": "10.1007/978-1-4613-0041-0",
+    "issue": "",
+    "page": "",
+    "publisher": "Springer New York",
+    "title": "Algebra",
+    "type": "book",
+    "volume": "",
+    "year": "2002"
+  },
+  "10.1007/978-3-642-49888-6": {
+    "authors": [
+      "A. Kolmogoroff"
+    ],
+    "container": "",
+    "doi": "10.1007/978-3-642-49888-6",
+    "issue": "",
+    "page": "",
+    "publisher": "Springer Berlin Heidelberg",
+    "title": "Grundbegriffe der Wahrscheinlichkeitsrechnung",
+    "type": "book",
+    "volume": "",
+    "year": "1933"
+  },
+  "10.1007/978-3-642-59315-4": {
+    "authors": [
+      "N. Bourbaki",
+      "P. Spain"
+    ],
+    "container": "",
+    "doi": "10.1007/978-3-642-59315-4",
+    "issue": "",
+    "page": "",
+    "publisher": "Springer Berlin Heidelberg",
+    "title": "Elements of Mathematics Functions of a Real Variable",
+    "type": "book",
+    "volume": "",
+    "year": "2004"
+  },
+  "10.1007/bf01397326": {
+    "authors": [
+      "W. Pauli"
+    ],
+    "container": "Zeitschrift für Physik",
+    "doi": "10.1007/bf01397326",
+    "issue": "9-10",
+    "page": "601-623",
+    "publisher": "Springer Science and Business Media LLC",
+    "title": "Zur Quantenmechanik des magnetischen Elektrons",
+    "type": "journal-article",
+    "volume": "43",
+    "year": "1927"
+  },
+  "10.1007/bf01449999": {
+    "authors": [
+      "E. Zermelo"
+    ],
+    "container": "Mathematische Annalen",
+    "doi": "10.1007/bf01449999",
+    "issue": "2",
+    "page": "261-281",
+    "publisher": "Springer Science and Business Media LLC",
+    "title": "Untersuchungen über die Grundlagen der Mengenlehre. I",
+    "type": "journal-article",
+    "volume": "65",
+    "year": "1908"
+  },
+  "10.1007/bf02418571": {
+    "authors": [
+      "J. L. W. V. Jensen"
+    ],
+    "container": "Acta Mathematica",
+    "doi": "10.1007/bf02418571",
+    "issue": "0",
+    "page": "175-193",
+    "publisher": "International Press of Boston",
+    "title": "Sur les fonctions convexes et les inégalités entre les valeurs moyennes",
+    "type": "journal-article",
+    "volume": "30",
+    "year": "1906"
+  },
+  "10.1016/b978-0-08-049646-7.50007-2": {
+    "authors": [
+      "H. B. Enderton"
+    ],
+    "container": "A Mathematical Introduction to Logic",
+    "doi": "10.1016/b978-0-08-049646-7.50007-2",
+    "issue": "",
+    "page": "11-66",
+    "publisher": "Elsevier",
+    "title": "Sentential Logic",
+    "type": "book-chapter",
+    "volume": "",
+    "year": "2001"
+  },
+  "10.1017/9781009262538": {
+    "authors": [
+      "R. Stanley"
+    ],
+    "container": "",
+    "doi": "10.1017/9781009262538",
+    "issue": "",
+    "page": "",
+    "publisher": "Cambridge University Press",
+    "title": "Enumerative Combinatorics",
+    "type": "monograph",
+    "volume": "",
+    "year": "2023"
+  },
+  "10.1017/cbo9781139020411": {
+    "authors": [
+      "R. A. Horn",
+      "C. R. Johnson"
+    ],
+    "container": "",
+    "doi": "10.1017/cbo9781139020411",
+    "issue": "",
+    "page": "",
+    "publisher": "Cambridge University Press",
+    "title": "Matrix Analysis",
+    "type": "monograph",
+    "volume": "",
+    "year": "2012"
+  },
+  "10.1017/cbo9781139237314": {
+    "authors": [
+      "R. Dedekind"
+    ],
+    "container": "",
+    "doi": "10.1017/cbo9781139237314",
+    "issue": "",
+    "page": "",
+    "publisher": "Cambridge University Press",
+    "title": "Was sind und was sollen die Zahlen?",
+    "type": "monograph",
+    "volume": "",
+    "year": "2012"
+  },
+  "10.1063/1.1665613": {
+    "authors": [
+      "D. Lovelock"
+    ],
+    "container": "Journal of Mathematical Physics",
+    "doi": "10.1063/1.1665613",
+    "issue": "3",
+    "page": "498-501",
+    "publisher": "AIP Publishing",
+    "title": "The Einstein Tensor and Its Generalizations",
+    "type": "journal-article",
+    "volume": "12",
+    "year": "1971"
+  },
+  "10.1090/s0002-9947-1909-1500832-1": {
+    "authors": [
+      "I. Schur"
+    ],
+    "container": "Transactions of the American Mathematical Society",
+    "doi": "10.1090/s0002-9947-1909-1500832-1",
+    "issue": "2",
+    "page": "159-175",
+    "publisher": "American Mathematical Society (AMS)",
+    "title": "Beiträge zur Theorie der Gruppen linearer homogener Substitutionen",
+    "type": "journal-article",
+    "volume": "10",
+    "year": "1909"
+  },
+  "10.1090/s0002-9947-1936-1501865-8": {
+    "authors": [
+      "M. H. Stone"
+    ],
+    "container": "Transactions of the American Mathematical Society",
+    "doi": "10.1090/s0002-9947-1936-1501865-8",
+    "issue": "1",
+    "page": "37-111",
+    "publisher": "American Mathematical Society (AMS)",
+    "title": "The theory of representations for Boolean algebras",
+    "type": "journal-article",
+    "volume": "40",
+    "year": "1936"
+  },
+  "10.1093/oso/9780199219858.003.0012": {
+    "authors": [
+      "G. H. Hardy",
+      "E. M. Wright"
+    ],
+    "container": "An Introduction To The Theory Of Numbers",
+    "doi": "10.1093/oso/9780199219858.003.0012",
+    "issue": "",
+    "page": "229-244",
+    "publisher": "Oxford University PressOxford",
+    "title": "The Fundamental Theorem Of Arithmetic",
+    "type": "book-chapter",
+    "volume": "",
+    "year": "2008"
+  },
+  "10.2307/1968346": {
+    "authors": [
+      "A. Haar"
+    ],
+    "container": "The Annals of Mathematics",
+    "doi": "10.2307/1968346",
+    "issue": "1",
+    "page": "147",
+    "publisher": "JSTOR",
+    "title": "Der Massbegriff in der Theorie der Kontinuierlichen Gruppen",
+    "type": "journal-article",
+    "volume": "34",
+    "year": "1933"
+  },
+  "10.2307/1969302": {
+    "authors": [
+      "S.-S. Chern"
+    ],
+    "container": "The Annals of Mathematics",
+    "doi": "10.2307/1969302",
+    "issue": "4",
+    "page": "747",
+    "publisher": "JSTOR",
+    "title": "A Simple Intrinsic Proof of the Gauss-Bonnet Formula for Closed Riemannian Manifolds",
+    "type": "journal-article",
+    "volume": "45",
+    "year": "1944"
+  },
+  "10.2969/jmsj/01830219": {
+    "authors": [
+      "Y. Ihara"
+    ],
+    "container": "Journal of the Mathematical Society of Japan",
+    "doi": "10.2969/jmsj/01830219",
+    "issue": "3",
+    "page": "219-235",
+    "publisher": "Mathematical Society of Japan (Project Euclid)",
+    "title": "On discrete subgroups of the two by two projective linear group over p-adic fields",
+    "type": "journal-article",
+    "volume": "18",
+    "year": "1966"
+  }
 }

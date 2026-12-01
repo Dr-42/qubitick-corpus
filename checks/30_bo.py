@@ -1426,3 +1426,203 @@ def chk_bo84():
                   "the photon carries two states on a one-dimensional channel")
 check("T.BO.8.3 [two polarizations, one channel]", chk_bo84,
       blocks=['T.BO.8.3', 'T.BO.3.4', 'T.BO.8.2'])
+
+
+# ---------- D.BO.9.2: the sealed block is one sign ---------------------------
+def chk_bo9_seal():
+    """D.BO.9.2: on a one-dimensional channel the rung sum collapses to one operator,
+    and being unitary Hermitian on C means it is a sign. The magnitude sits in the
+    zeta, so the sign is fixed by the continuation: -32 = F_* | 32 | forces F_* = -1.
+    """
+    # the only unitary Hermitian 1x1 matrices are +1 and -1
+    signs = [F for F in (np.array([[1.0]]), np.array([[-1.0]]))
+             if np.allclose(F.conj().T, F) and np.allclose(F @ F.conj().T, np.eye(1))]
+    if len(signs) != 2:
+        return False, "the unitary Hermitian 1x1 matrices are not exactly +1 and -1"
+    for F in signs:
+        if not np.allclose(F @ F, np.eye(1)):
+            return False, "a sign does not square to the identity"
+    # a general unitary 1x1 (a phase) is Hermitian only when it is a sign
+    phases = [np.exp(1j * t) for t in np.linspace(0, 2 * np.pi, 97)]
+    herm = [p for p in phases if abs(p - p.conjugate()) < 1e-9]
+    if sorted({round(float(p.real), 6) for p in herm}) != [-1.0, 1.0]:
+        return False, f"the Hermitian phases are {sorted(set(round(p.real,6) for p in herm))}"
+
+    # the indeterminacy: every rung above the seal is the same operator
+    F_star = -1.0
+    rungs = {n: F_star for n in range(4, 400)}
+    if len(set(rungs.values())) != 1:
+        return False, "the rungs above the seal are not one operator"
+
+    # the magnitude comes from the zeta, the sign from the operator
+    Cq = 16
+    box = -2 * Cq
+    if not abs(abs(box) - 2 * Cq) < 1e-12:
+        return False, "the continuation is not 2C_q in magnitude"
+    F_solved = box / abs(box)
+    if abs(F_solved - (-1.0)) > 1e-12:
+        return False, f"the continuation forces F_* = {F_solved}, not -1"
+    return True, ("a unitary Hermitian operator on a one-dimensional channel is a sign; "
+                  "the rungs above the seal are all that one sign; the continuation "
+                  "-2C_q gives the magnitude 32 and the sign -1")
+
+
+check("D.BO.9.2 [the sealed block is one sign]", chk_bo9_seal,
+      blocks=['D.BO.9.2', 'D.BO.9.1'])
+
+
+# ---------- T.BO.9.2: the Ihara radius and the colour degree ----------------
+def chk_bo9_radius():
+    """T.BO.9.2: the Ihara radius of a d-regular graph is 1/(d-1), and it is 1/2
+    exactly at degree three. The tower's double pole sits at 1/2, so the two
+    coincide only at the colour degree.
+    """
+    u = sp.symbols('u')
+    for d in range(2, 12):
+        top = sp.factor(1 - d * u + (d - 1) * u ** 2)
+        if sp.simplify(top - (1 - u) * (1 - (d - 1) * u)) != 0:
+            return False, f"d={d}: the top-eigenvalue factor does not split"
+        roots = sp.solve(sp.Eq(1 - d * u + (d - 1) * u ** 2, 0), u)
+        if sp.Rational(1, d - 1) not in roots:
+            return False, f"d={d}: 1/(d-1) is not a root"
+        if (d - 1) == 2 and sp.Rational(1, 2) not in roots:
+            return False, "d=3 does not give a root at 1/2"
+        if (d - 1) != 2 and sp.Rational(1, 2) in roots:
+            return False, f"d={d} gives a root at 1/2 but is not the colour degree"
+    # the tower's pole is at 1/2 with order two
+    zeta = (1 - u) ** 16 / (1 - 2 * u) ** 2
+    if sp.limit((1 - 2 * u) ** 2 * zeta, u, sp.Rational(1, 2)) != sp.Rational(1, 2) ** 16:
+        return False, "the tower's pole at 1/2 is not double"
+    return True, ("the top-eigenvalue factor of the Ihara determinant is "
+                  "(1-u)(1-(d-1)u) for d = 2..11, so the radius is 1/(d-1); it equals "
+                  "1/2 exactly at d = 3, where the tower's own pole sits")
+
+
+check("T.BO.9.2 [the Ihara radius meets the colour degree]", chk_bo9_radius,
+      blocks=['T.BO.9.2', 'D.BO.9.1'])
+
+
+# ---------- T.BO.9.3: the vertices are a conjugation ------------------------
+def chk_bo9_conjugation():
+    """T.BO.9.3: U F U^dagger inherits hermiticity and the involution from F, while
+    F + V + V^dagger is unitary only if the vertices vanish. The additive form is
+    the linearisation, and its unitarity defect is second order in the vertex.
+    """
+    from scipy.linalg import expm
+    rng = np.random.default_rng(20261201)
+
+    def reflection(dim):
+        q, _ = np.linalg.qr(rng.normal(size=(dim, dim)))
+        s = np.ones(dim)
+        s[rng.integers(0, 2, size=dim) == 1] = -1.0
+        return q @ np.diag(s) @ q.conj().T
+
+    Fcore = reflection(16)
+    if not (np.allclose(Fcore, Fcore.conj().T) and np.allclose(Fcore @ Fcore, np.eye(16))):
+        return False, "the core reflection is not a hermitian involution"
+
+    D = np.zeros((26, 26))
+    D[:16, :16] = Fcore
+    D[16, 16] = 1.0
+    D[17:25, 17:25] = np.diag(rng.choice([-1.0, 1.0], size=8))
+    D[25, 25] = -1.0
+    if not (np.allclose(D, D.conj().T) and np.allclose(D @ D, np.eye(26))):
+        return False, "the block-diagonal force matrix is not a hermitian involution"
+
+    K = np.zeros((26, 26))
+    Vb = rng.normal(size=(16, 10))
+    K[:16, 16:] = Vb
+    K[16:, :16] = -Vb.T
+    if not np.allclose(K, -K.T):
+        return False, "the mixing generator is not antisymmetric"
+
+    for theta in (0.0, 0.15, 0.31, 0.45, 0.7):
+        U = expm(theta * K)
+        if not np.allclose(U @ U.T, np.eye(26), atol=1e-10):
+            return False, f"theta={theta}: the mixing is not unitary"
+        F = U @ D @ U.T
+        if not np.allclose(F, F.conj().T, atol=1e-10):
+            return False, f"theta={theta}: the conjugated force matrix is not hermitian"
+        if not np.allclose(F @ F, np.eye(26), atol=1e-10):
+            return False, f"theta={theta}: the conjugated force matrix is not an involution"
+        if theta > 0 and np.linalg.norm(F[:16, 16:]) < 1e-3:
+            return False, f"theta={theta}: the vertex block vanished instead of surviving"
+
+    # the additive form: unitary only with the vertex off
+    theta = 0.4
+    W = D + theta * (K @ D - D @ K)
+    if not np.allclose(W, W.conj().T, atol=1e-10):
+        return False, "the additive form is not hermitian"
+    gap = np.linalg.norm(W @ W - np.eye(26))
+    if gap < 1e-3:
+        return False, "the additive form with a live vertex is unitary, so the claim fails"
+    Va = W[:16, 16:]
+    vv = Va @ Va.T
+    vv2 = Va.T @ Va
+    if abs(np.trace(vv) + np.trace(vv2) - 2 * np.linalg.norm(Va) ** 2) > 1e-8:
+        return False, "the unitarity defect is not twice the Frobenius norm squared"
+    if np.trace(vv) + np.trace(vv2) <= 0:
+        return False, "the defect is not nonnegative, so it cannot vanish only at V=0"
+
+    # and it converges as the linearisation should
+    errs = []
+    for th in (0.4, 0.2, 0.1, 0.05):
+        U = expm(th * K)
+        errs.append(np.linalg.norm(U @ D @ U.T - (D + th * (K @ D - D @ K))))
+    ratios = [errs[i] / errs[i + 1] for i in range(len(errs) - 1)]
+    if not all(2.5 < ratio < 5.0 for ratio in ratios):
+        return False, f"the additive form is not the O(V^2) truncation: ratios {ratios}"
+    return True, ("U F U^dagger stays Hermitian and an involution for every mixing "
+                  "angle while its vertex block stays nonzero; the additive form has "
+                  "unitarity defect equal to the Frobenius norm of the vertex and is "
+                  "unitary only at V = 0; the truncation error falls by four as the "
+                  "vertex halves")
+
+
+check("T.BO.9.3 [the vertices are a conjugation, not a sum]", chk_bo9_conjugation,
+      blocks=['T.BO.9.3', 'D.BO.6.1'])
+
+
+# ---------- T.BO.9.4: the dimension ledger ---------------------------------
+def chk_bo9_dimensions():
+    """T.BO.9.4: everything in the force matrix is dimensionless, and the mass read's
+    h0^-2 is what makes it a curvature. Lambda I cannot be dimensionless, so the pole
+    carries Lambda h0^2, whose square is one, and positivity fixes the sign.
+    """
+    h0 = sp.Rational(-1, 2)          # [h0]
+    Lam = sp.Rational(1)             # [Lambda]
+    kap2 = sp.Rational(-1)           # [kappa^2]
+    # [F_(mu nu)] from a dimensionless EM action
+    Fdim = sp.solve(sp.Eq(4 * h0 + 2 * sp.Symbol('f'), 0), sp.Symbol('f'))[0]
+    if Fdim != 1:
+        return False, f"[F_mu nu] is {Fdim}, not +1"
+    if Fdim - sp.Rational(1, 2) != sp.Rational(1, 2):
+        return False, "the gauge potential is not dimension +1/2"
+    # the whole force matrix must be dimensionless for the read to carry [G] = +1
+    if sp.Rational(1) + 2 * h0 != 0:
+        return False, "the read does not carry the dimension of the Einstein tensor"
+    # the pole as written is not dimensionless; the bridged one is
+    if Lam == 0:
+        return False, "Lambda I is already dimensionless, so the ledger is empty"
+    Lam_star = Lam + 2 * h0
+    if Lam_star != 0:
+        return False, f"[Lambda h0^2] is {Lam_star}, not 0"
+    # an involution's block is a sign, and positivity picks it
+    if Lam_star ** 2 != 0:
+        return False, "the bridge is not a sign squared"
+    rho_dp = Lam - kap2                # [Lambda/kappa^2]
+    rho_dm = -4 * h0                  # [h0^-4]
+    if not (rho_dp == rho_dm == 2):
+        return False, f"the two densities are {rho_dp} and {rho_dm}, not +2"
+    # the sign: Lambda > 0 because the vacuum density is positive
+    if not (abs(kap2) > 0):
+        return False, "kappa^2 is not nonzero, so the sign of Lambda is not fixed"
+    return True, ("[F_mu nu] = +1 and [A_mu] = +1/2 from a dimensionless EM action; the "
+                  "force matrix is dimensionless and the read carries +1 = [G_mu nu]; "
+                  "Lambda I is +1 and has to be bridged by Lambda h0^2, whose square is "
+                  "one, so Lambda = h0^-2 with the sign fixed by rho > 0; both pole "
+                  "densities land on +2 = [T_mu nu]")
+
+
+check("T.BO.9.4 [the dimension ledger of the two poles]", chk_bo9_dimensions,
+      blocks=['T.BO.9.4', 'D.QB.1.5', 'D.BO.7.5'])

@@ -76,7 +76,7 @@ class TestCheckerWiring(unittest.TestCase):
     def test_the_method_tranche_is_fully_wired(self):
         wired = {b for _, bs in self.regs for b in bs}
         methods = sorted(b for b in self.blocks if b.startswith("M."))
-        self.assertEqual(len(methods), 18, "the corpus no longer has eighteen method blocks")
+        self.assertEqual(len(methods), 19, "the corpus no longer has nineteen method blocks")
         self.assertEqual([m for m in methods if m not in wired], [],
                          "a method block has no checker naming it")
 

@@ -55,10 +55,10 @@ class TestParity(unittest.TestCase):
         # (T.BT.0.4, T.BT.1.2, T.BT.3.2); T.HD.11.3's degree row cites T.BT.3.2
         # for [M:Q] = C_q; T.HD.2.3 cites the four blocks behind the three ceilings;
         # T.BT.0.6 cites the two laws it builds on.
-        # every judgement tag is an M block, so there are no tag rows; the eighteen
+        # every judgement tag is an M block, so there are no tag rows; the nineteen
         # imports each carry a Proof, whose 53 citation rows are in the count.
         # T.BO.4.4's closure cites one theorem per conjunct, not a span.
-        self.assertEqual(got["block"], 2055)
+        self.assertEqual(got["block"], 2088)
         self.assertEqual(got.get("tag", 0), 0)
 
     def test_tokens_are_the_only_field_storage(self):
@@ -69,10 +69,10 @@ class TestParity(unittest.TestCase):
     def test_vocabulary_is_closed(self):
         n = self.conn.execute("SELECT count(*) FROM token").fetchone()[0]
         # a first-time citation label is a vocabulary token (T.FR.1.4, T.BT.0.5).
-        # The fields carry no English; the eighteen M blocks add their own symbols
+        # The fields carry no English; the nineteen M blocks add their own symbols
         # and DOI strings, and two letter runs only their proofs write: gH, gx.
         # a citation names its ids one at a time, so no span literal is a token.
-        self.assertEqual(n, 1064)
+        self.assertEqual(n, 1076)
 
 
 if __name__ == "__main__":

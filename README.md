@@ -1,8 +1,8 @@
 # qubitick_db
 
-The formal corpus as data. `data/corpus/qubitick_source.md` is the corpus: **390**
-blocks of pure LaTeX symbols, one English paragraph each — six axioms, 366
-definitions and theorems over the strata BT, QB, BO, FR, HD, AT, IT, and 18 method
+The formal corpus as data. `data/corpus/qubitick_source.md` is the corpus: **397**
+blocks of pure LaTeX symbols, one English paragraph each — six axioms, 372
+definitions and theorems over the strata BT, QB, BO, FR, HD, AT, IT, and 19 method
 blocks (kind `M`) stating the standard mathematics a tier leans on, each with the
 source's proof and its DOI. It is both the
 source and the emitted artifact — ingest reads it, emit must reproduce it byte for
@@ -10,7 +10,7 @@ byte, and SQLite is created on demand and thrown away. Git tracks the markdown.
 
 ## Files
 
-- `data/corpus/qubitick_source.md` — the corpus. 386 blocks over the strata
+- `data/corpus/qubitick_source.md` — the corpus. 397 blocks over the strata
   BT, QB, BO, FR, HD, AT, IT, plus six axioms.
 - `data/corpus/qubitick_annotations.md` — the English layer, one card per block,
   joined by id. Hand-written; not emitted.
@@ -46,10 +46,10 @@ honour both `sp` and `nl`, or every proof collapses onto one line.
 | `python3 tools/reemit.py` | asserts emit(db) is the tracked markdown |
 | `python3 -m unittest discover -s tests` | round-trip, parity, DAG, header shape, pinned counts |
 | `python3 tools/census_report.py` | token kinds and the language residue |
-| `python3 tools/dep_report.py` | citations, the 18 method blocks, fan-in/out, DAG verdict |
+| `python3 tools/dep_report.py` | citations, the 19 method blocks, fan-in/out, DAG verdict |
 | `python3 tools/dag_ledger.py` | applies the capacity law to the corpus's own citation DAG |
 | `python3 tools/check_table.py` | the check-to-id table, and how much of the corpus a check names |
-| `cd checks && /home/dsh/genspace/qubitick_formal/venv/bin/python runner.py` | 188 corpus checks |
+| `cd checks && /home/dsh/genspace/qubitick_formal/venv/bin/python runner.py` | 194 corpus checks |
 | `python3 tools/emit_pdf.py` | the corpus as LaTeX, compiled to `build/corpus.pdf` |
 | `python3 tools/doi_resolve.py` | resolves every cited DOI through Crossref into `tools/references.json` |
 | `python3 tools/mcp_dag.py` | the citation DAG as an MCP server on stdio; `--list`, `--call TOOL` |
@@ -114,25 +114,25 @@ The corpus is a graph before it is a document, and it has two kinds of edge.
 
 **Citations.** `citation` holds one row per citation edge, typed by the field and the
 aligned row it sits on: not "`T.BO.4.4` rests on `T.BO.4.3`" but "*row 2 of its
-proof* rests on `T.BO.4.3`". 2055 rows over 1345 distinct pairs.
+proof* rests on `T.BO.4.3`". 2088 rows over 1362 distinct pairs.
 
 **Symbols.** A citation is written only inside a `Proof:`, and a definition has no
 proof, so a definition can never emit one: the citation graph therefore ends at every
-definition (131 terminal nodes — the 6 axioms and all 125 definitions). The blocks do
+definition (133 terminal nodes — the 6 axioms and all 127 definitions). The blocks do
 declare their symbols in the header, so the missing edges are recoverable: a field that
 contains an earlier block's declared symbol is using that block. `qcorpus/symbols.py`
 derives them, under three stated rules — an axiom or a definition declares a symbol
 while a theorem or a method only names one; a symbol matches token-exactly and
-contiguously; a redeclared symbol resolves to the nearest earlier declarer. 7908 symbol
-edges over 3778 pairs.
+contiguously; a redeclared symbol resolves to the nearest earlier declarer. 8056 symbol
+edges over 3841 pairs.
 
-The sets are **not nested** — 986 pairs are citation-only, 3419 are symbol-only — so
-the dependency graph is their union: **4764 pairs**, and the grounding invariants are
+The sets are **not nested** — 995 pairs are citation-only, 3474 are symbol-only — so
+the dependency graph is their union: **4836 pairs**, and the grounding invariants are
 stated over it.
 
-    roots                     A.1, A.2 (2 of 390 blocks)
-    reaching an atom          390 of 390
-    definitions with an edge  125 of 125
+    roots                     A.1, A.2 (2 of 397 blocks)
+    reaching an atom          397 of 397
+    definitions with an edge  127 of 127
 
 `tools/mcp_dag.py` puts that union behind the Model Context Protocol, so a model walks
 the corpus instead of grepping it. Every traversal takes `via` — `both` (the union,
@@ -191,10 +191,10 @@ rows, emit, run the tests -- and an edit over the wire would skip the gate that 
    that breaks this splits at a comma and stops being a symbol, so the declaration
    leaves the graph with no error and no diff to show for it.
 
-Pinned counts live in `tests/test_store.py`: 2055 internal citation rows, 0 tag
-rows, 1064 vocabulary tokens; and in `tests/test_grounding.py`: 1345 citation pairs,
-3778 symbol pairs, 4764 in the union, 3419 symbol-only and 986 citation-only, roots
-`A.1` and `A.2`, 390 blocks reaching an atom, 125 definitions with an edge. Change them deliberately, with the corpus. A citation
+Pinned counts live in `tests/test_store.py`: 2088 internal citation rows, 0 tag
+rows, 1076 vocabulary tokens; and in `tests/test_grounding.py`: 1362 citation pairs,
+3841 symbol pairs, 4836 in the union, 3474 symbol-only and 995 citation-only, roots
+`A.1` and `A.2`, 397 blocks reaching an atom, 127 definitions with an edge. Change them deliberately, with the corpus. A citation
 names its ids one at a time; a span literal is refused by a test, because a span
 expands against reading order, so a block inserted inside it would join the
 citation with no diff to show for it. A row cites what the row uses: `T.BO.4.4`

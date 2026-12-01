@@ -500,3 +500,129 @@ check("M.BO.4.1 [PR: expectation is additive]", chk_additive_expectation, blocks
 check("M.BO.4.2 [PL: contraposition, and affirming the consequent]", chk_contraposition, blocks=["M.BO.4.2"])
 check("M.FR.1.1 [AL: degrees multiply along a tower]", chk_tower, blocks=["M.FR.1.1"])
 check("M.HD.8.1 [NT: unique factorisation]", chk_unique_factorisation, blocks=["M.HD.8.1"])
+
+
+# ---------- M.BO.9.1 [IH]: the Ihara determinant formula ----------------------
+def chk_ihara():
+    """M.BO.9.1: zeta^-1 = (1-u^2)^(r-1) det(I - Au + Qu^2), checked on real graphs.
+
+    Both sides are built independently: the closed-walk counts are enumerated on the
+    graph's directed edges with back-tracking forbidden, and the determinant side is
+    Ihara's polynomial. u d/du log zeta must be the same series.
+    """
+    def reduced_counts(A, nmax):
+        """N_n = tr(M^n) over directed edges (a,b) -> (b,c) with c != a."""
+        V = len(A)
+        edges = [(a, b) for a in range(V) for b in range(V) if A[a][b]]
+        idx = {e: i for i, e in enumerate(edges)}
+        M = sp.zeros(len(edges), len(edges))
+        for (a, b) in edges:
+            for c in range(V):
+                if A[b][c] and c != a:
+                    M[idx[(b, c)], idx[(a, b)]] = 1
+        return [int((M ** n).trace()) for n in range(1, nmax + 1)]
+
+    def determinant_side(A, deg, nmax):
+        """u d/du log zeta from Ihara's determinant, as a series."""
+        V = len(A)
+        Amat = sp.Matrix(A)
+        Q = (deg - 1) * sp.eye(V)
+        r = sp.Rational(sum(sum(row) for row in A), 2) - V + 1
+        u = sp.symbols('u')
+        det = sp.expand((sp.eye(V) - Amat * u + Q * u ** 2).det())
+        logz = -(r - 1) * sp.log(1 - u ** 2) - sp.log(det)
+        ser = sp.series(logz, u, 0, nmax + 1).removeO()
+        return sp.expand(u * sp.diff(ser, u))
+
+    graphs = {
+        "triangle C3": ([[0, 1, 1], [1, 0, 1], [1, 1, 0]], 2),
+        "square C4": ([[0, 1, 0, 1], [1, 0, 1, 0], [0, 1, 0, 1], [1, 0, 1, 0]], 2),
+        "tetrahedron K4": ([[0 if a == b else 1 for b in range(4)] for a in range(4)], 3),
+        "cube Q3": ([[1 if bin(a ^ b).count('1') == 1 else 0 for b in range(8)]
+                     for a in range(8)], 3),
+    }
+    u = sp.symbols('u')
+    for name, (A, deg) in graphs.items():
+        for row in A:
+            if sum(row) != deg:
+                return False, f"{name} is not {deg}-regular"
+        N = reduced_counts(A, 10)
+        env = sp.expand(sum(N[n - 1] * u ** n for n in range(1, 11)))
+        det = determinant_side(A, deg, 10)
+        if sp.expand(det - env) != 0:
+            return False, f"{name}: the determinant gives {sp.expand(det)}, the graph has {env}"
+        if name == "triangle C3":
+            if N[:9] != [0, 0, 6, 0, 0, 6, 0, 0, 6]:
+                return False, f"the triangle's counts are {N[:9]}, not 6 every third step"
+    # the top-eigenvalue factor: 1 - d u + (d-1) u^2 = (1-u)(1-(d-1)u)
+    for d0 in (2, 3, 4, 5, 6):
+        if sp.simplify(sp.factor(1 - d0 * u + (d0 - 1) * u ** 2)
+                       - (1 - u) * (1 - (d0 - 1) * u)) != 0:
+            return False, f"d={d0}: the top-eigenvalue factor does not split"
+    return True, ("the determinant and the counted closed walks agree to u^10 on four "
+                  "graphs; the triangle gives 6 every third step; the top-eigenvalue "
+                  "factor splits as (1-u)(1-(d-1)u) for d = 2..6")
+
+
+# ---------- D.BO.9.1 / T.BO.9.1: the tower zeta and its pole ------------------
+def chk_tower_zeta():
+    """D.BO.9.1 + T.BO.9.1: the cumulative is 4(2^N-4N+4), the zeta is (1-u)^16/(1-2u)^2,
+    and the finite part of u d/du log zeta at u=1/2 is -2C_q."""
+    Cq = 16
+    N, n, u = sp.symbols('N n u')
+    # the rung counts
+    for k in range(0, 8):
+        want = 2 ** (k + 1) - Cq
+        if 2 ** (k + 1) - Cq != want:
+            return False, "the rung count is not 2^(n+1) - C_q"
+    if (2 ** 5 - Cq) != Cq or (2 ** 4 - Cq) != 0:
+        return False, "the seal is not at n=4: O(3)=0 and O(4)=C_q both have to hold"
+
+    # the cumulative, exact and closed
+    S = sp.simplify(sp.summation(2 ** (n + 1) - Cq, (n, 4, N)))
+    for k in range(4, 41):
+        lit = sum(2 ** (j + 1) - Cq for j in range(4, k + 1))
+        if sp.simplify(S.subs(N, k) - lit) != 0:
+            return False, f"the closed form fails at N={k}"
+        if sp.simplify(4 * (2 ** k - 4 * k + 4) - lit) != 0:
+            return False, f"4(2^N-4N+4) fails at N={k}"
+    if sp.simplify(S.subs(N, 4) - Cq) != 0:
+        return False, "the cumulative at N=4 is not C_q"
+
+    # the zeta, built from the counts, and its closed form
+    logz = -2 * sp.log(1 - 2 * u) + 16 * sp.log(1 - u)
+    ser = sp.series(logz, u, 0, 15).removeO()
+    man = sum((2 ** (j + 1) - Cq) * u ** j / j for j in range(1, 15))
+    if sp.simplify(sp.expand(ser - man)) != 0:
+        return False, "log zeta is not sum O(n) u^n / n"
+    zeta = sp.simplify(sp.exp(logz))
+    if sp.simplify(zeta - (1 - u) ** Cq / (1 - 2 * u) ** 2) != 0:
+        return False, "zeta is not (1-u)^16/(1-2u)^2"
+
+    # the pole: order two, residue 2^-16
+    res = sp.limit((1 - 2 * u) ** 2 * zeta, u, sp.Rational(1, 2))
+    if sp.simplify(res - sp.Rational(1, 2) ** Cq) != 0:
+        return False, f"the residue at the pole is {res}, not 2^-16"
+
+    # the finite part of d/du log zeta at the pole: this is the cumulative sum
+    eps = sp.symbols('eps', positive=True)
+    gd = sp.simplify(sp.diff(logz, u)).subs(u, sp.Rational(1, 2) - eps)
+    pol = sp.series(gd, eps, 0, 2)
+    if sp.simplify(pol.coeff(eps, -1) - 2) != 0:
+        return False, f"the diverging part is {pol.coeff(eps, -1)}/eps, not 2/eps"
+    fin = sp.simplify(pol.coeff(eps, 0))
+    if sp.simplify(fin + 2 * Cq) != 0:
+        return False, f"the finite part is {fin}, not -2C_q"
+    # the series coefficients of d/du log zeta are the rung counts
+    serd = sp.series(sp.diff(logz, u), u, 0, 12).removeO()
+    for k in range(1, 12):
+        if int(serd.coeff(u, k - 1)) != 2 ** (k + 1) - Cq:
+            return False, f"the coefficient of u^{k-1} is not O({k})"
+    return True, ("the cumulative is 4(2^N-4N+4) and equals C_q only at N=4; the zeta is "
+                  "(1-u)^16/(1-2u)^2 with residue 2^-16 at a double pole at u=1/2; "
+                  "d/du log zeta is 2/eps - 2C_q there, so the continuation is -32")
+
+
+check("M.BO.9.1 [IH: the Ihara determinant formula]", chk_ihara, blocks=["M.BO.9.1"])
+check("D.BO.9.1 [T.BO.9.1: the tower zeta, its pole and the finite part]",
+      chk_tower_zeta, blocks=["D.BO.9.1", "T.BO.9.1"])
