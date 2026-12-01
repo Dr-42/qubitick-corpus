@@ -8,7 +8,7 @@ grounding invariants over the union, pinned like the counts in `test_store.py`:
 * an axiom or a definition declares a symbol; a theorem or a method only names one
 * the only blocks with no outgoing edge are the two atoms, `A.1` and `A.2`
 * every block reaches an atom
-* all 123 definitions have an edge, and no definition emits a citation
+* all 124 definitions have an edge, and no definition emits a citation
 * the two edge sets are not nested, so the union is neither one alone
 * the union is forward-only, so it stays acyclic
 """
@@ -44,7 +44,7 @@ class TestGrounding(unittest.TestCase):
     def test_the_citation_graph_ends_at_every_definition(self):
         """The reason this module exists: a definition has no Proof to cite from."""
         defs = [bid for bid in self.order if self.by_id[bid].kind == "D"]
-        self.assertEqual(len(defs), 123)
+        self.assertEqual(len(defs), 124)
         citing = {r["src"] for r in self.rows if r["kind"] == "block"}
         self.assertEqual([d for d in defs if d in citing], [])
 
@@ -55,19 +55,19 @@ class TestGrounding(unittest.TestCase):
         self.assertEqual(backwards, [])
 
     def test_the_two_edge_sets_are_not_nested(self):
-        self.assertEqual(self.ground["symbol_only"], 3364)
-        self.assertEqual(self.ground["citation_only"], 970)
-        self.assertEqual(self.ground["symbol_pairs"], 3717)
-        self.assertEqual(self.ground["citation_pairs"], 1323)
-        self.assertEqual(self.ground["union_pairs"], 4687)
-        self.assertEqual(len(self.syms), 7775)
+        self.assertEqual(self.ground["symbol_only"], 3381)
+        self.assertEqual(self.ground["citation_only"], 973)
+        self.assertEqual(self.ground["symbol_pairs"], 3735)
+        self.assertEqual(self.ground["citation_pairs"], 1327)
+        self.assertEqual(self.ground["union_pairs"], 4708)
+        self.assertEqual(len(self.syms), 7818)
 
     # -------------------------------------------------------------- invariants
     def test_the_only_roots_are_the_two_atoms(self):
         self.assertEqual(self.ground["roots"], ["A.1", "A.2"])
 
     def test_no_definition_is_a_hole(self):
-        self.assertEqual(self.ground["definitions_with_edge"], 123)
+        self.assertEqual(self.ground["definitions_with_edge"], 124)
         hollow = [bid for bid in self.order
                   if self.by_id[bid].kind == "D"
                   and not any(src == bid for src, _ in self.union)]
@@ -75,7 +75,7 @@ class TestGrounding(unittest.TestCase):
 
     def test_every_block_reaches_an_atom(self):
         self.assertEqual(self.ground["unreached"], [])
-        self.assertEqual(len(self.ground["reaching"]), 384)
+        self.assertEqual(len(self.ground["reaching"]), 386)
 
     def test_a_symbol_resolves_to_the_nearest_earlier_declarer(self):
         """A redeclared symbol points at the definition in force, not the first one."""

@@ -734,6 +734,18 @@ The mass shell solves to one positive root: the drag frequency times the angular
 
 ---
 
+**D.BO.7.5** $\rho_{\mathrm{vac}},p_{\mathrm{vac}},w_{\mathrm{vac}},x_{D^+},x_{D^-},\rho_{D^+}$ — **The Vacuum Density** · Phys.
+
+The two poles taken together as one fluid, with the density as the variable and nothing read off a critical edge quantum. The locked pole's density is the cosmological constant over the coupling, the sealed pole's density is its admitted count in units of the fourth power of the cell scale, and the vacuum's density is their sum. The pressure is the locked pole's alone, because the sealed pole is dust, so the equation of state is minus the locked share of the vacuum — the same split the two sign classes of the edge carry, now written in densities.
+
+---
+
+**T.BO.7.3** $w_{\mathrm{vac}},x_{D^+},x_{D^-},\rho_{\mathrm{vac}}$ — **The Vacuum Reads Off Its Own Density** · Math.
+
+The shares add to one, the equation of state is minus the locked share and therefore lies between minus one and zero, and it reduces to each pole's own value in the limit where the other pole is absent. The seal is the density statement: the sealed share is zero exactly when no vertex reaches the fourth rung, which is exactly when the equation of state is the locked pole's minus one. Equipartition — the two poles carrying the same density — is the equation of state reading minus one half, and the vacuum density there is twice the locked density. The two densities are commensurable: the constant over the coupling and the count over the fourth power of the cell scale both carry the stress tensor's dimension.
+
+---
+
 ## FR — Fermionic Strata: Strata 3 at Era 1
 **M.FR.1.1** $\mathrm{AL}$ — **Tower Law** · Math.
 

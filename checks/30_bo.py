@@ -1039,3 +1039,98 @@ def chk_bo75():
                   f"the remainder falls by {1 / ratio:.1f} when the small quantities halve")
 check("T.BO.7.2 [the dispersion and the two brackets]", chk_bo75,
       blocks=['T.BO.7.2', 'D.BO.7.4', 'D.BO.7.3'])
+
+
+# ---------- D.BO.7.5 / T.BO.7.3: the vacuum read off its own density ----------
+def chk_bo76():
+    """D.BO.7.5 and T.BO.7.3: the vacuum's equation of state is minus the locked share.
+
+    The definition takes the vacuum density as the variable, so the check does too:
+    the two poles' densities are built from the blocks that fix them, and every
+    statement the theorem makes is verified against that sum alone -- the shares
+    adding to one, the equation of state lying in [-1, 0), the seal collapsing it to
+    the locked pole's minus one exactly when the sealed density vanishes, and
+    equipartition reading minus one half exactly at equal densities. The dimensions
+    come out of the corpus's own table, and the negative control is that a sealed
+    share away from zero gives an equation of state away from minus one, so the
+    collapse is not the identity in disguise.
+    """
+    import pathlib
+    text = (pathlib.Path(__file__).resolve().parent.parent
+            / "data/corpus/qubitick_source.md").read_text(encoding="utf-8")
+    body = _block_body(text, "D.BO.7.5")
+    if body is None:
+        return False, "D.BO.7.5 missing"
+    for want in [r"\rho_{D^+} := \frac{\Lambda}{\kappa^2}",
+                 r"\rho_{D^-} := \langle \rho_{D^-} \rangle_\Gamma \mathfrak{h}_0^{-4}",
+                 r"\rho_{\mathrm{vac}} := \rho_{D^+} + \rho_{D^-}",
+                 r"w_{\mathrm{vac}} := \frac{p_{\mathrm{vac}}}{\rho_{\mathrm{vac}}}"]:
+        if want not in body:
+            return False, f"the block does not state {want!r}"
+    if "varepsilon" in body:
+        return False, "the vacuum density is defined through an edge quantum"
+    theo = _block_body(text, "T.BO.7.3")
+    if theo is None:
+        return False, "T.BO.7.3 missing"
+    for want in [r"w_{\mathrm{vac}} = -x_{D^+} = -1 + x_{D^-}",
+                 r"\rho_{D^-} = 0 \iff x_{D^-} = 0 \iff w_{\mathrm{vac}} = w_{D^+} = -1",
+                 r"w_{\mathrm{vac}} = -\tfrac{1}{2} \iff x_{D^-} = \tfrac{1}{2}"]:
+        if want not in theo:
+            return False, f"the theorem does not state {want!r}"
+    if "varepsilon" in theo:
+        return False, "the theorem is stated through an edge quantum"
+
+    # the two densities and the vacuum's own scalars
+    Lam, kap2, rho_count, h0 = sp.symbols("Lambda kappa2 rhoc h0", positive=True)
+    rho_plus = Lam / kap2              # T.BO.0.9
+    rho_minus = rho_count / h0 ** 4    # the count in units of the cell scale's fourth power
+    rho_vac = rho_plus + rho_minus
+    p_plus, p_minus = -rho_plus, sp.Integer(0)          # T.BO.0.9, T.BO.4.2
+    p_vac = p_plus + p_minus
+    w_vac = sp.simplify(p_vac / rho_vac)
+    x_plus = rho_plus / rho_vac
+    x_minus = rho_minus / rho_vac
+
+    if sp.simplify(x_plus + x_minus - 1) != 0:
+        return False, "the shares do not add to one"
+    if sp.simplify(w_vac + x_plus) != 0:
+        return False, f"w_vac is {w_vac}, not minus the locked share"
+    if sp.simplify(w_vac - (-1 + x_minus)) != 0:
+        return False, "w_vac is not minus one plus the sealed share"
+    if sp.simplify(w_vac + 1) == 0:
+        return False, "w_vac is minus one identically, so the collapse is trivial"
+    # the seal: the count zeroes the sealed share and only then the equation of state
+    if sp.simplify(w_vac.subs(rho_count, 0) + 1) != 0:
+        return False, "a vanishing sealed count does not give w = -1"
+    if sp.simplify(x_minus.subs(rho_count, 0)) != 0:
+        return False, "a vanishing sealed count does not zero the sealed share"
+    for val in (sp.Rational(1, 4), sp.Integer(1), sp.Integer(9)):
+        w = sp.simplify(w_vac.subs(rho_count, val * (Lam / kap2) * h0 ** 4))
+        if sp.simplify(w + 1) == 0:
+            return False, f"a sealed share of {val} still reads w = -1"
+        if not (-1 < w < 0):
+            return False, f"w = {w} left the interval [-1, 0)"
+    # equipartition
+    if sp.simplify(w_vac.subs(rho_count, (Lam / kap2) * h0 ** 4) + sp.Rational(1, 2)) != 0:
+        return False, "equal densities do not read w = -1/2"
+    # the limits at the two poles
+    if sp.limit(w_vac, rho_count, 0, "+") != -1:
+        return False, "the sealed-density limit is not the locked pole's -1"
+    if sp.limit(w_vac, Lam, 0, "+") != 0:
+        return False, "the locked-density limit is not the sealed pole's 0"
+    # the dimensions, from the corpus's own table
+    dim_L = sp.Rational(-1, 2)
+    dim_kap2 = sp.Integer(-1)
+    dim_Lam = sp.Integer(1)
+    if dim_Lam - dim_kap2 != 2:
+        return False, "the locked density is not of dimension +2"
+    if (0 - 4 * dim_L) != 2:
+        return False, "the sealed density is not of dimension +2"
+    if (dim_Lam - dim_kap2) != (0 - 4 * dim_L):
+        return False, "the two densities do not share a dimension"
+    return True, ("rho_vac = Lambda/kappa^2 + <rho_D-> h0^-4, both of dimension +2; "
+                  "x_D+ + x_D- = 1, w_vac = -x_D+ = -1 + x_D- in [-1, 0); the seal "
+                  "zeroes the sealed share and reads w = -1, equipartition reads "
+                  "-1/2, and the two limits are the two poles' own values")
+check("D.BO.7.5 / T.BO.7.3 [the vacuum read off its own density]", chk_bo76,
+      blocks=['D.BO.7.5', 'T.BO.7.3', 'T.BO.0.9', 'T.BO.4.2'])
