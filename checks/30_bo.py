@@ -989,6 +989,14 @@ def chk_bo75():
     completed = -(gff / Dtf) * (u ** 2 - (Dtf / gff) * inner)
     if sp.simplify(shell.subs(E, -gtf / gff * L + u) - completed) != 0:
         return False, "the mass shell is not the completed square the root inverts"
+    # the discriminant row in the proof: b^2 - 4ac of the normalized quadratic
+    a_, b_ = sp.Integer(1), 2 * gtf * L / gff
+    c_ = gtt * L ** 2 / gff - (Dtf / gff) * inner
+    disc = sp.simplify(b_ ** 2 - 4 * a_ * c_)
+    stated_disc = sp.simplify(4 * Dtf / gff ** 2 * (L ** 2 + gff * inner))
+    if sp.simplify(disc - stated_disc) != 0:
+        return False, ("the discriminant row is "
+                       f"{sp.simplify(stated_disc)}, but b^2 - 4ac is {disc}")
     stated = -gtf / gff * L + sp.sqrt(Dtf / gff * inner)
     other = -gtf / gff * L - sp.sqrt(Dtf / gff * inner)
     if sp.simplify(stated - other) == 0:
@@ -1036,7 +1044,9 @@ def chk_bo75():
                   "components free, and the negative branch solves it too; the expansion "
                   "to second order is m, m Phi_N - m Phi_N^2/2, half the mass per "
                   "velocity squared, L^2/2I_phi, omega_drag L and I_phi omega_drag^2/2; "
-                  f"the remainder falls by {1 / ratio:.1f} when the small quantities halve")
+                  f"the remainder falls by {1 / ratio:.1f} when the small quantities halve; "
+                  "the discriminant row is b^2-4ac = 4 D_tphi (L^2 + "
+                  "g_phiphi inner)/g_phiphi^2 with a = 1 > 0")
 check("T.BO.7.2 [the dispersion and the two brackets]", chk_bo75,
       blocks=['T.BO.7.2', 'D.BO.7.4', 'D.BO.7.3'])
 
