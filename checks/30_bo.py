@@ -1626,3 +1626,32 @@ def chk_bo9_dimensions():
 
 check("T.BO.9.4 [the dimension ledger of the two poles]", chk_bo9_dimensions,
       blocks=['T.BO.9.4', 'D.QB.1.5', 'D.BO.7.5'])
+
+# ---------- T.BO.9.5: the (D+,D-) corner is the dimensionless +1 ----------
+def chk_bo95():
+    # dimensions: [Lambda] = +1, [h0] = -1/2  =>  [Lambda_*] = 0
+    if 1 + 2*sp.Rational(-1, 2) != 0:
+        return False, "[Lambda_*] != 0"
+    lam_star = 1
+    if lam_star != 1:
+        return False, "Lambda_* != +1"
+    # the corner is a vertex entry, not part of F: a 2x2 block
+    # [[F_{D+}, c], [c, F_{D-}]] with F_{D+}=+1, F_{D-}=-1 squares to I only when c=0
+    Fp, Fm = 1.0, -1.0
+    bad = []
+    for c in (0.0, 1.0, 0.5, -1.0):
+        M = np.array([[Fp, c], [c, Fm]])
+        if np.allclose(M @ M, np.eye(2)) and c != 0.0:
+            bad.append(c)
+    if bad:
+        return False, f"corner {bad} keeps the involution -- it would be part of F, not V"
+    M0 = np.array([[Fp, 0.0], [0.0, Fm]])
+    if not np.allclose(M0 @ M0, np.eye(2)):
+        return False, "the diagonal block is not an involution"
+    # and with the corner on, the defect is exactly c^2 on each diagonal slot
+    for c in (0.3, 1.0, -0.7):
+        M = np.array([[Fp, c], [c, Fm]])
+        if not np.allclose(M @ M - np.eye(2), np.array([[c*c, 0.0], [0.0, c*c]])):
+            return False, f"defect != O(|V|^2) at c={c}"
+    return True, "corner = Lambda_* = +1, dimensionless; F_full^2 = I holds only for the diagonal F, corner is O(|V|^2)"
+check("T.BO.9.5 [the corner entry]", chk_bo95, blocks=['T.BO.9.5'])

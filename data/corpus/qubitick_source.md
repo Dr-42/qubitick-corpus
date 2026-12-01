@@ -1326,6 +1326,15 @@ Proof:
 \end{aligned}
 \]
 
+T.BO.9.5 [\Lambda_\star]
+Stmt: \Bigl( \Lambda_\star = \Lambda\,\mathfrak{h}_0^2 = +1 \wedge \mathbf{V}_{D^-} = \sum_{A \in \mathcal{A}(1)} v_{D^-}(A) \wedge \mathrm{D}^+ \in \mathcal{A}(1) \Bigr) \implies \Bigl( v_{D^-}(\mathrm{D}^+) = \Lambda_\star = +1 \wedge [v_{D^-}(\mathrm{D}^+)] = 0 \wedge [\Lambda] = +1 \Bigr)
+Proof:
+\[\begin{aligned}
+\Lambda_\star = \Lambda\,\mathfrak{h}_0^2 = +1 \wedge \mathrm{D}^+ \in \mathcal{A}(1) &\implies v_{D^-}(\mathrm{D}^+) = \Lambda_\star = +1 && [\text{T.BO.9.4}, \text{D.BO.6.2}] \\
+[\Lambda_\star] = [\Lambda] + 2[\mathfrak{h}_0] = 1 - 1 = 0 &\implies [v_{D^-}(\mathrm{D}^+)] = 0 = [\mathbf{F}_{\mathrm{full}}] && [\text{T.BO.9.4}, \text{D.BO.6.1}] \\
+\Lambda = \Lambda_\star\,\mathfrak{h}_0^{-2} = \mathfrak{h}_0^{-2} &\implies [\Lambda] = +1 && [\text{T.BO.9.4}, \text{D.QB.1.5}] \quad \blacksquare
+\end{aligned}\]
+
 D.FR.0.1 [\gamma(o,\Sigma),I_{o\leftarrow\Sigma},\mathcal{F},\mathcal{F}_\rho]
 Type: \gamma : \mathcal{Q} \times \mathcal{P}(\mathcal{Q}) \to \mathcal{P}(E_{\mathcal{R}}) \wedge \Delta\ell, \Delta t, I_{o\leftarrow\Sigma}, \mathcal{F}, \mathcal{F}_{\mathrm{p}}, \mathcal{F}_\rho : \mathcal{P}(E_{\mathcal{R}}) \to \mathbb{R}_{\ge 0}
 Sema: o \notin \Sigma \implies \gamma(o, \Sigma) := \{ e \in E_{\mathcal{R}} : \{s(e), t(e)\} \cap \{o\} \neq \emptyset \wedge \{s(e), t(e)\} \cap \Sigma \neq \emptyset \} \cup \bigcup_{P \in \mathcal{P}_{\mathcal{R}}(o, \Sigma; \mathcal{Q} \setminus \Sigma)} E(P) \wedge \Delta\ell(\gamma) := \int_\gamma \Omega\sqrt{\bar{g}_{ij}\,dx^i dx^j} \wedge \Delta t(\gamma) := \int_\gamma \Omega\,dx^0 \wedge I_{o\leftarrow\Sigma}(\gamma) := \sup\bigl\{ \mathsf{E}_\to(\gamma') : \gamma' \subseteq \gamma \wedge \gamma' \in \mathcal{P}_\to \bigr\} \wedge \mathcal{F}(\gamma) := \frac{I_{o\leftarrow\Sigma}(\gamma)}{\delta\tau(\gamma)} \wedge \mathcal{F}_{\mathrm{p}}(\gamma) := \frac{I_{o\leftarrow\Sigma}(\gamma)}{\Delta t(\gamma)} \wedge A_\perp(\gamma) := N_\perp(\gamma)\,\mathfrak{h}_0^2 \wedge \mathcal{F}_\rho(\gamma) := \frac{\mathcal{F}(\gamma)}{A_\perp(\gamma)}
@@ -1649,6 +1658,10 @@ D.FR.5.1 [U_{C_3},H(a,z),r_j(\delta),Q_r,\mathcal{H}_c,\mathcal{H}_c^{(q)}]
 Type: u \in \mathrm{SU}(2) \wedge U_{C_3} \in \mathrm{U}(4) \wedge P \in S_3 \wedge H(a, z) \in \mathfrak{H}(\mathbb{C}^3) \wedge r_j, Q_r : \mathbb{R} \to \mathbb{R} \wedge \mathcal{H}_c, \mathcal{H}_c^{(q)} : \mathbf{Set}
 Sema: u := \tfrac{1}{2}\bigl(I_2 - i(\sigma_1 + \sigma_2 + \sigma_3)\bigr) \wedge U_{C_3} := u \otimes u \wedge P := P_{(123)} \wedge H(a, z) := a I_3 + z P + z^* P^{\mathrm{T}} \wedge \forall j \in \{0,1,2\} : r_j(\delta) := 1 + \sqrt{2}\cos\Bigl(\delta + \frac{2\pi j}{3}\Bigr) \wedge Q_r(\delta) := \frac{\sum_{j=0}^{2} r_j(\delta)^2}{\bigl(\sum_{j=0}^{2} r_j(\delta)\bigr)^2} \wedge \mathcal{H}_c := F_{J^\pm} \otimes \mathcal{H}_{T(1)} \wedge \mathcal{H}_c^{(q)} := \mathcal{H}_c \otimes \mathcal{H}_{\mathfrak{s}}^{(3)}
 
+D.FR.5.2 [\ell_{\mathrm{rung}},\mathcal{C}_{\mathrm{ch}},\varsigma,\varkappa_\nu,\varepsilon_q^{(\nu)}]
+Type: \ell_{\mathrm{rung}} : \tau_0 \to \mathbf{Set} \wedge \varsigma : \mathcal{C}_{\mathrm{ch}} \cup \{ J^+, J^- \} \to \mathbf{Set} \wedge \mathcal{C}_{\mathrm{ch}},\mathrm{K}^{(\nu)} : \mathbf{Set} \wedge \varkappa_\nu,\varepsilon_q^{(\nu)} \in \mathbb{R}
+Sema: \mathcal{C}_{\mathrm{ch}} := \{ G, W^+, W^-, Z, H, \mathrm{EM}, S, \mathrm{D}^+, \mathrm{D}^- \} \wedge \dim\mathcal{C}_{\mathrm{ch}} = 9 \wedge \ell_{\mathrm{rung}}(0) := \varnothing \wedge \ell_{\mathrm{rung}}(1) := \mathrm{K}^{(\nu)} \wedge \mathrm{K}^{(\nu)} \subset K_1 \wedge \dim K_1 = 16 \wedge \varkappa_\nu := \frac{2}{\dim K_1} = \frac{1}{8} \wedge \varepsilon_q^{(\nu)} := \frac{1}{2}\sin^2(\varkappa_\nu) \wedge \mathcal{C}_{\mathrm{ch}} \cap \{ J^+, J^- \} = \varnothing \wedge J^\pm \in \mathcal{A}(0) \cup \mathcal{A}(1) \wedge \ell_{\mathrm{rung}}(J^\pm) = \varnothing \wedge \varsigma(J^+) = \varsigma(J^-) = \{ W^+, W^-, Z, \mathrm{D}^+, \mathrm{D}^- \}
+
 T.FR.5.1 [\Sigma,H(a,z),Q_r]
 Stmt: \Bigl( \sum_{i=1}^{3} [J_i, K_i] = 2i\Sigma \in \mathcal{E}_{++} \wedge \operatorname{tr} T(1) = 3 \wedge \dim \mathcal{H}_c = 9 \Bigr) \wedge \Bigl( U_{C_3}^3 = I_4 \wedge \forall X \in \{W, J, K\}, \forall i \in \{1,2,3\} : U_{C_3} X_i U_{C_3}^\dagger = X_{(i \bmod 3) + 1} \Bigr) \wedge \Bigl( \{ H \in \mathfrak{H}(\mathbb{C}^3) : [H, P] = 0 \} = \{ H(a, z) : a \in \mathbb{R}, z \in \mathbb{C} \} \wedge \det(x I_3 - H(a, z)) = (x - a)^3 - 3|z|^2(x - a) - 2\operatorname{Re}(z^3) \Bigr) \wedge \Bigl( \lambda_j = A + B\cos\Bigl(\delta + \frac{2\pi j}{3}\Bigr) \wedge \sum_{j=0}^{2} \lambda_j = 3 \wedge \sum_{j=0}^{2} (\lambda_j - A)^2 = 3 \implies A = 1 \wedge B = \sqrt{2} \wedge \forall j : 2(r_j(\delta) - 1)^3 - 3(r_j(\delta) - 1) - \sqrt{2}\cos(3\delta) = 0 \wedge Q_r(\delta) = \frac{2}{3} \Bigr)
 Proof:
@@ -1680,6 +1693,25 @@ Proof:
 \dim \mathcal{H}_c^{(q)} = 9 \cdot 3 = 27 \wedge \dim \mathcal{K}_1 = 16 &\implies \delta_\ell = \frac{2}{9} \wedge \delta_q = \frac{2}{27} \wedge \delta_\nu = \frac{2}{16} = \frac{1}{8} && [\text{T.QB.1.5}, \text{D.FR.5.1}, \text{T.FR.5.1}] \\
 16\cdot\frac{1}{8} = 9\cdot\frac{2}{9} = 27\cdot\frac{2}{27} = 2 \wedge 3\cdot\frac{2}{27} = \frac{2}{9} &\wedge 216\Bigl(\frac{2}{27}, \frac{1}{8}, \frac{2}{9}\Bigr) = (16, 27, 48) && [\text{T.BT.1.1}] \\
 \forall \delta \in \Bigl(0, \frac{\pi}{12}\Bigr) : r_1(\delta) > 0 \wedge r_1(\delta) < r_2(\delta) < r_0(\delta) &\implies Q_r(\delta) = \frac{2}{3} \wedge r_1(\delta)^2 < r_2(\delta)^2 < r_0(\delta)^2 && [\text{T.FR.5.1}, \text{M.QB.2.2}] \quad \blacksquare
+\end{aligned}\]
+
+T.FR.5.4 [r_j]
+Stmt: \Bigl( r_1\Bigl( \frac{\pi}{12} \Bigr) = 0 \wedge \min\bigl\{ \delta > 0 : \exists j \in \{0,1,2\}, r_j(\delta) = 0 \bigr\} = \frac{\pi}{12} \Bigr) \wedge \Bigl( \forall j \in \{0,1,2\}, \forall \delta \in \Bigl( 0, \frac{\pi}{12} \Bigr) : r_j(\delta) > 0 \Bigr) \wedge \Bigl( \forall \delta \in \Bigl( 0, \frac{\pi}{12} \Bigr) : r_1(\delta) = \min_{j} r_j(\delta) \Bigr)
+Proof:
+\[\begin{aligned}
+r_1\Bigl( \frac{\pi}{12} \Bigr) = 1 + \sqrt{2}\cos\Bigl( \frac{\pi}{12} + \frac{2\pi}{3} \Bigr) = 1 + \sqrt{2}\cos\Bigl( \frac{3\pi}{4} \Bigr) = 1 - 1 = 0 && [\text{D.FR.5.1}] \\
+r_1(\delta) = 0 \iff \delta \equiv \frac{\pi}{12} \pmod{\frac{2\pi}{3}} \wedge r_0(\delta) = 0 \iff \delta \equiv \frac{3\pi}{4} \pmod{\frac{2\pi}{3}} \wedge r_2(\delta) = 0 \iff \delta \equiv \frac{17\pi}{12} \pmod{\frac{2\pi}{3}} && [\text{D.FR.5.1}] \\
+\frac{\pi}{12} = \min\Bigl\{ \frac{\pi}{12}, \frac{3\pi}{4}, \frac{17\pi}{12} \Bigr\} \wedge r_j(0) = 1 + \sqrt{2}\cos\Bigl( \frac{2\pi j}{3} \Bigr) > 0 &\implies \forall \delta \in \Bigl( 0, \frac{\pi}{12} \Bigr) : r_j(\delta) > 0 && [\text{D.FR.5.1}] \\
+r_0(\delta) - r_1(\delta) = 2\sqrt{2}\sin\Bigl( \delta + \frac{\pi}{3} \Bigr)\sin\Bigl( \frac{\pi}{3} \Bigr) > 0 \wedge r_2(\delta) - r_1(\delta) = 2\sqrt{2}\sin(\delta)\sin\Bigl( \frac{\pi}{3} \Bigr) > 0 &\implies r_1(\delta) = \min_{j} r_j(\delta) && [\text{D.FR.5.1}] \quad \blacksquare
+\end{aligned}\]
+
+T.FR.5.5 [\varkappa_\nu,\varepsilon_q^{(\nu)}]
+Stmt: \Bigl( \varkappa_\nu = \frac{1}{8} \wedge \varepsilon_q^{(\nu)} = \frac{1}{2}\sin^2(\varkappa_\nu) \Bigr) \implies \Bigl( \varepsilon_q^{(\nu)} = 7.77189 \times 10^{-3} \wedge 1 - 4\varepsilon_q^{(\nu)} = \cos\Bigl( \frac{1}{4} \Bigr) = 0.968912 \wedge \varepsilon_q^{(\nu)} < \frac{1}{4} \Bigr)
+Proof:
+\[\begin{aligned}
+\varkappa_\nu = \frac{1}{8} &\implies \varepsilon_q^{(\nu)} = \frac{1}{2}\sin^2\Bigl( \frac{1}{8} \Bigr) = 7.77189 \times 10^{-3} && [\text{D.FR.5.2}, \text{D.FR.5.1}] \\
+1 - 4\varepsilon_q^{(\nu)} = 1 - 2\sin^2\Bigl( \frac{1}{8} \Bigr) = \cos\Bigl( \frac{1}{4} \Bigr) = 0.968912 && [\text{D.FR.5.2}] \\
+\frac{1}{8} < \frac{\pi}{4} \wedge \sin\Bigl( \frac{1}{8} \Bigr) < \frac{1}{\sqrt{2}} &\implies \varepsilon_q^{(\nu)} = \frac{1}{2}\sin^2\Bigl( \frac{1}{8} \Bigr) < \frac{1}{4} && [\text{T.FR.5.4}] \quad \blacksquare
 \end{aligned}\]
 
 D.FR.6.1 [\mathcal{H}_\omega,\hat{\chi},\hat{\kappa},\mathcal{H}_{\mathrm{ext}},\mathbf{F}_{\mathrm{ext}}]

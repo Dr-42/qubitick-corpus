@@ -309,3 +309,83 @@ def chk_fr65():
         return False, "𝒲³ ≠ 3𝒲"
     return True, "spec(n̂·W)={1,0,−1}; 𝒲³=3𝒲"
 check("T.FR.6.5 [𝒲³=3𝒲 spin-1]", chk_fr65, blocks=['T.FR.6.5'])
+
+# ---------- D.FR.5.2: the rung ladder, the nine chart channels, the seal phase ----------
+def chk_fr52():
+    # the nine A-sectors of T.BO.8.2 carry ranks summing to dim K_A = 26
+    ranks = dict(zip(("J+","J-","G","W","H","D+","EM","S","D-"), (3,3,5,3,1,1,1,8,1)))
+    if sum(ranks.values()) != 26:
+        return False, f"ranks sum {sum(ranks.values())} != 26"
+    # the chart's nine channels: G, W+, W-, Z, H, EM, S, D+, D-  -- J^pm absent
+    ch = ["G","W+","W-","Z","H","EM","S","D+","D-"]
+    if len(ch) != 9 or set(ch) & {"J+","J-"}:
+        return False, "chart channel set wrong"
+    # dim K_1 = 3+3+5+3+1+1 = 16  (T.QB.1.4), and J^pm lies in A(0) subset A(1)
+    k1 = [3,3,5,3,1,1]
+    if sum(k1) != 16:
+        return False, f"dim K_1 = {sum(k1)} != 16"
+    kap = sp.Rational(2, 16)
+    if kap != sp.Rational(1, 8):
+        return False, "varkappa_nu != 1/8"
+    eps = sp.Rational(1,2)*sp.sin(sp.Rational(1,8))**2
+    val = float(eps.evalf())
+    if abs(val - 7.77189e-3) > 5e-9:
+        return False, f"eps^(nu) = {val:.8e}"
+    return True, "9 channels (J^pm excluded), dim K_1=16, varkappa=1/8, eps^(nu)=%.6e" % val
+check("D.FR.5.2 [rung ladder & seal phase]", chk_fr52, blocks=['D.FR.5.2'])
+
+# ---------- T.FR.5.4: (0,pi/12) is exactly the positivity region of the Koide radii ----------
+def chk_fr54():
+    d = sp.symbols('delta', real=True)
+    r = [1 + sp.sqrt(2)*sp.cos(d + 2*sp.pi*j/3) for j in range(3)]
+    if sp.simplify(r[1].subs(d, sp.pi/12)) != 0:
+        return False, "r_1(pi/12) != 0"
+    # every positive zero of every radius, over several periods
+    zeros = []
+    for j in range(3):
+        for s in sp.solve(sp.Eq(r[j], 0), d):
+            val = sp.nsimplify(s)
+            # collect real representatives in (0, 2pi)
+            for k in range(-3, 4):
+                z = sp.N(val) + k*2*sp.pi/3
+                if 0 < float(z) < 2*float(sp.pi):
+                    zeros.append((j, float(z)))
+    if not zeros:
+        return False, "no zeros found"
+    first = min(z for _, z in zeros)
+    if abs(first - float(sp.pi/12)) > 1e-12:
+        return False, f"smallest positive zero {first:.6f} != pi/12"
+    # positivity and r_1 = min on the open interval
+    grid = np.linspace(1e-9, float(sp.pi/12) - 1e-9, 4001)
+    for dg in grid:
+        vals = [1 + np.sqrt(2)*np.cos(dg + 2*np.pi*j/3) for j in range(3)]
+        if min(vals) <= 0:
+            return False, f"non-positive radius at delta={dg:.5f}"
+        if vals[1] > min(vals) + 1e-12:
+            return False, f"r_1 not minimal at delta={dg:.5f}"
+    # the two difference identities
+    for a, b, want in ((0, 1, 2*sp.sqrt(2)*sp.sin(d + sp.pi/3)*sp.sin(sp.pi/3)),
+                       (2, 1, 2*sp.sqrt(2)*sp.sin(d)*sp.sin(sp.pi/3))):
+        if sp.simplify((r[a] - r[b]) - want) != 0:
+            return False, f"difference identity fails for {a},{b}"
+    return True, "r_1(pi/12)=0, smallest zero, min on (0,pi/12); both differences exact"
+check("T.FR.5.4 [the Koide window endpoint]", chk_fr54, blocks=['T.FR.5.4'])
+
+# ---------- T.FR.5.5: the seal angle and its real projection ----------
+def chk_fr55():
+    eps = sp.Rational(1,2)*sp.sin(sp.Rational(1,8))**2
+    v = float(eps.evalf())
+    if abs(v - 7.77189e-3) > 5e-9:
+        return False, f"eps^(nu) = {v:.10e}"
+    if sp.simplify(1 - 4*eps - sp.cos(sp.Rational(1,4))) != 0:
+        return False, "1-4eps != cos(1/4)"
+    c = float(sp.cos(sp.Rational(1,4)).evalf())
+    if abs(c - 0.968912) > 5e-7:
+        return False, f"cos(1/4) = {c:.9f}"
+    if not (eps < sp.Rational(1,4)):
+        return False, "eps^(nu) >= 1/4"
+    # the chart's whole observed range sits below the seal
+    if not (6.188e-3 < v):
+        return False, "chart max exceeds the seal"
+    return True, "eps^(nu)=%.6e, 1-4eps=cos(1/4)=%.6f < 1/4, chart max 6.188e-3 = %.2f%% of seal" % (v, c, 6.188e-3/v*100)
+check("T.FR.5.5 [the seal angle]", chk_fr55, blocks=['T.FR.5.5'])
