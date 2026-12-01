@@ -389,3 +389,110 @@ def chk_fr55():
         return False, "chart max exceeds the seal"
     return True, "eps^(nu)=%.6e, 1-4eps=cos(1/4)=%.6f < 1/4, chart max 6.188e-3 = %.2f%% of seal" % (v, c, 6.188e-3/v*100)
 check("T.FR.5.5 [the seal angle]", chk_fr55, blocks=['T.FR.5.5'])
+
+# ---------- FR.8: the sector phase, one edge law read channel by channel ----------
+RANKS9 = {'J+': 3, 'J-': 3, 'G': 5, 'W': 3, 'H': 1, 'D+': 1, 'EM': 1, 'S': 8, 'D-': 1}
+
+def fr8_theta(rho):
+    return sp.Rational(4, 1) / sp.Integer(rho)
+
+def chk_fr81_def():
+    # the law, and the identity varpi = 1 - 4 eps, exactly, for every rank
+    for nm, rho in RANKS9.items():
+        th = fr8_theta(rho)
+        kap = th / 2
+        eps = sp.sin(kap)**2 / 2
+        varpi = sp.cos(th)
+        if sp.simplify(varpi - (1 - 4*eps)) != 0:
+            return False, f"varpi != 1-4eps at {nm} (rho={rho}): {sp.simplify(varpi-(1-4*eps))}"
+        # theta = 2 kappa, so the doubling is not a choice
+        if sp.simplify(kap - th/2) != 0:
+            return False, f"kappa != theta/2 at {nm}"
+        # the seal: rho = 16 gives theta = 1/4
+        if nm == 'X':
+            pass
+    th16 = fr8_theta(16)
+    if sp.simplify(th16 - sp.Rational(1, 4)) != 0:
+        return False, "theta(16) != 1/4"
+    if sp.simplify(1 - 4*(sp.sin(sp.Rational(1, 8))**2/2) - sp.cos(sp.Rational(1, 4))) != 0:
+        return False, "seal identity 1-4eps = cos(1/4) fails"
+    return True, "theta=4/rho, kappa=theta/2, eps=sin^2(kappa)/2, varpi=cos(theta)=1-4eps exactly for all nine ranks; theta(16)=1/4 gives 1-4eps=cos(1/4)"
+check("D.FR.8.1 [the sector phase law]", chk_fr81_def, blocks=['D.FR.8.1'])
+
+def chk_fr81():
+    # the band endpoints are exactly the zeros of cos(4/rho)
+    rho = sp.symbols('rho', positive=True)
+    z1 = sp.solve(sp.Eq(sp.Rational(4,1)/rho, sp.pi/2), rho)[0]
+    z2 = sp.solve(sp.Eq(sp.Rational(4,1)/rho, 3*sp.pi/2), rho)[0]
+    if sp.simplify(z1 - sp.Rational(8,1)/sp.pi) != 0:
+        return False, f"upper zero {z1} != 8/pi"
+    if sp.simplify(z2 - sp.Rational(8,1)/(3*sp.pi)) != 0:
+        return False, f"lower zero {z2} != 8/(3pi)"
+    lo_n, hi_n = float(z2), float(z1)
+    if not (abs(lo_n - 0.84883) < 5e-6 and abs(hi_n - 2.54648) < 5e-6):
+        return False, f"band endpoints {lo_n:.5f}, {hi_n:.5f}"
+    # the theorem is stated on the rank domain rho >= 1, where theta = 4/rho <= 4 < 3pi/2,
+    # so the principal branch is the only one and no wrap-around can occur
+    if not (lo_n < 1.0):
+        return False, f"the rank floor 1 sits below the band edge {lo_n:.5f}"
+    import numpy as _np
+    for r in _np.linspace(1.0, 6.0, 2001):
+        v = math.cos(4.0/r)
+        inside = lo_n < r < hi_n
+        if inside and not v < 0:
+            return False, f"varpi>=0 inside the band at rho={r}"
+        if (r < lo_n - 1e-9 or r > hi_n + 1e-9) and v < 0:
+            return False, f"varpi<0 outside the band at rho={r}"
+    return True, f"on the rank domain rho>=1>8/(3pi)={lo_n:.5f}: varpi<0 iff {lo_n:.5f} < rho < {hi_n:.5f}=8/pi; the endpoints are the zeros of cos(4/rho)"
+check("T.FR.8.1 [the negativity band]", chk_fr81, blocks=['T.FR.8.1'])
+
+def chk_fr82():
+    # no sector lands on either pure ray: both would need a non-integer rank
+    for nm, rho in list(RANKS9.items()) + [('K1', 16)]:
+        th = float(fr8_theta(rho))
+        if abs(th - math.pi/2) < 1e-12 or abs(th - math.pi) < 1e-12:
+            return False, f"{nm} lands on a pure ray"
+    r_vac = 8/math.pi
+    r_anti = 4/math.pi
+    if abs(r_vac - round(r_vac)) < 1e-12 or abs(r_anti - round(r_anti)) < 1e-12:
+        return False, "a pure-ray rank is an integer"
+    if abs(r_vac - 2.54648) > 5e-6 or abs(r_anti - 1.27324) > 5e-6:
+        return False, f"ranks {r_vac:.5f}, {r_anti:.5f}"
+    return True, f"theta=pi/2 needs rho=8/pi={r_vac:.5f}, theta=pi needs rho=4/pi={r_anti:.5f}; neither is an integer, so no rank-1,3,5,8,16 sector sits on either ray"
+check("T.FR.8.2 [no sector on a pure ray]", chk_fr82, blocks=['T.FR.8.2'])
+
+def chk_fr83():
+    lo_n, hi_n = 8/(3*math.pi), 8/math.pi
+    rset = set(RANKS9.values())
+    if rset != {1, 3, 5, 8}:
+        return False, f"rank set {sorted(rset)}"
+    inside = sorted(r for r in rset if lo_n < r < hi_n)
+    if inside != [1]:
+        return False, f"ranks inside the band: {inside}"
+    stated = {1: -0.65364, 3: 0.23524, 5: 0.69671, 8: 0.87758}
+    for r, v in stated.items():
+        got = math.cos(4.0/r)
+        if abs(got - v) > 5e-6:
+            return False, f"varpi({r})={got:.5f} vs stated {v}"
+    if not all(math.cos(4.0/r) < 0 for r in [1]):
+        return False, "rho=1 is not negative"
+    if not all(math.cos(4.0/r) > 0 for r in (3, 5, 8)):
+        return False, "a rank>=3 channel is negative"
+    return True, "ranks {1,3,5,8} meet the band in {1} alone; varpi=-0.65364 at rho=1 and +0.23524/+0.69671/+0.87758 at 3/5/8"
+check("T.FR.8.3 [only the rank-one channels are negative]", chk_fr83, blocks=['T.FR.8.3'])
+
+def chk_fr84():
+    # the alignment order on the flat side: bigger rank -> smaller eps, larger varpi
+    ranked = sorted({r for r in RANKS9.values() if r >= 3})
+    for i, rb in enumerate(ranked):
+        for ra in ranked[i+1:]:
+            ea = math.sin(2.0/ra)**2/2; eb = math.sin(2.0/rb)**2/2
+            va = math.cos(4.0/ra); vb = math.cos(4.0/rb)
+            if not (ea < eb):
+                return False, f"eps not decreasing: rho {ra} vs {rb}"
+            if not (va > vb):
+                return False, f"varpi not increasing: rho {ra} vs {rb}"
+    if not (4.0/3 < math.pi):
+        return False, "4/3 < pi"
+    return True, f"on ranks {ranked}: eps strictly decreases and varpi strictly increases with rank; theta<=4/3<pi keeps both on the flat side"
+check("T.FR.8.4 [the alignment order]", chk_fr84, blocks=['T.FR.8.4'])

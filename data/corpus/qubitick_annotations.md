@@ -1106,6 +1106,26 @@ The reversal reverses each edge without moving either endpoint, so a region keep
 
 An antisymmetric triple vanishes whenever two of its legs land on the same node, so a sealed antisymmetric vertex needs three distinct neighbours and at least four nodes — and four is the unique minimum, because two has one neighbour and three is odd. That fixes the card of each floor: the tetrahedron has four nodes of degree three and the cube eight of degree three, both exactly at the ceiling, while the octahedron has six nodes of degree four and sits over it, so its overflow is positive and it is locked. It also identifies two counts that arrive by different routes: the minimum cover's weight is four to the number of covers, which at two covers is sixteen — the same sixteen the octet count reaches from the triples, and the same sixteen as the capacity.
 
+**D.FR.8.1** $\theta_A,\varkappa_A,\varpi_A$ — **The Sector Phase** · Math.
+
+One edge law serves every channel: the phase angle inverts the rank, $\theta_A=4/\varrho_A$, and half of it is the channel angle $\varkappa_A=\theta_A/2$, so the phase is $\varepsilon_q=\tfrac12\sin^2\varkappa_A$ and the real-axis projection is $\varpi_A=\cos\theta_A$. The projection is the negentropy fraction, $\varpi_A=1-4\varepsilon_q$, so it runs from one at the aligned ray to zero at the vacuum and, past the vacuum, negative. A rank of sixteen gives the seal angle $1/4$; a rank of one gives $4$.
+
+**T.FR.8.1** $\varpi_A,\varrho_A,\theta_A$ — **The Negativity Band** · Math.
+
+The projection is negative exactly when the angle lies past the virtual ray, and an angle past the virtual ray means a rank below $8/\pi$. Since the rank is a positive integer the wrap-around cannot occur, and the band is the interval between the two zeros of the cosine: $8/(3\pi)$ below and $8/\pi$ above, that is $0.84883$ to $2.54648$.
+
+**T.FR.8.2** $\theta_A,\varrho_A$ — **No Sector on a Pure Ray** · Math.
+
+The virtual ray would require a rank of $8/\pi$ and the antialigned ray a rank of $4/\pi$, neither of which is an integer. Every sector therefore sits off both rays, and the two pure directions are limits rather than channels.
+
+**T.FR.8.3** $\varpi_A,\varrho_A$ — **The Curvature Channels** · Phys.
+
+The nine ranks are $1$, $3$, $5$ and $8$, and only the rank-one value lies inside the negativity band, so exactly the four rank-one channels — the charged Higgs, the two poles and the photon line — have a negative projection. Their projection is the cosine of four, or $-0.65364$; the remaining three values are $0.23524$, $0.69671$ and $0.87758$. A negative projection marks a channel with no internal structure left to spend, whose content is curvature rather than configuration.
+
+**T.FR.8.4** $\theta_A,\varkappa_A,\varpi_A,\varrho_A$ — **The Alignment Order** · Math.
+
+On the flat side of the carrier a larger rank means a smaller angle, and over the admissible range the half-angle sine rises while the cosine falls. So rank orders the sectors: the phase is strictly decreasing in the rank and the real-axis projection strictly increasing, and the largest rank sits closest to the aligned ray.
+
 ---
 
 ## HD — Hadronic Strata: Strata 4 at Era 1

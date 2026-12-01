@@ -1864,6 +1864,49 @@ d \le 3 = n_{\max} &\iff D_\tau(n) \le 16 = C_{\mathfrak{q}} \iff O(n) = 0 \wedg
 |R| = 2|C_R| \wedge |C_R| = 2 &\implies 4^{|C_R|} = 16 = \mathsf{n}^{(\varepsilon)} = C_{\mathfrak{q}} && [\text{T.FR.2.2}, \text{T.FR.2.6}, \text{T.FR.7.4}] \quad \blacksquare
 \end{aligned}
 
+D.FR.8.1 [\theta_A,\kappa_A,\varpi_A]
+Type: A \in \mathfrak{I}_{\mathbf{F}} \wedge \theta_A, \kappa_A, \varpi_A \in \mathbb{R}
+Sema: \varrho_A \ge 1 \wedge \theta_A := \frac{4}{\varrho_A} \wedge \kappa_A := \frac{\theta_A}{2} \wedge \varepsilon_q = \tfrac{1}{2}\sin^2\kappa_A \wedge \varpi_A := \cos\theta_A \wedge \varpi_A = 1 - 4\varepsilon_q
+
+T.FR.8.1 [\varpi_A,\varrho_A,\theta_A]
+Stmt: \Bigl( \varpi_A = \cos\frac{4}{\varrho_A} \wedge \varrho_A \ge 1 \Bigr) \implies \Bigl( \varpi_A < 0 \iff \frac{8}{3\pi} < \varrho_A < \frac{8}{\pi} \Bigr)
+Proof:
+\[\begin{aligned}
+\varpi_A = \cos\theta_A \wedge \theta_A = \frac{4}{\varrho_A} \wedge \varrho_A \ge 1 &\implies 0 < \theta_A \le 4 < \frac{3\pi}{2} && [\text{D.FR.8.1}] \\
+0 < \theta_A < \frac{3\pi}{2} &\implies \Bigl( \varpi_A < 0 \iff \frac{\pi}{2} < \theta_A < \frac{3\pi}{2} \Bigr) && [\text{D.FR.8.1}] \\
+\frac{\pi}{2} < \frac{4}{\varrho_A} < \frac{3\pi}{2} \iff \frac{8}{3\pi} < \varrho_A < \frac{8}{\pi} \wedge \frac{8}{3\pi} = 0.84883 \wedge \frac{8}{\pi} = 2.54648 && [\text{D.FR.8.1}] \quad \blacksquare
+\end{aligned}
+\]
+
+T.FR.8.2 [\theta_A,\varrho_A]
+Stmt: \forall A \in \mathfrak{I}_{\mathbf{F}} : \theta_A \neq \frac{\pi}{2} \wedge \theta_A \neq \pi
+Proof:
+\[\begin{aligned}
+\theta_A = \frac{\pi}{2} &\implies \varrho_A = \frac{8}{\pi} = 2.54648 \notin \mathbb{Z} && [\text{D.FR.8.1}] \\
+\theta_A = \pi &\implies \varrho_A = \frac{4}{\pi} = 1.27324 \notin \mathbb{Z} && [\text{D.FR.8.1}] \\
+\bigl( \varrho_{J^+}, \varrho_{J^-}, \varrho_G, \varrho_W, \varrho_H, \varrho_{D^+}, \varrho_{\mathrm{EM}}, \varrho_{\mathrm{S}}, \varrho_{D^-} \bigr) = (3, 3, 5, 3, 1, 1, 1, 8, 1) &\implies \varrho_A \in \mathbb{Z} \implies \theta_A \notin \bigl\{ \tfrac{\pi}{2}, \pi \bigr\} && [\text{T.BO.8.1}] \quad \blacksquare
+\end{aligned}
+\]
+
+T.FR.8.3 [\varpi_A,\varrho_A]
+Stmt: \Bigl( \bigl\{ \varrho_A \bigr\}_{A \in \mathfrak{I}_{\mathbf{F}}} = \{ 1, 3, 5, 8 \} \Bigr) \implies \Bigl( \varpi_A < 0 \iff \varrho_A = 1 \Bigr)
+Proof:
+\[\begin{aligned}
+0.84883 < \varrho_A < 2.54648 \wedge \{ 1, 3, 5, 8 \} \cap (0.84883, 2.54648) = \{ 1 \} &\implies \bigl( \varpi_A < 0 \iff \varrho_A = 1 \bigr) && [\text{T.FR.8.1}, \text{T.BO.8.1}] \\
+\varrho_A = 1 &\implies \varpi_A = \cos 4 = -0.65364 && [\text{D.FR.8.1}] \\
+\varrho_A \in \{ 3, 5, 8 \} &\implies \varpi_A \in \{ 0.23524, 0.69671, 0.87758 \} && [\text{D.FR.8.1}] \quad \blacksquare
+\end{aligned}
+\]
+
+T.FR.8.4 [\theta_A,\kappa_A,\varpi_A,\varrho_A]
+Stmt: \Bigl( A, B \in \mathfrak{I}_{\mathbf{F}} \wedge \varrho_A > \varrho_B \ge 3 \Bigr) \implies \Bigl( \varepsilon_q(A) < \varepsilon_q(B) \wedge \varpi_A > \varpi_B \Bigr)
+Proof:
+\[\begin{aligned}
+\varrho_A > \varrho_B \ge 3 &\implies 0 < \theta_A < \theta_B \le \tfrac{4}{3} && [\text{D.FR.8.1}, \text{T.BO.8.1}] \\
+0 < \tfrac{\theta_A}{2} < \tfrac{\theta_B}{2} \le \tfrac{2}{3} < \tfrac{\pi}{2} &\implies \sin\tfrac{\theta_A}{2} < \sin\tfrac{\theta_B}{2} \implies \varepsilon_q(A) < \varepsilon_q(B) && [\text{D.FR.8.1}] \\
+0 < \theta_A < \theta_B \le \tfrac{4}{3} < \pi &\implies \cos\theta_A > \cos\theta_B \implies \varpi_A > \varpi_B && [\text{D.FR.8.1}] \quad \blacksquare
+\end{aligned}
+
 D.HD.1.1 [T_\ell,D_\ell,\mathcal{L}_\phi,T^{\mathrm{H}},T^{\mathrm{C}},Z_N,X_N,\hat{L}_z]
 Type: T_\ell, D_\ell : \mathbb{Q}[x, \ell] \to \mathbb{Q}[x, \ell] \wedge \mathcal{L}_\phi \in C^\infty(M) \wedge T^{\mathrm{H}}_{\mu\nu}, T^{\mathrm{C}}_{\mu\nu} \in \mathcal{T}^0_2(M) \wedge Z_N, X_N \in \mathrm{U}(N) \wedge \hat{L}_z : C^\infty(S^1) \to C^\infty(S^1)
 Sema: (T_\ell f)(x) := f(x + \ell) \wedge (D_\ell f)(x) := \frac{f(x + \ell) - f(x)}{\ell} \wedge \mathcal{L}_\phi := -\tfrac{1}{2} g^{\alpha\beta}\partial_\alpha\phi\,\partial_\beta\phi - \tfrac{1}{2} m^2 \phi^2 \wedge T^{\mathrm{H}}_{\mu\nu} := \partial_\mu\phi\,\partial_\nu\phi + g_{\mu\nu}\mathcal{L}_\phi \wedge T^{\mathrm{C}}_{\mu\nu} := \frac{\partial\mathcal{L}_\phi}{\partial(\partial^\mu\phi)}\partial_\nu\phi - g_{\mu\nu}\mathcal{L}_\phi \wedge Z_N |k\rangle := \zeta_N^k |k\rangle \wedge X_N |k\rangle := |k + 1 \bmod N\rangle \wedge \hat{L}_z := -i\partial_\theta
