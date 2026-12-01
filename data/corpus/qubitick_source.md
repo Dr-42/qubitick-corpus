@@ -1662,6 +1662,10 @@ D.FR.5.2 [\ell_{\mathrm{rung}},\mathcal{C}_{\mathrm{ch}},\varsigma,\varkappa_\nu
 Type: \ell_{\mathrm{rung}} : \tau_0 \to \mathbf{Set} \wedge \varsigma : \mathcal{C}_{\mathrm{ch}} \cup \{ J^+, J^- \} \to \mathbf{Set} \wedge \mathcal{C}_{\mathrm{ch}},\mathrm{K}^{(\nu)} : \mathbf{Set} \wedge \varkappa_\nu,\varepsilon_q^{(\nu)} \in \mathbb{R}
 Sema: \mathcal{C}_{\mathrm{ch}} := \{ G, W^+, W^-, Z, H, \mathrm{EM}, S, \mathrm{D}^+, \mathrm{D}^- \} \wedge \dim\mathcal{C}_{\mathrm{ch}} = 9 \wedge \ell_{\mathrm{rung}}(0) := \varnothing \wedge \ell_{\mathrm{rung}}(1) := \mathrm{K}^{(\nu)} \wedge \mathrm{K}^{(\nu)} \subset K_1 \wedge \dim K_1 = 16 \wedge \varkappa_\nu := \frac{2}{\dim K_1} = \frac{1}{8} \wedge \varepsilon_q^{(\nu)} := \frac{1}{2}\sin^2(\varkappa_\nu) \wedge \mathcal{C}_{\mathrm{ch}} \cap \{ J^+, J^- \} = \varnothing \wedge J^\pm \in \mathcal{A}(0) \cup \mathcal{A}(1) \wedge \ell_{\mathrm{rung}}(J^\pm) = \varnothing \wedge \varsigma(J^+) = \varsigma(J^-) = \{ W^+, W^-, Z, \mathrm{D}^+, \mathrm{D}^- \}
 
+D.FR.5.6 [\mathsf{w},\varphi_j,\mathfrak{r}_j,\hat Q_r,\mathfrak{C}^{\cos}_{1},\mathfrak{C}^{\cos}_{2},\sigma^{\mathrm{br}}_j,Q_r^{\mathrm{sb}},\Phi_{\mathrm{adm}},\mathsf{D}_{\mathrm{fam}},\mathsf{s}_j]
+Type: \mathsf{w}, \mathsf{s}_j \in \mathbb{R} \wedge \varphi_j, \mathfrak{r}_j, \hat Q_r, Q_r^{\mathrm{sb}} : \mathbb{R}^3 \to \mathbb{R} \wedge \mathfrak{C}^{\cos}_{1}, \mathfrak{C}^{\cos}_{2} : \mathbb{R}^2 \to \mathbb{R} \wedge \sigma^{\mathrm{br}}_j : \mathbb{R}^2 \to \{-1,+1\} \wedge \Phi_{\mathrm{adm}} \subset \mathbb{R} \wedge \mathsf{D}_{\mathrm{fam}} : \mathbf{Set}
+Sema: \forall j \in \{0,1,2\} : \varphi_j(\delta, \mathsf{s}_0, \mathsf{s}_1) := \delta + \sum_{k<j} \mathsf{s}_k \wedge \mathfrak{r}_j := 1 + \sqrt{2}\cos\varphi_j \wedge \mathfrak{C}^{\cos}_{1} := \sum_{j=0}^{2}\cos\varphi_j \wedge \mathfrak{C}^{\cos}_{2} := \sum_{j=0}^{2}\cos 2\varphi_j \wedge \hat Q_r := \frac{\sum_{j=0}^{2}\mathfrak{r}_j^2}{\bigl(\sum_{j=0}^{2}\mathfrak{r}_j\bigr)^2} \wedge \sigma^{\mathrm{br}}_j := \operatorname{sgn}\mathfrak{r}_j \wedge Q_r^{\mathrm{sb}} := \frac{\sum_{j=0}^{2}\mathfrak{r}_j^2}{\bigl(\sum_{j=0}^{2}|\mathfrak{r}_j|\bigr)^2} \wedge \Phi_{\mathrm{adm}} := \Bigl[0, \frac{3\pi}{4}\Bigr] \cup \Bigl[\frac{5\pi}{4}, 2\pi\Bigr) \wedge \bigl(\varphi_j \in \Phi_{\mathrm{adm}} \iff \mathfrak{r}_j \ge 0\bigr) \wedge \bigl(\mathsf{s}_0 = \mathsf{s}_1 = \tfrac{2\pi}{3} + \mathsf{w} \implies \varphi_j = \delta + \tfrac{2\pi j}{3} + \mathsf{w}j\bigr) \wedge \mathsf{D}_{\mathrm{fam}} := \bigl\{ (-1.793029, 0.666661), (-1.680979, 0.731428), (-1.645182, 0.849006), (-1.992765, 0.582071) \bigr\}
+
 T.FR.5.1 [\Sigma,H(a,z),Q_r]
 Stmt: \Bigl( \sum_{i=1}^{3} [J_i, K_i] = 2i\Sigma \in \mathcal{E}_{++} \wedge \operatorname{tr} T(1) = 3 \wedge \dim \mathcal{H}_c = 9 \Bigr) \wedge \Bigl( U_{C_3}^3 = I_4 \wedge \forall X \in \{W, J, K\}, \forall i \in \{1,2,3\} : U_{C_3} X_i U_{C_3}^\dagger = X_{(i \bmod 3) + 1} \Bigr) \wedge \Bigl( \{ H \in \mathfrak{H}(\mathbb{C}^3) : [H, P] = 0 \} = \{ H(a, z) : a \in \mathbb{R}, z \in \mathbb{C} \} \wedge \det(x I_3 - H(a, z)) = (x - a)^3 - 3|z|^2(x - a) - 2\operatorname{Re}(z^3) \Bigr) \wedge \Bigl( \lambda_j = A + B\cos\Bigl(\delta + \frac{2\pi j}{3}\Bigr) \wedge \sum_{j=0}^{2} \lambda_j = 3 \wedge \sum_{j=0}^{2} (\lambda_j - A)^2 = 3 \implies A = 1 \wedge B = \sqrt{2} \wedge \forall j : 2(r_j(\delta) - 1)^3 - 3(r_j(\delta) - 1) - \sqrt{2}\cos(3\delta) = 0 \wedge Q_r(\delta) = \frac{2}{3} \Bigr)
 Proof:
@@ -1712,6 +1716,53 @@ Proof:
 \varkappa_\nu = \frac{1}{8} &\implies \varepsilon_q^{(\nu)} = \frac{1}{2}\sin^2\Bigl( \frac{1}{8} \Bigr) = 7.77189 \times 10^{-3} && [\text{D.FR.5.2}, \text{D.FR.5.1}] \\
 1 - 4\varepsilon_q^{(\nu)} = 1 - 2\sin^2\Bigl( \frac{1}{8} \Bigr) = \cos\Bigl( \frac{1}{4} \Bigr) = 0.968912 && [\text{D.FR.5.2}] \\
 \frac{1}{8} < \frac{\pi}{4} \wedge \sin\Bigl( \frac{1}{8} \Bigr) < \frac{1}{\sqrt{2}} &\implies \varepsilon_q^{(\nu)} = \frac{1}{2}\sin^2\Bigl( \frac{1}{8} \Bigr) < \frac{1}{4} && [\text{T.FR.5.4}] \quad \blacksquare
+\end{aligned}\]
+
+T.FR.5.6 [\hat Q_r,\mathfrak{C}^{\cos}_{1},\mathfrak{C}^{\cos}_{2},Q_r]
+Stmt: \Bigl( \sum_{j=0}^{2}\mathfrak{r}_j = 3 + \sqrt{2}\,\mathfrak{C}^{\cos}_{1} \wedge \sum_{j=0}^{2}\mathfrak{r}_j^2 = 6 + 2\sqrt{2}\,\mathfrak{C}^{\cos}_{1} + \mathfrak{C}^{\cos}_{2} \Bigr) \implies \Bigl( \hat Q_r = \frac{6 + 2\sqrt{2}\,\mathfrak{C}^{\cos}_{1} + \mathfrak{C}^{\cos}_{2}}{\bigl(3 + \sqrt{2}\,\mathfrak{C}^{\cos}_{1}\bigr)^2} \wedge \Bigl( \hat Q_r = \frac{2}{3} \iff \mathfrak{C}^{\cos}_{2} = 2\sqrt{2}\,\mathfrak{C}^{\cos}_{1} + \frac{4}{3}\bigl(\mathfrak{C}^{\cos}_{1}\bigr)^2 \Bigr) \wedge \hat Q_r(\delta, \tfrac{2\pi}{3}, \tfrac{2\pi}{3}) = Q_r(\delta) = \frac{2}{3} \Bigr)
+Proof:
+\[\begin{aligned}
+\sum_{j=0}^{2}\mathfrak{r}_j = \sum_{j=0}^{2}\bigl(1 + \sqrt{2}\cos\varphi_j\bigr) &= 3 + \sqrt{2}\,\mathfrak{C}^{\cos}_{1} && [\text{D.FR.5.6}] \\
+\sum_{j=0}^{2}\cos^2\varphi_j = \frac{3 + \mathfrak{C}^{\cos}_{2}}{2} &\implies \sum_{j=0}^{2}\mathfrak{r}_j^2 = 3 + 2\sqrt{2}\,\mathfrak{C}^{\cos}_{1} + 2\cdot\frac{3 + \mathfrak{C}^{\cos}_{2}}{2} = 6 + 2\sqrt{2}\,\mathfrak{C}^{\cos}_{1} + \mathfrak{C}^{\cos}_{2} && [\text{D.FR.5.6}] \\
+\hat Q_r = \frac{6 + 2\sqrt{2}\,\mathfrak{C}^{\cos}_{1} + \mathfrak{C}^{\cos}_{2}}{\bigl(3 + \sqrt{2}\,\mathfrak{C}^{\cos}_{1}\bigr)^2} \wedge 3\bigl(6 + 2\sqrt{2}\,\mathfrak{C}^{\cos}_{1} + \mathfrak{C}^{\cos}_{2}\bigr) &= 2\bigl(3 + \sqrt{2}\,\mathfrak{C}^{\cos}_{1}\bigr)^2 \iff \mathfrak{C}^{\cos}_{2} = 2\sqrt{2}\,\mathfrak{C}^{\cos}_{1} + \frac{4}{3}\bigl(\mathfrak{C}^{\cos}_{1}\bigr)^2 && [\text{D.FR.5.6}] \\
+\mathsf{w} = 0 \implies \varphi_j = \delta + \tfrac{2\pi j}{3} \implies \mathfrak{C}^{\cos}_{1} &= \mathfrak{C}^{\cos}_{2} = 0 \implies \hat Q_r = \frac{6}{9} = \frac{2}{3} = Q_r(\delta) && [\text{T.FR.5.1}, \text{D.FR.5.6}] \quad \blacksquare
+\end{aligned}\]
+
+T.FR.5.7 [\mathfrak{r}_j,\hat Q_r,\sigma^{\mathrm{br}}_j,Q_r^{\mathrm{sb}},\mathsf{w}]
+Stmt: \Bigl( \mathfrak{r}_j(\delta, 0) = \mathfrak{r}_{3-j}(-\delta, 0) \wedge \hat Q_r(-\delta, 0) = \hat Q_r(\delta, 0) = \frac{2}{3} \Bigr) \wedge \Bigl( \mathfrak{r}_j(-\delta, -\mathsf{w}) = \mathfrak{r}_{3-j}(\delta, \mathsf{w}) \iff \bigl(\mathsf{w} = 0 \vee \forall j \in \{0,1,2\} : 2j = 3\bigr) \Bigr) \wedge \Bigl( Q_r^{\mathrm{sb}} \le \hat Q_r \wedge \bigl(Q_r^{\mathrm{sb}} = \hat Q_r \iff \forall j : \sigma^{\mathrm{br}}_j = +1\bigr) \Bigr)
+Proof:
+\[\begin{aligned}
+\mathfrak{r}_j(-\delta, 0) = 1 + \sqrt{2}\cos\Bigl(-\delta + \tfrac{2\pi j}{3}\Bigr) &= 1 + \sqrt{2}\cos\Bigl(\delta - \tfrac{2\pi j}{3}\Bigr) = 1 + \sqrt{2}\cos\Bigl(\delta + \tfrac{2\pi(3-j)}{3}\Bigr) = \mathfrak{r}_{3-j}(\delta, 0) && [\text{D.FR.5.6}] \\
+\{\mathfrak{r}_j(-\delta,0)\}_{j} = \{\mathfrak{r}_j(\delta,0)\}_{j} &\implies \sum_j \mathfrak{r}_j(-\delta,0) = \sum_j \mathfrak{r}_j(\delta,0) \wedge \sum_j \mathfrak{r}_j(-\delta,0)^2 = \sum_j \mathfrak{r}_j(\delta,0)^2 \implies \hat Q_r(-\delta,0) = \hat Q_r(\delta,0) && [\text{T.FR.5.6}, \text{D.FR.5.6}] \\
+\mathfrak{r}_j(-\delta, -\mathsf{w}) = 1 + \sqrt{2}\cos\Bigl(\delta - \tfrac{2\pi j}{3} + \mathsf{w}j\Bigr) \wedge \mathfrak{r}_{3-j}(\delta, \mathsf{w}) &= 1 + \sqrt{2}\cos\Bigl(\delta - \tfrac{2\pi j}{3} + 3\mathsf{w} - \mathsf{w}j\Bigr) && [\text{D.FR.5.6}] \\
+\mathfrak{r}_j(-\delta, -\mathsf{w}) = \mathfrak{r}_{3-j}(\delta, \mathsf{w}) &\iff 2\mathsf{w}j = 3\mathsf{w} \iff \bigl(\mathsf{w} = 0 \vee 2j = 3\bigr) \wedge \forall j \in \{0,1,2\} : 2j \neq 3 && [\text{D.FR.5.6}] \\
+\sum_j |\mathfrak{r}_j| \ge \Bigl|\sum_j \mathfrak{r}_j\Bigr| \wedge \sum_j \mathfrak{r}_j^2 = \sum_j |\mathfrak{r}_j|^2 \implies Q_r^{\mathrm{sb}} = \frac{\sum_j \mathfrak{r}_j^2}{\bigl(\sum_j |\mathfrak{r}_j|\bigr)^2} \le \frac{\sum_j \mathfrak{r}_j^2}{\bigl(\sum_j \mathfrak{r}_j\bigr)^2} = \hat Q_r && [\text{D.FR.5.6}] \\
+\sum_j |\mathfrak{r}_j| = \Bigl|\sum_j \mathfrak{r}_j\Bigr| &\iff \forall j : \sigma^{\mathrm{br}}_j = +1 \implies \bigl(Q_r^{\mathrm{sb}} = \hat Q_r \iff \forall j : \sigma^{\mathrm{br}}_j = +1\bigr) && [\text{D.FR.5.6}] \quad \blacksquare
+\end{aligned}\]
+
+T.FR.5.8 [\hat Q_r,Q_r^{\mathrm{sb}},\sigma^{\mathrm{br}}_j,\mathsf{D}_{\mathrm{fam}},\mathsf{w}]
+Stmt: \Bigl( \hat Q_r(-1.793029, -0.000006771) = 0.666661 \wedge (\sigma^{\mathrm{br}}_0, \sigma^{\mathrm{br}}_1, \sigma^{\mathrm{br}}_2) = (+1, +1, -1) \wedge Q_r^{\mathrm{sb}} = 0.633498 \neq \hat Q_r \Bigr) \wedge \Bigl( \hat Q_r(-1.680979, 0.087413) = 0.731428 \wedge (\sigma^{\mathrm{br}}_0, \sigma^{\mathrm{br}}_1, \sigma^{\mathrm{br}}_2) = (+1, +1, -1) \wedge Q_r^{\mathrm{sb}} = 0.516364 \neq \hat Q_r \Bigr) \wedge \Bigl( \forall \mathsf{w} \in \mathbb{R} : \hat Q_r(-1.645182, \mathsf{w}) \le 0.808013 < 0.849006 \Bigr) \wedge \Bigl( \hat Q_r(-1.992765, -0.103265) = 0.582071 \wedge (\sigma^{\mathrm{br}}_0, \sigma^{\mathrm{br}}_1, \sigma^{\mathrm{br}}_2) = (+1, +1, +1) \wedge Q_r^{\mathrm{sb}} = \hat Q_r = 0.582071 \Bigr)
+Proof:
+\[\begin{aligned}
+\hat Q_r(-1.793029, \cdot) = 0.666661 &\iff \mathsf{w} \in \{-0.000006771, +0.696864\} \implies \mathfrak{r} = (0.688296, 2.350480, -0.038761) && [\text{D.FR.5.6}] \\
+\sigma^{\mathrm{br}} = (+1,+1,-1) \wedge \sum_{j=0}^{2}\mathfrak{r}_j^2 = 6.000000 &\implies Q_r^{\mathrm{sb}} = \frac{6.000000}{(0.688296 + 2.350480 + 0.038761)^2} = 0.633498 \neq 0.666661 && [\text{T.FR.5.7}, \text{D.FR.5.6}] \\
+\hat Q_r(-1.680979, \cdot) = 0.731428 &\iff \mathsf{w} \in \{+0.087413, +0.525533\} \implies \mathfrak{r} = (0.844493, 2.240527, -0.267864) && [\text{D.FR.5.6}] \\
+\sigma^{\mathrm{br}} = (+1,+1,-1) \wedge \sum_{j=0}^{2}\mathfrak{r}_j^2 = 6.000000 &\implies Q_r^{\mathrm{sb}} = \frac{6.000000}{(0.844493 + 2.240527 + 0.267864)^2} = 0.516364 \neq 0.731428 && [\text{T.FR.5.7}, \text{D.FR.5.6}] \\
+\partial_{\mathsf{w}} \hat Q_r(-1.645182, \cdot) = 0 &\iff \mathsf{w} = 0.298807 \wedge \hat Q_r(-1.645182, 0.298807) = 0.808013 < 0.849006 && [\text{D.FR.5.6}] \\
+\hat Q_r(-1.992765, \cdot) = 0.582071 &\iff \mathsf{w} \in \{-0.103265, +0.952187\} \implies \mathfrak{r} = (0.420799, 2.414212, 0.425020) && [\text{D.FR.5.6}] \\
+\sigma^{\mathrm{br}} = (+1,+1,+1) &\implies Q_r^{\mathrm{sb}} = \hat Q_r = 0.582071 && [\text{T.FR.5.7}] \quad \blacksquare
+\end{aligned}\]
+
+T.FR.5.9 [\mathsf{s}_j,\mathfrak{r}_j,Q_r^{\mathrm{sb}},\mathsf{D}_{\mathrm{fam}},\Phi_{\mathrm{adm}}]
+Stmt: \forall (\delta, Q) \in \mathsf{D}_{\mathrm{fam}} : \exists (\mathsf{s}_0, \mathsf{s}_1) \in (0, 2\pi)^2 : \Bigl( \forall j \in \{0,1,2\} : \mathfrak{r}_j \ge 0 \Bigr) \wedge Q_r^{\mathrm{sb}} = Q
+Proof:
+\[\begin{aligned}
+\mathfrak{r}_j \ge 0 &\iff \varphi_j \in \Phi_{\mathrm{adm}} \implies Q_r^{\mathrm{sb}} \in C^0(\Phi_{\mathrm{adm}}^3) && [\text{D.FR.5.6}] \\
+\delta = -1.793029 \wedge \mathsf{s}_0 = 3.996805 \wedge \mathsf{s}_1 \in (1.736603, 1.745329) &\implies Q_r^{\mathrm{sb}} : 0.668802 \to 0.655698 \ni 0.666661 && [\text{D.FR.5.6}] \\
+\delta = -1.680979 \wedge \mathsf{s}_0 = 3.892084 \wedge \mathsf{s}_1 \in (1.719149, 1.727876) &\implies Q_r^{\mathrm{sb}} : 0.733047 \to 0.720492 \ni 0.731428 && [\text{D.FR.5.6}] \\
+\delta = -1.645182 \wedge \mathsf{s}_0 = 3.944444 \wedge \mathsf{s}_1 \in (1.640610, 1.649336) &\implies Q_r^{\mathrm{sb}} : 0.861375 \to 0.846093 \ni 0.849006 && [\text{D.FR.5.6}] \\
+\delta = -1.992765 \wedge \mathsf{s}_0 = 0.436332 \wedge \mathsf{s}_1 \in (3.900844, 3.909538) &\implies Q_r^{\mathrm{sb}} : 0.577042 \to 0.584025 \ni 0.582071 && [\text{D.FR.5.6}] \\
+Q_r^{\mathrm{sb}} \in C^0(\Phi_{\mathrm{adm}}^3) \wedge \min_{\mathsf{s}_1} Q_r^{\mathrm{sb}} \le Q \le \max_{\mathsf{s}_1} Q_r^{\mathrm{sb}} &\implies \exists (\mathsf{s}_0, \mathsf{s}_1) : Q_r^{\mathrm{sb}} = Q \wedge \forall j : \mathfrak{r}_j \ge 0 && [\text{T.FR.5.7}, \text{D.FR.5.6}] \quad \blacksquare
 \end{aligned}\]
 
 D.FR.6.1 [\mathcal{H}_\omega,\hat{\chi},\hat{\kappa},\mathcal{H}_{\mathrm{ext}},\mathbf{F}_{\mathrm{ext}}]

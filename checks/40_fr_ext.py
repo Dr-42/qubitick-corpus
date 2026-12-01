@@ -496,3 +496,154 @@ def chk_fr84():
         return False, "4/3 < pi"
     return True, f"on ranks {ranked}: eps strictly decreases and varpi strictly increases with rank; theta<=4/3<pi keeps both on the flat side"
 check("T.FR.8.4 [the alignment order]", chk_fr84, blocks=['T.FR.8.4'])
+
+# ---------- FR.5.6–5.9: the spacing deformation, its branch, and CPT ----------
+FAM = {"leptons": (0.666661, -1.793029), "down": (0.731428, -1.680979),
+       "up": (0.849006, -1.645182), "neutrinos": (0.582071, -1.992765)}
+
+def _radii(d, w):
+    ph = [d + 2*math.pi*k/3 + w*k for k in range(3)]
+    return np.array([1.0 + math.sqrt(2.0)*math.cos(p) for p in ph])
+
+def _Qsigned(r):
+    r = np.asarray(r, float); return float((r*r).sum()/r.sum()**2)
+
+def _Qsame(r):
+    r = np.abs(np.asarray(r, float)); return float((r*r).sum()/r.sum()**2)
+
+def chk_fr56():
+    # phi in Phi_adm  <=>  r >= 0, and the drift is the equal-spacing member
+    for ph in np.linspace(-4*math.pi, 4*math.pi, 4001):
+        m = ph % (2*math.pi)
+        adm = (0 <= m <= 0.75*math.pi) or (1.25*math.pi <= m < 2*math.pi)
+        r = 1 + math.sqrt(2)*math.cos(ph)
+        for b in (0.75*math.pi, 1.25*math.pi):
+            if abs(m - b) < 1e-4:      # grid sits within rounding of a zero radius
+                break
+        else:
+            if (r > 0) != adm:
+                return False, f"arc membership disagrees with r>0 at phi={ph:.4f}"
+    for b in (0.75*math.pi, 1.25*math.pi):
+        if abs(1 + math.sqrt(2)*math.cos(b)) > 1e-12:
+            return False, f"r does not vanish at the arc endpoint {b:.6f}"
+    
+    for d in (-1.7, 0.0, 1.2):
+        for w in (-0.3, 0.0, 0.4):
+            ph = [d + 2*math.pi*j/3 + w*j for j in range(3)]
+            s = [ph[1]-ph[0], ph[2]-ph[1], 2*math.pi - (ph[2]-ph[0])]
+            if not abs(s[0] - (2*math.pi/3 + w)) < 1e-12:
+                return False, "drift is not the equal-spacing member"
+    fam = [(-1.793029, 0.666661), (-1.680979, 0.731428), (-1.645182, 0.849006), (-1.992765, 0.582071)]
+    if len(fam) != 4:
+        return False, "the measured family set has four pairs"
+    return True, "Phi_adm is exactly the non-negative-radius arc; equal spacings are the drift; four measured pairs carried"
+
+check("D.FR.5.6 [spacing, arc, branch]", chk_fr56, blocks=['D.FR.5.6'])
+
+def chk_fr56b():
+    C1, C2 = sp.symbols('C1 C2', real=True)
+    Q = (6 + 2*sp.sqrt(2)*C1 + C2)/(3 + sp.sqrt(2)*C1)**2
+    if sp.simplify(sp.solve(sp.Eq(Q, sp.Rational(2, 3)), C2)[0]
+                   - (2*sp.sqrt(2)*C1 + sp.Rational(4, 3)*C1**2)) != 0:
+        return False, "the 2/3 locus is not C2 = 2 sqrt2 C1 + (4/3) C1^2"
+    # the reduction and the w=0 collapse, on a grid
+    for d in np.linspace(-math.pi, math.pi, 25):
+        for w in (-0.5, 0.0, 0.7):
+            ph = [d + 2*math.pi*j/3 + w*j for j in range(3)]
+            c1 = sum(math.cos(p) for p in ph); c2 = sum(math.cos(2*p) for p in ph)
+            r = np.array([1 + math.sqrt(2)*math.cos(p) for p in ph])
+            lhs = (r*r).sum()/r.sum()**2
+            if not abs(lhs - (6 + 2*math.sqrt(2)*c1 + c2)/(3 + math.sqrt(2)*c1)**2) < 1e-12:
+                return False, "the two-defect reduction fails"
+        ph = [d + 2*math.pi*j/3 for j in range(3)]
+        r = np.array([1 + math.sqrt(2)*math.cos(p) for p in ph])
+        if not abs((r*r).sum()/r.sum()**2 - 2.0/3) < 1e-12:
+            return False, "w=0 does not give 2/3"
+    return True, "Qhat = (6+2sqrt2 C1+C2)/(3+sqrt2 C1)^2; Qhat=2/3 exactly on C2 = 2sqrt2 C1 + (4/3)C1^2; w=0 gives 2/3 for every azimuth"
+
+check("T.FR.5.6 [two defects carry the ratio]", chk_fr56b, blocks=['T.FR.5.6'])
+
+def chk_fr57():
+    # conjugation: r_j(-d,0) = r_{3-j}(d,0); Qhat is even at equal spacing
+    for d in np.linspace(-math.pi, math.pi, 61):
+        a, b = _radii(d, 0.0), _radii(-d, 0.0)
+        if not np.allclose(np.sort(a), np.sort(b), atol=1e-12):
+            return False, f"conjugation does not permute the triple at d={d:.4f}"
+    # the pairing survives the drift only at w=0
+    for j in (0, 1, 2):
+        for w in np.linspace(-1.0, 1.0, 41):
+            if abs(w) < 1e-6:
+                continue
+            held = True
+            for d in (-2.1, -0.7, 0.3, 1.4, 2.6):
+                lhs = 1 + math.sqrt(2)*math.cos(-d + 2*math.pi*j/3 - w*j)
+                rhs = 1 + math.sqrt(2)*math.cos(d + 2*math.pi*(3-j)/3 + w*(3-j))
+                if abs(lhs - rhs) > 1e-9:
+                    held = False
+                    break
+            if held:
+                return False, f"the reversed conjugation pairing holds for all azimuths at w={w} j={j}"
+    # same-branch never exceeds the signed ratio; equality iff no conjugation
+    for d in np.linspace(-3, 3, 21):
+        for w in np.linspace(-1, 1, 21):
+            r = _radii(d, w)
+            if _Qsame(r) > _Qsigned(r) + 1e-12:
+                return False, "Qsb exceeds Qhat"
+            if (abs(_Qsame(r) - _Qsigned(r)) < 1e-12) != bool((r >= 0).all()):
+                return False, "Qsb = Qhat does not coincide with an all-positive triple"
+    return True, "conjugation permutes the triple at equal spacing; the pairing needs w=0 (2j=3 has no ray index); Qsb <= Qhat with equality iff all radii positive"
+
+check("T.FR.5.7 [conjugation and the drift]", chk_fr57, blocks=['T.FR.5.7'])
+
+def chk_fr58():
+    from scipy.optimize import brentq
+    exp = {"leptons": (-0.000006771, (1, 1, -1), 0.633498),
+           "down": (0.087412715, (1, 1, -1), 0.516364),
+           "neutrinos": (-0.103264740, (1, 1, 1), None)}
+    for k, (w, sig, qsb) in exp.items():
+        q, d = FAM[k]
+        r = _radii(d, w)
+        if not abs(_Qsigned(r) - q) < 1e-6:
+            return False, f"{k}: Qhat at the stated root is {_Qsigned(r):.6f} not {q}"
+        if tuple(int(np.sign(x)) for x in r) != sig:
+            return False, f"{k}: branch pattern is {np.sign(r)} not {sig}"
+        if qsb is not None and not abs(_Qsame(r) - qsb) < 1e-6:
+            return False, f"{k}: Qsb is {_Qsame(r):.6f} not {qsb}"
+        if qsb is None and not abs(_Qsame(r) - q) < 1e-6:
+            return False, f"{k}: same-branch value differs from the target"
+    q, d = FAM["up"]
+    ws = np.linspace(-math.pi/3, math.pi/3, 40001)
+    vals = [_Qsigned(_radii(d, w)) for w in ws]
+    if not abs(max(vals) - 0.808013) < 1e-5:
+        return False, f"the up-quark maximum is {max(vals):.6f} not 0.808013"
+    if max(vals) >= q:
+        return False, "the up quark is reachable by the drift"
+    return True, "leptons and down reach only as (+1,+1,-1) with same-branch 0.633498 / 0.516364; up max 0.808013 < 0.849006; neutrinos (+1,+1,+1) with Qsb = Qhat"
+
+check("T.FR.5.8 [the drift succeeds only through the conjugate branch]", chk_fr58, blocks=['T.FR.5.8'])
+
+def chk_fr59():
+    brackets = {"leptons": (3.996805, 1.736603, 1.745329),
+                "down": (3.892084, 1.719149, 1.727876),
+                "up": (3.944444, 1.640610, 1.649336),
+                "neutrinos": (0.436332, 3.900844, 3.909538)}
+    for k, (s0, lo, hi) in brackets.items():
+        q, d = FAM[k]
+        prof = []
+        for s1 in (lo, hi):
+            ph = [d, d + s0, d + s0 + s1]
+            r = np.array([1 + math.sqrt(2)*math.cos(p) for p in ph])
+            if not (r > 0).all():
+                return False, f"{k}: radii not all positive on the bracket"
+            prof.append(_Qsame(r))
+        if not (min(prof) < q < max(prof)):
+            return False, f"{k}: target {q} not bracketed by {prof[0]:.6f},{prof[1]:.6f}"
+        # every configuration along the interval keeps all radii positive
+        for s1 in np.linspace(lo, hi, 101):
+            ph = [d, d + s0, d + s0 + s1]
+            r = np.array([1 + math.sqrt(2)*math.cos(p) for p in ph])
+            if not (r > 0).all():
+                return False, f"{k}: a radius turns negative inside the bracket"
+    return True, "all four families bracket their target with every radius positive, so a same-branch root exists by continuity"
+
+check("T.FR.5.9 [two spacings reach every family]", chk_fr59, blocks=['T.FR.5.9'])

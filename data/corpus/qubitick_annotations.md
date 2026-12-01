@@ -1126,6 +1126,26 @@ The nine ranks are $1$, $3$, $5$ and $8$, and only the rank-one value lies insid
 
 On the flat side of the carrier a larger rank means a smaller angle, and over the admissible range the half-angle sine rises while the cosine falls. So rank orders the sectors: the phase is strictly decreasing in the rank and the real-axis projection strictly increasing, and the largest rank sits closest to the aligned ray.
 
+**D.FR.5.6** $\mathsf{w},\varphi_j,\mathfrak{r}_j,\hat Q_r,\mathfrak{C}^{\cos}_{1},\mathfrak{C}^{\cos}_{2},\sigma^{\mathrm{br}}_j,Q_r^{\mathrm{sb}},\Phi_{\mathrm{adm}},\mathsf{D}_{\mathrm{fam}},\mathsf{s}_j$ — **Spacing, Branch and the Admissible Arc** · Math.
+
+The family triple need not be regular. The spacings between the three rays are free, the equal-increment drift is their flat member, and two defect sums record how far any triple sits from the regular one: the sum of the cosines, and the sum of the doubled-angle cosines. Two ratios come out of a triple — the signed one, taken on the chart's own radii, and the same-branch one, taken on their moduli — and the arc where a radius stays non-negative is where the chart and the spectrum agree. Four family azimuth-ratio pairs are carried as measured data.
+
+**T.FR.5.6** $\hat Q_r,\mathfrak{C}^{\cos}_{1},\mathfrak{C}^{\cos}_{2},Q_r$ — **Two Defects Carry the Ratio** · Math.
+
+The sum of the radii and the sum of their squares are each linear in the two defect sums, so the ratio depends on a triple only through those two numbers. Setting it to two thirds is one equation between them, so the regular triples form a curve in the defect plane rather than a point — which is why a regular triple reproduces the Koide value at every azimuth and why leaving the value requires moving in two directions at once.
+
+**T.FR.5.7** $\mathfrak{r}_j,\hat Q_r,\sigma^{\mathrm{br}}_j,Q_r^{\mathrm{sb}},\mathsf{w}$ — **Conjugation, the Reversed Rays, and the Drift** · Phys.
+
+Conjugation sends the azimuth to its negative and reverses the order of the rays. At equal spacing the reversal is a permutation of the same three radii, so the triple and its ratio are conjugation-even, and the regular case is symmetric under the operation. The drift destroys that: the reversed and conjugated radius equals the original only when twice the ray index equals three, which no ray index satisfies, so every nonzero drift is conjugation-odd and singles out a direction — hence a branch. Read on the same branch, the ratio never exceeds the signed one, with equality exactly when no radius has been conjugated.
+
+**T.FR.5.8** $\hat Q_r,Q_r^{\mathrm{sb}},\sigma^{\mathrm{br}}_j,\mathsf{D}_{\mathrm{fam}},\mathsf{w}$ — **The Drift Succeeds Only Through the Conjugate Branch** · Phys.
+
+For the charged leptons and the down quark the drift does reach the measured ratio, but at every root one radius is negative: the triple carries two rays and one conjugate. Read on the same branch those roots fall to about 0.63 and 0.52, far from the targets. The up quark is not reachable at all — the ratio's maximum at its azimuth is 0.808 against the required 0.849 — and the neutrino is the single family with a same-branch root, all three radii positive and the signed ratio equal to the physical one.
+
+**T.FR.5.9** $\mathsf{s}_j,\mathfrak{r}_j,Q_r^{\mathrm{sb}},\mathsf{D}_{\mathrm{fam}},\Phi_{\mathrm{adm}}$ — **Two Spacings Reach Every Family** · Math.
+
+Free both spacings and the obstruction dissolves. The ratio is continuous on the region where every radius stays non-negative, and at each measured azimuth it brackets the target from above and below within a narrow interval of one spacing, so a root exists on the same branch for all four families. The failure was the count of parameters in the drift, not the spacing itself.
+
 ---
 
 ## HD — Hadronic Strata: Strata 4 at Era 1
