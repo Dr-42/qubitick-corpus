@@ -108,15 +108,15 @@ class TestMcpServer(unittest.TestCase):
 
     def test_a_row_carries_its_own_citations(self):
         """The granularity the graph has: a citation belongs to a row, not a block."""
-        text = self.call("qbit_uses", {"id": "T.BO.4.4", "row": 2})
+        text = self.call("qbit_uses", {"id": "T.BO.4.4", "row": 3})
         ids = [i for i in ("T.BO.0.8", "T.BO.4.3", "T.QB.0.15") if i in text]
         self.assertEqual(ids, ["T.BO.0.8", "T.BO.4.3", "T.QB.0.15"])
-        self.assertIn("row 2", text)
+        self.assertIn("row 3", text)
         whole = self.call("qbit_uses", {"id": "T.BO.4.4"})
         rows = [l for l in whole.splitlines() if l.startswith("Proof row ")]
-        self.assertEqual(len(rows), 4)                    # the proof has four rows
+        self.assertEqual(len(rows), 5)                    # the proof has five rows
         biggest = max(rows, key=lambda r: r.count(","))
-        self.assertTrue(biggest.startswith("Proof row 2"))
+        self.assertTrue(biggest.startswith("Proof row 3"))
 
     def test_reading_order_confines_an_import(self):
         """An M block reads before its tier, so it cannot reach the tier's definitions."""
@@ -169,7 +169,7 @@ class TestMcpServer(unittest.TestCase):
 
     def test_checks_report_the_binding(self):
         text = self.call("qbit_checks")
-        self.assertIn("215 checks", text)
+        self.assertIn("217 checks", text)
         self.assertIn("no check names T.BT.1.1",
                       self.call("qbit_checks", {"id": "T.BT.1.1"}))
 
@@ -178,17 +178,17 @@ class TestMcpServer(unittest.TestCase):
         self.assertIn("capacity law", text)
         self.assertIn("log2 G", text)
         one = self.call("qbit_ledger", {"id": "M.BT.3.1"})
-        self.assertIn("n=85", one)
-        self.assertIn("cited by 85", one)
+        self.assertIn("n=86", one)
+        self.assertIn("cited by 86", one)
 
     def test_validate_is_clean(self):
         text = self.call("qbit_validate")
         self.assertIn("420", text)
-        self.assertIn("2182", text)
-        self.assertIn("1162", text)
+        self.assertIn("2190", text)
+        self.assertIn("1163", text)
         self.assertIn("dangling citations  0", text)
         self.assertIn("emit(db) == markdown  True", text)
-        self.assertIn("4013 symbol pairs", text)
+        self.assertIn("4033 symbol pairs", text)
         self.assertIn("roots               A.1, A.2", text)
         self.assertIn("reaching an atom    420 of 420", text)
         self.assertIn("definitions with an edge  133 of 133", text)

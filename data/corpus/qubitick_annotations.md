@@ -352,15 +352,15 @@ A site's degree stays within the capacity exactly while it is at most three, the
 
 **D.QB.1.1** $g_{\mu\nu},\Upsilon,\mathfrak{h},\mathfrak{h}_0$ — **Emergent Metric** · Phys.
 
-The eight model parameters are collected in $\theta_{\mathrm{P4}}$, and a pair's two sector components supply the volume and the shape from which the lapse, the shift and the spatial metric are read off. The tick scale is the informational distance across one step, a field $\mathfrak{h}$ whose value $\mathfrak{h}_0$ where informational and metric distance agree fixes Newton's constant, and dimension is carried by that length with $c$, $\hbar$ and $k_B$ at one; $\Upsilon$ is the logarithm of the lapse.
+The eight model parameters are collected in $\theta_{\mathrm{P4}}$, and a pair's two sector components supply the volume and the shape from which the lapse, the shift and the spatial metric are read off. The tick scale is the informational distance across one step, a field $\mathfrak{h}(e) := \Omega(e)\,\mathfrak{h}_0$ whose calibration value $\mathfrak{h}_0$ at $\Omega = 1$ — where informational and metric distance agree — fixes Newton's constant, which remains constant and never varies; dimension is carried by that length with $c$, $\hbar$ and $k_B$ at one, the lapse and its logarithm being dimensionless; $\Upsilon$ is the logarithm of the lapse.
 
 **D.QB.1.2** $\delta h,J^\pm,\mathfrak{C}(\mathcal{R})$ — **Chains** · Phys.
 
 An edge runs from its source to its target, and a path's step count is the number of real edges it uses; the two transitions add or remove an edge. A chain is a finite edge set with signs, junction labels and times, balanced when those labels occur equally often with both signs, and the global time is the running tick total.
 
-**D.QB.1.3** $\mathcal{P}_{\mathcal{R}},ds^2,\mathrm{Hol}$ — **Paths and Holonomy** · Phys.
+**D.QB.1.3** $\mathcal{P}_{\mathcal{R}},ds^2,\widehat{ds}^{\,2},\widehat{ds}_0^{\,2},\widehat{ds}_{\bar{g}}^{\,2},\mathrm{Hol}$ — **Paths and Holonomy** · Phys.
 
-A path is a finite chain of real edges with matching endpoints, closed when it returns to its source and balanced when its junctions balance; each edge carries a length from the metric, in units of $\mathfrak{h}$. A path accumulates that length as its winding and the edge angles against it as a spatial phase, whose exponential is the holonomy; the zero-length paths then split by the degree of the vertices they meet.
+A path is a finite chain of real edges with matching endpoints, closed when it returns to its source and balanced when its junctions balance; each edge carries a length from the metric, normalized two ways: $\widehat{ds}^{\,2} = \widehat{ds}_0^{\,2}$ against the universal proper quantum $\mathfrak{h}_0^2$, and $\widehat{ds}_{\bar{g}}^{\,2}$ against the local tick scale $\mathfrak{h}(e)^2$ — the background step ratio, which reads the background metric per cell. The two normalizations vanish together with $ds^2$, so the null set and the holonomy are untouched by the scale. A path accumulates that length as its winding and the edge angles against it as a spatial phase, whose exponential is the holonomy; the zero-length paths then split by the degree of the vertices they meet.
 
 **D.QB.1.4** $f_v,\aleph,q_{\mathrm{EM}},G,\mathcal{J}$ — **Flux and Charge** · Phys.
 
@@ -490,9 +490,9 @@ Chains are given an inner product through the reversal, the null combinations ar
 
 The edges of phase $\pi$ are collected, the winding taken over those alone is a chain's phase winding, the per-edge length is its step, the mean is taken over the chain, and the area is the winding against the tick scale.
 
-**D.BO.0.6** $\mathfrak{H}_M,\Theta_{\mathcal{P}}^\circ,\mathcal{W}_\circ$ — **Continuum Limit** · Phys.
+**D.BO.0.6** $\mathfrak{H}_M,\Theta_{\mathcal{P}}^\circ,\mathcal{W}_\circ,A_{\mathrm{phys}},\iota$ — **Continuum Limit** · Phys.
 
-The metric is the limit of a family of ledgers: registered edges grow without bound as the tick scale vanishes, the pair data stay uniformly bounded with a small conformal factor, and the interior winding and holonomy are taken over the edges away from the boundary.
+The metric is the limit of a family of ledgers: registered edges grow without bound as the tick scale vanishes, the pair data stay uniformly bounded with a small conformal factor, and the interior winding and holonomy are taken over the edges away from the boundary. The physical area of a boundary surface is the integral of the area element of the induced metric pulled back by the boundary embedding, so it responds to the spacetime metric itself rather than to any bare count.
 
 **T.BO.0.1** $g_{\mu\nu}$ — **Lorentzian Signature** · Phys.
 
@@ -520,7 +520,7 @@ Reversal conjugates a chain's weight and weights multiply across a left-right sp
 
 **T.BO.0.7** $M,\int g$ — **Four-Dimensional Limit** · Phys.
 
-Under the continuum hypothesis the ledger produces a four-dimensional smooth metric; a path's length is the metric integral along it up to a correction of the tick scale, and its proper length vanishes exactly when every step is null.
+Under the continuum hypothesis the ledger produces a four-dimensional smooth metric; the coordinate step is the chart parameterization $\Delta x_e^\mu = \mathfrak{h}_0\dot{x}^\mu(\lambda_e) + O(\mathfrak{h}_0^2)$ in the tick-scale limit, so the proper edge interval is $\mathfrak{h}_0^2 g_{\mu\nu}\dot{x}^\mu\dot{x}^\nu$ up to the cube — of which the time-like form is $ds^2(e) = -\Omega^2(\Delta\tau)^2$ — and a path's length is the metric integral along it up to a correction of the tick scale. Its proper length vanishes exactly when every step is null, in all three normalizations of the edge interval.
 
 **T.BO.0.8** $S_{\mathrm{g}},G_{\mu\nu}$ — **Einstein–Hilbert Action** · Phys.
 
@@ -536,7 +536,7 @@ A boundary condition reads the state as its overlap with that boundary, the stat
 
 **T.BO.0.11** $S_{\partial\mathcal{B}},G_N,\kappa$ — **Boundary Entropy** · Phys.
 
-A boundary's dimension count is exponential in its registered edges, and its entropy is one bit per edge — the area in units of the tick scale. Matching the Bekenstein–Hawking form then fixes the tick scale against Newton's constant.
+A boundary's dimension count is exponential in its registered edges, and its entropy is one bit per edge. The area is the physical one — the integral of the induced metric's area element on the boundary, which is what responds to the metric of the field equations — and the registered edge count tiles that proper area in cells of $\mathfrak{h}_0^2$ in the continuum limit: $n_{\mathcal{R}} = A_{\mathrm{phys}}/\mathfrak{h}_0^2$ up to boundary corrections, so in conformal coordinates the coordinate cell is $\mathfrak{h}_0^2/\Omega^2$ while the proper cell stays $\mathfrak{h}_0^2$. Matching the Bekenstein–Hawking form then fixes the tick scale against Newton's constant. Local gravitational redshift or time dilation changes $\Omega$, and with it proper time $\Delta t = \int \Omega\,dx^0$, proper temperature and how coordinate areas map to proper area — it never changes the proper Planck cell per bit $\mathfrak{h}_0^2 = 4 G_N \ln 2$, since $G_N$ is constant.
 
 **T.BO.0.12** $\Theta_{\mathcal{P}},\mathrm{Hol}^\circ,\bar{\kappa}$ — **Quantised Winding** · Phys.
 
@@ -656,7 +656,7 @@ The two dark sectors are distinct because their weights differ. The extremal ent
 
 **T.BO.4.4** $\mathfrak{S},\mathfrak{h}_0$ — **Scale Invariance** · Phys.
 
-The law ring admits at least one valid ledger. Rescaling the tick scale by a positive factor rescales every charge by a fixed power while leaving the capacity, the counts, the mass ratio and the two dark weights untouched — and any one of the listed failures refutes the axioms jointly with the real/virtual split and the weights.
+The law ring admits at least one valid ledger. Rescaling the tick scale by a positive factor squares Newton's constant, rescales the tick field and the physical boundary area with the same powers the dimensions demand, rescales every charge by a fixed power, and leaves the capacity, the counts, the mass ratio and the two dark weights untouched — and any one of the listed failures refutes the axioms jointly with the real/virtual split and the weights.
 
 **D.BO.5.1** $E_{\mathrm{crit}},S_{\mathrm{crit}},k_{\mathrm{crit}}$ — **Continuum Yardsticks** · Phys.
 
@@ -822,9 +822,9 @@ Everything in the force matrix is dimensionless, and the mass read's $h_0^{-2}$ 
 
 The $(\mathrm{D}^+,\mathrm{D}^-)$ corner of $\mathbf{F}_{\mathrm{full}}$ is $v_{D^-}(\mathrm{D}^+)=\Lambda_\star=+1$: dimensionless, exactly one, the same $+1$ that $\rho_{D^+}>0$ forces. It is a vertex entry rather than part of $\mathbf{F}$ — the diagonal block $\operatorname{diag}(+1,-1)$ squares to the identity on its own, and the corner adds a defect of $c^2$ to both diagonal slots, which is the $O(\|\mathbf{V}\|^2)$ term of $\mathbf{F}_{\mathrm{full}}=\mathsf{U}\mathbf{F}\mathsf{U}^\dagger$.
 
-**D.FR.0.1** $\gamma(o,\Sigma),I_{o\leftarrow\Sigma},\mathcal{F},\mathcal{F}_\rho$ — **Observation Path** · Phys.
+**D.FR.0.1** $\gamma(o,\Sigma),I_{o\leftarrow\Sigma},\mathcal{F},\mathcal{F}_\rho,N_{\perp},A_{\perp,\mathrm{phys}}$ — **Observation Path** · Phys.
 
-An observer outside a region is joined to it by the registered edges crossing the boundary together with the paths that stay outside. Along that path the length and the time are the lapse-weighted integrals, the information carried is the largest open-path energy among its sub-paths, the flux is that information per tick, and the density divides the flux by the transverse area in ticks squared.
+An observer outside a region is joined to it by the registered edges crossing the boundary together with the paths that stay outside. Along that path the length and the time are the lapse-weighted integrals, the information carried is the largest open-path energy among its sub-paths, and the flux is that information per tick. The transverse count $N_{\perp}$ counts proper area quanta of $\mathfrak{h}_0^2$ each, so the physical transverse area is $A_{\perp,\mathrm{phys}} = N_{\perp}\mathfrak{h}_0^2$, the lapse-weighted integral of the background area element, and the density divides the flux by that proper area.
 
 **D.FR.0.2** $\mathfrak{F}_\circ,\Pi_v,m_{\mathrm{hid}},\Theta_{\mathrm{int}}$ — **Hidden Energy** · Phys.
 
@@ -844,7 +844,7 @@ The floor volume decays by the square of $1 - \gamma/4$ for each unit of interio
 
 **T.FR.0.1** $I_{o\leftarrow\Sigma},\mathcal{F},\mathcal{F}_\rho$ — **Information Bound** · Phys.
 
-The information carried is at most one bit per step and four per tick, and the bound is attained when a sub-path saturates it. Written in length and time it becomes a minimum of the two; the flux per tick is capped at four bits, and the density is bounded by one bit per tick squared — or, measured in Newton's constant, by one over four times it.
+The information carried is at most one bit per step and four per tick, and the bound is attained when a sub-path saturates it. Written in length and time it becomes a minimum of the two; the flux per tick is capped at four bits, and the density is bounded by one bit per proper tick squared, which is one over four times Newton's constant — that bound is taken in proper area and per proper time consistently, the lapse dropping out of the density bound and reappearing in the flux bound.
 
 **T.FR.0.2** $I_{\mathrm{hid}}$ — **Hidden Energy Law** · Phys.
 
@@ -1597,7 +1597,7 @@ The visible register is sharp and the hidden one carries a third of the weight, 
 
 **T.AT.5.2** $E_\mu,B^\mu,u^\mu(s),w$ — **Atom Flow** · Phys.
 
-The frame's acceleration and rotation are orthogonal to the worldline it flows along, and the two field invariants reduce to the squared accelerations. Under a boost the acceleration's sign flips with the shift, the step is a fixed positive number, and the displacement's norm is bounded below by the square of the timelike step wherever the shift and the mass matrix vanish; the shift itself is read off from the step and the mass matrix.
+The frame's acceleration and rotation are orthogonal to the worldline it flows along, and the two field invariants reduce to the squared accelerations. The quantized step is taken in units of the proper quantum — $\widehat{ds}^{\,2} = \kappa_e$ means the proper interval $ds^2 = \kappa_e \mathfrak{h}_0^2$ — which is a local reparameterization of the coordinate mesh to cells of $\mathfrak{h}_0/\Omega$ at fixed proper cell $\mathfrak{h}_0$. Under a boost the acceleration's sign flips with the shift, and the displacement's norm is bounded below by the square of the timelike step wherever the shift and the mass matrix vanish; the shift itself is read off from the step and the mass matrix.
 
 **T.AT.5.3** $\psi,E_i^{\mathrm{mix}}$ — **Atom Mixing** · Phys.
 
@@ -1657,7 +1657,7 @@ The averaged signed powers are integers, the one-strand kernel constant and the 
 
 **D.AT.10.1** $\mathrm{Hol}_w,\Theta_{\mathrm{drag}},\widehat{D}_{\mathrm{drag}},W_i^{\mathrm{ext}},\mathcal{F}_0,\widehat{M}$ — **Atom Clock** · Phys.
 
-The holonomy of a closed path is the sum of the shift contracted with each step, and the drag phase is that sum weighted by the timelike steps, so both are additive over a chain. The drag operator is the diagonal phase the drag angle rotates, the external frame sits on the second factor alone, and the mass operator of a path is the sum of its interior weights times the product of the four gamma factors.
+The holonomy of a closed path is the sum of the shift contracted with each step, and the drag phase is that sum weighted by the timelike steps, so both are additive over a chain — the drag phase normalizes by the proper quantum $\mathfrak{h}_0^2$, the quantization $ds^2 = \kappa_e \mathfrak{h}_0^2$ holding in the drag frame as in every frame. The drag operator is the diagonal phase the drag angle rotates, the external frame sits on the second factor alone, and the mass operator of a path is the sum of its interior weights times the product of the four gamma factors.
 
 **T.AT.10.1** $\mathrm{Hol}_w,\Theta_{\mathrm{drag}},\widehat{D}_{\mathrm{drag}}$ — **Atom Holonomy** · Phys.
 

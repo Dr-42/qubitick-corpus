@@ -291,3 +291,40 @@ def chk_fr012():
             return False, f"O(n) at n={n}"
     return True, "the shift of A moves A but not F; three distinct mechanisms, bijective with the classes; 2^(n+1) <= 16 = C_q iff n <= 3, so P_M F_D- P_M = 0 on every accessible level"
 check("T.FR.0.12 [three mechanisms, three classes]", chk_fr012, blocks=['T.FR.0.12'])
+
+# ---------- h/h0 repair: the observer's transverse area is proper ----------
+def chk_fr01_area():
+    """D.FR.0.1 / T.FR.0.1: N_perp counts proper area quanta.
+
+    The density bound F_rho <= ln2/h_0^2 = 1/(4 G_N) holds in proper area and
+    proper time only if the transverse count is a count of proper cells of h_0^2;
+    the background alternative would drag an Omega^2 into the area and an Omega^3
+    into the bound. The definition must read N_perp h_0^2 = int Omega^2 sqrt(det
+    gamma-bar) over the transverse section.
+    """
+    import pathlib
+    text = (pathlib.Path(__file__).resolve().parent.parent
+            / "data/corpus/qubitick_source.md").read_text(encoding="utf-8")
+    def body(bid):
+        import re
+        m = re.search(r"^%s \[.*?\]$(.*?)(?=^[ADTM]\.)" % re.escape(bid), text, re.M | re.S)
+        return m.group(1) if m else None
+    fr01d = body("D.FR.0.1")
+    fr01t = body("T.FR.0.1")
+    if fr01d is None or fr01t is None:
+        return False, "D.FR.0.1 / T.FR.0.1 missing"
+    if r"A_{\perp,\mathrm{phys}}(\gamma) := N_{\perp}(\gamma)\,\mathfrak{h}_0^2" not in fr01d:
+        return False, "the transverse area is not defined from a proper-quantum count"
+    if r"\int_{S_{\perp}} \Omega^2\sqrt{\det\bar{\gamma}}\,d^2x" not in fr01d:
+        return False, "the proper transverse area is not the Omega^2-weighted background area"
+    if r"A_\perp" in fr01d or "A_\\perp" in fr01d.replace("{\\perp}", "{\\perp}"):
+        return False, "the old background area name lingers in D.FR.0.1"
+    if r"\mathcal{F}_\rho(\gamma) \le \frac{\ln 2}{\mathfrak{h}_0^2} = \frac{1}{4 G_N}" not in fr01t:
+        return False, "T.FR.0.1 does not state F_rho <= ln2/h_0^2 = 1/(4 G_N)"
+    if r"\frac{\mathcal{F}_\rho(\gamma)}{\Omega} \le \frac{1}{4\Omega G_N}" not in fr01t:
+        return False, "the per-proper-time bound is missing"
+    h0, ln2, GN = sp.symbols("h0 ln2 G_N", positive=True)
+    if sp.simplify(ln2/h0**2 - 1/(4*GN)).subs(GN, h0**2/(4*ln2)) != 0:
+        return False, "ln2/h_0^2 != 1/(4 G_N)"
+    return True, "N_perp counts proper h_0^2 cells: A_perp,phys = N_perp h_0^2 = int Omega^2 sqrt(det g-bar); F_rho <= 1/(4 G_N), F_rho/Omega <= 1/(4 Omega G_N)"
+check("T.FR.0.1 [the transverse area is proper]", chk_fr01_area, blocks=['D.FR.0.1', 'T.FR.0.1'])
