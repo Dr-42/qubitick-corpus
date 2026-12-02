@@ -169,7 +169,7 @@ class TestMcpServer(unittest.TestCase):
 
     def test_checks_report_the_binding(self):
         text = self.call("qbit_checks")
-        self.assertIn("217 checks", text)
+        self.assertIn("218 checks", text)
         self.assertIn("no check names T.BT.1.1",
                       self.call("qbit_checks", {"id": "T.BT.1.1"}))
 
@@ -184,11 +184,11 @@ class TestMcpServer(unittest.TestCase):
     def test_validate_is_clean(self):
         text = self.call("qbit_validate")
         self.assertIn("420", text)
-        self.assertIn("2190", text)
+        self.assertIn("2195", text)
         self.assertIn("1163", text)
         self.assertIn("dangling citations  0", text)
         self.assertIn("emit(db) == markdown  True", text)
-        self.assertIn("4033 symbol pairs", text)
+        self.assertIn("4034 symbol pairs", text)
         self.assertIn("roots               A.1, A.2", text)
         self.assertIn("reaching an atom    420 of 420", text)
         self.assertIn("definitions with an edge  133 of 133", text)

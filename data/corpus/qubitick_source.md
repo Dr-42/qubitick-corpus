@@ -518,7 +518,7 @@ Sema: W^\pm := \frac{1}{\sqrt{2}}(W_1 \mp i W_2) \wedge Z := \cos\theta_W\, W_3 
 
 D.QB.1.8 [\omega,\Theta_{\mathfrak{L}},\mathfrak{M}]
 Type: \omega, \Theta_{\mathfrak{L}} : \mathfrak{C}(\mathcal{R}) \to \mathfrak{C}(\mathcal{R}) \wedge \mathfrak{M} \in \mathrm{End}(V_0 \oplus V_1) \wedge \operatorname{Str} : \mathrm{End}(V_0 \oplus V_1) \to \mathbb{C} \wedge [\cdot,\cdot\} : \mathrm{End}(V_0 \oplus V_1)^2 \to \mathrm{End}(V_0 \oplus V_1)
-Sema: \omega : \bigl( (p,q) \mapsto (q,p) \wedge q_{\mathrm{EM}} \mapsto -q_{\mathrm{EM}} \wedge W^+ \leftrightarrow W^- \bigr) \wedge \Theta_{\mathfrak{L}} : \bigl( (t_0,\dots,t_k) \mapsto (t_k,\dots,t_0) \wedge J^+ \leftrightarrow J^- \wedge G(e) \mapsto G(e)^* \wedge \mathcal{J}(C) \mapsto \mathcal{J}(C)^* \bigr) \wedge \mathfrak{M} = \begin{pmatrix} B & Q \\ R & F \end{pmatrix} \wedge \bigl( \mathfrak{M}^\dagger = \mathfrak{M} \iff B^\dagger = B \wedge F^\dagger = F \wedge R = Q^\dagger \bigr) \wedge \operatorname{Str}(\mathfrak{M}) := \mathfrak{T}(B) - \mathfrak{T}(F) \wedge [X, Y\} := XY - (-1)^{|X||Y|} YX
+Sema: \omega := \bigl( (p,q) \mapsto (q,p) \wedge z \mapsto z^* \bigr) \wedge \Theta_{\mathfrak{L}} : \bigl( (t_0,\dots,t_k) \mapsto (t_k,\dots,t_0) \wedge J^+ \leftrightarrow J^- \wedge G(e) \mapsto G(e)^* \wedge \mathcal{J}(C) \mapsto \mathcal{J}(C)^* \bigr) \wedge \mathfrak{M} = \begin{pmatrix} B & Q \\ R & F \end{pmatrix} \wedge \bigl( \mathfrak{M}^\dagger = \mathfrak{M} \iff B^\dagger = B \wedge F^\dagger = F \wedge R = Q^\dagger \bigr) \wedge \operatorname{Str}(\mathfrak{M}) := \mathfrak{T}(B) - \mathfrak{T}(F) \wedge [X, Y\} := XY - (-1)^{|X||Y|} YX
 
 T.QB.1.1 [J^\pm]
 Stmt: \bigl( J^+ \implies (\Delta n_{\mathcal{R}}, \delta h, \delta\tau) = (+1, +1, +1) \bigr) \wedge \bigl( J^- \implies (\Delta n_{\mathcal{R}}, \delta h, \delta\tau) = (-1, -1, -1) \bigr)
@@ -571,13 +571,15 @@ n \ge 4 &\implies O(n) > 0 \implies D^- \in \mathcal{A}(n) && [\text{T.QB.0.15},
 \end{aligned}\]
 
 T.QB.1.6 [\omega,\Theta_{\mathfrak{L}}]
-Stmt: \bigl( S = \mathrm{Ad}_{\mathbb{S}} \bigr) \wedge \bigl( \exists X,Y \in \mathfrak{H}(\mathbb{C}^4) : T(XY) \neq T(X)T(Y) \bigr) \wedge \langle S, T \rangle \cong \mathbb{Z}_2 \times \mathbb{Z}_2 \wedge \bigl( \omega^2 = \mathrm{id} \wedge \Theta_{\mathfrak{L}}^2 = \mathrm{id} \wedge [\omega, \Theta_{\mathfrak{L}}] = 0 \wedge \langle \omega, \Theta_{\mathfrak{L}} \rangle \cong \mathbb{Z}_2 \times \mathbb{Z}_2 \bigr) \wedge \Bigl( |V| \ge 3 \wedge E = (V \times V) \setminus \Delta_V \implies \neg \exists p \in \mathrm{Sym}(V) : \forall (a,b) \in E : (p(a) = b \wedge p(b) = a) \Bigr)
+Stmt: \bigl( S = \mathrm{Ad}_{\mathbb{S}} \bigr) \wedge \bigl( \exists X,Y \in \mathfrak{H}(\mathbb{C}^4) : T(XY) \neq T(X)T(Y) \bigr) \wedge \langle S, T \rangle \cong \mathbb{Z}_2 \times \mathbb{Z}_2 \wedge \bigl( q_{\mathrm{EM}} \circ \omega = -q_{\mathrm{EM}} \wedge \omega(W^\pm) = W^\mp \wedge \omega^2 = \mathrm{id} \wedge \Theta_{\mathfrak{L}}^2 = \mathrm{id} \wedge [\omega, \Theta_{\mathfrak{L}}] = 0 \wedge \langle \omega, \Theta_{\mathfrak{L}} \rangle \cong \mathbb{Z}_2 \times \mathbb{Z}_2 \bigr) \wedge \Bigl( |V| \ge 3 \wedge E = (V \times V) \setminus \Delta_V \implies \neg \exists p \in \mathrm{Sym}(V) : \forall (a,b) \in E : (p(a) = b \wedge p(b) = a) \Bigr)
 Proof:
 \[\begin{aligned}
 S(X) = \mathbb{S} X \mathbb{S} = \mathrm{Ad}_{\mathbb{S}}(X) \wedge S^2 = T^2 = \mathbb{1} \wedge [S, T] = 0 &\implies \langle S, T \rangle \cong \mathbb{Z}_2 \times \mathbb{Z}_2 && [\text{T.BT.3.3}, \text{T.QB.0.4}] \\
 T((\sigma_0 \otimes \sigma_1)(\sigma_0 \otimes \sigma_2)) &= T(\sigma_0 \otimes \sigma_2) T(\sigma_0 \otimes \sigma_1) = -i(\sigma_0 \otimes \sigma_3) \neq i(\sigma_0 \otimes \sigma_3) = T(\sigma_0 \otimes \sigma_1) T(\sigma_0 \otimes \sigma_2) && [\text{T.BT.3.3}] \\
-\forall (p,q) : \omega^2(p,q) = (p,q) \wedge \forall z \in \mathbb{C} : (z^*)^* = z &\implies \omega^2 = \mathrm{id} \wedge \Theta_{\mathfrak{L}}^2 = \mathrm{id} && [\text{T.BT.2.3}, \text{D.QB.1.8}] \\
-\omega \circ \Theta_{\mathfrak{L}} = \Theta_{\mathfrak{L}} \circ \omega &\implies \langle \omega, \Theta_{\mathfrak{L}} \rangle \cong \mathbb{Z}_2 \times \mathbb{Z}_2 && [\text{D.QB.1.8}] \\
+s(p,q) := p \wedge t(p,q) := q \wedge \omega := \bigl( (p,q) \mapsto (q,p) \wedge z \mapsto z^* \bigr) &\implies \bigl( s \circ \omega = t \wedge t \circ \omega = s \bigr) \wedge q_{\mathrm{EM}}(c) := \tfrac{1}{2}\bigl( \sigma_{s(c)} - \sigma_{t(c)} \bigr) \implies q_{\mathrm{EM}} \circ \omega = -q_{\mathrm{EM}} && [\text{D.QB.1.2}, \text{D.QB.1.4}] \\
+W^\pm := \tfrac{1}{\sqrt{2}}(W_1 \mp i W_2) \wedge (z^*)^* = z &\implies (W^\pm)^* = W^\mp \implies \omega(W^\pm) = W^\mp && [\text{D.QB.1.7}, \text{T.BT.2.3}] \\
+\bigl((p,q) \mapsto (q,p)\bigr)^2 = \mathrm{id} \wedge (z^*)^* = z &\implies \omega^2 = \mathrm{id} \wedge \Theta_{\mathfrak{L}}^2 = \mathrm{id} && [\text{T.BT.2.3}, \text{D.QB.1.8}] \\
+\bigl( (p,q) \mapsto (q,p) \bigr) \circ \Theta_{\mathfrak{L}} = \Theta_{\mathfrak{L}} \circ \bigl( (p,q) \mapsto (q,p) \bigr) \wedge [z \mapsto z^*, z \mapsto z^*] = 0 &\implies [\omega, \Theta_{\mathfrak{L}}] = 0 \wedge \langle \omega, \Theta_{\mathfrak{L}} \rangle \cong \mathbb{Z}_2 \times \mathbb{Z}_2 && [\text{T.BT.2.3}, \text{D.QB.1.8}] \\
 |\{a,b,c\}| = 3 \wedge p(a) = b \wedge p(a) = c &\implies b = c \implies \bot && [\text{M.BT.1.1}] \quad \blacksquare
 \end{aligned}\]
 

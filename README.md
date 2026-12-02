@@ -49,7 +49,7 @@ honour both `sp` and `nl`, or every proof collapses onto one line.
 | `python3 tools/dep_report.py` | citations, the 19 method blocks, fan-in/out, DAG verdict |
 | `python3 tools/dag_ledger.py` | applies the capacity law to the corpus's own citation DAG |
 | `python3 tools/check_table.py` | the check-to-id table, and how much of the corpus a check names |
-| `cd checks && /home/dsh/genspace/qubitick_formal/venv/bin/python runner.py` | 217 corpus checks |
+| `cd checks && /home/dsh/genspace/qubitick_formal/venv/bin/python runner.py` | 218 corpus checks |
 | `python3 tools/emit_pdf.py` | the corpus as LaTeX, compiled to `build/corpus.pdf` |
 | `python3 tools/doi_resolve.py` | resolves every cited DOI through Crossref into `tools/references.json` |
 | `python3 tools/mcp_dag.py` | the citation DAG as an MCP server on stdio; `--list`, `--call TOOL` |
@@ -114,7 +114,7 @@ The corpus is a graph before it is a document, and it has two kinds of edge.
 
 **Citations.** `citation` holds one row per citation edge, typed by the field and the
 aligned row it sits on: not "`T.BO.4.4` rests on `T.BO.4.3`" but "*row 2 of its
-proof* rests on `T.BO.4.3`". 2190 rows over 1411 distinct pairs.
+proof* rests on `T.BO.4.3`". 2195 rows over 1414 distinct pairs.
 
 **Symbols.** A citation is written only inside a `Proof:`, and a definition has no
 proof, so a definition can never emit one: the citation graph therefore ends at every
@@ -123,8 +123,8 @@ declare their symbols in the header, so the missing edges are recoverable: a fie
 contains an earlier block's declared symbol is using that block. `qcorpus/symbols.py`
 derives them, under three stated rules — an axiom or a definition declares a symbol
 while a theorem or a method only names one; a symbol matches token-exactly and
-contiguously; a redeclared symbol resolves to the nearest earlier declarer. 8489 symbol
-edges over 4033 pairs.
+contiguously; a redeclared symbol resolves to the nearest earlier declarer. 8492 symbol
+edges over 4034 pairs.
 
 The sets are **not nested** — 1020 pairs are citation-only, 3627 are symbol-only — so
 the dependency graph is their union: **5033 pairs**, and the grounding invariants are
@@ -191,9 +191,9 @@ rows, emit, run the tests -- and an edit over the wire would skip the gate that 
    that breaks this splits at a comma and stops being a symbol, so the declaration
    leaves the graph with no error and no diff to show for it.
 
-Pinned counts live in `tests/test_store.py`: 2190 internal citation rows, 0 tag
-rows, 1163 vocabulary tokens; and in `tests/test_grounding.py`: 1411 citation pairs,
-4033 symbol pairs, 5054 in the union, 3643 symbol-only and 1021 citation-only, roots
+Pinned counts live in `tests/test_store.py`: 2195 internal citation rows, 0 tag
+rows, 1163 vocabulary tokens; and in `tests/test_grounding.py`: 1414 citation pairs,
+4034 symbol pairs, 5056 in the union, 3642 symbol-only and 1022 citation-only, roots
 `A.1` and `A.2`, 420 blocks reaching an atom, 133 definitions with an edge. Change them deliberately, with the corpus. A citation
 names its ids one at a time; a span literal is refused by a test, because a span
 expands against reading order, so a block inserted inside it would join the

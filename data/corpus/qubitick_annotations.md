@@ -380,7 +380,7 @@ The charged bosons are the two combinations of $W_1$ with $W_2$, and the neutral
 
 **D.QB.1.8** $\omega,\Theta_{\mathfrak{L}},\mathfrak{M}$ — **Parity and Time Reversal** · Phys.
 
-Parity reverses each pair, flips the charge and exchanges the two charged bosons; ledger reversal reverses chains, exchanges the transitions and conjugates the weights. The graded matrix is Hermitian exactly when its diagonal blocks are, and it carries a supertrace.
+Parity is the derived involution, pairing the reversal of the pair with the conjugation of the weights; its charge flip and its exchange of the two charged bosons are consequences shown in T.QB.1.6, not part of its definition. Ledger reversal reverses chains, exchanges the transitions and conjugates the weights. The graded matrix is Hermitian exactly when its diagonal blocks are, and it carries a supertrace.
 
 **T.QB.1.1** $J^\pm$ — **Ladder Steps** · Phys.
 
@@ -404,7 +404,7 @@ The interfaces available at a site grow with its degree: the two transitions fir
 
 **T.QB.1.6** $\omega,\Theta_{\mathfrak{L}}$ — **Four Involutions** · Math.
 
-The swap and the twist generate a four-element group, and the twist reverses the order of products so it is not itself multiplicative. Parity and ledger reversal are commuting involutions that generate another four-element group.
+The swap and the twist generate a four-element group, and the twist reverses the order of products so it is not itself multiplicative. Parity — the pair reversal composed with weight conjugation — reverses the charge's endpoint read and conjugates the charged bosons into each other, both derived from the spin-difference charge and the su(2) combination, and it commutes with ledger reversal, so the two involutions generate another four-element group.
 
 **T.QB.1.7** $\mathcal{U}_\odot$ — **Ledger Solution** · Phys.
 

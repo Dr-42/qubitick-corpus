@@ -208,3 +208,44 @@ def chk_rho():
         if S2 > math.log(4) + 1e-9: return False, f"S={S2} > ln4"
     return ok, f"S0(rho_circ)={S:.12f} ln4={math.log(4):.12f}"
 check("T.QB.2.1 [S0 max at I4/4]", chk_rho, blocks=['T.QB.2.1'])
+
+# ---------- T.QB.1.6: omega is derived, not declared ----------
+def chk_omega_derived():
+    r"""D.QB.1.8 / T.QB.1.6: the parity involution is a composition, not a postulate.
+
+    The user ruling: derive the Weyl projector rather than declaring it. So
+    D.QB.1.8's Sema defines omega only as pair reversal composed with weight
+    conjugation -- the charge flip and the W^+-/W^- exchange must NOT appear
+    there as posited clauses -- and T.QB.1.6 proves both from the earlier
+    definitions: the charge is the endpoint-spin difference (D.QB.1.4), the
+    charged bosons are the su(2) combinations (D.QB.1.7) conjugated by the
+    Galois element (T.BT.2.3).
+    """
+    import pathlib, re
+    text = (pathlib.Path(__file__).resolve().parent.parent
+            / "data/corpus/qubitick_source.md").read_text(encoding="utf-8")
+    def body(bid):
+        m = re.search(r"^%s \[.*?\]$(.*?)(?=^[ADTM]\.)" % re.escape(bid), text, re.M | re.S)
+        return m.group(1) if m else None
+    d = body("D.QB.1.8")
+    t = body("T.QB.1.6")
+    if d is None or t is None:
+        return False, "D.QB.1.8 / T.QB.1.6 missing"
+    if r"\omega := \bigl( (p,q) \mapsto (q,p) \wedge z \mapsto z^* \bigr)" not in d:
+        return False, "omega is not the composition of pair reversal and weight conjugation"
+    if r"q_{\mathrm{EM}} \mapsto -q_{\mathrm{EM}}" in d or r"W^+ \leftrightarrow W^-" in d:
+        return False, "the charge flip / boson swap is still posited in D.QB.1.8's Sema"
+    if r"q_{\mathrm{EM}} \circ \omega = -q_{\mathrm{EM}}" not in t:
+        return False, "T.QB.1.6 does not state the derived charge flip"
+    if r"\omega(W^\pm) = W^\mp" not in t:
+        return False, "T.QB.1.6 does not state the derived boson exchange"
+    # the proof must rest on the endpoint-spin charge and the su(2) combination
+    for s in (r"q_{\mathrm{EM}}(c) := \tfrac{1}{2}\bigl( \sigma_{s(c)} - \sigma_{t(c)} \bigr)",
+              r"W^\pm := \tfrac{1}{\sqrt{2}}(W_1 \mp i W_2)",
+              r"[z \mapsto z^*, z \mapsto z^*] = 0"):
+        if s not in t:
+            return False, "missing proof ingredient: " + s[:50]
+    return True, ("omega := ((p,q)->(q,p)) o (z->z*); q_EM o omega = -q_EM and "
+                 "omega(W^pm) = W^mp are theorems from D.QB.1.4 / D.QB.1.7 / T.BT.2.3")
+check("T.QB.1.6 [omega derived, not declared]", chk_omega_derived,
+      blocks=['D.QB.1.8', 'T.QB.1.6', 'D.QB.1.4', 'D.QB.1.7', 'T.BT.2.3'])
