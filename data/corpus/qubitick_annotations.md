@@ -1348,6 +1348,18 @@ Every channel seals at the rung where its charge first exists. The neutrino seal
 
 ---
 
+**T.HD.9.9** $c,\Sigma_{\mathrm{B}},\varepsilon_{\mathrm{crit}},\varepsilon^{\mathrm{crit}}$ — **One Product** · Phys.
+
+Two blocks both call themselves the critical coupling: the running factor from the nuclear side, and the one built from the logarithm of four thirds. They are the same number when the product of site count, screening factor and coupling equals twice the lepton carrier dimension, and with that dimension at nine the product is eighteen. So the reciprocal of the sufficient bound is a hundred and forty-four, which is twenty-four times the crystal interior energy, and the exact threshold is 1.1067666 times that reciprocal. The hundred and forty-four is not chosen: it is eight times the product the mass ordering fixes.
+
+---
+
+**T.HD.9.10** $\Delta m_w,\varepsilon_{\mathrm{EM}},\varepsilon^{\mathrm{crit}}$ — **The Exact Threshold** · Phys.
+
+The mass ordering turns over where the product of site count, screening factor and coupling reaches 0.1383458, not at the eighth the earlier theorem offers. Both edges are exact rational comparisons: two thirds to the eighth exceeds eight, and two thirds to the fourth stays under thirty-two. The measured coupling gives a product of 0.1313523, which is above the eighth and below the exact threshold, so the eighth is sufficient and not necessary — and the distance still left before the ordering reverses is 5.05% of the threshold.
+
+---
+
 **T.HD.10.1** $\rho_{\mathrm{B}},J_Q^\nu,W_3$ — **Mass Dimension** · Phys.
 
 The tick scale carries dimension minus one half while the density is dimensionless, and the electromagnetic field and current then take the dimensions their own equation forces, the potential times the current being a half. The trinomial cube rewrites as a shifted sixth power, so the charge weight is the binomial row and the weights sum to sixty-four.

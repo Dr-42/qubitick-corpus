@@ -2378,6 +2378,27 @@ Proof:
 \partial_{\mathrm{c}}(\Sigma; C) = \emptyset &\implies \mathcal{C}(\Sigma; C) = 1 && [\text{T.FR.7.1}] \quad \blacksquare
 \end{aligned}
 
+T.HD.9.9 [c,\Sigma_{\mathrm{B}},\varepsilon_{\mathrm{crit}},\varepsilon^{\mathrm{crit}}]
+Stmt: \Bigl( \Sigma_{\mathrm{B}} = \ln 20 - \ln 15 \wedge \varepsilon_{\mathrm{crit}}(c) := \frac{\Sigma_{\mathrm{B}}}{6c\ln 2} \wedge \varepsilon^{\mathrm{crit}}(\mathcal{N},w,\mathsf{g}) := \frac{2 - \log_2 3}{3\mathcal{N}w\mathsf{g}} \Bigr) \implies \Bigl( \varepsilon_{\mathrm{crit}}(c) = \varepsilon^{\mathrm{crit}}(\mathcal{N},w,\mathsf{g}) \iff \mathcal{N}w\mathsf{g} = 2c \Bigr) \wedge \Bigl( \dim\mathcal{H}_c = 9 \wedge \mathcal{N}w\mathsf{g} = 2\dim\mathcal{H}_c \implies \mathcal{N}w\mathsf{g} = 18 \wedge \frac{1}{8\mathcal{N}w\mathsf{g}} = \frac{1}{144} = \frac{1}{24 E_{\mathrm{int}}^{\mathrm{cryst}}} \wedge \varepsilon^{\mathrm{crit}} = \frac{8(2 - \log_2 3)}{3}\cdot\frac{1}{8\mathcal{N}w\mathsf{g}} \Bigr)
+Proof:
+\[\begin{aligned}
+\ln 20 - \ln 15 = \ln\frac{4}{3} \wedge \log_2\frac{4}{3} = 2 - \log_2 3 &\implies \varepsilon_{\mathrm{crit}}(c) = \frac{2 - \log_2 3}{6c} && [\text{D.HD.6.1}, \text{T.HD.9.1}] \\
+\frac{2 - \log_2 3}{6c} = \frac{2 - \log_2 3}{3\mathcal{N}w\mathsf{g}} &\iff 3\mathcal{N}w\mathsf{g} = 6c \iff \mathcal{N}w\mathsf{g} = 2c && [\text{D.HD.6.1}, \text{T.HD.9.1}] \\
+\dim\mathcal{H}_c = 9 \wedge \mathcal{N}w\mathsf{g} = 2\cdot 9 = 18 &\implies 8\mathcal{N}w\mathsf{g} = 144 = 24\cdot 6 = 24 E_{\mathrm{int}}^{\mathrm{cryst}} && [\text{T.FR.5.1}, \text{T.HD.9.1}] \\
+\varepsilon^{\mathrm{crit}} = \frac{2 - \log_2 3}{3\mathcal{N}w\mathsf{g}} &= \frac{8(2 - \log_2 3)}{3}\cdot\frac{1}{8\mathcal{N}w\mathsf{g}} && [\text{T.HD.9.1}] \quad \blacksquare
+\end{aligned}
+\]
+
+T.HD.9.10 [\Delta m_w,\varepsilon_{\mathrm{EM}},\varepsilon^{\mathrm{crit}}]
+Stmt: \Bigl( \Delta m_w\mathfrak{h}_0 = \ln\frac{4}{3} - 3\mathcal{N}w\mathsf{g}\varepsilon_{\mathrm{EM}}\ln 2 \Bigr) \implies \Bigl( \Delta m_w > 0 \iff \mathcal{N}w\mathsf{g}\varepsilon_{\mathrm{EM}} < \frac{2 - \log_2 3}{3} \Bigr) \wedge \Bigl( \frac{1}{8} < \frac{2 - \log_2 3}{3} < \frac{5}{12} \Bigr) \wedge \Bigl( \mathcal{N}w\mathsf{g} = 18 \wedge \varepsilon_{\mathrm{EM}} = 0.00729735256 \implies \frac{1}{144} = 0.0069444444 < \varepsilon_{\mathrm{EM}} < 0.0076858796 = \frac{2 - \log_2 3}{3\cdot 18} \wedge \frac{1}{8} < 18\varepsilon_{\mathrm{EM}} = 0.1313523461 < 0.1383458331 = \frac{2 - \log_2 3}{3} \wedge \frac{18\varepsilon_{\mathrm{EM}}}{(2 - \log_2 3)/3} = 0.949449 \Bigr)
+Proof:
+\[\begin{aligned}
+\Delta m_w > 0 \iff \ln\frac{4}{3} > 3\mathcal{N}w\mathsf{g}\varepsilon_{\mathrm{EM}}\ln 2 &\iff \mathcal{N}w\mathsf{g}\varepsilon_{\mathrm{EM}} < \frac{\log_2\frac{4}{3}}{3} = \frac{2 - \log_2 3}{3} && [\text{T.HD.9.1}] \\
+8\log_2\frac{4}{3} > 3 \iff \Bigl(\frac{4}{3}\Bigr)^{8} = \frac{65536}{6561} > 8 \wedge 4\log_2\frac{4}{3} < 5 \iff \Bigl(\frac{4}{3}\Bigr)^{4} = \frac{256}{81} < 32 &\implies \frac{1}{8} < \frac{2 - \log_2 3}{3} < \frac{5}{12} && [\text{T.HD.9.1}, \text{T.HD.9.5}] \\
+\mathcal{N}w\mathsf{g} = 18 \wedge \frac{1}{8\mathcal{N}w\mathsf{g}} = \frac{1}{144} = 0.0069444444 < 0.00729735256 = \varepsilon_{\mathrm{EM}} &\implies \mathcal{N}w\mathsf{g}\varepsilon_{\mathrm{EM}} > \frac{1}{8} && [\text{T.HD.9.9}] \\
+18\varepsilon_{\mathrm{EM}} = 0.1313523461 < 0.1383458331 = \frac{2 - \log_2 3}{3} &\implies \Delta m_w > 0 \wedge \frac{18\varepsilon_{\mathrm{EM}}}{(2 - \log_2 3)/3} = 0.949449 && [\text{T.HD.9.1}, \text{T.HD.9.9}] \quad \blacksquare
+\end{aligned}
+
 D.HD.10.1 [G_{\mathrm{corr}},w_{\mathrm{mat}}^{\mathrm{fam}}]
 Type: a, G_{\mathrm{corr}}, p_i, u_i, R_u, S_p, w_{\mathrm{mat}}^{\mathrm{fam}} \in \mathbb{R}
 Sema: a := \tfrac{1}{2}\mathcal{N} w \varepsilon_{\mathrm{EM}} Q^2 \wedge G_{\mathrm{corr}} := G_E(1 + a\mathsf{g}) \wedge \forall i \in \{1,2,3\} : \bigl( p_i := 1 - 4\varepsilon_i \wedge u_i := 4\varepsilon_i \bigr) \wedge R_u := \prod_{i=1}^{3} u_i \wedge S_p := \sum_{i=1}^{3} p_i \wedge w_{\mathrm{mat}}^{\mathrm{fam}} := \frac{S_p}{3(1 - R_u)}
