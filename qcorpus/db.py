@@ -13,6 +13,8 @@ Tables:
     field_token   the ordered token list of each field, with its `sp` flag
     citation      every dependency, internal (`block`) or external (`tag`)
     tag           the external-methods register
+    symbol_master one row per distinct declared symbol, its declarer, and its
+                  plain meaning — the symbol master table, derived at ingest
 """
 
 import sqlite3
@@ -75,6 +77,16 @@ CREATE TABLE citation (
     literal     TEXT NOT NULL,
     PRIMARY KEY (block_id, field, row, ord)
 );
+
+CREATE TABLE symbol_master (
+    symbol    TEXT PRIMARY KEY,
+    declarer  TEXT NOT NULL REFERENCES block(id),
+    meaning   TEXT NOT NULL,
+    strata    TEXT NOT NULL,
+    ord       INTEGER NOT NULL
+);
+CREATE INDEX symbol_master_declarer ON symbol_master(declarer);
+CREATE INDEX symbol_master_strata   ON symbol_master(strata);
 
 CREATE INDEX field_token_vocab ON field_token(token_id);
 CREATE INDEX citation_target   ON citation(target);

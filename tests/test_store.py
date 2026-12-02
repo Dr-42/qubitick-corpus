@@ -16,7 +16,7 @@ def build():
 
 def fingerprint(conn):
     out = {}
-    for t in ("block", "field", "token", "field_token", "citation"):
+    for t in ("block", "field", "token", "field_token", "citation", "symbol_master"):
         rows = conn.execute(f"SELECT * FROM {t}").fetchall()
         out[t] = sorted(tuple(r) for r in rows)
     return out
@@ -73,6 +73,24 @@ class TestParity(unittest.TestCase):
         # and DOI strings, and two letter runs only their proofs write: gH, gx.
         # a citation names its ids one at a time, so no span literal is a token.
         self.assertEqual(n, 1157)
+
+    def test_symbol_master_is_complete(self):
+        """One row per distinct declared symbol, every one with a plain meaning."""
+        n = self.conn.execute("SELECT count(*) FROM symbol_master").fetchone()[0]
+        self.assertEqual(n, 515)
+        blank = self.conn.execute(
+            "SELECT count(*) FROM symbol_master WHERE meaning = ''").fetchone()[0]
+        self.assertEqual(blank, 0)
+        # every declarer is an axiom or a definition
+        bad = self.conn.execute(
+            "SELECT count(*) FROM symbol_master sm JOIN block b ON b.id = sm.declarer"
+            " WHERE b.kind NOT IN ('A','D')").fetchone()[0]
+        self.assertEqual(bad, 0)
+        # the mass is the only bare-m symbol, per the mass relabel ruling
+        from qcorpus import db as _db
+        bare = self.conn.execute(
+            "SELECT symbol FROM symbol_master WHERE symbol = 'm'").fetchall()
+        self.assertEqual([tuple(r) for r in bare], [])  # no bare-m declared symbol
 
 
 if __name__ == "__main__":

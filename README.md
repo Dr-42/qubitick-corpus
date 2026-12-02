@@ -118,16 +118,16 @@ proof* rests on `T.BO.4.3`". 2157 rows over 1392 distinct pairs.
 
 **Symbols.** A citation is written only inside a `Proof:`, and a definition has no
 proof, so a definition can never emit one: the citation graph therefore ends at every
-definition (133 terminal nodes — the 6 axioms and all 127 definitions). The blocks do
+definition (136 terminal nodes — the 6 axioms and all 130 definitions). The blocks do
 declare their symbols in the header, so the missing edges are recoverable: a field that
 contains an earlier block's declared symbol is using that block. `qcorpus/symbols.py`
 derives them, under three stated rules — an axiom or a definition declares a symbol
 while a theorem or a method only names one; a symbol matches token-exactly and
-contiguously; a redeclared symbol resolves to the nearest earlier declarer. 8056 symbol
-edges over 3841 pairs.
+contiguously; a redeclared symbol resolves to the nearest earlier declarer. 8296 symbol
+edges over 3955 pairs.
 
-The sets are **not nested** — 995 pairs are citation-only, 3474 are symbol-only — so
-the dependency graph is their union: **4836 pairs**, and the grounding invariants are
+The sets are **not nested** — 1011 pairs are citation-only, 3574 are symbol-only — so
+the dependency graph is their union: **4966 pairs**, and the grounding invariants are
 stated over it.
 
     roots                     A.1, A.2 (2 of 413 blocks)
@@ -193,7 +193,7 @@ rows, emit, run the tests -- and an edit over the wire would skip the gate that 
 
 Pinned counts live in `tests/test_store.py`: 2157 internal citation rows, 0 tag
 rows, 1157 vocabulary tokens; and in `tests/test_grounding.py`: 1392 citation pairs,
-3841 symbol pairs, 4836 in the union, 3474 symbol-only and 995 citation-only, roots
+3955 symbol pairs, 4966 in the union, 3574 symbol-only and 1011 citation-only, roots
 `A.1` and `A.2`, 413 blocks reaching an atom, 130 definitions with an edge. Change them deliberately, with the corpus. A citation
 names its ids one at a time; a span literal is refused by a test, because a span
 expands against reading order, so a block inserted inside it would join the

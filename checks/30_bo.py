@@ -1167,12 +1167,12 @@ def chk_bo81():
     body = _block_body(text, "D.BO.8.1")
     if body is None:
         return False, "D.BO.8.1 missing"
-    for want in [r"m_{(A)}^2 := \operatorname{pole}\bigl(Z_n^{(A)}\bigr)",
+    for want in [r"\mu_{(A)}^2 := \operatorname{pole}\bigl(Z_n^{(A)}\bigr)",
                  r"\varrho_A := \dim_{\mathbb{R}} \mathcal{K}^{(A)}",
                  r"\mathfrak{D}_{\mathrm{yn}} := \bigl\{ A \in \mathfrak{I}_{\mathbf{F}} : F^{(A)}_{\mu\nu} \not\equiv 0 \bigr\}",
-                 r"\mathrm{rg}_A := \frac{1}{m_{(A)}}",
-                 r"m_{(\mathrm{EM})} := m_A",
-                 r"\mathrm{Prop}_\infty(A) :\iff \bigl( m_{(A)}^2 = 0 \wedge \varrho_A = 1 \wedge A \in \mathfrak{D}_{\mathrm{yn}} \bigr)"]:
+                 r"\mathrm{rg}_A := \frac{1}{\mu_{(A)}}",
+                 r"\mu_{(\mathrm{EM})} := M_A",
+                 r"\mathrm{Prop}_\infty(A) :\iff \bigl( \mu_{(A)}^2 = 0 \wedge \varrho_A = 1 \wedge A \in \mathfrak{D}_{\mathrm{yn}} \bigr)"]:
         if want not in body:
             return False, f"the block does not state {want!r}"
 
@@ -1320,8 +1320,8 @@ def chk_bo83():
         return False, "T.BO.8.2 missing"
     for want in [r"\{ A : \mathrm{Prop}_\infty(A) \bigr\} = \{ \mathrm{EM} \}",
                  r"\varrho_{\mathrm{S}} = 8",
-                 r"m_{(\mathrm{W})}^2 > 0",
-                 r"m_{(\mathrm{H})}^2 > 0",
+                 r"\mu_{(\mathrm{W})}^2 > 0",
+                 r"\mu_{(\mathrm{H})}^2 > 0",
                  r"D^+, D^- \notin \mathfrak{D}_{\mathrm{yn}}",
                  r"\varrho_G = 5"]:
         if want not in body:
@@ -1384,7 +1384,7 @@ def chk_bo84():
     body = _block_body(text, "T.BO.8.3")
     if body is None:
         return False, "T.BO.8.3 missing"
-    for want in [r"N_{\mathrm{pol}}(A) := \dim\bigl( k^\perp / \operatorname{span}\{k\} \bigr) = 4 - 1 - \mathbf{1}_{m_{(A)} = 0}",
+    for want in [r"N_{\mathrm{pol}}(A) := \dim\bigl( k^\perp / \operatorname{span}\{k\} \bigr) = 4 - 1 - \mathbf{1}_{\mu_{(A)} = 0}",
                  r"N_{\mathrm{pol}}(\mathrm{EM}) = N_{\mathrm{pol}}(\mathrm{S}) = 2",
                  r"N_{\mathrm{pol}}(\mathrm{W}) = N_{\mathrm{pol}}(\mathrm{H}) = 3",
                  r"N_{\mathrm{pol}}(\mathrm{EM})\,\varrho_{\mathrm{EM}} = 2"]:

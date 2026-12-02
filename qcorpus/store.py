@@ -16,6 +16,7 @@ from qcorpus.corpus import parse, FIELD_ORDER
 from qcorpus.tokenize import tokenize
 from qcorpus.classify import classify
 from qcorpus.citations import resolve_span
+from qcorpus.symbols import _split_top, DECLARES
 
 __all__ = ["ingest", "emit", "read_annotations"]
 
@@ -123,11 +124,38 @@ def ingest(conn, markdown_path, annotations_path=None):
                     " VALUES (?,?,?,?,?,?,?)",
                     (b.id, fname, t["row"], k, "tag", t["tag"], t["tag"]))
                 ntag += 1
+    nsym = ingest_symbols(conn, ordered, ranked, ann)
     conn.commit()
     return {"blocks": len(ranked), "tokens": ntok, "citations": ncite, "tags": ntag,
-            "annotated": len(ann), "parts": len(paths),
+            "symbols": nsym, "annotated": len(ann), "parts": len(paths),
             "duplicate_identical": part_stats["duplicate_identical"],
             "conflicts": part_stats["conflicts"]}
+
+
+def ingest_symbols(conn, ordered, ranked, ann):
+    """Fill symbol_master: one row per distinct declared symbol.
+
+    An axiom or a definition declares a symbol; a theorem or a method only names
+    one. A redeclaration does not re-enter — the earliest declarer is the entry,
+    and its annotation name is the symbol's plain meaning, so the table is the
+    master list of what each symbol means.
+    """
+    conn.execute("DELETE FROM symbol_master")
+    seen = {}
+    for ord_, b in enumerate(ranked):
+        if b.kind not in DECLARES:
+            continue
+        name = ann.get(b.id, (None, None, None))[0] or ""
+        for s in _split_top(b.symbol):
+            key = tuple(t.text for t in tokenize(s))
+            if key in seen:
+                continue
+            seen[key] = (s, b.id, name, b.strata or "AX", ord_)
+    for s, bid, name, strata, ord_ in seen.values():
+        conn.execute(
+            "INSERT OR IGNORE INTO symbol_master (symbol, declarer, meaning, strata, ord)"
+            " VALUES (?,?,?,?,?)", (s, bid, name, strata, ord_))
+    return len(seen)
 
 
 def emit(conn):

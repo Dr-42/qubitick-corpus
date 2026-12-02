@@ -80,9 +80,11 @@ FIELD_LABEL = {"Stmt": "Statement", "Type": "Type", "Sema": "Semantics",
 PREAMBLE = r"""\documentclass[10pt,twoside,fleqn,openany]{book}
 \usepackage[a4paper,top=20mm,bottom=22mm,left=21mm,right=21mm,headheight=14pt]{geometry}
 \usepackage{amsmath,amssymb,mathtools}
+\usepackage{array}
 \usepackage{xcolor}
 \usepackage{fancyhdr}
 \usepackage{needspace}
+\usepackage{longtable}
 \usepackage[hidelinks,bookmarks=true,bookmarksnumbered=false]{hyperref}
 \allowdisplaybreaks[2]
 
@@ -807,8 +809,48 @@ def build_tex(conn, widths):
         for doi, n in sorted(ref_number.items(), key=lambda kv: kv[1]):
             out.append("\\bibentry{%d}{%s}" % (n, format_reference(refs[doi])))
 
+    out.append(symbol_master_tex(conn))
+
     out.append("\n\\end{document}\n")
     return "\n".join(out)
+
+
+def symbol_master_tex(conn):
+    """The Symbol Master Table: every declared symbol, what it means, and who
+    declares it, set as a long table grouped by stratum, after the references."""
+    rows = conn.execute(
+        "SELECT symbol, declarer, meaning, strata FROM symbol_master"
+        " ORDER BY ord").fetchall()
+    if not rows:
+        return ""
+
+    lines = [
+        "\n\\clearpage\\chapter*{Symbol Master Table}\n",
+        r"\addcontentsline{toc}{chapter}{Symbol Master Table}",
+        r"\markboth{Symbol Master Table}{Symbol Master Table}",
+        r"\vspace{-2mm}{\sffamily\scriptsize\color{black!55}"
+        r"every symbol an axiom or a definition declares, with its meaning —"
+        r" the declarer's annotation name}"
+        r"\par\vspace{3.5mm}",
+        r"\begingroup\scriptsize\setlength{\tabcolsep}{6pt}",
+        r"\begin{longtable}{@{}>{\raggedright}p{0.28\linewidth}>{\raggedright}p{0.15\linewidth}p{0.50\linewidth}@{}}",
+        r"\hline",
+        r"\textbf{Symbol} & \textbf{Declarer} & \textbf{Meaning}\\",
+        r"\hline",
+        r"\endhead",
+        r"\endlastfoot",
+    ]
+    cur = None
+    for sym, dec, meaning, strata in rows:
+        if strata != cur:
+            cur = strata
+            label = {"AX": "Axioms"}.get(strata, strata)
+            lines.append(r"\multicolumn{3}{l}{\sffamily\bfseries %s}\\[1.2mm]\hline"
+                         % tex_escape(label))
+        lines.append("$%s$ & \\texttt{%s} & %s\\\\" % (sym, dec, tex_escape(meaning or "")))
+        lines.append(r"\hline")
+    lines.append(r"\end{longtable}\endgroup")
+    return "\n".join(lines)
 
 
 def compile_pdf(tex_path, out_dir):
