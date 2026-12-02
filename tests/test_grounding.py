@@ -11,6 +11,7 @@ grounding invariants over the union, pinned like the counts in `test_store.py`:
 * all 125 definitions have an edge, and no definition emits a citation
 * the two edge sets are not nested, so the union is neither one alone
 * the union is forward-only, so it stays acyclic
+* a styled capital used in a formal field is declared by some header
 """
 import os
 import sys
@@ -60,7 +61,7 @@ class TestGrounding(unittest.TestCase):
         self.assertEqual(self.ground["symbol_pairs"], 3931)
         self.assertEqual(self.ground["citation_pairs"], 1386)
         self.assertEqual(self.ground["union_pairs"], 4937)
-        self.assertEqual(len(self.syms), 8243)
+        self.assertEqual(len(self.syms), 8246)
 
     # -------------------------------------------------------------- invariants
     def test_the_only_roots_are_the_two_atoms(self):
@@ -119,6 +120,48 @@ class TestGrounding(unittest.TestCase):
         for src, tgt in self.cites:
             cited_only.setdefault(src, set()).add(tgt)
         self.assertFalse("A.2" in cited_only.get("T.IT.6.2", ()))
+
+    # --------------------------------------------------- named, and never declared
+    # The edge set makes an edge only where some declarer claims the token, so a
+    # symbol the corpus names and no header introduces is grounded nowhere -- and
+    # nothing fails, because the missing edge is silence, not an error. That is
+    # how `\mathsf{K}` survived: T.BO.9.3's last proof row asserts
+    # `\mathsf{U} = \exp(\theta\mathsf{K})` and cites D.BO.6.1, which stated
+    # neither the symbol nor the equation, and every invariant stayed green.
+    #
+    # The check is a ratchet. The set below is debt older than the check: styled
+    # capitals used in a formal field that no header declares. It is frozen rather
+    # than fixed, and it may only shrink -- a symbol declared since must be deleted
+    # from it, and a new one fails.
+    UNDECLARED_CAPITALS = frozenset({
+        r"\mathbf{S}", r"\mathsf{E}",
+        r"\mathcal{O}", r"\mathcal{Q}", r"\mathcal{X}", r"\mathcal{Y}", r"\mathcal{Z}",
+        r"\mathfrak{I}", r"\mathfrak{S}", r"\mathfrak{T}",
+        r"\mathbb{E}", r"\mathbb{I}", r"\mathbb{N}", r"\mathbb{P}", r"\mathbb{S}",
+        r"\mathbb{T}", r"\mathbb{V}",
+    })
+
+    def test_no_new_undeclared_styled_capital(self):
+        """A name the corpus uses must be a name some header introduces."""
+        und = symbols.undeclared_capitals(self.blocks)
+        got = frozenset(und)
+        self.assertEqual(sorted(got - self.UNDECLARED_CAPITALS), [],
+                         "named in a field, declared by no header")
+        self.assertEqual(sorted(self.UNDECLARED_CAPITALS - got), [],
+                         "declared since; shrink UNDECLARED_CAPITALS")
+
+    def test_the_generator_is_declared(self):
+        """The defect this check was written for: K is introduced by D.BO.6.1."""
+        und = symbols.undeclared_capitals(self.blocks)
+        self.assertNotIn(r"\mathsf{K}", und)
+        self.assertNotIn(r"\mathsf{A}", und)
+        self.assertNotIn(r"\mathsf{Q}", und)
+        decl = {tuple(t.text for t in symbols.tokenize(s))
+                for s in symbols.declared(self.by_id["D.BO.6.1"])}
+        self.assertIn((r"\mathsf", "{", "K", "}"), decl)
+        sema = dict(self.by_id["D.BO.6.1"].fields)["Sema"]
+        self.assertIn(r"\mathsf{U} := \exp\bigl(\theta\,\mathsf{K}\bigr)", sema)
+        self.assertIn(r"\bigl[\mathsf{K}, \mathbf{F}\bigr] \neq 0", sema)
 
 
 if __name__ == "__main__":
