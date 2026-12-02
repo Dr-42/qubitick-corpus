@@ -1511,6 +1511,34 @@ The neutron and the proton differ by discriminant, not by size. At one neutron a
 
 The beta-decay mass split has the same characteristic polynomial as the proton's mass matrix, and the reason is exact: the matrix that carries one to the other is a symmetric involution with unit square, determinant minus one and zero trace — a reflection, not a rotation. It is normalised by the inverse square root of five, which is unavoidable between two isospectral Hermitian matrices with that discriminant. So the golden pair is not the proton's private spectrum; the decay split carries the same one.
 
+**D.IT.7.1** $a_v,a_a,a_c,a_s,\varrho_{\mathrm{nuc}}$ — **Chain Coefficients** · Phys.
+
+The four coefficients of the binding chain are one bit, one nat, one boundary pair and one surface share, none of them fitted. The volume coefficient is a sixth of a bit per nucleon — the vacuum negentropy converted at one electron-mass unit — and the asymmetry coefficient is the same sixth as a nat, so their ratio is bits over nats. The boundary coefficient is three fifths of the electromagnetic coupling over the nucleon radius, and the surface coefficient is the volume one in twenty-six parts larger, one channel of the twenty-six. The radius itself is no longer measured: it is twenty-six forty-fifths of the fundamental length over the natural logarithm of two, a derived quantity.
+
+**D.IT.7.2** $\mathcal{E}_{\mathrm{nuc}},\mathcal{E}_0,\varphi_{\mathrm{nuc}},b_0,b_N,b_Z,b_p,d_N,d_Z,p_{\mathrm{EM}},m_{\mathrm{pole}}$ — **Binding Chain** · Phys.
+
+The nuclear binding is the volume, asymmetry, boundary and surface skeleton weighted by one overall scale, then corrected by the dilution of the neutron and proton columns and the proton electromagnetic column. The skeleton is written in counts: mass number is the sum of the two counts, the asymmetry is the squared difference over the sum, and the boundary pairs sit over the cube root of the sum. The binding phase is the chain over the pole mass, and the pole mass is the only place a length enters the mass — the natural logarithm of the maximal strand count over the fundamental length.
+
+**D.IT.7.3** $W_{3m},\Delta S_{\mathrm{mix}}$ — **Composite Multiplicity** · Math.
+
+The composite nucleus splits into the binomially weighted free multiplicities, and the entropy of mixing is the logarithm of that weight over the separated free multiplicities — the binomially selected log-multiplicity, exactly the logarithm of the binomial.
+
+**T.IT.7.1** $a_v,a_a,a_c,a_s,\varrho_{\mathrm{nuc}}$ — **Three Ratios** · Math.
+
+The asymmetry coefficient over the volume coefficient is one over the natural logarithm of two — bits to nats — and the surface coefficient over the volume one is twenty-seven twenty-sixths, one more than the reciprocal of the dimension of the sector frame. The boundary coefficient over the surface one is six electromagnetic couplings, which is the interior energy times the coupling. And the two instruments agree on one price: six times the volume coefficient over the logarithm of two is six times the asymmetry coefficient, the reciprocal of the fundamental length.
+
+**T.IT.7.2** $a_v,a_a,a_c,a_s,\mathcal{E}_0,\varrho_{\mathrm{nuc}}$ — **Information Units** · Phys.
+
+Six fundamental lengths make one bit and one nat: six times the length times the volume coefficient is the logarithm of two, and six times it times the asymmetry coefficient is one. The skeleton read in information units is the volume in bits, the asymmetry in nats, and the boundary pairs and the surface layer each carrying their coupling- and share-weighted units. The Newtonian potential of the nucleus is the surface share raised to two thirds of the mass number, up to the derived radius.
+
+**T.IT.7.3** $m_{\mathrm{pole}},\varphi_{\mathrm{nuc}},\mathcal{E}_{\mathrm{nuc}}$ — **Pole Mass and Drip-Line Phase** · Phys.
+
+The pole mass times the fundamental length is the logarithm of the maximal strand count, six bits and the neutral multiplicity, and at the interior energy six it is the reference rest mass. The binding phase is dimensionless, and its maximum across the chart sits below two pi thirds — which is four pi over the interior energy — by five point four four parts in ten thousand: the drip line is a phase bound.
+
+**T.IT.7.4** $W_{3m},\Delta S_{\mathrm{mix}}$ — **Entropy of Mixing** · Math.
+
+The entropy of mixing is exactly the logarithm of the binomial coefficient of the mass number over the proton count: the composite's free multiplicities and the separated ones cancel to the selection alone. And the weight of the three-strand floor at zero and one charge is the six-pick-three and six-pick-four binomial — twenty and fifteen.
+
 ---
 
 ## AT — Atomic Strata: Strata 5 at Era 2

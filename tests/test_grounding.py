@@ -45,7 +45,7 @@ class TestGrounding(unittest.TestCase):
     def test_the_citation_graph_ends_at_every_definition(self):
         """The reason this module exists: a definition has no Proof to cite from."""
         defs = [bid for bid in self.order if self.by_id[bid].kind == "D"]
-        self.assertEqual(len(defs), 130)
+        self.assertEqual(len(defs), 133)
         citing = {r["src"] for r in self.rows if r["kind"] == "block"}
         self.assertEqual([d for d in defs if d in citing], [])
 
@@ -56,19 +56,19 @@ class TestGrounding(unittest.TestCase):
         self.assertEqual(backwards, [])
 
     def test_the_two_edge_sets_are_not_nested(self):
-        self.assertEqual(self.ground["symbol_only"], 3574)
-        self.assertEqual(self.ground["citation_only"], 1011)
-        self.assertEqual(self.ground["symbol_pairs"], 3955)
-        self.assertEqual(self.ground["citation_pairs"], 1392)
-        self.assertEqual(self.ground["union_pairs"], 4966)
-        self.assertEqual(len(self.syms), 8296)
+        self.assertEqual(self.ground["symbol_only"], 3627)
+        self.assertEqual(self.ground["citation_only"], 1020)
+        self.assertEqual(self.ground["symbol_pairs"], 4013)
+        self.assertEqual(self.ground["citation_pairs"], 1406)
+        self.assertEqual(self.ground["union_pairs"], 5033)
+        self.assertEqual(len(self.syms), 8429)
 
     # -------------------------------------------------------------- invariants
     def test_the_only_roots_are_the_two_atoms(self):
         self.assertEqual(self.ground["roots"], ["A.1", "A.2"])
 
     def test_no_definition_is_a_hole(self):
-        self.assertEqual(self.ground["definitions_with_edge"], 130)
+        self.assertEqual(self.ground["definitions_with_edge"], 133)
         hollow = [bid for bid in self.order
                   if self.by_id[bid].kind == "D"
                   and not any(src == bid for src, _ in self.union)]
@@ -76,7 +76,7 @@ class TestGrounding(unittest.TestCase):
 
     def test_every_block_reaches_an_atom(self):
         self.assertEqual(self.ground["unreached"], [])
-        self.assertEqual(len(self.ground["reaching"]), 413)
+        self.assertEqual(len(self.ground["reaching"]), 420)
 
     def test_a_symbol_resolves_to_the_nearest_earlier_declarer(self):
         """A redeclared symbol points at the definition in force, not the first one."""

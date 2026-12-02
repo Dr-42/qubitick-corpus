@@ -3200,3 +3200,51 @@ U_\beta^{\mathrm{T}} U_\beta = \tfrac{1}{5}\begin{pmatrix} 5 & 0 \\ 0 & 5 \end{p
 U_\beta M_{\mathrm{nuc}}(0,1) U_\beta = \tfrac{1}{5}\begin{pmatrix} 2 & 1 \\ 1 & -2 \end{pmatrix}\begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix}\begin{pmatrix} 2 & 1 \\ 1 & -2 \end{pmatrix} = \begin{pmatrix} 1 & -1 \\ -1 & 0 \end{pmatrix} &= \Delta M_\beta && [\text{T.IT.6.2}, \text{M.BT.3.1}] \\
 \operatorname{charpoly}(\Delta M_\beta) = \operatorname{charpoly}(M_{\mathrm{nuc}}(0,1)) \implies \operatorname{spec}\Delta M_\beta = \operatorname{spec} M_{\mathrm{nuc}}(0,1) = \{\varphi_{\mathrm{g}}, -1/\varphi_{\mathrm{g}}\} && [\text{T.IT.6.3}] \quad \blacksquare
 \end{aligned}
+
+D.IT.7.1 [a_v,a_a,a_c,a_s,\varrho_{\mathrm{nuc}}]
+Type: a_v, a_a, a_c, a_s, \varrho_{\mathrm{nuc}} \in \mathbb{R}_{>0} \wedge \varepsilon_{\mathrm{EM}} > 0 \wedge \mathfrak{h}_0 > 0
+Sema: a_v := \frac{\ln 2}{6\,\mathfrak{h}_0} \wedge a_a := \frac{1}{6\,\mathfrak{h}_0} \wedge a_c := \frac{3\,\varepsilon_{\mathrm{EM}}}{5\,\varrho_{\mathrm{nuc}}} \wedge a_s := a_v\Bigl(1 + \frac{1}{26}\Bigr) \wedge \varrho_{\mathrm{nuc}} := \frac{26}{45}\,\frac{\mathfrak{h}_0}{\ln 2} \wedge \bigl( [a_v] = [a_a] = [a_c] = [a_s] = +\tfrac{1}{2} \wedge [\varrho_{\mathrm{nuc}}] = -\tfrac{1}{2} \bigr)
+
+D.IT.7.2 [\mathcal{E}_{\mathrm{nuc}},\mathcal{E}_0,\varphi_{\mathrm{nuc}},b_0,b_N,b_Z,b_p,d_N,d_Z,p_{\mathrm{EM}},m_{\mathrm{pole}}]
+Type: \mathcal{E}_{\mathrm{nuc}}, \mathcal{E}_0, \varphi_{\mathrm{nuc}} : \tau_+ \times \tau_+ \to \mathbb{R} \wedge b_0, b_N, b_Z, b_p \in \mathbb{R} \wedge d_N, d_Z, p_{\mathrm{EM}} : \tau_+ \times \tau_+ \to \mathbb{R}_{>0} \wedge m_{\mathrm{pole}} \in \mathbb{R}_{>0}
+Sema: \mathcal{E}_0(N,Z) := a_v (N+Z) \,-\, a_a\, \frac{(N-Z)^2}{N+Z} \,-\, a_c\, \frac{Z(Z-1)}{(N+Z)^{1/3}} \,-\, a_s\, (N+Z)^{2/3} \wedge \mathcal{E}_{\mathrm{nuc}}(N,Z) := b_0\, \mathcal{E}_0(N,Z) \,-\, b_N \ln d_N(N,Z) \,-\, b_Z \ln d_Z(N,Z) \,+\, b_p\, p_{\mathrm{EM}}(N,Z) \wedge \varphi_{\mathrm{nuc}}(N,Z) := \frac{\mathcal{E}_{\mathrm{nuc}}(N,Z)}{m_{\mathrm{pole}}} \wedge m_{\mathrm{pole}} := \frac{\ln 1280}{\mathfrak{h}_0} \wedge \bigl( [\mathcal{E}_{\mathrm{nuc}}] = [\mathcal{E}_0] = +\tfrac{1}{2} \wedge [\varphi_{\mathrm{nuc}}] = 0 \bigr)
+
+D.IT.7.3 [W_{3m},\Delta S_{\mathrm{mix}}]
+Type: W_{3m} : \tau_+ \times \tau_+ \to \mathbb{R}_{>0} \wedge \Delta S_{\mathrm{mix}} : \tau_+ \times \tau_+ \to \mathbb{R}
+Sema: W_{3m}(m,Q) := \binom{m}{Q}\, 15^Q\, 20^{m-Q} \wedge \Delta S_{\mathrm{mix}}(N,Z) := \ln W_{3m}(N{+}Z, Z) \,-\, N\ln 20 \,-\, Z\ln 15
+
+T.IT.7.1 [a_v,a_a,a_c,a_s,\varrho_{\mathrm{nuc}}]
+Stmt: \Bigl( \frac{a_a}{a_v} = \frac{1}{\ln 2} \Bigr) \wedge \Bigl( \frac{a_s}{a_v} = \frac{27}{26} \Bigr) \wedge \Bigl( \frac{a_c}{a_s} = 6\,\varepsilon_{\mathrm{EM}} \Bigr) \wedge \Bigl( \frac{6\,a_v}{\ln 2} = 6\,a_a = \frac{1}{\mathfrak{h}_0} \Bigr) \wedge \Bigl( E_{\mathrm{int}} = 6 \implies \frac{a_c}{a_s} = E_{\mathrm{int}}\, \varepsilon_{\mathrm{EM}} \Bigr)
+Proof:
+\[\begin{aligned}
+\frac{a_a}{a_v} = \frac{1/(6\mathfrak{h}_0)}{\ln 2/(6\mathfrak{h}_0)} = \frac{1}{\ln 2} && [\text{D.IT.7.1}, \text{M.FR.1.1}] \\
+\frac{a_s}{a_v} = 1 + \frac{1}{26} = \frac{27}{26} && [\text{D.IT.7.1}, \text{M.QB.2.2}] \\
+\frac{a_c}{a_s} = \frac{3\,\varepsilon_{\mathrm{EM}}}{5\,\varrho_{\mathrm{nuc}}}\, \frac{6\,\mathfrak{h}_0}{\ln 2}\, \frac{26}{27} \wedge \varrho_{\mathrm{nuc}} = \frac{26\,\mathfrak{h}_0}{45\ln 2} &\implies \frac{a_c}{a_s} = \frac{3\cdot 6\cdot 26\cdot 45\ln 2}{5\cdot 27\cdot 26\,\mathfrak{h}_0\,\ln 2}\, \varepsilon_{\mathrm{EM}} = \frac{3\cdot 6\cdot 45}{5\cdot 27}\,\varepsilon_{\mathrm{EM}} = 6\,\varepsilon_{\mathrm{EM}} && [\text{D.IT.7.1}, \text{M.FR.1.1}] \\
+\frac{6\,a_v}{\ln 2} = \frac{6\ln 2}{6\mathfrak{h}_0\,\ln 2} = \frac{1}{\mathfrak{h}_0} = \frac{6}{6\mathfrak{h}_0} = 6\,a_a && [\text{D.IT.7.1}, \text{M.FR.1.1}] \quad \blacksquare
+\end{aligned}\]
+
+T.IT.7.2 [a_v,a_a,a_c,a_s,\mathcal{E}_0,\varrho_{\mathrm{nuc}}]
+Stmt: \Bigl( 6\,\mathfrak{h}_0\, a_v = \ln 2 \Bigr) \wedge \Bigl( 6\,\mathfrak{h}_0\, a_a = 1 \Bigr) \wedge \Bigl( 6\,\mathfrak{h}_0\, \mathcal{E}_0(N,Z) = \ln 2\,(N+Z) \,-\, \frac{(N-Z)^2}{N+Z} \,-\, 6\,\mathfrak{h}_0\, a_c\, \frac{Z(Z-1)}{(N+Z)^{1/3}} \,-\, 6\,\mathfrak{h}_0\, a_s\, (N+Z)^{2/3} \Bigr) \wedge \Bigl( \Phi_{\mathrm{N}} = \frac{3(N+Z)\,\mathfrak{h}_0}{2\,\varrho_{\mathrm{nuc}}\,(N+Z)^{1/3}} \implies \Phi_{\mathrm{N}} = \frac{3\,\mathfrak{h}_0}{2\,\varrho_{\mathrm{nuc}}}\, (N+Z)^{2/3} \Bigr)
+Proof:
+\[\begin{aligned}
+6\,\mathfrak{h}_0\, a_v = \frac{6\mathfrak{h}_0\,\ln 2}{6\mathfrak{h}_0} = \ln 2 \;\wedge\; 6\,\mathfrak{h}_0\, a_a = \frac{6\mathfrak{h}_0}{6\mathfrak{h}_0} = 1 && [\text{D.IT.7.1}, \text{M.FR.1.1}] \\
+6\,\mathfrak{h}_0\, \mathcal{E}_0(N,Z) = 6\mathfrak{h}_0 a_v (N+Z) \,-\, 6\mathfrak{h}_0 a_a \frac{(N-Z)^2}{N+Z} \,-\, 6\mathfrak{h}_0 a_c \frac{Z(Z-1)}{(N+Z)^{1/3}} \,-\, 6\mathfrak{h}_0 a_s (N+Z)^{2/3} && [\text{D.IT.7.2}, \text{M.FR.1.1}] \\
+\frac{3(N+Z)\,\mathfrak{h}_0}{2\,\varrho_{\mathrm{nuc}}\,(N+Z)^{1/3}} = \frac{3\mathfrak{h}_0}{2\varrho_{\mathrm{nuc}}}\, (N+Z)^{1 - 1/3} = \frac{3\,\mathfrak{h}_0}{2\,\varrho_{\mathrm{nuc}}}\, (N+Z)^{2/3} && [\text{D.IT.7.1}, \text{M.FR.1.1}] \quad \blacksquare
+\end{aligned}\]
+
+T.IT.7.3 [m_{\mathrm{pole}},\varphi_{\mathrm{nuc}},\mathcal{E}_{\mathrm{nuc}}]
+Stmt: \Bigl( m_{\mathrm{pole}}\,\mathfrak{h}_0 = \ln 1280 \Bigr) \wedge \Bigl( \ln 1280 = 6\ln 2 + \ln 20 \Bigr) \wedge \Bigl( E_{\mathrm{int}} = 6 \implies m_{\mathrm{pole}} = \mu_{\mathrm{rest}}^{\mathrm{ref}}(0) \Bigr) \wedge \Bigl( E_{\mathrm{int}} = 6 \wedge \varphi_{\max} = 2.093256 \implies \varphi_{\max} < \frac{4\pi}{E_{\mathrm{int}}} = \frac{2\pi}{3} = 2.0943951 \Bigr)
+Proof:
+\[\begin{aligned}
+m_{\mathrm{pole}}\,\mathfrak{h}_0 = \frac{\ln 1280}{\mathfrak{h}_0}\,\mathfrak{h}_0 = \ln 1280 \;\wedge\; \ln 1280 = \ln(2^6 \cdot 20) = 6\ln 2 + \ln 20 && [\text{D.IT.7.2}, \text{M.QB.2.2}] \\
+E_{\mathrm{int}} = 6 \implies \mu_{\mathrm{rest}}^{\mathrm{ref}}(0)\,\mathfrak{h}_0 = \ln 1280 = m_{\mathrm{pole}}\,\mathfrak{h}_0 \implies m_{\mathrm{pole}} = \mu_{\mathrm{rest}}^{\mathrm{ref}}(0) && [\text{T.HD.6.3}, \text{D.IT.7.2}, \text{M.FR.1.1}] \\
+E_{\mathrm{int}} = 6 \implies \frac{4\pi}{E_{\mathrm{int}}} = \frac{4\pi}{6} = \frac{2\pi}{3} = 2.0943951 \;\wedge\; \varphi_{\max} = 2.093256 < 2.0943951 && [\text{T.HD.6.3}, \text{M.QB.2.2}] \quad \blacksquare
+\end{aligned}\]
+
+T.IT.7.4 [W_{3m},\Delta S_{\mathrm{mix}}]
+Stmt: \Bigl( \Delta S_{\mathrm{mix}}(N,Z) = \ln\binom{N+Z}{Z} \Bigr) \wedge \Bigl( W_3(0) = \binom{6}{3} = 20 \wedge W_3(1) = \binom{6}{4} = 15 \Bigr)
+Proof:
+\[\begin{aligned}
+\ln W_{3m}(N{+}Z, Z) = \ln\binom{N+Z}{Z} + N\ln 20 + Z\ln 15 &\implies \Delta S_{\mathrm{mix}}(N,Z) = \ln\binom{N+Z}{Z} && [\text{D.IT.7.3}, \text{M.QB.2.2}] \\
+\binom{6}{3} = 20 \wedge \binom{6}{4} = 15 \wedge W_3(0) = 20 \wedge W_3(1) = 15 && [\text{T.AT.9.1}, \text{M.BO.1.1}] \quad \blacksquare
+\end{aligned}\]
