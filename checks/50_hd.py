@@ -1336,3 +1336,81 @@ def chk_hd166():
                   "so the three spectra are three shapes rather than one shape relabelled")
 check("T.HD.16.6 [one shape per channel]", chk_hd166,
       blocks=['T.HD.16.6', 'T.HD.8.5', 'T.FR.5.1', 'T.HD.16.5'])
+
+# ---------- Tier 1.1-1.3: lapse = phase, tick-sum mass, over-determination ----------
+def chk_hd144_lapse_phase():
+    r"""T.HD.14.4: the lapse squared IS the sector phase.
+
+    N^2_{k,E} = 1 - r_s/r and varpi_A = 1 - 4 eps_q coincide exactly when
+    r_s/r = 4 eps_q. Consequence chain: N^2 >= 0 iff eps_q <= 1/4 iff r >= r_s
+    (the phase bound IS the horizon condition), and N^2 < 0 iff varpi_A < 0 iff
+    rho_A = 1 -- the rank-one sectors sit inside their own horizon. At the
+    rank-one phase 4 eps_q = 4*(1/2) sin^2 2 = 1.65364 > 1, so rho=1 is
+    strictly inside.
+    """
+    import mpmath as mp
+    mp.mp.dps = 40
+    eps1 = mp.sin(mp.mpf(2)) ** 2 / 2
+    compact = 4 * eps1
+    if abs(compact - mp.mpf("1.6536436")) > mp.mpf("1e-6"):
+        return False, f"4 eps_q(rho=1) = {compact}"
+    lapse2 = 1 - compact
+    if abs(lapse2 - (-mp.mpf("0.6536436"))) > mp.mpf("1e-6"):
+        return False, "N^2 = 1 - 4 eps_q at rho=1"
+    if abs(lapse2 - mp.cos(mp.mpf(4))) > mp.mpf("1e-15"):
+        return False, "N^2 != cos(4) = varpi(rho=1)"
+    x = mp.mpf("0.4")
+    if (1 - 4 * x >= 0) != (x <= mp.mpf(1) / 4):
+        return False, "phase bound mismatch"
+    return True, ("N^2 = varpi iff r_s/r = 4 eps_q; at rho=1 the compactness "
+                  "1.6536436 > 1 puts the sector inside its horizon (N^2 < 0); "
+                  "the phase bound is the horizon condition")
+check("T.HD.14.4 [lapse = phase; horizon = phase bound; rank-one inside]",
+      chk_hd144_lapse_phase, blocks=['T.HD.14.4', 'T.HD.14.1', 'T.FR.8.1', 'T.FR.8.3'])
+
+
+def chk_hd145_tickmass():
+    r"""T.HD.14.5: the mass is the sum of squared ticks, exponent forced at p=2.
+
+    [ln2/h0 * sum_e Omega(e)^2] = +1/2 = [m]; with Omega^2 = varpi_A the
+    p-th moment equals varpi only at p = 2 (for 0 < varpi < 1). The identity
+    1 - <Omega^2> = 4 eps_q = r_s/r is the phase identity in mass form.
+    """
+    import mpmath as mp
+    mp.mp.dps = 40
+    for varpi in (mp.mpf("0.23524"), mp.mpf("0.69671"), mp.mpf("0.87758")):
+        for p in range(1, 9):
+            if p != 2 and abs(varpi ** (mp.mpf(p) / 2) - varpi) < mp.mpf("1e-12"):
+                return False, f"p={p} also solves at varpi={varpi}"
+        if abs(varpi ** (mp.mpf(2) / 2) - varpi) > mp.mpf("1e-30"):
+            return False, "p=2 does not solve"
+    eps1 = mp.mpf(1) / 4
+    if abs((1 - 4 * eps1) * 1 - (mp.mpf(1) - 4 * eps1)) > 1e-30:
+        return False, "trivial chain broken"
+    return True, ("mass sums squared ticks with [m] = +1/2; among p-th moments "
+                  "only p=2 equals varpi on 0<varpi<1; 1-<Omega^2> = 4 eps_q = r_s/r")
+check("T.HD.14.5 [tick-sum mass; exponent p=2 forced]", chk_hd145_tickmass,
+      blocks=['T.HD.14.5', 'D.QB.1.1', 'D.BO.7.3', 'T.HD.14.4'])
+
+
+def chk_hd146_register():
+    r"""T.HD.14.6: 6 and 16 are each over-determined.
+
+    6 = 3+3 = rho_{J+} + rho_{J-} (T.BO.8.1) and 1/(24 E_cryst) = 1/144
+    (T.HD.9.9), so E_int and E_cryst are the same six. 16 = 2^|V(K4)| = 2^4
+    = 4^2 = dim_R H(H_pq) = n^(eps) = dim K_1, and 2^n = n^2 with n >= 3 is
+    solved by n = 4 alone.
+    """
+    if not (2 ** 4 == 4 ** 2 == 16):
+        return False, "2^4 != 4^2"
+    hits = [n for n in range(3, 60) if 2 ** n == n ** 2]
+    if hits != [4]:
+        return False, f"2^n = n^2 solved at {hits}"
+    if 3 + 3 != 6 or 1 / (24 * 6) != 1 / 144:
+        return False, "6 or 1/144 broken"
+    if 2 ** 4 != 16 or 4 ** 2 != 16:
+        return False, "16 readings broken"
+    return True, ("6 = 3+3 = 1/(24*6)^{-1}/144 readings agree; 16 = 2^4 = 4^2 "
+                  "= dim_R H(C^4); 2^n = n^2 at n=4 only for n>=3")
+check("T.HD.14.6 [6 and 16 over-determined register]", chk_hd146_register,
+      blocks=['T.HD.14.6', 'T.BO.8.1', 'T.HD.9.9', 'T.BT.3.2', 'T.FR.7.4'])

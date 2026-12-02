@@ -1246,3 +1246,31 @@ def chk_sites():
             return False, "the conjugation is not an algebra map"
     return True, "commutant dim = Catalan; pair sum = 2 S_tot^2 - 3n/2; projector trace 3*2^(n-2)"
 check("T.AT.12.3 [site commutant, pair correlations]", chk_sites, blocks=['T.AT.12.3'])
+
+
+# ---------- Tier 2.5: the oscillator cumulant vs the observed closures ----------
+def chk_at_closures():
+    r"""D.AT.1.1 / T.AT.1.1: cap(n) = 2n^2 carries no spin-orbit.
+
+    The isotropic-oscillator cumulant (2,10,28,60,110,182) meets the observed
+    shell closures (2,8,20,28,50,82,126) only at {2, 28}; the spin-orbit gaps
+    are exactly the successive differences of the closure set
+    (2,6,12,8,22,32,44). The closures are declared input, not derived from
+    the cumulant.
+    """
+    import numpy as np
+    cum = [n * (n + 1) * (2 * n + 1) // 3 for n in (1, 2, 3, 4, 5, 6)]
+    cl = [2, 8, 20, 28, 50, 82, 126]
+    if cum != [2, 10, 28, 60, 110, 182]:
+        return False, f"cumulant {cum}"
+    inter = sorted(set(cum) & set(cl))
+    if inter != [2, 28]:
+        return False, f"intersection {inter}"
+    gaps = [cl[0]] + [cl[i] - cl[i - 1] for i in range(1, len(cl))]
+    if gaps != [2, 6, 12, 8, 22, 32, 44]:
+        return False, f"spin-orbit gaps {gaps}"
+    return True, ("cumulant (2,10,28,60,110,182) meets closures (2,8,20,28,50,82,126) "
+                  "at {2,28} only; the l.s gaps are the closure differences; closures "
+                  "are declared input, no closure claim rides on cap(n) = 2n^2")
+check("T.AT.1.1 [closures {2,28} only; l.s gaps are the differences]",
+      chk_at_closures, blocks=['D.AT.1.1', 'T.AT.1.1', 'M.BO.1.1', 'A.3'])

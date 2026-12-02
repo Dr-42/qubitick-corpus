@@ -303,3 +303,70 @@ def chk_fr075():
         return False, "4^|C_R| at |C_R| = 2"
     return True, "K4 and Q3 have degree 3 (at the ceiling), O6 degree 4 (over it, so O > 0); |C_R| = 2 gives 4^2 = 16, the same 16 as the octet count"
 check("T.FR.7.5 [the four-node floor and the degree split]", chk_fr075, blocks=['T.FR.7.5'])
+
+# ---------- Tier 1.4 / 2.6: the seal root and the isolated integrality ----------
+def chk_fr85_seal():
+    r"""T.FR.8.5: the seal phase is the rank-one angle over twice the qubit count.
+
+    The rank-one sector has theta = 4 (D.FR.8.1 with rho = 1) and the qubit
+    count is 16, so theta/(2 C_q) = 4/32 = 1/8 = kappa_nu exactly, with no free
+    parameter. The seal root w_nu = e^{i/8} to the sixteenth power is e^{2i},
+    which is minus the conjugate of the unit rank-one amplitude e^{i(pi-2)}:
+    both sides equal cos 2 + i sin 2 exactly; the residual is float noise.
+    """
+    import mpmath as mp
+    mp.mp.dps = 40
+    cq = 16
+    kappa_nu = mp.mpf(1) / 8
+    if abs(mp.mpf(4) / (2 * cq) - kappa_nu) > 1e-30:
+        return False, "theta/(2 C_q) != 1/8"
+    w16 = mp.e ** (mp.mpc(0, 1) * kappa_nu * cq)
+    amin = mp.e ** (mp.mpc(0, 1) * (mp.pi - 2))
+    lhs = w16
+    rhs = -mp.conj(amin)
+    if abs(lhs - rhs) > mp.mpf("1e-15"):
+        return False, f"w^16 = {lhs}, -conj(a) = {rhs}"
+    if abs(lhs - mp.e ** (mp.mpc(0, 2))) > mp.mpf("1e-30"):
+        return False, "w^16 != e^{2i}"
+    if abs(abs(amin) - 1) > mp.mpf("1e-30"):
+        return False, "|a(rho=1)| != 1"
+    eps = mp.sin(mp.mpf(2)) ** 2 / 2
+    re_a = mp.sqrt(1 - 2 * eps)
+    im_a = mp.sqrt(2 * eps)
+    if abs(re_a - mp.cos(mp.pi - 2)) > mp.mpf("1e-15") or abs(im_a - mp.sin(mp.pi - 2)) > mp.mpf("1e-15"):
+        return False, "sqrt(1-2eps), sqrt(2eps) do not read cos(pi-2), sin(pi-2)"
+    return True, ("kappa_nu = 4/32 = 1/8 exactly; w^16 = e^{2i} = -conj(a_{rho=1}) "
+                  "to float precision; Re/Im roots read cos/sin(pi-2); |a| = 1")
+check("T.FR.8.5 [seal root w^16 = -conj(a_{rho=1}), kappa_nu = 1/8]",
+      chk_fr85_seal, blocks=['T.FR.8.5', 'D.FR.8.2', 'D.FR.8.1', 'D.FR.5.2'])
+
+
+def chk_fr86_recovery():
+    r"""T.FR.8.6: recovered rank integrality is an isolated set of points.
+
+    For every integer k >= 2 the recovery 4/arccos(1-2 sin^2(2/k)) equals k
+    exactly. At k = 1 the angle 4 folds and the recovery is 4/(2 pi - 4) =
+    1.75193..., not an integer -- that is the rank-one fold. The statistical
+    content, that a composite rank lands within 0.05 of an integer at the
+    uniform null rate (user's sample: 8.98% vs 10.00%), is empirical context.
+    """
+    import mpmath as mp
+    mp.mp.dps = 40
+    for k in range(2, 16):
+        val = mp.mpf(4) / mp.acos(1 - 2 * mp.sin(mp.mpf(2) / k) ** 2)
+        if abs(val - k) > mp.mpf("1e-30"):
+            return False, f"recovery at k={k} gives {val}, not {k}"
+    fold = mp.mpf(4) / (2 * mp.pi - 4)
+    if abs(fold - mp.mpf("1.751938")) > mp.mpf("1e-6"):
+        return False, "rank-one fold != 1.751938"
+    rng = np.random.default_rng(11)
+    eps = rng.uniform(0.0, 0.5, 20000)
+    rec = 4.0 / np.arccos(1 - 4 * eps)
+    frac = np.mean(np.abs(rec - np.round(rec)) < 0.05)
+    if not (0.08 < frac < 0.12):
+        return False, f"null rate {frac:.4f} not uniform (0.08-0.12)"
+    return True, ("recovery exact at every k >= 2; rank-one folds to 1.75193; a "
+                  f"composite sample lands near an integer at {frac:.4f} (null "
+                  "~0.10; user sample 0.0898) -- integrality is isolated")
+check("T.FR.8.6 [recovery exact at k>=2, rank-one folds, composites at the null]",
+      chk_fr86_recovery, blocks=['T.FR.8.6', 'D.FR.8.1', 'T.FR.8.2'])

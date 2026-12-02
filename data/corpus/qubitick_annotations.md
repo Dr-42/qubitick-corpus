@@ -672,7 +672,7 @@ The dark sector carries no gauge structure. Below the capacity it projects to ze
 
 **D.BO.6.1** $\mathbf{F}_{\mathrm{full}},\mathbf{F}_{\mathrm{core}},\mathbf{V},\mathbf{V}_{\mathrm{EM}},\mathbf{V}_{\mathrm{S}},\mathbf{V}_{D^-},\mathbf{V}_M^{(n)},\mathcal{K}_{\mathrm{core}}$ — **Carrier With Interfaces** · Phys.
 
-The carrier as one operator rather than nine. Four blocks sit on the diagonal — the sixteen-dimensional core, the photon line, the colour octet and the vacuum pole — and three vertices join each of the outer three back to the core. Nothing joins the photon to colour or either to the vacuum, so the assembled carrier is the diagonal force operator plus one vertex and its adjoint, and the projected vertex is that sum restricted to the rung.
+The carrier as one operator rather than nine. Four blocks sit on the diagonal — the sixteen-dimensional core, the photon line, the colour octet and the vacuum pole — and three vertices join each of the outer three back to the core. Nothing joins the photon to colour or either to the vacuum, so the assembled carrier is the diagonal force operator plus one vertex and its adjoint, and the projected vertex is that sum restricted to the rung. The unitary rotation is the exact carrier and the vertex sum its first-order generator form: the identification $\mathbf{V}+\mathbf{V}^\dagger=\theta[\mathsf{K},\mathbf{F}]$ and the contradiction term $\mathbf{V}\mathbf{V}^\dagger+\mathbf{V}^\dagger\mathbf{V}+\{\mathbf{F},\mathbf{V}+\mathbf{V}^\dagger\}$ are inlined here, so the first-order sum is visibly not an involution while the exact form is.
 
 ---
 
@@ -724,7 +724,7 @@ The four numbers a stationary patch needs before the dispersion can be split: th
 
 **T.BO.7.1** $m_a,m_b,m_{|\mathbb{C}|},\Pi_{\mathrm{EM}}$ — **The Mass Dimension And The Sealed Weight** · Math.
 
-The acceleration operator's square is its norm squared on twenty-four of the twenty-six carrier dimensions, the projector's trace being one short of the carrier's own by the two vacuum poles it removes, and the four gamma generators above it are one anti-Hermitian and three Hermitian, which is what the metric's signature makes them. The mass the read defines carries $+1/2$, the dimension energy carries: the read is dimensionless over two powers of the cell scale, which is $+1$, and the acceleration is $+1/2$, so their quotient is $+1/2$. The modulus is nonnegative and vanishes exactly when both parts do. The read is real when the surface's edges turn together, since the carrier is Hermitian. Both the force one-form and the acceleration are orthogonal to the worldline, and gravity alone occupies the force record exactly when the photon field, the colour sum and the sealed density vanish.
+The acceleration operator's square is its norm squared on twenty-four of the twenty-six carrier dimensions, the projector's trace being one short of the carrier's own by the two vacuum poles it removes, and the four gamma generators above it are one anti-Hermitian and three Hermitian, which is what the metric's signature makes them. The mass the read defines carries $+1/2$, the dimension energy carries: the read is dimensionless over two powers of the cell scale, which is $+1$, and the acceleration is $+1/2$, so their quotient is $+1/2$. The modulus is nonnegative and vanishes exactly when both parts do. The read is real only when the vertex is absent, since the commutator of the photon projector with the full carrier is the vertex difference $\mathbf{V}^{(\mathrm{EM})\dagger}-\mathbf{V}^{(\mathrm{EM})}$ and nothing else: with the vertex on, the route to a vanishing $m_b$ is closed and the width is that carried by the $i\varepsilon$ channel pole of D.BO.8.1. Both the force one-form and the acceleration are orthogonal to the worldline, and gravity alone occupies the force record exactly when the photon field, the colour sum and the sealed density vanish.
 
 ---
 
@@ -972,7 +972,7 @@ The threefold rotation is the unitary cycling the three colour directions, appli
 
 **D.FR.5.2** $\ell_{\mathrm{rung}},\mathcal{C}_{\mathrm{ch}},\varsigma,\varkappa_\nu,\varepsilon_q^{(\nu)}$ — **The Rung Ladder And The Seal Channel** · Phys.
 
-Rung $0$ carries no channel: it is the vacuum. Rung $1$ carries $\mathrm{K}^{(\nu)}$, and $\dim K_1=16$ fixes its phase at $\varkappa_\nu=2/16=\tfrac18$. The chart has nine channels — $G,W^\pm,Z,H,\mathrm{EM},S,\mathrm{D}^\pm$ — and $J^\pm$ is not among them; $J^\pm$ sits at rungs $0$ and $1$ and reaches the chart only through $W^\pm$, $Z$ and $\mathrm{D}^\pm$.
+Rung $0$ carries no channel: it is the vacuum. Rung $1$ carries $\mathrm{K}^{(\nu)}$, and $\dim K_1=16$ fixes its phase at $\varkappa_\nu=2/16=\tfrac18$. The chart has nine channels — $G,W^\pm,Z,H,\mathrm{EM},S,\mathrm{D}^\pm$ — and $J^\pm$ is not among them; $J^\pm$ sits at rungs $0$ and $1$ and reaches the chart only through $W^\pm$, $Z$ and $\mathrm{D}^\pm$. The seal root $\mathsf{w}_\nu:=e^{i\varkappa_\nu}=e^{i/8}$ is declared here with the seal that fixes it.
 
 **T.FR.5.1** $\Sigma,H(a,z),Q_r$ — **Cyclic Spectrum** · Phys.
 
@@ -1123,6 +1123,17 @@ The virtual ray would require a rank of $8/\pi$ and the antialigned ray a rank o
 The nine ranks are $1$, $3$, $5$ and $8$, and only the rank-one value lies inside the negativity band, so exactly the four rank-one channels — the charged Higgs, the two poles and the photon line — have a negative projection. Their projection is the cosine of four, or $-0.65364$; the remaining three values are $0.23524$, $0.69671$ and $0.87758$. A negative projection marks a channel with no internal structure left to spend, whose content is curvature rather than configuration.
 
 **T.FR.8.4** $\theta_A,\varkappa_A,\varpi_A,\varrho_A$ — **The Alignment Order** · Math.
+**D.FR.8.2** $a_{\varrho=1},\varepsilon_q^{(\varrho=1)}$ — **The Rank-One Amplitude** · Phys.
+
+The rank-one sector's phase charge is one half of the sine of two squared, and the unit amplitude built from it is the rectangular root pair of the branching tree: the real part the square root of one minus twice the charge, the imaginary part the square root of twice the charge. In the rank-one fold the charge reads the complement: the real part is positive cosine of $\pi-2$ and the imaginary part the sine of $\pi-2$, so the amplitude is exactly $e^{i(\pi-2)}$.
+
+**T.FR.8.5** $\mathsf{w}_\nu,\varkappa_\nu,\theta_{\varrho=1},C_{\mathfrak{q}},a_{\varrho=1}$ — **The Seal as a Root** · Math.
+
+The rank-one angle is four, and half of it over the qubit count is one eighth, the seal phase itself: the sealed phase $\varkappa_\nu=1/8$ is the rank-one angle four divided by twice the qubit count sixteen, no free parameter. And the seal root to the qubit power is the exponential of two, which is minus the conjugate rank-one amplitude, exact.
+
+**T.FR.8.6** $\varrho_A,\theta_A,\varepsilon_q$ — **Integrality Is Isolated** · Math.
+
+The recovered rank is the four over the arc-cosine of the phase charge complement. At the isolated levels four over an integer at least two it recovers that integer exactly; at the rank-one charge the cosine folds and the recovery is $4/(2\pi-4)$, not an integer. So integral recovery is a set of isolated points, and a composite rank — a continuous object — lands on an integer only at the null rate; no integer is hunted where none is.
 
 On the flat side of the carrier a larger rank means a smaller angle, and over the admissible range the half-angle sine rises while the cosine falls. So rank orders the sectors: the phase is strictly decreasing in the rank and the real-axis projection strictly increasing, and the largest rank sits closest to the aligned ray.
 
@@ -1437,6 +1448,17 @@ The logarithmic step is the difference between the thermal map and the identity 
 The fixed-point map is a decreasing rational function, and its positive fixed point lies strictly below the uncorrected value. The derivative's magnitude there is a number in the open unit interval, so the fixed point is attracting and the iteration converges to it.
 
 **T.HD.14.3** $R_{\mathrm{mom}},\sigma_{\mathrm{pair}},\sigma_{\mathrm{ann}}$ — **Resolvent Pole** · Phys.
+**T.HD.14.4** $\mathcal{N}_{k,E},\varpi_A,\varepsilon_q,r_s$ — **The Lapse Is the Phase** · Math.
+
+The lapse squared is one minus the compactness, and the sector phase is one minus four times the phase charge; the two coincide exactly when the compactness is four times the phase charge. The horizon condition and the phase bound are one statement: the lapse is real, the phase charge is at most a quarter, the radius is outside the Schwarzschild radius. And the geometric reading: the rank-one sectors are the ones inside their horizon — their lapse squared is negative — which is why they are virtual.
+
+**T.HD.14.5** $m_{|\mathbb{C}|},\Omega,\mathfrak{h}_0,E_{\mathcal{R}}$ — **The Mass Sums Squared Ticks** · Math.
+
+The mass is the logarithm of two over the fundamental length times the sum of the squared tick factors over the registered edges — the sum of the squared local ticks is the only object with the mass's dimension built from the field. Its complement is the phase charge and the compactness. And the exponent is forced: if every tick squares to the sector phase, then the $p$-th power average equals the phase only at $p=2$ — the feature that joins the field to the mass.
+
+**T.HD.14.6** $E_{\mathrm{int}},E_{\mathrm{int}}^{\mathrm{cryst}},C_{\mathfrak{q}},\varrho_{J^\pm},V(K_4)$ — **The Two Constants Are Over-Determined** · Math.
+
+The interior energy six is the sum of the two transition ranks, and the crystal interior energy is fixed by the one-over-a-hundred-and-forty-four equalities. The qubit count sixteen is the two to the four vertices of the box, the square of four, the real dimension of the Hermitian pair algebra, the eight epsilon counting and the dimension of the first rung — and two to the power $n$ equals $n$ squared at $n=4$ uniquely for $n\ge3$.
 
 The momentum resolvent's pole is exactly the mass-shell condition, and any linear combination vanishing identically on shell is the mass-shell operator up to scale — at unit lapse and zero shift the coefficients normalise to one, minus one and zero. The cross-section follows from the squared coupling, and the supremum vertex is nilpotent.
 
@@ -1525,7 +1547,7 @@ The composite nucleus splits into the binomially weighted free multiplicities, a
 
 **T.IT.7.1** $a_v,a_a,a_c,a_s,\varrho_{\mathrm{nuc}}$ — **Three Ratios** · Math.
 
-The asymmetry coefficient over the volume coefficient is one over the natural logarithm of two — bits to nats — and the surface coefficient over the volume one is twenty-seven twenty-sixths, one more than the reciprocal of the dimension of the sector frame. The boundary coefficient over the surface one is six electromagnetic couplings, which is the interior energy times the coupling. And the two instruments agree on one price: six times the volume coefficient over the logarithm of two is six times the asymmetry coefficient, the reciprocal of the fundamental length.
+The asymmetry coefficient over the volume coefficient is one over the natural logarithm of two — bits to nats — and the surface coefficient over the volume one is twenty-seven twenty-sixths, the dimension of the sector frame plus the photon line over the frame itself, $(\dim_{\mathbb{R}}\mathcal{K}_A+\dim_{\mathbb{R}}\mathcal{K}^{(\mathrm{EM})})/\dim_{\mathbb{R}}\mathcal{K}_A = (26+1)/26$. The boundary coefficient over the surface one is six electromagnetic couplings, which is the interior energy times the coupling. And the two instruments agree on one price: six times the volume coefficient over the logarithm of two is six times the asymmetry coefficient, the reciprocal of the fundamental length.
 
 **T.IT.7.2** $a_v,a_a,a_c,a_s,\mathcal{E}_0,\varrho_{\mathrm{nuc}}$ — **Information Units** · Phys.
 
@@ -1536,6 +1558,17 @@ Six fundamental lengths make one bit and one nat: six times the length times the
 The pole mass times the fundamental length is the logarithm of the maximal strand count, six bits and the neutral multiplicity, and at the interior energy six it is the reference rest mass. The binding phase is dimensionless, and its maximum across the chart sits below two pi thirds — which is four pi over the interior energy — by five point four four parts in ten thousand: the drip line is a phase bound.
 
 **T.IT.7.4** $W_{3m},\Delta S_{\mathrm{mix}}$ — **Entropy of Mixing** · Math.
+**D.IT.7.4** $\varrho_{(A,Z)}$ — **The Composite Rank** · Phys.
+
+The composite rank is declared as the rank of the flat-metric sector, the G-rank times the interior energy, plus the one-over-cube-root of the mass number — the surface-to-volume column as the shear departure from the flat-metric rank. The band stability over the six mass-number bands is the empirical context held by the checker, together with the rejected per-nucleus inversion, which is ill-posed.
+
+**T.IT.7.5** $a_c,a_s,\varepsilon_{\mathrm{EM}}$ — **Six Incoherent Bounces** · Math.
+
+The boundary coefficient over the surface one is six electromagnetic couplings, the sum over six single-photon bounces; the bounces are distinguishable in the ledger and add as probabilities, and the coherent alternatives are dead by a large factor, the suppressed alternative and the ledger distinctness being the context the checker holds.
+
+**T.IT.7.6** $\varrho_{(A,Z)},\varrho_G,E_{\mathrm{int}}$ — **The Other Direction** · Math.
+
+The composite rank minus thirty is the one-over-cube-root of the mass number, and thirty is the G-rank times the interior energy: the surface-to-volume column is the shear departure of the composite read from the flat-metric rank.
 
 The entropy of mixing is exactly the logarithm of the binomial coefficient of the mass number over the proton count: the composite's free multiplicities and the separated ones cancel to the selection alone. And the weight of the three-strand floor at zero and one charge is the six-pick-three and six-pick-four binomial — twenty and fifteen.
 
@@ -1553,11 +1586,11 @@ The capacities of the first four shells are the sequence one, ten, two hundred e
 
 **D.AT.1.1** $E_n,\Delta E_{n\to m},a_{\mathrm{B}},\mathrm{cap},\mathrm{Cum}$ — **Atom Tower** · Phys.
 
-A level's energy is the binding of one charge number at that level, carried by the reduced mass of the atom it belongs to, and the gap between two levels is their energy difference. The Bohr radius is the reciprocal of the coupling times that reduced mass, while the capacity and its cumulant count the two states a level can hold, the cumulant ranging over all levels below it.
+A level's energy is the binding of one charge number at that level, carried by the reduced mass of the atom it belongs to, and the gap between two levels is their energy difference. The Bohr radius is the reciprocal of the coupling times that reduced mass, while the capacity and its cumulant count the two states an isotropic-oscillator level can hold, the cumulant ranging over all levels below it. The oscillator cumulant closes at $2$ and $28$ of the seven observed shell closures, so the closure positions $(2,8,20,28,50,82,126)$ are declared here as input: $\mathrm{cap}(n)=2n^2$ carries no spin-orbit splitting, and no closure claim is attached to the cumulant.
 
 **T.AT.1.1** $E_n,\Delta E_{n\to m},a_{\mathrm{B}},\mathrm{cap},\mathrm{Cum}$ — **Atom Spectrum** · Phys.
 
-The hydrogen-like tower has the ground energy fixed by the reduced mass of the hydrogen atom, each higher level falling as the inverse square of its number, the spacings equal to that same inverse-square difference and the first three of them in the ratio five to twenty-seven. The Bohr radius is the reciprocal of the coupling times that reduced mass, its ratio to the floor extent fixed by the defect and its mass dimension minus one half, while the cumulant of the capacity is the sum of the squares up to that level and the atom itself is neutral with parity the product of its shell's and its level's.
+The hydrogen-like tower has the ground energy fixed by the reduced mass of the hydrogen atom, each higher level falling as the inverse square of its number, the spacings equal to that same inverse-square difference and the first three of them in the ratio five to twenty-seven. The Bohr radius is the reciprocal of the coupling times that reduced mass, its ratio to the floor extent fixed by the defect and its mass dimension minus one half, while the cumulant of the capacity is the sum of the squares up to that level with the observed closures met only at $2$ and $28$, and the atom itself is neutral with parity the product of its shell's and its level's.
 
 **D.AT.2.1** $\kappa_{\mathrm{B}},\mathfrak{M}_n,\Delta_n$ — **Atom Coupling** · Phys.
 

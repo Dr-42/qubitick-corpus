@@ -1737,3 +1737,83 @@ def chk_hh_repair():
                   "[A_phys] = -1, [S_dB] = [G_E] = 0; scaling G_N -> l^2 G_N, h -> l h")
 check("T.BO.0.11/T.BO.4.4 [the tick field and the physical area]", chk_hh_repair,
       blocks=['D.QB.1.1', 'D.QB.1.3', 'D.BO.0.6', 'T.BO.0.7', 'T.BO.0.11', 'T.BO.4.4', 'T.AT.5.2'])
+
+# ---------- Tier 3 repairs: D.BO.6.1 inline, T.BO.7.1 commutator ----------
+def chk_bo61_inline():
+    r"""D.BO.6.1: the block must carry the T.BO.9.3 resolution inline.
+
+    The exact carrier is the unitary rotation U F U+, an involution; the
+    first-order sum F + V + V+ is only its generator form and is NOT an
+    involution whenever V != 0. The block used to assert both; the inline
+    correction identifies V + V+ := theta[K, F] and shows the mismatch term.
+    """
+    import pathlib, re
+    text = (pathlib.Path(__file__).resolve().parent.parent
+            / "data/corpus/qubitick_source.md").read_text(encoding="utf-8")
+    m = re.search(r"^D\.BO\.6\.1 \[.*?\]$(.*?)(?=^[ADTM]\.)", text, re.M | re.S)
+    if m is None:
+        return False, "D.BO.6.1 missing"
+    sema = m.group(1)
+    for want in (r"\mathbf{F}_{\mathrm{full}} := \mathsf{U}\,\mathbf{F}\,\mathsf{U}^\dagger",
+                 r"\mathbf{V} + \mathbf{V}^\dagger := \theta\,[\mathsf{K}, \mathbf{F}]",
+                 r"\bigl( \mathbf{F} + \mathbf{V} + \mathbf{V}^\dagger \bigr)^2 = \mathbb{I}_{\mathcal{K}_A} + \mathbf{V}\mathbf{V}^\dagger + \mathbf{V}^\dagger\mathbf{V} + \bigl\{\mathbf{F}, \mathbf{V} + \mathbf{V}^\dagger\bigr\} \neq \mathbb{I}_{\mathcal{K}_A}",
+                 r"\mathbf{F}_{\mathrm{full}}^2 = \mathbb{I}_{\mathcal{K}_A}"):
+        if want not in sema:
+            return False, "missing inline resolution: " + want[:60]
+    return True, ("the unitary rotation is the exact involution; the vertex sum is "
+                  "its first-order generator form with V + V+ = theta[K,F] and the "
+                  "mismatch term stated, so the block asserts no contradiction")
+check("D.BO.6.1 [inline resolution of the square identity]", chk_bo61_inline,
+      blocks=['D.BO.6.1', 'T.BO.9.3'])
+
+
+def chk_bo71_commutator():
+    r"""T.BO.7.1: the photon-channel commutator is the vertex difference, not 0.
+
+    On the 26x26 block form of D.BO.6.1 the projector P^(EM) kills every vertex
+    into the core and every adjoint out of it except its own: P V_EM = 0 and
+    P V_EM+ = V_EM+, so [P, V + V+] = V_EM+ - V_EM exactly. At the canonical
+    vertex amplitude (||V_EM||_HS = sqrt(2), one unit per entry pair) the
+    Hilbert-Schmidt norm of the commutator is exactly 2.0. The T.BO.7.1 route
+    to m_b = 0 rests on V_EM = 0 only; otherwise the width is the imaginary
+    part of the i-eps channel pole (D.QB.1.6).
+    """
+    import pathlib, re
+    text = (pathlib.Path(__file__).resolve().parent.parent
+            / "data/corpus/qubitick_source.md").read_text(encoding="utf-8")
+    mm = re.search(r"^T\.BO\.7\.1 \[.*?\]$(.*?)(?=^[ADTM]\.)", text, re.M | re.S)
+    if mm is None:
+        return False, "T.BO.7.1 missing"
+    body = mm.group(1)
+    if r"= \mathbf{V}^{(\mathrm{EM})\dagger} - \mathbf{V}^{(\mathrm{EM})}" not in body:
+        return False, "T.BO.7.1 does not state the exact commutator V(EM)+ - V(EM)"
+    if r"\mathbf{V}^{(\mathrm{EM})} \neq 0 \implies \bigl[ P^{(\mathrm{EM})}, \mathbf{F}_{\mathrm{full}} \bigr] \neq 0" not in body:
+        return False, "T.BO.7.1 does not state the non-vanishing consequence"
+    if r"\bigl[ P^{(\mathrm{EM})}, \mathbf{F}_{\mathrm{full}} \bigr] = 0 \wedge \forall v \in \partial\Sigma" in body:
+        return False, "the old zero-commutator premise is still asserted"
+
+    rng = np.random.default_rng(5)
+    dims = [("J+", 3), ("J-", 3), ("G", 5), ("W", 3), ("H", 1), ("D+", 1), ("EM", 1), ("S", 8), ("D-", 1)]
+    assert sum(d for _, d in dims) == 26
+    off = {}
+    k = 0
+    for name, d in dims:
+        off[name] = k
+        k += d
+    V_EM = np.zeros((26, 26))
+    V_EM[off["EM"] + 1, off["EM"]] = 1.0    # core <- EM, first unit entry
+    V_EM[off["EM"] + 2, off["EM"]] = 1.0    # second unit entry (HS norm sqrt 2)
+    P = np.zeros((26, 26)); P[off["EM"], off["EM"]] = 1.0
+    V = V_EM
+    comm = P @ (V + V.conj().T) - (V + V.conj().T) @ P
+    exact = V.conj().T - V
+    if not np.allclose(comm, exact, atol=1e-12):
+        return False, "the commutator is not exactly V(EM)+ - V(EM)"
+    n = np.linalg.norm(comm, ord="fro")
+    if abs(n - 2.0) > 1e-9:
+        return False, f"||[P,F_full]||_HS = {n:.6f}, not 2.0 at the canonical vertex"
+    return True, (f"exactly [P,V+V+] = V(EM)+ - V(EM); ||.||_HS = {n:.10f} at "
+                  "||V_EM||_HS = sqrt(2); the m_b = 0 route is closed for V != 0 and "
+                  "the width is the i-eps pole imaginary part (D.QB.1.6)")
+check("T.BO.7.1 [commutator derives V+ - V, norm 2.0, route closed]", chk_bo71_commutator,
+      blocks=['T.BO.7.1', 'D.BO.6.1', 'D.QB.1.5', 'D.BO.8.1', 'D.QB.1.6'])

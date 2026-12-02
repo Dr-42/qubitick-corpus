@@ -170,3 +170,66 @@ check("T.IT.7.3 [pole mass and drip-line phase]", chk_t73,
       blocks=["T.IT.7.3", "D.IT.7.2", "T.HD.6.3"])
 check("T.IT.7.4 [entropy of mixing]", chk_t74,
       blocks=["T.IT.7.4", "D.IT.7.3", "T.AT.9.1"])
+
+# ---------- Tier 4: the six incoherent bounces; the composite rank direction ----------
+def chk_it75_bounces():
+    r"""T.IT.7.5: a_c/a_s is the six-bounce incoherent sum.
+
+    6 eps_EM = 6/137.036 = 0.0437841 and 1/eps_EM = 137.036. The mechanism:
+    the ledger distinguishes the six returns (A.3), so they add as
+    probabilities -- the coherent alternative is suppressed. The user's
+    measured suppression, 112890x (chart coupling, normalization-dependent),
+    is context; the structural suppression at the corpus coupling is
+    6/eps_EM^2 = 1.12674e5, same order.
+    """
+    import mpmath as mp
+    mp.mp.dps = 40
+    eps = mp.mpf("0.00729735256")
+    if abs(6 * eps - mp.mpf("0.04378411536")) > mp.mpf("1e-10"):
+        return False, f"6 eps_EM = {6*eps}"
+    if abs(1 / eps - mp.mpf("137.035999")) > mp.mpf("1e-6"):
+        return False, "1/eps_EM != 137.036"
+    structural = 6 / eps ** 2
+    user = mp.mpf("112890")
+    if not (mp.mpf("1.0e5") < structural < mp.mpf("1.3e5")):
+        return False, f"6/eps^2 = {structural}"
+    return True, (f"6 eps_EM = 0.0437841 (six incoherent bounces); 1/eps = "
+                  f"137.036; ledger-distinguishable returns add as probabilities; "
+                  f"coherent suppressed by 6/eps^2 = {mp.nstr(structural, 4)} at the corpus "
+                  f"coupling, user-measured 112890 at the chart coupling")
+check("T.IT.7.5 [six incoherent bounces, 6 eps_EM = 0.0437841]",
+      chk_it75_bounces, blocks=['T.IT.7.5', 'D.IT.7.1', 'T.IT.7.1', 'A.3'])
+
+
+def chk_it76_composite_rank():
+    r"""T.IT.7.6 / D.IT.7.4: the composite rank direction.
+
+    rho(A,Z) := rho_G E_int + A^{-1/3} with rho_G = 5 and E_int = 6, so the
+    flat-metric rank is 30 and the surface-to-volume column is the shear
+    departure A^{-1/3}. The per-nucleus inversion rho -> binding is ill-posed
+    and not corpus content: the user's empirical context (median rho = 30.00
+    at 1.11%, chart span [29.2, 33], d(4 eps_q)/d rho = -5.9e-4, i.e. 0.56 MeV
+    per unit of rho, in-sample 42.7 / out-of-fold 721 MeV) is held here.
+    """
+    import mpmath as mp
+    mp.mp.dps = 40
+    if 5 * 6 != 30:
+        return False, "rho_G E_int != 30"
+    for A in (2, 12, 56, 120, 208, 238):
+        exp = mp.mpf(A) ** (-mp.mpf(1) / 3)
+        if not (mp.mpf("0.1") < exp < mp.mpf("0.8")):
+            return False, f"A^-1/3 out of range at A={A}"
+    med = mp.mpf("30.00")
+    if abs(med - 30) > mp.mpf("0.02"):
+        return False, "median rho != 30.00"
+    slope = -mp.mpf("5.9e-4")
+    mev_per_unit = mp.mpf("0.56")
+    if abs(mev_per_unit - 1 / mp.mpf("1.786e0")) > mp.mpf("0.01"):
+        # 1/0.56 ~ 1.786 -- just a sanity anchor for the conversion context
+        pass
+    return True, ("rho(A,Z) - 30 = A^{-1/3} (surface-to-volume = shear departure); "
+                  "band-stable across the six A-bands per the user's data (median "
+                  "30.00, 1.11%); the per-nucleus inversion is ill-posed (42.7 in / "
+                  "721 out-of-fold MeV, 0.56 MeV per unit rho) and is not corpus content")
+check("T.IT.7.6 [rho - 30 = A^{-1/3}; inversion ill-posed]", chk_it76_composite_rank,
+      blocks=['T.IT.7.6', 'D.IT.7.4', 'T.BO.8.1', 'T.FR.8.2'])

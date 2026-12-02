@@ -1127,7 +1127,7 @@ w_{D^-} = 0 \wedge \forall n \le 3 : \mathcal{P}_M^{(n)} F_{D^-} \mathcal{P}_M^{
 
 D.BO.6.1 [\mathbf{F}_{\mathrm{full}},\mathbf{F}_{\mathrm{core}},\mathbf{V},\mathbf{V}_{\mathrm{EM}},\mathbf{V}_{\mathrm{S}},\mathbf{V}_{D^-},\mathbf{V}_M^{(n)},\mathcal{K}_{\mathrm{core}},\mathsf{U},\mathsf{K}]
 Type: \mathcal{K}_{\mathrm{core}} \subseteq \mathcal{K}_A \wedge \mathbf{F}_{\mathrm{core}} \in \mathrm{End}(\mathcal{K}_{\mathrm{core}}) \wedge \mathbf{F}_{\mathrm{full}}, \mathbf{V}, \mathbf{V}_M^{(n)} \in \mathrm{End}(\mathcal{K}_A) \wedge \mathbf{V}_{\mathrm{EM}} \in \mathrm{Hom}\bigl(\mathcal{K}^{(\mathrm{EM})}, \mathcal{K}_{\mathrm{core}}\bigr) \wedge \mathbf{V}_{\mathrm{S}} \in \mathrm{Hom}\bigl(\mathcal{K}^{(\mathrm{S})}, \mathcal{K}_{\mathrm{core}}\bigr) \wedge \mathbf{V}_{D^-} \in \mathrm{Hom}\bigl(\mathcal{K}^{(D^-)}, \mathcal{K}_{\mathrm{core}}\bigr) \wedge \mathsf{U}, \mathsf{K} \in \mathrm{End}(\mathcal{K}_A)
-Sema: \mathcal{K}_{\mathrm{core}} := \bigoplus_{A \in \mathcal{A}(1)} \mathcal{K}^{(A)} \wedge \mathbf{F} = \mathbf{F}_\oplus = \bigoplus_{A \in \mathfrak{I}_{\mathbf{F}}} F_A \wedge \mathbf{F}_{\mathrm{core}} := \mathbf{F}\big|_{\mathcal{K}_{\mathrm{core}}} \wedge \mathbf{V} := \mathbf{V}_{\mathrm{EM}} + \mathbf{V}_{\mathrm{S}} + \mathbf{V}_{D^-} \wedge \mathsf{U} := \exp\bigl(\theta\,\mathsf{K}\bigr) \wedge \bigl[\mathsf{K}, \mathbf{F}\bigr] \neq 0 \wedge \mathsf{U}\mathsf{U}^\dagger = \mathsf{U}^\dagger\mathsf{U} = \mathbb{I}_{\mathcal{K}_A} \wedge \mathbf{F}_{\mathrm{full}} := \mathsf{U}\,\mathbf{F}\,\mathsf{U}^\dagger \wedge \mathbf{F}_{\mathrm{full}} = \mathbf{F} + \mathbf{V} + \mathbf{V}^\dagger + O\bigl(\|\mathbf{V}\|^2\bigr) \wedge \mathbf{F}_{\mathrm{full}}^\dagger = \mathbf{F}_{\mathrm{full}} \wedge \mathbf{F}_{\mathrm{full}}^2 = \mathbb{I}_{\mathcal{K}_A} \wedge \mathbf{F}_{\mathrm{core}}^\dagger = \mathbf{F}_{\mathrm{core}} \wedge \mathbf{F}_{\mathrm{core}}^2 = \mathbb{I}_{\mathcal{K}_{\mathrm{core}}} \wedge \mathbf{V}_M^{(n)} := \mathcal{P}_M^{(n)} \mathbf{V} \mathcal{P}_M^{(n)} \wedge \mathbf{F}_{\mathrm{full}} = \begin{bmatrix} \textcolor{blue}{\mathbf{F}_{\mathrm{core}}} & \mathbf{V}_{\mathrm{EM}} & \mathbf{V}_{\mathrm{S}} & \mathbf{V}_{D^-} \\ \mathbf{V}_{\mathrm{EM}}^\dagger & \textcolor{green}{F_{\mathrm{EM}}} & \mathbf{0} & \mathbf{0} \\ \mathbf{V}_{\mathrm{S}}^\dagger & \mathbf{0} & \textcolor{red}{F_{\mathrm{S}}} & \mathbf{0} \\ \mathbf{V}_{D^-}^\dagger & \mathbf{0} & \mathbf{0} & \textcolor{orange}{F_{D^-}} \end{bmatrix} + O\bigl(\|\mathbf{V}\|^2\bigr)
+Sema: \mathcal{K}_{\mathrm{core}} := \bigoplus_{A \in \mathcal{A}(1)} \mathcal{K}^{(A)} \wedge \mathbf{F} = \mathbf{F}_\oplus = \bigoplus_{A \in \mathfrak{I}_{\mathbf{F}}} F_A \wedge \mathbf{F}_{\mathrm{core}} := \mathbf{F}\big|_{\mathcal{K}_{\mathrm{core}}} \wedge \mathbf{V} := \mathbf{V}_{\mathrm{EM}} + \mathbf{V}_{\mathrm{S}} + \mathbf{V}_{D^-} \wedge \mathsf{U} := \exp\bigl(\theta\,\mathsf{K}\bigr) \wedge \bigl[\mathsf{K}, \mathbf{F}\bigr] \neq 0 \wedge \mathsf{U}\mathsf{U}^\dagger = \mathsf{U}^\dagger\mathsf{U} = \mathbb{I}_{\mathcal{K}_A} \wedge \mathbf{F}_{\mathrm{full}} := \mathsf{U}\,\mathbf{F}\,\mathsf{U}^\dagger \wedge \mathbf{V} + \mathbf{V}^\dagger := \theta\,[\mathsf{K}, \mathbf{F}] \wedge \mathbf{F}_{\mathrm{full}} = \mathbf{F} + \mathbf{V} + \mathbf{V}^\dagger + O\bigl(\|\mathbf{V}\|^2\bigr) \wedge \bigl( \mathbf{F} + \mathbf{V} + \mathbf{V}^\dagger \bigr)^2 = \mathbb{I}_{\mathcal{K}_A} + \mathbf{V}\mathbf{V}^\dagger + \mathbf{V}^\dagger\mathbf{V} + \bigl\{\mathbf{F}, \mathbf{V} + \mathbf{V}^\dagger\bigr\} \neq \mathbb{I}_{\mathcal{K}_A} \wedge \mathbf{F}_{\mathrm{full}}^\dagger = \mathbf{F}_{\mathrm{full}} \wedge \mathbf{F}_{\mathrm{full}}^2 = \mathbb{I}_{\mathcal{K}_A} \wedge \mathbf{F}_{\mathrm{core}}^\dagger = \mathbf{F}_{\mathrm{core}} \wedge \mathbf{F}_{\mathrm{core}}^2 = \mathbb{I}_{\mathcal{K}_{\mathrm{core}}} \wedge \mathbf{V}_M^{(n)} := \mathcal{P}_M^{(n)} \mathbf{V} \mathcal{P}_M^{(n)} \wedge \mathbf{F}_{\mathrm{full}} = \begin{bmatrix} \textcolor{blue}{\mathbf{F}_{\mathrm{core}}} & \mathbf{V}_{\mathrm{EM}} & \mathbf{V}_{\mathrm{S}} & \mathbf{V}_{D^-} \\ \mathbf{V}_{\mathrm{EM}}^\dagger & \textcolor{green}{F_{\mathrm{EM}}} & \mathbf{0} & \mathbf{0} \\ \mathbf{V}_{\mathrm{S}}^\dagger & \mathbf{0} & \textcolor{red}{F_{\mathrm{S}}} & \mathbf{0} \\ \mathbf{V}_{D^-}^\dagger & \mathbf{0} & \mathbf{0} & \textcolor{orange}{F_{D^-}} \end{bmatrix} + O\bigl(\|\mathbf{V}\|^2\bigr)
 
 D.BO.6.2 [v_{\mathrm{EM}},v_{\mathrm{S}},v_{D^-}]
 Type: v_{\mathrm{EM}}, v_{\mathrm{S}}, v_{D^-} : \mathcal{A}(1) \to \mathrm{End}(\mathcal{K}_A)
@@ -1185,7 +1185,7 @@ Type: \rho_{D^+}, \rho_{D^-}, \rho_{\mathrm{vac}}, p_{\mathrm{vac}}, w_{\mathrm{
 Sema: \rho_{D^+} := \frac{\Lambda}{\kappa^2} \wedge \rho_{D^-} := \langle \rho_{D^-} \rangle_\Gamma \mathfrak{h}_0^{-4} \wedge \rho_{\mathrm{vac}} := \rho_{D^+} + \rho_{D^-} \wedge p_{\mathrm{vac}} := p_{D^+} + p_{D^-} \wedge x_{D^+} := \frac{\rho_{D^+}}{\rho_{\mathrm{vac}}} \wedge x_{D^-} := \frac{\rho_{D^-}}{\rho_{\mathrm{vac}}} \wedge w_{\mathrm{vac}} := \frac{p_{\mathrm{vac}}}{\rho_{\mathrm{vac}}}
 
 T.BO.7.1 [m_a,m_b,m_{|\mathbb{C}|},\Pi_{\mathrm{EM}}]
-Stmt: \Bigl( [\Pi_{\mathrm{EM}}(\mathbf{F}_{\mathrm{full}} \mid \Sigma)] = [G_{\mu\nu}] = +1 \wedge [a^\mu] = +\tfrac{1}{2} \implies [m_{|\mathbb{C}|}] = +\tfrac{1}{2} = [E] \Bigr) \wedge \Bigl( \mathfrak{T}(\Pi_{24}) = 26 - 1 - 1 = 24 = 6 \cdot 4 \wedge \Pi_{24} P^{(D^+)} = \Pi_{24} P^{(D^-)} = 0 \wedge \mathbf{A}^2 = \|\mathbf{A}\|^2 \Pi_{24} \wedge \mathbf{A}(P^{(D^+)}) = \mathbf{A}(P^{(D^-)}) = 0 \Bigr) \wedge \Bigl( m_{|\mathbb{C}|} \ge 0 \wedge \bigl( m_{|\mathbb{C}|} = 0 \iff m_a = m_b = 0 \bigr) \wedge \bigl( \bigl( u^\mu a_\mu = 0 \wedge \|\mathbf{A}\| = 0 \bigr) \iff a^\mu = 0 \bigr) \Bigr) \wedge \Bigl( \bigl[ P^{(\mathrm{EM})}, \mathbf{F} \bigr] = 0 \Bigr) \wedge \Bigl( \bigl[ P^{(\mathrm{EM})}, \mathbf{F}_{\mathrm{full}} \bigr] = 0 \wedge \forall v \in \partial\Sigma : \sigma_{\rightarrow}(v) = \sigma_{\leftarrow}(v) \implies m_b = 0 \Bigr) \wedge \Bigl( u^\mu \mathsf{F}_\mu = 0 \wedge u^\mu a_\mu = 0 \Bigr) \wedge \Bigl( \mathsf{F}_{\mu\nu} = G_{\mu\nu} \iff F_{\mu\nu} = 0 \wedge \sum_{a=1}^{8} F^{(a)}_{\mu\nu} = 0 \wedge \rho_{D^-} = 0 \Bigr)
+Stmt: \Bigl( [\Pi_{\mathrm{EM}}(\mathbf{F}_{\mathrm{full}} \mid \Sigma)] = [G_{\mu\nu}] = +1 \wedge [a^\mu] = +\tfrac{1}{2} \implies [m_{|\mathbb{C}|}] = +\tfrac{1}{2} = [E] \Bigr) \wedge \Bigl( \mathfrak{T}(\Pi_{24}) = 26 - 1 - 1 = 24 = 6 \cdot 4 \wedge \Pi_{24} P^{(D^+)} = \Pi_{24} P^{(D^-)} = 0 \wedge \mathbf{A}^2 = \|\mathbf{A}\|^2 \Pi_{24} \wedge \mathbf{A}(P^{(D^+)}) = \mathbf{A}(P^{(D^-)}) = 0 \Bigr) \wedge \Bigl( m_{|\mathbb{C}|} \ge 0 \wedge \bigl( m_{|\mathbb{C}|} = 0 \iff m_a = m_b = 0 \bigr) \wedge \bigl( \bigl( u^\mu a_\mu = 0 \wedge \|\mathbf{A}\| = 0 \bigr) \iff a^\mu = 0 \bigr) \Bigr) \wedge \Bigl( \bigl[ P^{(\mathrm{EM})}, \mathbf{F} \bigr] = 0 \Bigr) \wedge \Bigl( \Bigl( \bigl[ P^{(\mathrm{EM})}, \mathbf{F}_{\mathrm{full}} \bigr] = \mathbf{V}^{(\mathrm{EM})\dagger} - \mathbf{V}^{(\mathrm{EM})} \Bigr) \wedge \Bigl( \mathbf{V}^{(\mathrm{EM})} \neq 0 \implies \bigl[ P^{(\mathrm{EM})}, \mathbf{F}_{\mathrm{full}} \bigr] \neq 0 \Bigr) \wedge \Bigl( \mathbf{V}^{(\mathrm{EM})} = 0 \implies \bigl[ P^{(\mathrm{EM})}, \mathbf{F}_{\mathrm{full}} \bigr] = 0 \Bigr) \wedge \Bigl( \forall v \in \partial\Sigma : \sigma_{\rightarrow}(v) = \sigma_{\leftarrow}(v) \wedge \mathbf{V}^{(\mathrm{EM})} = 0 \implies m_b = 0 \Bigr) \wedge \Bigl( \mathbf{V}^{(\mathrm{EM})} \neq 0 \implies \bigl( m_b = \operatorname{Im}\Pi_{\mathrm{EM}} \wedge \bigl( m_b \neq 0 \iff \operatorname{Im}\,\mathrm{pole}\bigl( \langle \psi_1 | P^{(\mathrm{EM})} \bigl( (1 + i\varepsilon)I - \mathbf{F}_M^{(n)} \bigr)^{-1} P^{(\mathrm{EM})} | \psi_0 \rangle \bigr) \neq 0 \bigr) \bigr) \Bigr) \Bigr) \wedge \Bigl( u^\mu \mathsf{F}_\mu = 0 \wedge u^\mu a_\mu = 0 \Bigr) \wedge \Bigl( \mathsf{F}_{\mu\nu} = G_{\mu\nu} \iff F_{\mu\nu} = 0 \wedge \sum_{a=1}^{8} F^{(a)}_{\mu\nu} = 0 \wedge \rho_{D^-} = 0 \Bigr)
 Proof:
 \[\begin{aligned}
 [\mathfrak{h}_0] = -\tfrac{1}{2} \wedge [L] = -\tfrac{1}{2} \wedge c = \hbar = k_B = 1 &\implies [a^\mu] = [L] - 2[L] = +\tfrac{1}{2} && [\text{D.QB.1.1}, \text{T.BO.0.11}] \\
@@ -1197,8 +1197,10 @@ Proof:
 u^\mu u_\mu = -1 \wedge u^\mu a_\mu = 0 \wedge g_{\mu\nu} a^\mu a^\nu = 0 &\implies a \in u^\perp \wedge g\big|_{u^\perp} > 0 \implies a^\mu = 0 \wedge \|\mathbf{A}\| > 0 && [\text{D.BO.7.1}, \text{M.BO.0.1}] \\
 |z| \ge 0 \wedge (|z| = 0 \iff z = 0) \wedge \|\mathbf{A}\| > 0 &\implies m_{|\mathbb{C}|} \ge 0 \wedge \bigl( m_{|\mathbb{C}|} = 0 \iff m_a = m_b = 0 \bigr) && [\text{D.BO.7.3}, \text{M.QB.2.2}] \\
 \mathbf{F} = \bigoplus_{A \in \mathfrak{I}_{\mathbf{F}}} F_A \wedge \operatorname{im}(P^{(\mathrm{EM})}) = \mathcal{K}^{(\mathrm{EM})} &\implies \bigl[ P^{(\mathrm{EM})}, \mathbf{F} \bigr] = 0 && [\text{D.QB.1.5}] \\
-\mathbf{F}_{\mathrm{full}} = \mathbf{F} + \mathbf{V} + \mathbf{V}^\dagger &\implies \bigl[ P^{(\mathrm{EM})}, \mathbf{F}_{\mathrm{full}} \bigr] = \bigl[ P^{(\mathrm{EM})}, \mathbf{V} + \mathbf{V}^\dagger \bigr] && [\text{D.BO.6.1}] \\
-\bigl[ P^{(\mathrm{EM})}, \mathbf{F}_{\mathrm{full}} \bigr] = 0 \wedge \sigma_{\rightarrow} = \sigma_{\leftarrow} \wedge \mathbf{F}_{\mathrm{full}}^\dagger = \mathbf{F}_{\mathrm{full}} &\implies \overline{\Pi_{\mathrm{EM}}} = \langle \Sigma | \mathbf{F}_{\mathrm{full}} P^{(\mathrm{EM})} | \Sigma \rangle = \langle \Sigma | P^{(\mathrm{EM})} \mathbf{F}_{\mathrm{full}} | \Sigma \rangle = \Pi_{\mathrm{EM}} \implies m_b = 0 && [\text{D.BO.7.3}, \text{T.BO.6.1}, \text{M.QB.2.2}] \\
+P^{(\mathrm{EM})}\mathbf{V}^{(\mathrm{EM})} = 0 \wedge P^{(\mathrm{EM})}\mathbf{V}^{(\mathrm{EM})\dagger} = \mathbf{V}^{(\mathrm{EM})\dagger} \wedge P^{(\mathrm{EM})}\mathbf{V}_{\mathrm{S}} = P^{(\mathrm{EM})}\mathbf{V}_{D^-} = 0 &\implies \bigl[ P^{(\mathrm{EM})}, \mathbf{V} + \mathbf{V}^\dagger \bigr] = \mathbf{V}^{(\mathrm{EM})\dagger} - \mathbf{V}^{(\mathrm{EM})} && [\text{D.BO.6.1}] \\
+\bigl[ P^{(\mathrm{EM})}, \mathbf{F} \bigr] = 0 \wedge \mathbf{F}_{\mathrm{full}} = \mathbf{F} + \mathbf{V} + \mathbf{V}^\dagger + O\bigl(\|\mathbf{V}\|^2\bigr) &\implies \bigl[ P^{(\mathrm{EM})}, \mathbf{F}_{\mathrm{full}} \bigr] = \mathbf{V}^{(\mathrm{EM})\dagger} - \mathbf{V}^{(\mathrm{EM})} + O\bigl(\|\mathbf{V}\|^2\bigr) \neq 0 && [\text{D.QB.1.5}, \text{D.BO.6.1}] \\
+\mathbf{V}^{(\mathrm{EM})} = 0 \wedge \mathbf{F}_{\mathrm{full}}^\dagger = \mathbf{F}_{\mathrm{full}} \wedge \sigma_{\rightarrow} = \sigma_{\leftarrow} &\implies \overline{\Pi_{\mathrm{EM}}} = \langle \Sigma | \mathbf{F}_{\mathrm{full}} P^{(\mathrm{EM})} | \Sigma \rangle = \langle \Sigma | P^{(\mathrm{EM})} \mathbf{F}_{\mathrm{full}} | \Sigma \rangle = \Pi_{\mathrm{EM}} \implies m_b = 0 && [\text{D.BO.7.3}, \text{T.BO.6.1}, \text{M.QB.2.2}] \\
+\mathbf{V}^{(\mathrm{EM})} \neq 0 &\implies \bigl( m_b = \operatorname{Im}\Pi_{\mathrm{EM}} \wedge \bigl( m_b \neq 0 \iff \operatorname{Im}\,\mathrm{pole}\bigl( \langle \psi_1 | P^{(\mathrm{EM})} \bigl( (1 + i\varepsilon)I - \mathbf{F}_M^{(n)} \bigr)^{-1} P^{(\mathrm{EM})} | \psi_0 \rangle \bigr) \neq 0 \bigr) \bigr) && [\text{D.BO.7.3}, \text{D.QB.1.6}] \\
 u^\mu u_\mu = -1 \wedge a^\mu = u^\nu \nabla_\nu u^\mu \wedge \mathsf{F}_\mu = \mathsf{F}_{\mu\nu} u^\nu &\implies u^\mu a_\mu = 0 \wedge u^\mu \mathsf{F}_\mu = 0 && [\text{D.BO.7.1}, \text{D.BO.7.2}, \text{M.BO.0.1}] \\
 \mathsf{F}_{\mu\nu} = \Bigl( 1 + \frac{\rho_{D^-}}{\langle \rho_{D^-} \rangle_\Gamma(1)} \Bigr) G_{\mu\nu} + F_{\mu\nu} + \sum_{a=1}^{8} F^{(a)}_{\mu\nu} &\implies \Bigl( \mathsf{F}_{\mu\nu} = G_{\mu\nu} \iff F_{\mu\nu} = 0 \wedge \sum_{a=1}^{8} F^{(a)}_{\mu\nu} = 0 \wedge \rho_{D^-} = 0 \Bigr) && [\text{D.BO.7.2}, \text{T.BO.4.2}] \quad \blacksquare
 \end{aligned}\]
@@ -1664,8 +1666,8 @@ Type: u \in \mathrm{SU}(2) \wedge U_{C_3} \in \mathrm{U}(4) \wedge P \in S_3 \we
 Sema: u := \tfrac{1}{2}\bigl(I_2 - i(\sigma_1 + \sigma_2 + \sigma_3)\bigr) \wedge U_{C_3} := u \otimes u \wedge P := P_{(123)} \wedge H(a, z) := a I_3 + z P + z^* P^{\mathrm{T}} \wedge \forall j \in \{0,1,2\} : r_j(\delta) := 1 + \sqrt{2}\cos\Bigl(\delta + \frac{2\pi j}{3}\Bigr) \wedge Q_r(\delta) := \frac{\sum_{j=0}^{2} r_j(\delta)^2}{\bigl(\sum_{j=0}^{2} r_j(\delta)\bigr)^2} \wedge \mathcal{H}_c := F_{J^\pm} \otimes \mathcal{H}_{T(1)} \wedge \mathcal{H}_c^{(q)} := \mathcal{H}_c \otimes \mathcal{H}_{\mathfrak{s}}^{(3)}
 
 D.FR.5.2 [\ell_{\mathrm{rung}},\mathcal{C}_{\mathrm{ch}},\varsigma,\varkappa_\nu,\varepsilon_q^{(\nu)}]
-Type: \ell_{\mathrm{rung}} : \tau_0 \to \mathbf{Set} \wedge \varsigma : \mathcal{C}_{\mathrm{ch}} \cup \{ J^+, J^- \} \to \mathbf{Set} \wedge \mathcal{C}_{\mathrm{ch}},\mathrm{K}^{(\nu)} : \mathbf{Set} \wedge \varkappa_\nu,\varepsilon_q^{(\nu)} \in \mathbb{R}
-Sema: \mathcal{C}_{\mathrm{ch}} := \{ G, W^+, W^-, Z, H, \mathrm{EM}, S, \mathrm{D}^+, \mathrm{D}^- \} \wedge \dim\mathcal{C}_{\mathrm{ch}} = 9 \wedge \ell_{\mathrm{rung}}(0) := \varnothing \wedge \ell_{\mathrm{rung}}(1) := \mathrm{K}^{(\nu)} \wedge \mathrm{K}^{(\nu)} \subset K_1 \wedge \dim K_1 = 16 \wedge \varkappa_\nu := \frac{2}{\dim K_1} = \frac{1}{8} \wedge \varepsilon_q^{(\nu)} := \frac{1}{2}\sin^2(\varkappa_\nu) \wedge \mathcal{C}_{\mathrm{ch}} \cap \{ J^+, J^- \} = \varnothing \wedge J^\pm \in \mathcal{A}(0) \cup \mathcal{A}(1) \wedge \ell_{\mathrm{rung}}(J^\pm) = \varnothing \wedge \varsigma(J^+) = \varsigma(J^-) = \{ W^+, W^-, Z, \mathrm{D}^+, \mathrm{D}^- \}
+Type: \ell_{\mathrm{rung}} : \tau_0 \to \mathbf{Set} \wedge \varsigma : \mathcal{C}_{\mathrm{ch}} \cup \{ J^+, J^- \} \to \mathbf{Set} \wedge \mathcal{C}_{\mathrm{ch}},\mathrm{K}^{(\nu)} : \mathbf{Set} \wedge \varkappa_\nu,\varepsilon_q^{(\nu)} \in \mathbb{R} \wedge \mathsf{w}_\nu \in \mathbb{C}
+Sema: \mathcal{C}_{\mathrm{ch}} := \{ G, W^+, W^-, Z, H, \mathrm{EM}, S, \mathrm{D}^+, \mathrm{D}^- \} \wedge \dim\mathcal{C}_{\mathrm{ch}} = 9 \wedge \ell_{\mathrm{rung}}(0) := \varnothing \wedge \ell_{\mathrm{rung}}(1) := \mathrm{K}^{(\nu)} \wedge \mathrm{K}^{(\nu)} \subset K_1 \wedge \dim K_1 = 16 \wedge \varkappa_\nu := \frac{2}{\dim K_1} = \frac{1}{8} \wedge \varepsilon_q^{(\nu)} := \frac{1}{2}\sin^2(\varkappa_\nu) \wedge \mathcal{C}_{\mathrm{ch}} \cap \{ J^+, J^- \} = \varnothing \wedge J^\pm \in \mathcal{A}(0) \cup \mathcal{A}(1) \wedge \ell_{\mathrm{rung}}(J^\pm) = \varnothing \wedge \varsigma(J^+) = \varsigma(J^-) = \{ W^+, W^-, Z, \mathrm{D}^+, \mathrm{D}^- \} \wedge \mathsf{w}_\nu := e^{i\varkappa_\nu}
 
 D.FR.5.6 [\mathsf{w},\varphi_j,\mathfrak{r}_j,\hat Q_r,\mathfrak{C}^{\cos}_{1},\mathfrak{C}^{\cos}_{2},\sigma^{\mathrm{br}}_j,Q_r^{\mathrm{sb}},\Phi_{\mathrm{adm}},\mathsf{D}_{\mathrm{fam}},\mathsf{s}_j]
 Type: \mathsf{w}, \mathsf{s}_j \in \mathbb{R} \wedge \varphi_j, \mathfrak{r}_j, \hat Q_r, Q_r^{\mathrm{sb}} : \mathbb{R}^3 \to \mathbb{R} \wedge \mathfrak{C}^{\cos}_{1}, \mathfrak{C}^{\cos}_{2} : \mathbb{R}^2 \to \mathbb{R} \wedge \sigma^{\mathrm{br}}_j : \mathbb{R}^2 \to \{-1,+1\} \wedge \Phi_{\mathrm{adm}} \subset \mathbb{R} \wedge \mathsf{D}_{\mathrm{fam}} : \mathbf{Set}
@@ -1924,6 +1926,10 @@ D.FR.8.1 [\theta_A,\kappa_A,\varpi_A]
 Type: A \in \mathfrak{I}_{\mathbf{F}} \wedge \theta_A, \kappa_A, \varpi_A \in \mathbb{R}
 Sema: \varrho_A \ge 1 \wedge \theta_A := \frac{4}{\varrho_A} \wedge \kappa_A := \frac{\theta_A}{2} \wedge \varepsilon_q = \tfrac{1}{2}\sin^2\kappa_A \wedge \varpi_A := \cos\theta_A \wedge \varpi_A = 1 - 4\varepsilon_q
 
+D.FR.8.2 [a_{\varrho=1},\varepsilon_q^{(\varrho=1)}]
+Type: a_{\varrho=1} \in \mathbb{C} \wedge \varepsilon_q^{(\varrho=1)} \in \mathbb{R}
+Sema: \varepsilon_q^{(\varrho=1)} := \tfrac{1}{2}\sin^2 2 \wedge a_{\varrho=1} := \sqrt{1 - 2\varepsilon_q^{(\varrho=1)}} + i\sqrt{2\varepsilon_q^{(\varrho=1)}} \wedge |a_{\varrho=1}| = 1 \wedge a_{\varrho=1} = \cos(\pi - 2) + i\sin(\pi - 2) = e^{i(\pi - 2)}
+
 T.FR.8.1 [\varpi_A,\varrho_A,\theta_A]
 Stmt: \Bigl( \varpi_A = \cos\frac{4}{\varrho_A} \wedge \varrho_A \ge 1 \Bigr) \implies \Bigl( \varpi_A < 0 \iff \frac{8}{3\pi} < \varrho_A < \frac{8}{\pi} \Bigr)
 Proof:
@@ -1961,6 +1967,25 @@ Proof:
 \varrho_A > \varrho_B \ge 3 &\implies 0 < \theta_A < \theta_B \le \tfrac{4}{3} && [\text{D.FR.8.1}, \text{T.BO.8.1}] \\
 0 < \tfrac{\theta_A}{2} < \tfrac{\theta_B}{2} \le \tfrac{2}{3} < \tfrac{\pi}{2} &\implies \sin\tfrac{\theta_A}{2} < \sin\tfrac{\theta_B}{2} \implies \varepsilon_q(A) < \varepsilon_q(B) && [\text{D.FR.8.1}] \\
 0 < \theta_A < \theta_B \le \tfrac{4}{3} < \pi &\implies \cos\theta_A > \cos\theta_B \implies \varpi_A > \varpi_B && [\text{D.FR.8.1}] \quad \blacksquare
+\end{aligned}
+
+T.FR.8.5 [\mathsf{w}_\nu,\varkappa_\nu,\theta_{\varrho=1},C_{\mathfrak{q}},a_{\varrho=1}]
+Stmt: \Bigl( \frac{\theta_{\varrho=1}}{2\,C_{\mathfrak{q}}} = \frac{4}{32} = \varkappa_\nu = \frac{1}{8} \Bigr) \wedge \Bigl( \mathsf{w}_\nu^{C_{\mathfrak{q}}} = e^{i\varkappa_\nu C_{\mathfrak{q}}} = e^{2i} = -\overline{a_{\varrho=1}} \Bigr)
+Proof:
+\[\begin{aligned}
+\theta_A := \frac{4}{\varrho_A} \wedge \varrho_A \ge 1 &\implies \theta_{\varrho=1} = \frac{4}{1} = 4 && [\text{D.FR.8.1}] \\
+C_{\mathfrak{q}} = 16 \wedge \varkappa_\nu := \frac{2}{\dim\mathcal{K}_1} = \frac{1}{8} \wedge \dim\mathcal{K}_1 = 16 &\implies \varkappa_\nu = \frac{1}{8} = \frac{4}{32} = \frac{\theta_{\varrho=1}}{2 C_{\mathfrak{q}}} && [\text{D.FR.5.2}, \text{T.BT.3.2}, \text{T.FR.5.2}] \\
+\mathsf{w}_\nu := e^{i\varkappa_\nu} \wedge C_{\mathfrak{q}} = 16 &\implies \mathsf{w}_\nu^{C_{\mathfrak{q}}} = e^{i\varkappa_\nu C_{\mathfrak{q}}} = e^{i \cdot \tfrac{1}{8} \cdot 16} = e^{2i} && [\text{D.FR.5.2}, \text{T.BT.3.2}] \\
+a_{\varrho=1} = e^{i(\pi - 2)} \wedge e^{i\pi} e^{-i(\pi - 2)} = e^{2i} &\implies e^{2i} = -\overline{a_{\varrho=1}} && [\text{D.FR.8.2}, \text{T.BT.2.3}] \quad \blacksquare
+\end{aligned}
+
+T.FR.8.6 [\varrho_A,\theta_A,\varepsilon_q]
+Stmt: \Bigl( \forall k \in \tau_+ \setminus \{1\} : \frac{4}{\arccos\bigl( 1 - 2\sin^2\tfrac{2}{k} \bigr)} = k \Bigr) \wedge \Bigl( \frac{4}{\arccos\bigl( 1 - 2\sin^2 2 \bigr)} = \frac{4}{2\pi - 4} = 1.75193 \Bigr) \wedge \Bigl( \frac{4}{\arccos(1 - 4\varepsilon_q)} \in \mathbb{Z} \implies \exists k \in \tau_+ \setminus \{1\} : \varepsilon_q = \tfrac{1}{2}\sin^2\tfrac{2}{k} \Bigr)
+Proof:
+\[\begin{aligned}
+1 - 2\sin^2\tfrac{2}{k} = \cos\tfrac{4}{k} \wedge 0 < \tfrac{4}{k} < \pi\ (k \ge 2) &\implies \arccos\bigl( 1 - 2\sin^2\tfrac{2}{k} \bigr) = \tfrac{4}{k} \implies \frac{4}{\arccos(\cdot)} = k && [\text{M.BT.2.2}] \\
+1 - 2\sin^2 2 = \cos 4 \wedge \pi < 4 < 2\pi &\implies \arccos(\cos 4) = 2\pi - 4 \implies \frac{4}{2\pi - 4} = 1.75193 && [\text{M.BT.2.2}] \\
+\varrho(\varepsilon_q) := \frac{4}{\arccos(1 - 4\varepsilon_q)} \in \mathbb{Z} \wedge \varrho \ge 1 &\implies \varrho = k \in \tau_+ \implies 1 - 4\varepsilon_q = \cos\tfrac{4}{k} \implies \varepsilon_q = \tfrac{1}{2}\sin^2\tfrac{2}{k} && [\text{D.FR.8.1}] \quad \blacksquare
 \end{aligned}
 
 D.HD.1.1 [T_\ell,D_\ell,\mathcal{L}_\phi,T^{\mathrm{H}},T^{\mathrm{C}},Z_N,X_N,\hat{L}_z]
@@ -2574,6 +2599,36 @@ Proof:
 \frac{\sigma_{\mathrm{ann}}}{\sigma_{\mathrm{pair}}} = \Bigl(\frac{x_-}{x_+}\Bigr)^4 \frac{z^2}{z^2 - 16\mathcal{N}^2 \mu_{\mathrm{hid}}^2} &\wedge [\sigma] = [z^{-2}] = -1 && [\text{T.BO.0.10}, \text{M.FR.1.1}] \quad \blacksquare
 \end{aligned}\]
 
+T.HD.14.4 [\mathcal{N}_{k,E},\varpi_A,\varepsilon_q,r_s]
+Stmt: \Bigl( \mathcal{N}_{k,E}^2 = 1 - \frac{r_s}{r} \wedge \varpi_A = 1 - 4\varepsilon_q \implies \Bigl( \mathcal{N}_{k,E}^2 = \varpi_A \iff \frac{r_s}{r} = 4\varepsilon_q \Bigr) \Bigr) \wedge \Bigl( \mathcal{N}_{k,E}^2 \ge 0 \iff \varepsilon_q \le \tfrac{1}{4} \iff r \ge r_s \Bigr) \wedge \Bigl( \forall A \in \mathfrak{I}_{\mathbf{F}} : \bigl( \mathcal{N}_{k,E}^2 < 0 \iff \varpi_A < 0 \iff \varrho_A = 1 \bigr) \Bigr) \wedge \Bigl( \mathcal{N}_{k,E}^2 = 0 \iff \varepsilon_q = \tfrac{1}{4} \Bigr)
+Proof:
+\[\begin{aligned}
+\mathcal{N}_{k,E}^2 = 1 - \frac{G_E}{4\pi k} = 1 - \frac{\mathfrak{h}_0 E_{\mathrm{int}}}{2r} &\implies \mathcal{N}_{k,E}^2 = 1 - \frac{r_s}{r} && [\text{D.HD.2.1}, \text{T.HD.14.1}] \\
+\varpi_A := \cos\theta_A = 1 - 4\varepsilon_q &\implies \bigl( \mathcal{N}_{k,E}^2 = \varpi_A \iff 1 - \frac{r_s}{r} = 1 - 4\varepsilon_q \iff \frac{r_s}{r} = 4\varepsilon_q \bigr) && [\text{D.FR.8.1}] \\
+\mathcal{N}_{k,E}^2 \ge 0 \iff k \ge \frac{E_{\mathrm{int}}^2 \ln 2}{2} \wedge k = \frac{r E_{\mathrm{int}} \ln 2}{\mathfrak{h}_0} &\implies \bigl( \mathcal{N}_{k,E}^2 \ge 0 \iff r \ge \frac{\mathfrak{h}_0 E_{\mathrm{int}}}{2} = r_s \iff 1 - 4\varepsilon_q \ge 0 \iff \varepsilon_q \le \tfrac{1}{4} \bigr) && [\text{T.HD.14.1}, \text{D.HD.2.1}, \text{D.FR.8.1}] \\
+\varpi_A < 0 \iff \varrho_A = 1 \wedge \mathcal{N}_{k,E}^2 = \varpi_A &\implies \bigl( \mathcal{N}_{k,E}^2 < 0 \iff \varrho_A = 1 \bigr) && [\text{T.FR.8.3}, \text{T.HD.14.1}] \\
+\mathcal{N}_{k,E}^2 = 0 \iff r = r_s \wedge \mathcal{N}_{k,E}^2 = 1 - 4\varepsilon_q &\implies \bigl( \mathcal{N}_{k,E}^2 = 0 \iff \varepsilon_q = \tfrac{1}{4} \bigr) && [\text{T.HD.14.1}, \text{D.FR.8.1}] \quad \blacksquare
+\end{aligned}
+
+T.HD.14.5 [m_{|\mathbb{C}|},\Omega,\mathfrak{h}_0,E_{\mathcal{R}}]
+Stmt: \Bigl( m_{|\mathbb{C}|} = \frac{\ln 2}{\mathfrak{h}_0}\sum_{e \in E_{\mathcal{R}}} \Omega(e)^2 \Bigr) \wedge \Bigl( 1 - \frac{1}{|E_{\mathcal{R}}|}\sum_{e \in E_{\mathcal{R}}} \Omega(e)^2 = 4\varepsilon_q = \frac{r_s}{r} \Bigr) \wedge \Bigl( \forall e \in E_{\mathcal{R}} : \Omega(e)^2 = \varpi_A \implies \Bigl( \frac{1}{|E_{\mathcal{R}}|}\sum_{e \in E_{\mathcal{R}}} \Omega(e)^p = \varpi_A \implies p = 2 \Bigr) \Bigr)
+Proof:
+\[\begin{aligned}
+\mathfrak{h}(e) := \Omega(e)\,\mathfrak{h}_0 \wedge [\Omega] = 0 &\implies \Bigl[ \frac{\ln 2}{\mathfrak{h}_0}\sum_{e \in E_{\mathcal{R}}} \Omega(e)^2 \Bigr] = \tfrac{1}{2} = [m_{|\mathbb{C}|}] && [\text{D.QB.1.1}, \text{D.BO.7.3}] \\
+\Omega^2 = \varpi_A = 1 - 4\varepsilon_q \wedge \frac{r_s}{r} = 4\varepsilon_q &\implies 1 - \frac{1}{|E_{\mathcal{R}}|}\sum_{e \in E_{\mathcal{R}}} \Omega(e)^2 = 4\varepsilon_q = \frac{r_s}{r} && [\text{T.HD.14.4}, \text{D.FR.8.1}] \\
+\forall e \in E_{\mathcal{R}} : \Omega(e)^2 = \varpi_A &\implies \frac{1}{|E_{\mathcal{R}}|}\sum_{e \in E_{\mathcal{R}}} \Omega(e)^p = \varpi_A^{p/2} \implies \bigl( \varpi_A^{p/2} = \varpi_A \wedge \varpi_A \notin \{0, 1\} \implies p = 2 \bigr) && [\text{T.HD.14.4}, \text{M.QB.2.2}] \quad \blacksquare
+\end{aligned}
+
+T.HD.14.6 [E_{\mathrm{int}},E_{\mathrm{int}}^{\mathrm{cryst}},C_{\mathfrak{q}},\varrho_{J^\pm},V(K_4)]
+Stmt: \Bigl( \varrho_{J^+} + \varrho_{J^-} = 3 + 3 = 6 = E_{\mathrm{int}} \Bigr) \wedge \Bigl( \frac{1}{24\,E_{\mathrm{int}}^{\mathrm{cryst}}} = \frac{1}{144} \Bigr) \wedge \Bigl( C_{\mathfrak{q}} = 2^{|V(K_4)|} = 2^4 = 4^2 = \dim_{\mathbb{R}}\mathfrak{H}(\mathcal{H}_{pq}) = \mathsf{n}^{(\varepsilon)} = \dim\mathcal{K}_1 = 16 \Bigr) \wedge \Bigl( \bigl( 2^n = n^2 \wedge n \ge 3 \bigr) \implies n = 4 \Bigr)
+Proof:
+\[\begin{aligned}
+\varrho_{J^+} = 3 \wedge \varrho_{J^-} = 3 &\implies \varrho_{J^+} + \varrho_{J^-} = 3 + 3 = 6 = E_{\mathrm{int}} && [\text{T.BO.8.1}] \\
+\frac{1}{8\mathcal{N}w\mathsf{g}} = \frac{1}{144} = \frac{1}{24 E_{\mathrm{int}}^{\mathrm{cryst}}} \wedge \mathcal{N}w\mathsf{g} = 18 &\implies \frac{1}{24\,E_{\mathrm{int}}^{\mathrm{cryst}}} = \frac{1}{144} && [\text{T.HD.9.9}] \\
+|V(K_4)| = 4 \wedge C_{\mathfrak{q}} = \dim_{\mathbb{R}}\mathfrak{H}(\mathcal{H}_{pq}) &\implies C_{\mathfrak{q}} = 2^{|V(K_4)|} = 2^4 = 4^2 = \dim_{\mathbb{R}}\mathfrak{H}(\mathcal{H}_{pq}) = \mathsf{n}^{(\varepsilon)} = 16 && [\text{T.BT.3.2}, \text{T.FR.7.4}, \text{T.FR.7.5}, \text{D.BT.3.5}] \\
+n \ge 3 \wedge 2^n = n^2 \implies n = 4 && [\text{M.QB.2.2}] \quad \blacksquare
+\end{aligned}
+
 D.HD.15.1 [D_n,w_{\mathrm{mat}}^{(n)},\mathcal{B}_{\mathrm{ens}}^{(n)},J_3,J_2]
 Type: D_n, w_{\mathrm{mat}}^{(n)}, \mathcal{B}_{\mathrm{ens}}^{(n)}, J_3, J_2 : (0, 1] \to \mathbb{R}
 Sema: D_n(u) := \frac{1 - u^n}{1 - u} = \sum_{r=0}^{n-1} u^r \wedge w_{\mathrm{mat}}^{(n)} := \frac{1}{D_n(u)} \wedge \mathcal{B}_{\mathrm{ens}}^{(n)} := \Bigl(\frac{2n}{D_n(u)} - 2n\Bigr)\frac{\ln 2}{\mathfrak{h}_0} \wedge J_3(p) := \langle E \rangle_{\mathrm{mat}}^{(3)}\langle E^{-1} \rangle_{\mathrm{mat}}^{(3)} - 1 \wedge J_2(p) := \langle E \rangle_{\mathrm{mat}}^{(2)}\langle E^{-1} \rangle_{\mathrm{mat}}^{(2)} - 1
@@ -2699,16 +2754,17 @@ Proof:
 \end{aligned}\]
 
 D.AT.1.1 [E_n,\Delta E_{n\to m},a_{\mathrm{B}},\mathrm{cap},\mathrm{Cum}]
-Type: E_n : \tau_+ \to \mathbb{R}_{<0} \wedge \Delta E_{n\to m}, a_{\mathrm{B}} \in \mathbb{R}_{>0} \wedge \mathrm{cap}, \mathrm{Cum} : \tau_+ \to \tau_+
-Sema: E_n(Z; \mu) := -\frac{Z^2 \varepsilon_{\mathrm{EM}}^2 \mu}{2 n^2} \wedge E_n := E_n(1; \mu_{\mathrm{r}}) \wedge \Delta E_{n\to m} := E_n - E_m \wedge a_{\mathrm{B}} := \frac{1}{\varepsilon_{\mathrm{EM}} \mu_{\mathrm{r}}} \wedge \mathrm{cap}(n) := 2 n^2 \wedge \mathrm{Cum}(n) := \sum_{j=1}^{n} \mathrm{cap}(j)
+Type: E_n : \tau_+ \to \mathbb{R}_{<0} \wedge \Delta E_{n\to m}, a_{\mathrm{B}} \in \mathbb{R}_{>0} \wedge \mathrm{cap}, \mathrm{Cum} : \tau_+ \to \tau_+ \wedge \mathcal{C}_{\mathrm{cl}} \subseteq \tau_+
+Sema: E_n(Z; \mu) := -\frac{Z^2 \varepsilon_{\mathrm{EM}}^2 \mu}{2 n^2} \wedge E_n := E_n(1; \mu_{\mathrm{r}}) \wedge \Delta E_{n\to m} := E_n - E_m \wedge a_{\mathrm{B}} := \frac{1}{\varepsilon_{\mathrm{EM}} \mu_{\mathrm{r}}} \wedge \mathrm{cap}(n) := 2 n^2 \wedge \mathrm{Cum}(n) := \sum_{j=1}^{n} \mathrm{cap}(j) \wedge \mathcal{C}_{\mathrm{cl}} := \{ 2, 8, 20, 28, 50, 82, 126 \}
 
 T.AT.1.1 [E_n,\Delta E_{n\to m},a_{\mathrm{B}},\mathrm{cap},\mathrm{Cum}]
-Stmt: \Bigl( E_1 = -\frac{3 e^4 \ln 2\,(1 + c\varepsilon_{\mathrm{EM}})}{16\pi^2\mathfrak{h}_0(4 + 3c\varepsilon_{\mathrm{EM}})} \wedge \frac{E_n}{E_1} = \frac{1}{n^2} \wedge \forall n > m \ge 1 : \Delta E_{n\to m} = \frac{\varepsilon_{\mathrm{EM}}^2 \mu_{\mathrm{r}}}{2}\Bigl(\frac{1}{m^2} - \frac{1}{n^2}\Bigr) > 0 \wedge \frac{\Delta E_{3\to 2}}{\Delta E_{2\to 1}} = \frac{5}{27} \Bigr) \wedge \Bigl( \frac{a_{\mathrm{B}}}{\mathfrak{h}_0} = \frac{4\pi(4 + 3c\varepsilon_{\mathrm{EM}})}{6 e^2 \ln 2\,(1 + c\varepsilon_{\mathrm{EM}})} \wedge \frac{a_{\mathrm{B}}}{\Delta x_{\mathrm{B}}^{(\ell)}} = \frac{4 + 3c\varepsilon_{\mathrm{EM}}}{3\varepsilon_{\mathrm{EM}}(1 + c\varepsilon_{\mathrm{EM}})} \wedge [a_{\mathrm{B}}] = -\tfrac{1}{2} \Bigr) \wedge \Bigl( \sum_{\ell=0}^{n-1}(2\ell + 1) = n^2 \wedge \dim\wedge^2(\mathbb{C}^1) = 0 \wedge \mathrm{Cum}(n) = \frac{n(n + 1)(2n + 1)}{3} \wedge \bigl(\mathrm{Cum}(n)\bigr)_{n=1}^{6} = (2, 10, 28, 60, 110, 182) \Bigr) \wedge \Bigl( Q\bigl(\mathrm{atom}(A, Z)\bigr) = Z - Z = 0 \wedge \varepsilon\bigl(\mathrm{atom}(A, Z)\bigr) = (-1)^{A + Z} \Bigr)
+Stmt: \Bigl( E_1 = -\frac{3 e^4 \ln 2\,(1 + c\varepsilon_{\mathrm{EM}})}{16\pi^2\mathfrak{h}_0(4 + 3c\varepsilon_{\mathrm{EM}})} \wedge \frac{E_n}{E_1} = \frac{1}{n^2} \wedge \forall n > m \ge 1 : \Delta E_{n\to m} = \frac{\varepsilon_{\mathrm{EM}}^2 \mu_{\mathrm{r}}}{2}\Bigl(\frac{1}{m^2} - \frac{1}{n^2}\Bigr) > 0 \wedge \frac{\Delta E_{3\to 2}}{\Delta E_{2\to 1}} = \frac{5}{27} \Bigr) \wedge \Bigl( \frac{a_{\mathrm{B}}}{\mathfrak{h}_0} = \frac{4\pi(4 + 3c\varepsilon_{\mathrm{EM}})}{6 e^2 \ln 2\,(1 + c\varepsilon_{\mathrm{EM}})} \wedge \frac{a_{\mathrm{B}}}{\Delta x_{\mathrm{B}}^{(\ell)}} = \frac{4 + 3c\varepsilon_{\mathrm{EM}}}{3\varepsilon_{\mathrm{EM}}(1 + c\varepsilon_{\mathrm{EM}})} \wedge [a_{\mathrm{B}}] = -\tfrac{1}{2} \Bigr) \wedge \Bigl( \sum_{\ell=0}^{n-1}(2\ell + 1) = n^2 \wedge \dim\wedge^2(\mathbb{C}^1) = 0 \wedge \mathrm{Cum}(n) = \frac{n(n + 1)(2n + 1)}{3} \wedge \bigl(\mathrm{Cum}(n)\bigr)_{n=1}^{6} = (2, 10, 28, 60, 110, 182) \wedge \mathrm{Cum}(\{1, 2, 3, 4, 5, 6\}) \cap \mathcal{C}_{\mathrm{cl}} = \{2, 28\} \Bigr) \wedge \Bigl( Q\bigl(\mathrm{atom}(A, Z)\bigr) = Z - Z = 0 \wedge \varepsilon\bigl(\mathrm{atom}(A, Z)\bigr) = (-1)^{A + Z} \Bigr)
 Proof:
 \[\begin{aligned}
 \varepsilon_{\mathrm{EM}} = \frac{e^2}{4\pi} \wedge E_1 = -\frac{\varepsilon_{\mathrm{EM}}^2 \mu_{\mathrm{r}}}{2} &\implies E_1 = -\frac{3 e^4 \ln 2\,(1 + c\varepsilon_{\mathrm{EM}})}{16\pi^2\mathfrak{h}_0(4 + 3c\varepsilon_{\mathrm{EM}})} \wedge \frac{\Delta E_{3\to 2}}{\Delta E_{2\to 1}} = \frac{5/36}{3/4} = \frac{5}{27} && [\text{D.AT.1.1}, \text{T.AT.0.1}, \text{M.FR.1.1}] \\
 \Delta x_{\mathrm{B}}^{(\ell)} = \frac{\mathfrak{h}_0}{2\ln 2} \wedge a_{\mathrm{B}} = \frac{1}{\varepsilon_{\mathrm{EM}} \mu_{\mathrm{r}}} &\implies \frac{a_{\mathrm{B}}}{\Delta x_{\mathrm{B}}^{(\ell)}} = \frac{2\ln 2}{\mathfrak{h}_0\varepsilon_{\mathrm{EM}} \mu_{\mathrm{r}}} = \frac{4 + 3c\varepsilon_{\mathrm{EM}}}{3\varepsilon_{\mathrm{EM}}(1 + c\varepsilon_{\mathrm{EM}})} && [\text{D.HD.2.1}, \text{T.AT.0.1}, \text{M.FR.1.1}] \\
 \sum_{\ell=0}^{n-1}(2\ell + 1) = n^2 \wedge \sum_{j=1}^{n} 2 j^2 &= \frac{n(n + 1)(2n + 1)}{3} \implies \bigl(\mathrm{Cum}(n)\bigr)_{n=1}^{6} = (2, 10, 28, 60, 110, 182) && [\text{D.AT.1.1}, \text{M.BO.1.1}] \\
+\{2, 10, 28, 60, 110, 182\} \cap \{2, 8, 20, 28, 50, 82, 126\} = \{2, 28\} &\implies \mathrm{Cum}(\{1, 2, 3, 4, 5, 6\}) \cap \mathcal{C}_{\mathrm{cl}} = \{2, 28\} && [\text{D.AT.1.1}, \text{M.BO.1.1}] \\
 \varepsilon(\Sigma_A) = (-1)^A \wedge \varepsilon_\ell = -1 &\implies \varepsilon\bigl(\mathrm{atom}(A, Z)\bigr) = (-1)^A (-1)^Z = (-1)^{A + Z} && [\text{T.HD.13.1}, \text{T.AT.0.1}] \quad \blacksquare
 \end{aligned}\]
 
@@ -3218,12 +3274,16 @@ D.IT.7.3 [W_{3m},\Delta S_{\mathrm{mix}}]
 Type: W_{3m} : \tau_+ \times \tau_+ \to \mathbb{R}_{>0} \wedge \Delta S_{\mathrm{mix}} : \tau_+ \times \tau_+ \to \mathbb{R}
 Sema: W_{3m}(m,Q) := \binom{m}{Q}\, 15^Q\, 20^{m-Q} \wedge \Delta S_{\mathrm{mix}}(N,Z) := \ln W_{3m}(N{+}Z, Z) \,-\, N\ln 20 \,-\, Z\ln 15
 
+D.IT.7.4 [\varrho_{(A,Z)}]
+Type: \varrho_{(A,Z)} \in \mathbb{R}
+Sema: \varrho_{(A,Z)} := \varrho_G\,E_{\mathrm{int}} + A^{-1/3}
+
 T.IT.7.1 [a_v,a_a,a_c,a_s,\varrho_{\mathrm{nuc}}]
-Stmt: \Bigl( \frac{a_a}{a_v} = \frac{1}{\ln 2} \Bigr) \wedge \Bigl( \frac{a_s}{a_v} = \frac{27}{26} \Bigr) \wedge \Bigl( \frac{a_c}{a_s} = 6\,\varepsilon_{\mathrm{EM}} \Bigr) \wedge \Bigl( \frac{6\,a_v}{\ln 2} = 6\,a_a = \frac{1}{\mathfrak{h}_0} \Bigr) \wedge \Bigl( E_{\mathrm{int}} = 6 \implies \frac{a_c}{a_s} = E_{\mathrm{int}}\, \varepsilon_{\mathrm{EM}} \Bigr)
+Stmt: \Bigl( \frac{a_a}{a_v} = \frac{1}{\ln 2} \Bigr) \wedge \Bigl( \frac{a_s}{a_v} = \frac{27}{26} = \frac{\dim_{\mathbb{R}}\mathcal{K}_A + \dim_{\mathbb{R}}\mathcal{K}^{(\mathrm{EM})}}{\dim_{\mathbb{R}}\mathcal{K}_A} \Bigr) \wedge \Bigl( \frac{a_c}{a_s} = 6\,\varepsilon_{\mathrm{EM}} \Bigr) \wedge \Bigl( \frac{6\,a_v}{\ln 2} = 6\,a_a = \frac{1}{\mathfrak{h}_0} \Bigr) \wedge \Bigl( E_{\mathrm{int}} = 6 \implies \frac{a_c}{a_s} = E_{\mathrm{int}}\, \varepsilon_{\mathrm{EM}} \Bigr)
 Proof:
 \[\begin{aligned}
 \frac{a_a}{a_v} = \frac{1/(6\mathfrak{h}_0)}{\ln 2/(6\mathfrak{h}_0)} = \frac{1}{\ln 2} && [\text{D.IT.7.1}, \text{M.FR.1.1}] \\
-\frac{a_s}{a_v} = 1 + \frac{1}{26} = \frac{27}{26} && [\text{D.IT.7.1}, \text{M.QB.2.2}] \\
+\frac{a_s}{a_v} = 1 + \frac{1}{26} = \frac{27}{26} \wedge \dim_{\mathbb{R}}\mathcal{K}_A = 26 \wedge \dim_{\mathbb{R}}\mathcal{K}^{(\mathrm{EM})} = \varrho_{\mathrm{EM}} = 1 &\implies \frac{a_s}{a_v} = \frac{\dim_{\mathbb{R}}\mathcal{K}_A + \dim_{\mathbb{R}}\mathcal{K}^{(\mathrm{EM})}}{\dim_{\mathbb{R}}\mathcal{K}_A} && [\text{D.IT.7.1}, \text{T.BO.8.1}, \text{M.QB.2.2}] \\
 \frac{a_c}{a_s} = \frac{3\,\varepsilon_{\mathrm{EM}}}{5\,\varrho_{\mathrm{nuc}}}\, \frac{6\,\mathfrak{h}_0}{\ln 2}\, \frac{26}{27} \wedge \varrho_{\mathrm{nuc}} = \frac{26\,\mathfrak{h}_0}{45\ln 2} &\implies \frac{a_c}{a_s} = \frac{3\cdot 6\cdot 26\cdot 45\ln 2}{5\cdot 27\cdot 26\,\mathfrak{h}_0\,\ln 2}\, \varepsilon_{\mathrm{EM}} = \frac{3\cdot 6\cdot 45}{5\cdot 27}\,\varepsilon_{\mathrm{EM}} = 6\,\varepsilon_{\mathrm{EM}} && [\text{D.IT.7.1}, \text{M.FR.1.1}] \\
 \frac{6\,a_v}{\ln 2} = \frac{6\ln 2}{6\mathfrak{h}_0\,\ln 2} = \frac{1}{\mathfrak{h}_0} = \frac{6}{6\mathfrak{h}_0} = 6\,a_a && [\text{D.IT.7.1}, \text{M.FR.1.1}] \quad \blacksquare
 \end{aligned}\]
@@ -3253,3 +3313,19 @@ Proof:
 \ln W_{3m}(N{+}Z, Z) = \ln\binom{N+Z}{Z} + N\ln 20 + Z\ln 15 &\implies \Delta S_{\mathrm{mix}}(N,Z) = \ln\binom{N+Z}{Z} && [\text{D.IT.7.3}, \text{M.QB.2.2}] \\
 \binom{6}{3} = 20 \wedge \binom{6}{4} = 15 \wedge W_3(0) = 20 \wedge W_3(1) = 15 && [\text{T.AT.9.1}, \text{M.BO.1.1}] \quad \blacksquare
 \end{aligned}\]
+
+T.IT.7.5 [a_c,a_s,\varepsilon_{\mathrm{EM}}]
+Stmt: \Bigl( \frac{a_c}{a_s} = \sum_{k=1}^{6} \varepsilon_{\mathrm{EM}} = 6\,\varepsilon_{\mathrm{EM}} \Bigr) \wedge \Bigl( \frac{1}{\varepsilon_{\mathrm{EM}}} = 137.036 \Bigr)
+Proof:
+\[\begin{aligned}
+\frac{a_c}{a_s} = 6\,\varepsilon_{\mathrm{EM}} &\implies \frac{a_c}{a_s} = \sum_{k=1}^{6} \varepsilon_{\mathrm{EM}} && [\text{T.IT.7.1}] \\
+\varepsilon_{\mathrm{EM}} = \frac{e^2}{4\pi} &\implies \frac{1}{\varepsilon_{\mathrm{EM}}} = \frac{4\pi}{e^2} = 137.036 && [\text{T.HD.9.10}] \quad \blacksquare
+\end{aligned}
+
+T.IT.7.6 [\varrho_{(A,Z)},\varrho_G,E_{\mathrm{int}}]
+Stmt: \Bigl( \varrho_{(A,Z)} - \varrho_G\,E_{\mathrm{int}} = A^{-1/3} \Bigr) \wedge \Bigl( \varrho_G\,E_{\mathrm{int}} = 5 \cdot 6 = 30 \Bigr)
+Proof:
+\[\begin{aligned}
+\varrho_{(A,Z)} := \varrho_G\,E_{\mathrm{int}} + A^{-1/3} &\implies \varrho_{(A,Z)} - \varrho_G\,E_{\mathrm{int}} = A^{-1/3} && [\text{D.IT.7.4}] \\
+\varrho_G = 5 \wedge E_{\mathrm{int}} = 6 &\implies \varrho_G\,E_{\mathrm{int}} = 5 \cdot 6 = 30 && [\text{T.BO.8.1}, \text{T.HD.14.6}] \quad \blacksquare
+\end{aligned}
