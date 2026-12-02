@@ -729,13 +729,20 @@ def chk_beta():
         return False, "M_nuc(0,1) decomposition"
     frob = lambda A: sp.realsqrt(sp.simplify((A.conjugate().T * A).trace()))
     parts = [sig[0] / 2, sig[1], -sig[3] / 2]
-    acc = sp.zeros(2, 2)
-    for P in parts:
-        acc = acc + P.conjugate().T @ P
-    tot = sp.simplify(acc.trace())
-    share = [sp.simplify((P.conjugate().T @ P).trace() / tot) for P in parts]
-    if [sp.simplify(x) for x in share] != [sp.Rational(1, 6), sp.Rational(2, 3), sp.Rational(1, 6)]:
+    norms = [sp.simplify((P.conjugate().T @ P).trace()) for P in parts]
+    tot = sp.simplify((Mnuc(0, 1).conjugate().T @ Mnuc(0, 1)).trace())
+    if sp.simplify(tot - sum(norms)) != 0:
+        return False, "the denominator is not the sum of the three norms"
+    share = [sp.simplify(n / tot) for n in norms]
+    if share != [sp.Rational(1, 6), sp.Rational(2, 3), sp.Rational(1, 6)]:
         return False, f"the weight shares {share}"
+    if share[1] != sp.Rational(2, 3):
+        return False, f"the middle share is {share[1]}, not 2/3"
+    # negative control: one norm over the concatenated tuple is 1, so that reading
+    # cannot deliver the triple -- the statement must scale the three norms
+    concat = sp.simplify(sum(norms) / tot)
+    if concat == sp.Rational(2, 3):
+        return False, "the concatenated reading coincides with the middle share"
     # the beta kernel
     M2 = Mnuc(2, 1); M1_ = Mnuc(1, 2)
     dM = sp.simplify(M2 - M1_)
