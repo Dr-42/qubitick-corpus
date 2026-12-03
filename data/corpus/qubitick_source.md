@@ -1873,6 +1873,10 @@ D.FR.7.2 [\mathcal{E}_\varepsilon,\mathcal{E}_\delta,\Sigma_n,\Sigma_p,\Sigma_{\
 Type: \mathcal{E}_\varepsilon, \mathcal{E}_\delta, \mathcal{E}_{\mathrm{ext}} \subseteq \mathcal{P}(E_{\mathrm{dir}}(\Gamma)) \wedge \Sigma_n, \Sigma_p, \Sigma_{\bar{p}}, \Sigma_{\pi^0}, \Sigma_{\pi^\pm} : \mathbf{Set}
 Sema: \mathcal{E}_\varepsilon(\mathcal{X}) := \{ R \in \mathcal{E}(\mathcal{X}) : \mathrm{tp}_{\mathcal{C}}(R) = \varepsilon \} \wedge \mathcal{E}_\delta(\mathcal{X}) := \{ R \in \mathcal{E}(\mathcal{X}) : \mathrm{tp}_{\mathcal{C}}(R) = \delta \} \wedge \mathcal{E}_{\mathrm{ext}}(\mathcal{X}) := \mathcal{E}_\varepsilon(\mathcal{X}) \cup \mathcal{E}_\delta(\mathcal{X}) \wedge \Sigma_n := \{ B : Q_3(B) = 0 \} \wedge \Sigma_p := \{ B : Q_3(B) = +1 \} \wedge \Sigma_{\bar{p}} := \omega(\Sigma_p) \wedge \Sigma_{\pi^0} := \{ M : Q_2(M) = 0 \} \wedge \Sigma_{\pi^\pm} := \{ M : Q_2(M) = \pm 1 \}
 
+D.FR.7.3 [\Pi_\nu,\Pi_\ell,T_3^{(\nu)},T_3^{(\ell)},T_3^{(\bar\nu)},T_3^{(\bar\ell)},T_3^{(n)},T_3^{(p)},T_3^{(\pi)},Y^{(\nu)},Y^{(\ell)},Y^{(\bar\nu)},Y^{(\bar\ell)},Y^{(n)},Y^{(p)},Y^{(\pi)}]
+Type: \Pi_\nu, \Pi_\ell \in \mathrm{End}(\mathcal{H}_{\mathsf{v}}) \wedge T_3^{(\nu)}, T_3^{(\ell)}, T_3^{(\bar\nu)}, T_3^{(\bar\ell)}, T_3^{(n)}, T_3^{(p)}, Y^{(\nu)}, Y^{(\ell)}, Y^{(\bar\nu)}, Y^{(\bar\ell)}, Y^{(n)}, Y^{(p)} \in \tfrac{1}{2}\mathbb{Z} \wedge T_3^{(\pi)}, Y^{(\pi)} : \mathcal{H}_{\mathfrak{s}}^{(3)} \otimes (\mathcal{H}_{\mathfrak{s}}^{(3)})^* \to \mathbb{Z}
+Sema: \Pi_\nu := \tfrac{1}{2}(\sigma_0 - \sigma_3) \wedge \Pi_\ell := \tfrac{1}{2}(\sigma_0 + \sigma_3) \wedge T_3^{(\nu)} := -\tfrac{1}{2} \wedge T_3^{(\ell)} := +\tfrac{1}{2} \wedge T_3^{(\bar\nu)} := -T_3^{(\nu)} \wedge T_3^{(\bar\ell)} := -T_3^{(\ell)} \wedge T_3^{(n)} := -\tfrac{1}{2} \wedge T_3^{(p)} := +\tfrac{1}{2} \wedge T_3^{(\pi)}(M) := Q_2(M) \wedge Y^{(\nu)} := \mathfrak{T}(\Pi_\nu Q) - T_3^{(\nu)} \wedge Y^{(\ell)} := \mathfrak{T}(\Pi_\ell Q) - T_3^{(\ell)} \wedge Y^{(\bar\nu)} := -\mathfrak{T}(\Pi_\nu Q) - T_3^{(\bar\nu)} \wedge Y^{(\bar\ell)} := -\mathfrak{T}(\Pi_\ell Q) - T_3^{(\bar\ell)} \wedge Y^{(n)} := 0 - T_3^{(n)} \wedge Y^{(p)} := 1 - T_3^{(p)} \wedge Y^{(\pi)}(M) := Q_2(M) - T_3^{(\pi)}(M)
+
 D.FR.7.4 [\mathfrak{ad},\mathsf{n}^{(\varepsilon)},\mathsf{n}^{(\delta)}]
 Type: \mathfrak{ad} := \mathfrak{su}(3) \wedge \mathcal{N}^{(\varepsilon)}, \mathcal{N}^{(\delta)} \in \tau
 Sema: \mathcal{N}^{(\delta)} := \dim\bigl(\mathcal{H}_{\mathfrak{s}}^{(3)} \otimes (\mathcal{H}_{\mathfrak{s}}^{(3)})^*\bigr) - \dim \operatorname{span}_{\mathbb{C}}\{I_3\} \wedge \mathcal{N}^{(\varepsilon)} := \dim(\mathcal{H}_{\mathfrak{s}}^{(3)})^{\otimes 3} - \dim\wedge^3(\mathcal{H}_{\mathfrak{s}}^{(3)}) - \dim\mathrm{Sym}^3(\mathcal{H}_{\mathfrak{s}}^{(3)}) \wedge \dim\mathfrak{ad} := |\Delta(\mathfrak{su}(3))| + \operatorname{rk}\mathfrak{su}(3)
@@ -1920,6 +1924,20 @@ Proof:
 \varepsilon_{ijk} = 0 \wedge i = j &\implies B(c_1, c_2, c_3) = 0 \implies |V| \ge 4 \wedge \bigl(|V|, |E|, d\bigr) \in \{(4,6,3), (8,12,3), (6,12,4)\} && [\text{D.FR.7.1}, \text{D.FR.4.1}] \\
 d \le 3 = n_{\max} &\iff D_\tau(n) \le 16 = C_{\mathfrak{q}} \iff O(n) = 0 \wedge d(O_6) = 4 > 3 \implies D_\tau(4) = 32 > 16 && [\text{T.BT.3.2}, \text{T.BO.4.1}] \\
 |R| = 2|C_R| \wedge |C_R| = 2 &\implies 4^{|C_R|} = 16 = \mathsf{n}^{(\varepsilon)} = C_{\mathfrak{q}} && [\text{T.FR.2.2}, \text{T.FR.2.6}, \text{T.FR.7.4}] \quad \blacksquare
+\end{aligned}
+
+T.FR.7.6 [\Pi_\nu,\Pi_\ell,T_3^{(\nu)},T_3^{(\ell)},T_3^{(\bar\nu)},T_3^{(\bar\ell)},T_3^{(n)},T_3^{(p)},T_3^{(\pi)},Y^{(\nu)},Y^{(\ell)},Y^{(\bar\nu)},Y^{(\bar\ell)},Y^{(n)},Y^{(p)},Y^{(\pi)}]
+Stmt: \Bigl( \mathfrak{T}(\Pi_\nu Q) = 0 \wedge \mathfrak{T}(\Pi_\ell Q) = 1 \implies Y^{(\nu)} = \tfrac{1}{2} \wedge Y^{(\ell)} = \tfrac{1}{2} \Bigr) \wedge \Bigl( Y^{(\bar\nu)} = -\tfrac{1}{2} \wedge Y^{(\bar\ell)} = -\tfrac{1}{2} \Bigr) \wedge \Bigl( Q_3(B) = 0\ (B \in \Sigma_n) \wedge Q_3(B) = +1\ (B \in \Sigma_p) \implies Y^{(n)} = \tfrac{1}{2} \wedge Y^{(p)} = \tfrac{1}{2} \Bigr) \wedge \Bigl( \forall M : Y^{(\pi)}(M) = 0 \Bigr) \wedge \Bigl( T_3^{(\nu)} + Y^{(\nu)} = 0 \wedge T_3^{(\ell)} + Y^{(\ell)} = 1 \wedge T_3^{(\bar\nu)} + Y^{(\bar\nu)} = 0 \wedge T_3^{(\bar\ell)} + Y^{(\bar\ell)} = -1 \wedge T_3^{(n)} + Y^{(n)} = 0 \wedge T_3^{(p)} + Y^{(p)} = 1 \wedge \forall M : T_3^{(\pi)}(M) + Y^{(\pi)}(M) = Q_2(M) \Bigr) \wedge \Bigl( Y^{(\bar\nu)} = -Y^{(\nu)} \wedge Y^{(\bar\ell)} = -Y^{(\ell)} \Bigr) \wedge \Bigl( Y^{(\nu)} = Y^{(\ell)} = Y^{(n)} = Y^{(p)} = \tfrac{1}{2} \wedge Y^{(\bar\nu)} = Y^{(\bar\ell)} = -\tfrac{1}{2} \Bigr)
+Proof:
+\[\begin{aligned}
+Q = \operatorname{diag}(1,0) = \tfrac{1}{2}(\sigma_0 + \sigma_3) &\implies \Pi_\nu Q = \tfrac{1}{4}(\sigma_0 - \sigma_3)(\sigma_0 + \sigma_3) = 0 \wedge \Pi_\ell Q = \tfrac{1}{4}(\sigma_0 + \sigma_3)^2 = \tfrac{1}{2}(\sigma_0 + \sigma_3) \implies \mathfrak{T}(\Pi_\nu Q) = 0 \wedge \mathfrak{T}(\Pi_\ell Q) = 1 && [\text{D.BO.3.2}, \text{T.BO.3.3}, \text{D.FR.7.3}, \text{M.BT.3.1}] \\
+\mathfrak{T}(\Pi_\nu Q) = 0 \wedge T_3^{(\nu)} = -\tfrac{1}{2} &\implies Y^{(\nu)} = \tfrac{1}{2} \wedge T_3^{(\nu)} + Y^{(\nu)} = 0 && [\text{D.FR.7.3}] \\
+\mathfrak{T}(\Pi_\ell Q) = 1 \wedge T_3^{(\ell)} = +\tfrac{1}{2} &\implies Y^{(\ell)} = \tfrac{1}{2} \wedge T_3^{(\ell)} + Y^{(\ell)} = 1 && [\text{D.FR.7.3}] \\
+T_3^{(\bar\nu)} = -T_3^{(\nu)} \wedge Y^{(\bar\nu)} = -\mathfrak{T}(\Pi_\nu Q) - T_3^{(\bar\nu)} &\implies Y^{(\bar\nu)} = -\tfrac{1}{2} = -Y^{(\nu)} \wedge T_3^{(\bar\nu)} + Y^{(\bar\nu)} = 0 && [\text{D.FR.7.3}, \text{T.BO.2.3}] \\
+T_3^{(\bar\ell)} = -T_3^{(\ell)} \wedge Y^{(\bar\ell)} = -\mathfrak{T}(\Pi_\ell Q) - T_3^{(\bar\ell)} &\implies Y^{(\bar\ell)} = -\tfrac{1}{2} = -Y^{(\ell)} \wedge T_3^{(\bar\ell)} + Y^{(\bar\ell)} = -1 && [\text{D.FR.7.3}, \text{T.BO.2.3}] \\
+B \in \Sigma_n \wedge Q_3(B) = 0 \wedge T_3^{(n)} = -\tfrac{1}{2} &\implies Y^{(n)} = \tfrac{1}{2} \wedge T_3^{(n)} + Y^{(n)} = 0 && [\text{D.FR.7.2}, \text{D.FR.7.3}] \\
+B \in \Sigma_p \wedge Q_3(B) = +1 \wedge T_3^{(p)} = +\tfrac{1}{2} &\implies Y^{(p)} = \tfrac{1}{2} \wedge T_3^{(p)} + Y^{(p)} = 1 && [\text{D.FR.7.2}, \text{D.FR.7.3}] \\
+T_3^{(\pi)}(M) = Q_2(M) &\implies Y^{(\pi)}(M) = 0 \wedge T_3^{(\pi)}(M) + Y^{(\pi)}(M) = Q_2(M) && [\text{D.FR.7.3}] \quad \blacksquare
 \end{aligned}
 
 D.FR.8.1 [\theta_A,\kappa_A,\varpi_A]

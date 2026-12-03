@@ -647,3 +647,51 @@ def chk_fr59():
     return True, "all four families bracket their target with every radius positive, so a same-branch root exists by continuity"
 
 check("T.FR.5.9 [two spacings reach every family]", chk_fr59, blocks=['T.FR.5.9'])
+
+def chk_fr76_hypercharge():
+    """D.FR.7.3/T.FR.7.6: the per-leg hypercharge register.
+
+    Leg charges from Q = diag(1,0) and the reversal flip (T.BO.2.3):
+    nu: 0, ell: +1, nu-bar: 0, ell-bar: -1, n: 0, p: +1, meson: Q2.
+    Isospins: nu -1/2, ell +1/2, bar-legs negated, n -1/2, p +1/2, meson T3 = Q2.
+    Y := Q - T3 per leg; the register closes to +-1/2 on doublets and 0 on mesons.
+    """
+    s0 = np.eye(2, dtype=complex)
+    s3 = np.array([[1, 0], [0, -1]], dtype=complex)
+    Q = np.diag([1, 0]).astype(complex)
+    Pnu = 0.5 * (s0 - s3)
+    Pll = 0.5 * (s0 + s3)
+    def trace(m):
+        return np.trace(m).real
+    t_nu, t_ll = trace(Pnu @ Q), trace(Pll @ Q)
+    if abs(t_nu) > 1e-14 or abs(t_ll - 1) > 1e-14:
+        return False, f"leg charges: trace(Pnu Q)={t_nu:.3e} trace(Pll Q)={t_ll:.3e} (want 0, 1)"
+    # isospin register
+    T = {"nu": -0.5, "ell": 0.5, "nub": 0.5, "ellb": -0.5, "n": -0.5, "p": 0.5}
+    # leg charges
+    Qc = {"nu": t_nu, "ell": t_ll, "nub": -t_nu, "ellb": -t_ll, "n": 0.0, "p": 1.0}
+    Y = {k: Qc[k] - T[k] for k in T}
+    want = {"nu": 0.5, "ell": 0.5, "nub": -0.5, "ellb": -0.5, "n": 0.5, "p": 0.5}
+    for k, v in want.items():
+        if abs(Y[k] - v) > 1e-14:
+            return False, f"Y({k}) = {Y[k]:.6f}, want {v}"
+    # per-leg Gell-Mann-Nishijima: Q = T3 + Y
+    for k in T:
+        if abs(Qc[k] - (T[k] + Y[k])) > 1e-14:
+            return False, f"Q != T3 + Y on leg {k}"
+    # conjugation negates hypercharge
+    if abs(Y["nub"] + Y["nu"]) > 1e-14 or abs(Y["ellb"] + Y["ell"]) > 1e-14:
+        return False, "conjugate legs must carry negated hypercharge"
+    # uniformity: one value per doublet, zero on the meson triplet
+    if not (abs(Y["nu"] - Y["ell"]) < 1e-14 and abs(Y["n"] - Y["p"]) < 1e-14
+            and abs(Y["nu"] - Y["n"]) < 1e-14):
+        return False, "doublet legs must share one hypercharge"
+    for q2 in (-1.0, 0.0, 1.0):
+        tm = q2  # meson isospin equals its charge
+        ym = q2 - tm
+        if abs(ym) > 1e-14 or abs(tm + ym - q2) > 1e-14:
+            return False, f"meson at Q2={q2}: Y={ym}, want 0"
+    return True, ("leg charges (0,1) from Q=diag(1,0); Y = Q-T3 gives nu,ell,n,p = 1/2, "
+                  "bar-legs -1/2, mesons 0; conjugation negates Y; Q = T3 + Y per leg")
+
+check("T.FR.7.6 [per-leg hypercharge register]", chk_fr76_hypercharge, blocks=['T.FR.7.6'])
