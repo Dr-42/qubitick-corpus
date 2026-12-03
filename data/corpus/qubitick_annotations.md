@@ -1777,6 +1777,10 @@ The strides of four, five and six admit one, one and two decompositions into two
 
 The corrected decay momentum is negative, bounded below by the negated sum of the defect and the lepton masses, and vanishing never. The floor extent and the shell radius multiply to the squared floor step over twice the natural logarithm of two, the shell parity is positive exactly on the even charge numbers while the sixth stride's parity fails to divide by four, and the closed-triple count of the twelfth stride falls short of its disjoint count.
 
+**T.IT.2.3** $q_{\mathrm{EM}},T_3,W_9,\Pi_v$ — **Interior Invisibility** · Phys.
+
+A composite's read is its two end spins alone: the interior charges telescope into the end-register charge, so any two regroupings with the same total charge are read identically. The six triples at three attachments and the forty-three thousand seven hundred fifty-eight members of the nine-attachment charge-one sector each present one charge at the boundary; the sector's nucleonic share is under a half yet the read is single-valued, so a majority foreign interior is invisible at the read rather than anomalous, and the accessible triple depends only on the boundary census and the sector charge.
+
 **D.IT.3.1** $M_H,v_\mu,C_{\mu\nu},M_\times,S_\times,T_\times,M_{\mathrm{ion}}$ — **Isotope Matrix** · Phys.
 
 An isotope carries a two-by-two matrix mixing a light and a heavy state by an off-diagonal complex coupling of fixed magnitude and phase. From it are read four real coefficients by the trace against the Pauli basis, the second-order coefficients as their pairwise products, and the symmetric and antisymmetric parts of the tensor square; the ion matrix carries the loading of the shell on the diagonal.
