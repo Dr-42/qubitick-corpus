@@ -2686,7 +2686,7 @@ Proof:
 
 D.HD.16.1 [\mathfrak{A}_B,\mathfrak{A}_\ell,\mathrm{Form},\mu,\mathcal{L}_{\mathrm{mix}}]
 Type: \mathfrak{A}_B, \mathfrak{A}_\ell, \mathcal{L}_{\mathrm{mix}} : \mathbf{Set} \wedge \mathrm{Form} : \mathbf{Set} \to \mathbf{Set} \wedge \mu : \mathbb{R}_{>0} \times \mathbb{R}_{>0} \to \mathbb{R}_{>0}
-Sema: \mathfrak{A}_B := \{ E_{\mathrm{int}}, \rho_{\mathrm{B}}, D_S, \hat{\mu}'^2 \} \wedge \mathfrak{A}_\ell := \{ \varepsilon_q, x_\pm, w_c, \sigma_\ell, z^{(\ell)} \} \wedge \mu(m_1, m_2) := \frac{m_1 m_2}{m_1 + m_2} \wedge \mathcal{L}_{\mathrm{mix}} := \{ \mathcal{B}_{\mathrm{ens}}^{(n)}, \mathcal{W}_{\mathrm{channel}}, \chi_{\{NE \ge \mathcal{T}_0\}} \}
+Sema: \mathfrak{A}_B := \{ E_{\mathrm{int}}, \rho_{\mathrm{B}}, D_S, \hat{\mu}'^2 \} \wedge \mathfrak{A}_\ell := \{ \varepsilon_q, x_\pm, w_c, \sigma_\ell, z^{(\ell)} \} \wedge \mu(m_1, m_2) := \frac{m_1 m_2}{m_1 + m_2} \wedge \mathcal{L}_{\mathrm{mix}} := \{ \mathcal{B}_{\mathrm{ens}}^{(n)}, \mathcal{W}_{\mathrm{channel}}, \chi_{\{\mathcal{N} E \ge \mathcal{T}_0\}} \}
 
 T.HD.16.1 [\mathfrak{A}_B,\mathfrak{A}_\ell,\mathrm{Form},\mu]
 Stmt: \Bigl( \mathfrak{A}_B \cap \mathfrak{A}_\ell = \emptyset \wedge |\mathfrak{A}_B| = 4 \wedge |\mathfrak{A}_\ell| = 5 \Bigr) \wedge \Bigl( \mu(m_1, m_2)^{-1} = m_1^{-1} + m_2^{-1} \wedge \mu(m, m) = \tfrac{1}{2}m \Bigr) \wedge \Bigl( \mathrm{Form}(\mathfrak{A}_B) \cap \mathrm{Form}(\mathfrak{A}_\ell) = \emptyset \Bigr) \wedge \Bigl( \mu_{\mathrm{hid}} = \frac{E_{\mathrm{int}}\ln 2}{\mathfrak{h}_0} \wedge E_{\mathrm{int}} \in \mathfrak{A}_B \implies \mu_{\mathrm{hid}} \in \mathrm{Form}(\mathfrak{A}_B) \Bigr) \wedge \Bigl( \mu \notin \mathrm{Form}(\mathfrak{A}_B) \cup \mathrm{Form}(\mathfrak{A}_\ell) \Bigr) \wedge \Bigl( |\mathcal{L}_{\mathrm{mix}}| = 3 \Bigr)
@@ -3439,4 +3439,115 @@ Proof:
 \varepsilon_q^{(\mathrm{vac})} := \frac{\dim\mathfrak{K}_{\mathrm{sym}} - \dim\mathfrak{K}_{\mathrm{anti}}}{\dim\mathcal{K}_{\mathrm{core}}} = \frac{10 - 6}{16} &\implies \varepsilon_q^{(\mathrm{vac})} = \frac{1}{4} && [\text{D.IT.8.4}] \\
 \varpi_A := 1 - 4\varepsilon_q \wedge \varepsilon_q^{(\mathrm{vac})} = \frac{1}{4} &\implies \varpi_A = 0 \wedge \theta_A = \arccos 0 = \frac{\pi}{2} && [\text{D.FR.8.1}] \\
 \mathcal{N}_{k,E}^2 = 0 \iff \varepsilon_q = \tfrac{1}{4} \wedge 0 \le \varepsilon_q < \tfrac{1}{4} \iff r > r_s &\implies \varepsilon_q^{(\mathrm{vac})} = \tfrac{1}{4} \implies \mathcal{N}_{k,E}^2 = 0 \wedge r = r_s && [\text{T.HD.14.4}] \quad \blacksquare
+\end{aligned}
+
+D.IT.9.1 [\mathsf{R},v_{\mathrm{EM}}]
+Type: \mathsf{R} \subseteq \mathfrak{I}_{\mathbf{F}} \wedge v_{\mathrm{EM}} : \mathcal{A}(1) \to \mathrm{End}(\mathcal{K}_A)
+Sema: \forall A \in \{ G, H, D^+, J^+, \mathrm{EM}, \mathrm{S} \} : F_A := +\mathbb{I}_{\mathcal{K}^{(A)}} \wedge \forall A \in \{ W, J^-, D^- \} : F_A := -\mathbb{I}_{\mathcal{K}^{(A)}} \wedge \forall A \in \mathcal{A}(1) : v_{\mathrm{EM}}(A) := F_{\mathrm{EM}} - F_A \wedge \mathsf{R} := \{ A \in \mathfrak{I}_{\mathbf{F}} : v_{\mathrm{EM}}(A) \neq 0 \}
+
+D.IT.9.2 [c_{\mathrm{ang}},c_{\mathrm{lin}},c_{\mathrm{EM}},c_{\nu},c_{D^-}]
+Type: c_{\mathrm{ang}}, c_{\mathrm{lin}}, c_{\mathrm{EM}}, c_{\nu}, c_{D^-} \in \mathbb{R}_{>0}
+Sema: c_{\mathrm{ang}} := 1 \wedge c_{\mathrm{lin}} := \frac{\varrho_G}{10} \wedge c_{\mathrm{EM}} := \frac{\varrho_W}{10} \wedge c_{\nu} := \frac{\varrho_H}{10} \wedge c_{D^-} := \frac{\varrho_{D^+}}{10} \wedge 10 := \varrho_G + \varrho_W + \varrho_H + \varrho_{D^+} \wedge \varrho_W + \varrho_H + \varrho_{D^+} + \varrho_G + \varrho_{J^+} + \varrho_{J^-} = 16 = C_{\mathfrak{q}} \wedge \frac{c_{\mathrm{ang}}}{c_{\mathrm{lin}}} = 2
+
+D.IT.9.3 [\mathsf{M}_\sigma,\mathfrak{f},\mathsf{B}_{\mathrm{NB}}]
+Type: \mathsf{M}_\sigma \in \mathrm{End}(\mathbb{C}^4) \wedge \mathfrak{f} : \{\pm 1\}^{E(K_4)} \to \mathbb{Z}_{\ge 0} \wedge \mathsf{B}_{\mathrm{NB}} \in \mathrm{End}(\mathbb{C}^{2|E(K_4)|})
+Sema: \mathsf{M}_\sigma := \sum_{1 \le i < j \le 4} \sigma_{ij}\,\bigl( |i\rangle\langle j| + |j\rangle\langle i| \bigr) \wedge \mathfrak{f}(\sigma) := \bigl| \{ (i,j,k) \subset \{1,2,3,4\}^3 : \sigma_{ij}\sigma_{jk}\sigma_{ki} = -1 \} \bigr| \wedge \mathsf{B}_{\mathrm{NB}}\bigl[(u \to v), (w \to x)\bigr] := \begin{cases} 1 & v = w \wedge u \neq x \\ 0 & v \neq w \vee u = x \end{cases} \wedge \mathrm{cut}(\sigma) :\iff \exists\, \chi : V(K_4) \to \{ +1, -1 \} : \forall\, (i,j) \in E(K_4) : \sigma_{ij} = \chi_i\,\chi_j
+
+D.IT.9.4 [\mathsf{Z}]
+Type: \mathsf{Z} : \mathbb{Z}_{>0} \times \mathbb{Z}_{>0} \to \mathbb{C}
+Sema: \mathsf{Z}(A, N) := \tfrac{3}{2}\,A + \mathrm{i}\,\tfrac{5}{2}\,N
+
+D.IT.9.5 [p_D]
+Type: p_D : \mathbb{Z}_{>0} \to \mathbb{R}
+Sema: p_D(A) := \frac{A - 4}{4A}
+
+D.IT.9.6 [\mathsf{b}_1]
+Type: \mathsf{b}_1 : \mathbf{Set} \to \mathbb{Z}_{\ge 0}
+Sema: \mathsf{b}_1(\Gamma) := |E_\Gamma| - |V_\Gamma| + c(\Gamma) \wedge \Gamma_A := \bigsqcup_{a=1}^{A} K_4 \wedge |E(\Gamma_A)| = 6A \wedge |V(\Gamma_A)| = 4A \wedge c(\Gamma_A) = A \wedge \Gamma_A^{\mathrm{bond}} := \bigl( |V|, |E|, c \bigr) = (4A, 7A - 1, 1) \wedge \mathrm{br}(\Gamma, \Gamma') :\iff \bigl( |V_{\Gamma'}| = |V_\Gamma| \wedge |E_{\Gamma'}| = |E_\Gamma| + 1 \wedge c(\Gamma') = c(\Gamma) - 1 \bigr)
+
+T.IT.9.1 [\mathsf{R},v_{\mathrm{EM}}]
+Stmt: \Bigl( \mathsf{R} = \{ W, J^-, D^- \} \wedge |\mathsf{R}| = \varrho_W + \varrho_{J^-} + \varrho_{D^-} = 3 + 3 + 1 = 7 \Bigr) \wedge \Bigl( \forall A \in \{ G, H, D^+, \mathrm{S} \} : v_{\mathrm{EM}}(A) = 0 \wedge \varrho_G + \varrho_H + \varrho_{D^+} + \varrho_{\mathrm{S}} = 5 + 1 + 1 + 8 = 15 \Bigr) \wedge \Bigl( v_{\mathrm{EM}}(\mathrm{EM}) = 0 \Bigr) \wedge \Bigl( 7 + 15 + 1 + \varrho_{J^+} = 26 = \dim_{\mathbb{R}} \mathcal{K}_A \Bigr)
+Proof:
+\[\begin{aligned}
+F_{\mathrm{EM}} = +\mathbb{I}_{\mathcal{K}^{(\mathrm{EM})}} \wedge \forall A \in \{ W, J^-, D^- \} : F_A = -\mathbb{I}_{\mathcal{K}^{(A)}} &\implies \forall A \in \{ W, J^-, D^- \} : v_{\mathrm{EM}}(A) = +2\mathbb{I}_{\mathcal{K}^{(A)}} \neq 0 \wedge \forall A \in \{ G, H, D^+, J^+, \mathrm{EM}, \mathrm{S} \} : v_{\mathrm{EM}}(A) = 0 && [\text{D.IT.9.1}] \\
+v_{\mathrm{EM}}(A) := F_{\mathrm{EM}} - F_A \wedge \mathsf{R} := \{ A : v_{\mathrm{EM}}(A) \neq 0 \} &\implies \mathsf{R} = \{ W, J^-, D^- \} \wedge v_{\mathrm{EM}}(\mathrm{EM}) = 0 && [\text{D.IT.9.1}] \\
+\varrho_W + \varrho_{J^-} + \varrho_{D^-} = 3 + 3 + 1 = 7 &\wedge \varrho_G + \varrho_H + \varrho_{D^+} + \varrho_{\mathrm{S}} = 5 + 1 + 1 + 8 = 15 && [\text{T.BO.8.1}] \\
+7 + 15 + 1 + \varrho_{J^+} = 7 + 15 + 1 + 3 = 26 = \dim_{\mathbb{R}} \mathcal{K}_A && [\text{D.IT.9.1}, \text{T.BO.8.1}] \quad \blacksquare
+\end{aligned}
+
+T.IT.9.2 [\mathsf{R},c_{\mathrm{ang}},c_{\mathrm{lin}},c_{\mathrm{EM}},c_{D^-}]
+Stmt: \Bigl( \operatorname{spec}\begin{pmatrix} F_A & c \\ c & F_B \end{pmatrix} = \Bigl\{ \tfrac{F_A + F_B}{2} \pm \sqrt{ \bigl( \tfrac{F_A - F_B}{2} \bigr)^2 + c^2 } \Bigr\} \Bigr) \wedge \Bigl( (F_{J^+}, F_{J^-}, c_{\mathrm{ang}}) = (+1, -1, 1) \implies \pm\sqrt{2}\ (\times\,3) \Bigr) \wedge \Bigl( (F_G, F_H, c_{\mathrm{lin}}) = (+1, +1, \tfrac{5}{10}) \implies \Bigl\{ \tfrac{3}{2}, \tfrac{1}{2} \Bigr\} \Bigr) \wedge \Bigl( (F_{\mathrm{EM}}, F_W, c_{\mathrm{EM}}) = (+1, -1, \tfrac{3}{10}) \implies \pm\tfrac{\sqrt{109}}{10} \Bigr) \wedge \Bigl( (F_{D^+}, F_{D^-}, c_{D^-}) = (+1, -1, \tfrac{1}{10}) \implies \pm\tfrac{\sqrt{101}}{10} \Bigr) \wedge \Bigl( \operatorname{spec}(\mathbf{F}_{\mathrm{full}}) \supseteq \bigl\{ \pm\sqrt{2}\ (\times 3), \tfrac{3}{2}, \tfrac{1}{2}, \pm\tfrac{\sqrt{109}}{10}, \pm\tfrac{\sqrt{101}}{10}, +1\ (\times 8) \bigr\} \Bigr)
+Proof:
+\[\begin{aligned}
+\det\begin{pmatrix} F_A - \lambda & c \\ c & F_B - \lambda \end{pmatrix} = (F_A - \lambda)(F_B - \lambda) - c^2 = 0 &\implies \lambda_\pm = \tfrac{F_A + F_B}{2} \pm \sqrt{ \bigl( \tfrac{F_A - F_B}{2} \bigr)^2 + c^2 } && [\text{M.BO.1.1}] \\
+(F_{J^+}, F_{J^-}, c_{\mathrm{ang}}) = (+1, -1, 1) &\implies \lambda_\pm = \pm\sqrt{1 + 1} = \pm\sqrt{2}\ \mathrm{with\ multiplicity}\ \varrho_{J^+} = 3 && [\text{D.IT.9.1}, \text{D.IT.9.2}, \text{T.BO.8.1}] \\
+(F_G, F_H, c_{\mathrm{lin}}) = (+1, +1, \tfrac{1}{2}) &\implies \lambda_\pm = 1 \pm \tfrac{1}{2} = \Bigl\{ \tfrac{3}{2}, \tfrac{1}{2} \Bigr\} && [\text{D.IT.9.1}, \text{D.IT.9.2}] \\
+(F_{\mathrm{EM}}, F_W, c_{\mathrm{EM}}) = (+1, -1, \tfrac{3}{10}) &\implies \lambda_\pm = \pm\sqrt{1 + \tfrac{9}{100}} = \pm\tfrac{\sqrt{109}}{10} && [\text{D.IT.9.1}, \text{D.IT.9.2}] \\
+(F_{D^+}, F_{D^-}, c_{D^-}) = (+1, -1, \tfrac{1}{10}) &\implies \lambda_\pm = \pm\sqrt{1 + \tfrac{1}{100}} = \pm\tfrac{\sqrt{101}}{10} && [\text{D.IT.9.1}, \text{D.IT.9.2}] \quad \blacksquare
+\end{aligned}
+
+T.IT.9.3 [\mathbf{F},\mathbf{F}_{\mathrm{full}},\mathsf{U}]
+Stmt: \Bigl( \mathfrak{T}(\mathbf{F}) = 19 - 7 = 12 = 2\,E_{\mathrm{int}} \Bigr) \wedge \Bigl( \mathsf{U}\mathsf{U}^\dagger = \mathbb{I}_{\mathcal{K}_A} \implies \mathfrak{T}(\mathbf{F}_{\mathrm{full}}) = \mathfrak{T}(\mathbf{F}) \Bigr)
+Proof:
+\[\begin{aligned}
+\forall A \in \{ G, H, D^+, J^+, \mathrm{EM}, \mathrm{S} \} : F_A = +\mathbb{I} \wedge \forall A \in \{ W, J^-, D^- \} : F_A = -\mathbb{I} &\implies \mathfrak{T}(\mathbf{F}) = \sum_{A \in \{ G, H, D^+, J^+, \mathrm{EM}, \mathrm{S} \}} \varrho_A - \sum_{A \in \{ W, J^-, D^- \}} \varrho_A = (3+5+1+1+1+8) - (3+3+1) = 19 - 7 = 12 && [\text{D.IT.9.1}, \text{T.BO.8.1}] \\
+E_{\mathrm{int}} = 6 &\implies 12 = 2\,E_{\mathrm{int}} && [\text{T.HD.14.6}] \\
+\mathbf{F}_{\mathrm{full}} = \mathsf{U}\mathbf{F}\mathsf{U}^\dagger \wedge \mathsf{U}^\dagger\mathsf{U} = \mathbb{I}_{\mathcal{K}_A} &\implies \mathfrak{T}(\mathbf{F}_{\mathrm{full}}) = \mathfrak{T}(\mathsf{U}\mathbf{F}\mathsf{U}^\dagger) = \mathfrak{T}(\mathbf{F}\mathsf{U}^\dagger\mathsf{U}) = \mathfrak{T}(\mathbf{F}) && [\text{D.BO.6.1}, \text{M.QB.2.2}] \quad \blacksquare
+\end{aligned}
+
+T.IT.9.4 [\mathsf{M}_\sigma,\mathfrak{f}]
+Stmt: \Bigl( \forall \sigma \in \{\pm 1\}^{E(K_4)} : \mathfrak{f}(\sigma) \in \{ 0, 2, 4 \} \wedge \bigl( \bigl|\{ \sigma : \mathfrak{f}(\sigma) = 0 \}\bigr|, \bigl|\{ \sigma : \mathfrak{f}(\sigma) = 2 \}\bigr|, \bigl|\{ \sigma : \mathfrak{f}(\sigma) = 4 \}\bigr| \bigr) = (8, 48, 8) \Bigr) \wedge \Bigl( \forall \sigma : \mathfrak{T}(\mathsf{M}_\sigma^2) = 2\,|E(K_4)| = 12 \wedge \mathfrak{T}(\mathsf{M}_\sigma^3) = 6\,(4 - 2\mathfrak{f}(\sigma)) \in \{ +24, 0, -24 \} \wedge 24 = \mathfrak{T}(\Pi_{24}) \Bigr) \wedge \Bigl( \bigl( \mathfrak{f}(\sigma) = 0 \iff \operatorname{spec}(\mathsf{M}_\sigma) = \{ -1, -1, -1, 3 \} \bigr) \wedge \bigl( \mathfrak{f}(\sigma) = 2 \implies \pm\sqrt{5} \in \operatorname{spec}(\mathsf{M}_\sigma) \wedge \operatorname{spec}(\mathsf{M}_\sigma) = \{ -\sqrt{5}, -1, 1, \sqrt{5} \} \bigr) \wedge \bigl( \mathfrak{f}(\sigma) = 4 \implies \operatorname{spec}(\mathsf{M}_\sigma) = \{ -3, 1, 1, 1 \} \bigr) \Bigr) \wedge \Bigl( \bigl( \mathrm{cut}(\sigma) \iff \mathfrak{f}(\sigma) = 0 \bigr) \wedge \bigl|\{ \sigma : \mathrm{cut}(\sigma) \}\bigr| = 8 \wedge \bigl|\{ \sigma : \neg\,\mathrm{cut}(\sigma) \}\bigr| = 56 \Bigr)
+Proof:
+\[\begin{aligned}
+\mathfrak{T}(\mathsf{M}_\sigma^2) = \sum_{i,j} \sigma_{ij}^2 = 2\,|E(K_4)| = 12 &\wedge \mathfrak{T}(\mathsf{M}_\sigma^3) = 6 \sum_{(i,j,k) \subset K_4} \sigma_{ij}\sigma_{jk}\sigma_{ki} = 6\,(4 - 2\mathfrak{f}(\sigma)) && [\text{D.IT.9.3}] \\
+\mathfrak{f}(\sigma) \in \{ 0, 2, 4 \} \wedge (8, 48, 8) &\wedge \mathfrak{T}(\Pi_{24}) = 24 = 6 \cdot 4 && [\text{D.IT.9.3}, \text{M.BO.1.1}, \text{D.BO.7.1}] \\
+\sigma\ \mathrm{cut} \iff \exists\, \chi : V(K_4) \to \{\pm 1\} : \sigma_{ij} = \chi_i \chi_j &\iff \forall (i,j,k): \sigma_{ij}\sigma_{jk}\sigma_{ki} = +1 \iff \mathfrak{f}(\sigma) = 0 && [\text{D.IT.9.3}] \\
+\mathfrak{f} = 0 \implies \operatorname{spec}(\mathsf{M}_\sigma) = \operatorname{spec}(A(K_4)) = \{ -1, -1, -1, 3 \} &\wedge \bigl|\{ \sigma : \mathrm{cut}(\sigma) \}\bigr| = 8 \wedge \bigl|\{ \sigma : \neg\,\mathrm{cut}(\sigma) \}\bigr| = 56 && [\text{M.BO.1.1}] \\
+\mathfrak{f} = 2 \implies \operatorname{spec}(\mathsf{M}_\sigma) = \{ -\sqrt{5}, -1, 1, \sqrt{5} \} &\wedge \mathfrak{f} = 4 \implies \operatorname{spec}(\mathsf{M}_\sigma) = \{ -3, 1, 1, 1 \} && [\text{D.IT.9.3}, \text{M.BO.1.1}] \quad \blacksquare
+\end{aligned}
+
+T.IT.9.5 [\mathsf{B}_{\mathrm{NB}}]
+Stmt: \Bigl( \rho\bigl( \mathsf{B}_{\mathrm{NB}}(K_4) \bigr) = 2 = d(K_4) - 1 \Bigr) \wedge \Bigl( u_\star := \frac{1}{\rho} = \frac{1}{2} \Bigr) \wedge \Bigl( \zeta_{\mathsf{T}}(u) = (1-u)^{C_{\mathfrak{q}}}(1-2u)^{-2} \implies \mathrm{pole}(\zeta_{\mathsf{T}}) = \tfrac{1}{2} = u_\star \Bigr)
+Proof:
+\[\begin{aligned}
+d(K_4) = 3 \wedge |E(K_4)| = 6 &\implies \mathsf{B}_{\mathrm{NB}} \in \mathrm{End}(\mathbb{C}^{12}) \wedge \forall (u \to v) : \bigl( \mathsf{B}_{\mathrm{NB}}\, \mathbf{1} \bigr)_{(u \to v)} = \sum_{x \neq u} 1 = 2 = (d - 1)\,\mathbf{1} && [\text{D.IT.9.3}] \\
+\forall \lambda \in \operatorname{spec}(\mathsf{B}_{\mathrm{NB}}) : |\lambda| \le d - 1 &\implies \rho\bigl( \mathsf{B}_{\mathrm{NB}}(K_4) \bigr) = d - 1 = 2 && [\text{D.IT.9.3}, \text{M.BO.1.1}] \\
+u_\star := 1/\rho = \tfrac{1}{2} \wedge \zeta_{\mathsf{T}}(u) = (1-u)^{C_{\mathfrak{q}}}(1-2u)^{-2} &\implies \mathrm{pole}(\zeta_{\mathsf{T}}) = \tfrac{1}{2} = u_\star && [\text{T.BO.9.1}] \quad \blacksquare
+\end{aligned}
+
+T.IT.9.6 [\mathsf{b}_1,E_{\mathrm{int}}^{\mathrm{glue}}]
+Stmt: \Bigl( \forall \Gamma, \Gamma' : \mathrm{br}(\Gamma, \Gamma') \implies \mathsf{b}_1(\Gamma') = \mathsf{b}_1(\Gamma) \Bigr) \wedge \Bigl( \mathsf{b}_1(\Gamma_A) = \mathsf{b}_1(\Gamma_A^{\mathrm{bond}}) = 3A \Bigr) \wedge \Bigl( 2\,\mathsf{b}_1(\Gamma_A)/A = 2\,\mathsf{b}_1(\Gamma_A^{\mathrm{bond}})/A = 6 = E_{\mathrm{int}} \Bigr) \wedge \Bigl( E_{\mathrm{int}}^{\mathrm{glue}}(6, 6, 0) = 12 = 2\,\mathsf{b}_1(\Gamma_2) \wedge \forall E_G > 0 : E_{\mathrm{int}}^{\mathrm{glue}}(6, 6, E_G) = 12 - E_G < 12 \Bigr)
+Proof:
+\[\begin{aligned}
+\mathsf{b}_1 := |E| - |V| + c \wedge \mathrm{br}(\Gamma, \Gamma') \implies (|E_{\Gamma'}|, c(\Gamma')) = (|E_\Gamma| + 1, c(\Gamma) - 1) &\implies \mathsf{b}_1(\Gamma') = (|E_\Gamma|+1) - |V_\Gamma| + (c(\Gamma)-1) = \mathsf{b}_1(\Gamma) && [\text{D.IT.9.6}] \\
+\mathsf{b}_1(\Gamma_A) = 6A - 4A + A = 3A &\wedge \mathsf{b}_1(\Gamma_A^{\mathrm{bond}}) = (7A - 1) - 4A + 1 = 3A && [\text{D.IT.9.6}] \\
+2\,\mathsf{b}_1/A = 6 = E_{\mathrm{int}} &\wedge E_{\mathrm{int}}^{\mathrm{glue}}(6, 6, 0) = 12 = 2 \cdot 6 = 2\,\mathsf{b}_1(\Gamma_2) && [\text{T.HD.14.6}, \text{D.IT.2.1}] \\
+E_{\mathrm{int}}^{\mathrm{glue}}(6, 6, E_G) = 12 - E_G < 12 &\wedge \mathsf{b}_1(\Gamma_A^{\mathrm{bond}}) = \mathsf{b}_1(\Gamma_A) \implies E_G \notin \mathrm{Form}\bigl( \mathsf{b}_1 \bigr) && [\text{D.IT.2.1}, \text{D.IT.9.6}] \quad \blacksquare
+\end{aligned}
+
+T.IT.9.7 [\mathsf{Z},\varrho_G,N_{\mathrm{col}}]
+Stmt: \Bigl( \arg \mathsf{Z}(A, N) = \arctan\Bigl( \tfrac{5N}{3A} \Bigr) \Bigr) \wedge \Bigl( \arg \mathsf{Z}(A, N) = \tfrac{\pi}{4} \iff \tfrac{N}{A} = \tfrac{3}{5} = \tfrac{N_{\mathrm{col}}}{\varrho_G} \Bigr) \wedge \Bigl( \tfrac{N}{A} < \tfrac{3}{5} \iff \arg \mathsf{Z}(A, N) < \tfrac{\pi}{4} \Bigr)
+Proof:
+\[\begin{aligned}
+\mathsf{Z}(A, N) = \tfrac{3}{2}A + \mathrm{i}\tfrac{5}{2}N &\implies \arg \mathsf{Z} = \arctan\Bigl( \tfrac{(5/2)N}{(3/2)A} \Bigr) = \arctan\Bigl( \tfrac{5N}{3A} \Bigr) && [\text{D.IT.9.4}] \\
+\arctan\Bigl( \tfrac{5N}{3A} \Bigr) = \tfrac{\pi}{4} \iff \tfrac{5N}{3A} = 1 &\iff \tfrac{N}{A} = \tfrac{3}{5} && [\text{M.QB.2.2}] \\
+N_{\mathrm{col}} = \lfloor\log_2 C_{\mathfrak{q}}\rfloor - 1 = 3 \wedge \varrho_G = 5 &\implies \tfrac{N_{\mathrm{col}}}{\varrho_G} = \tfrac{3}{5} \wedge \forall\, x < y : \arctan x < \arctan y \implies \Bigl( \tfrac{N}{A} < \tfrac{3}{5} \iff \arg \mathsf{Z} < \tfrac{\pi}{4} \Bigr) && [\text{T.AT.7.1}, \text{T.BO.8.1}, \text{M.QB.2.2}] \quad \blacksquare
+\end{aligned}
+
+T.IT.9.8 [p_D,\varepsilon_q^{(\mathrm{vac})}]
+Stmt: \Bigl( p_D(A) = \tfrac{1}{4} - \tfrac{1}{A} \Bigr) \wedge \Bigl( p_D(A) < 0 \iff A \in \{ 1, 2, 3 \} \Bigr) \wedge \Bigl( p_D(4) = 0 \wedge p_D(A+1) - p_D(A) = \tfrac{1}{A(A+1)} > 0 \Bigr) \wedge \Bigl( \lim_{A \to \infty} p_D(A) = \tfrac{1}{4} = \varepsilon_q^{(\mathrm{vac})} = \tfrac{10 - 6}{16} \Bigr) \wedge \Bigl( \forall n \le 3 : \mathcal{P}_M^{(n)} F_{D^-} \mathcal{P}_M^{(n)} = 0 \Bigr)
+Proof:
+\[\begin{aligned}
+p_D(A) = \frac{A - 4}{4A} = \frac{1}{4} - \frac{1}{A} &\implies p_D(A) < 0 \iff A < 4 \iff A \in \{ 1, 2, 3 \} \wedge p_D(4) = 0 && [\text{D.IT.9.5}] \\
+p_D(A+1) - p_D(A) = \Bigl( \frac{1}{A} - \frac{1}{A+1} \Bigr) = \frac{1}{A(A+1)} > 0 &\wedge \lim_{A \to \infty} p_D(A) = \frac{1}{4} && [\text{D.IT.9.5}] \\
+\varepsilon_q^{(\mathrm{vac})} = \frac{\dim\mathfrak{K}_{\mathrm{sym}} - \dim\mathfrak{K}_{\mathrm{anti}}}{\dim\mathcal{K}_{\mathrm{core}}} = \frac{10 - 6}{16} = \frac{1}{4} &\wedge \forall n \le 3 : \mathcal{P}_M^{(n)} F_{D^-} \mathcal{P}_M^{(n)} = 0 && [\text{D.IT.8.4}, \text{T.AT.7.1}] \quad \blacksquare
+\end{aligned}
+
+T.IT.9.9 [\mathsf{M}_\sigma,\mathfrak{f},M_{\mathrm{nuc}},m_{\mathrm{pole}}]
+Stmt: \Bigl( \operatorname{disc} M_{\mathrm{nuc}}(0,1) = 5 \wedge \operatorname{spec} M_{\mathrm{nuc}}(0,1) = \{ \varphi_{\mathrm{g}}, -1/\varphi_{\mathrm{g}} \} \Bigr) \wedge \Bigl( \operatorname{disc} M_{\mathrm{nuc}}(1,0) = 0 \wedge \operatorname{spec} M_{\mathrm{nuc}}(1,0) = \{ 1, 1 \} \Bigr) \wedge \Bigl( \forall \sigma : \mathfrak{f}(\sigma) = 2 \implies \{ -\sqrt{5}, \sqrt{5} \} \subseteq \operatorname{spec}(\mathsf{M}_\sigma) \wedge \sqrt{5} = \sqrt{\operatorname{disc} M_{\mathrm{nuc}}(0,1)} \Bigr) \wedge \Bigl( \mathfrak{h}_0^{-1} = \frac{m_{\mathrm{pole}}}{\ln 1280} \Bigr)
+Proof:
+\[\begin{aligned}
+\operatorname{disc} M_{\mathrm{nuc}}(0,1) = 5 \wedge \operatorname{spec} M_{\mathrm{nuc}}(0,1) = \{ \varphi_{\mathrm{g}}, -1/\varphi_{\mathrm{g}} \} &\wedge \operatorname{disc} M_{\mathrm{nuc}}(1,0) = 0 \wedge \operatorname{spec} M_{\mathrm{nuc}}(1,0) = \{ 1, 1 \} && [\text{T.IT.6.3}] \\
+\mathfrak{f}(\sigma) = 2 \implies \operatorname{spec}(\mathsf{M}_\sigma) = \{ -\sqrt{5}, -1, 1, \sqrt{5} \} &\implies \{ \pm\sqrt{5} \} \subseteq \operatorname{spec}(\mathsf{M}_\sigma) \wedge \sqrt{5} = \sqrt{\operatorname{disc} M_{\mathrm{nuc}}(0,1)} && [\text{T.IT.9.4}] \\
+m_{\mathrm{pole}} := \frac{\ln 1280}{\mathfrak{h}_0} &\implies \mathfrak{h}_0^{-1} = \frac{m_{\mathrm{pole}}}{\ln 1280} && [\text{D.IT.7.2}] \quad \blacksquare
 \end{aligned}

@@ -1894,6 +1894,66 @@ Six is the colour count times the light-heavy count, both one-bit; the binomial 
 
 The vacuum phase is one quarter: the phase projection vanishes, the sector phase reads zero, the angle is half a circle, and the lapse closes — the vacuum sits on its own horizon. The phase domain from zero to one quarter is therefore the exterior of the horizon, derived and not imposed.
 
+**D.IT.9.1** $\mathsf{R},\mathfrak{I}_+,\mathfrak{I}_-,v_{\mathrm{EM}}$ — **The Reachable Set** · Math.
+
+Nine sectors, two signs: the plus set holds the gauge, the metric trace, its singlet, the vector parity, the photon and the octet; the minus set holds the weak triplet, the axial parity and the deep singlet. The EM coupling is the generator-form difference of the two signs, so its support is exactly the minus set — seven dimensions — and the plus set, EM included, carries a zero row.
+
+**D.IT.9.2** $c_{\mathrm{ang}},c_{\mathrm{lin}},c_{\mathrm{EM}},c_{\nu},c_{D^-}$ — **The Five-Route Register** · Math.
+
+Five couplings, all ratios of the T.BO.8.1 ranks to their own hull of ten: the weak triplet, the trace singlet, the axial singlet and the metric quintet; the vector-axial pair is fully coupled. The six ranks sum to the configuration count sixteen, and the angular over the linear coupling is exactly two.
+
+**D.IT.9.3** $\mathsf{M}_\sigma,\mathfrak{f},\mathsf{B}_{\mathrm{NB}}$ — **The Flux Matrix and the Non-Backtracking Lift** · Math.
+
+The four-site adjacency with a sign on every edge: a half-dozen pattern bits, four triangles, and the frustration count that witnesses them. The non-backtracking lift is the twelve-dimensional walk matrix of the directed edges, forbidding immediate reversal.
+
+**D.IT.9.4** $\mathsf{Z}$ — **The Composition Phase** · Math.
+
+One complex number per composition: three halves of the nucleon count plus five halves of the neutron count along the imaginary axis — the metric quintet on the one side, the interior energy and its projector trace on the other.
+
+**D.IT.9.5** $p_D$ — **The Valve Probability** · Math.
+
+A quarter minus one over the nucleon count: negative below four, zero at the alpha, rising to the vacuum phase in the infinite limit.
+
+**D.IT.9.6** $\mathsf{b}_1$ — **The Cycle Rank** · Math.
+
+Edges minus sites plus components, for any assembly; free copies of the four-site cell, and the fully bonded chain with its bridges, are the two canonical families on which it is evaluated.
+
+**T.IT.9.1** $\mathsf{R},v_{\mathrm{EM}},\mathfrak{I}_+,\mathfrak{I}_-$ — **Reach and Seal** · Math.
+
+The EM row is not zero by fiat: it is a difference of signs, and the difference vanishes exactly on the plus set. The reach is the weak triplet, the axial parity and the deep singlet — seven dimensions — and fifteen sit sealed, while the photon row closes the count to twenty-six.
+
+**T.IT.9.2** $\mathsf{R},c_{\mathrm{ang}},c_{\mathrm{lin}},c_{\mathrm{EM}},c_{D^-}$ — **The Routed Spectrum** · Math.
+
+Every routed pair is a two-level problem: the half-sum of the signs plus or minus the root of the half-difference squared and the coupling squared. The fully coupled pair opens to the square root of two thrice over, the metric pair to three halves and one half, the weak pair to the one-o-nine root over ten, and the axial pair to the one-o-one root over ten.
+
+**T.IT.9.3** $\mathbf{F},\mathbf{F}_{\mathrm{full}},\mathsf{U}$ — **The Coupling-Independent Trace** · Math.
+
+The trace of the sector sum is twelve: nineteen plus-sign dimensions less seven minus-sign ones, twice the interior energy; and conjugation cannot move it, since the trace is cyclic.
+
+**T.IT.9.4** $\mathsf{M}_\sigma,\mathfrak{f}$ — **The Three Flux Classes** · Math.
+
+Sixty-four sign patterns, three classes: eight with no frustrated triangle — exactly the cuts, whose matrices are similarities of the plain adjacency and share its spectrum — forty-eight with two, and eight with four. The square is blind to the signs at twelve, and the cube is the witness: twenty-four, zero, minus twenty-four, the projector trace.
+
+**T.IT.9.5** $\mathsf{B}_{\mathrm{NB}}$ — **The Ihara Pole** · Math.
+
+The lift's dominant eigenvalue is the degree less one: two on the four-site cell, carried by the all-ones vector, and no eigenvalue may exceed it. The inverse is one half — the double pole of the zeta, derived from the walk, not imposed.
+
+**T.IT.9.6** $\mathsf{b}_1,E_{\mathrm{int}}^{\mathrm{glue}}$ — **Gluing Immunity** · Math.
+
+A bridge adds an edge and removes a component: the cycle rank does not move. Free copies and the bonded chain carry three per nucleon, so twice the rank per nucleon is the interior energy six either way, and the gluing energy never enters the rank.
+
+**T.IT.9.7** $\mathsf{Z},\varrho_G,N_{\mathrm{col}}$ — **The Composition Horizon** · Math.
+
+The phase of the composition is the arctangent of five neutron counts over three nucleon counts; it is a quarter turn exactly when the neutron share is three fifths — the colour count over the metric quintet — and the horizon sits on that ratio, with monotonicity on both sides.
+
+**T.IT.9.8** $p_D,\varepsilon_q^{(\mathrm{vac})}$ — **The Valve Zero at the Alpha** · Math.
+
+The valve is a quarter less the reciprocal: negative below four, and zero only at the alpha. It climbs by one over consecutive counts, and its limit is the vacuum phase, one quarter — ten less six over sixteen — while the deep sector keeps a zero row below four.
+
+**T.IT.9.9** $\mathsf{M}_\sigma,\mathfrak{f},M_{\mathrm{nuc}},m_{\mathrm{pole}}$ — **Which Nucleon Owns Which Constant** · Phys.
+
+The proton owns the golden pair and the root-five discriminant, and the majority flux class sits on the same pair; the neutron owns the degenerate pair and the currency — the pole mass over twelve-eighty log two — so the two constants never cross.
+
 ---
 
 **Composing.** `parse_corpus.py` needs `Name` in the field regex; `build_html.js` prints

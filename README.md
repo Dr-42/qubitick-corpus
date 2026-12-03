@@ -1,6 +1,6 @@
 # qubitick_db
 
-The formal corpus as data. `data/corpus/qubitick_source.md` is the corpus: **443**
+The formal corpus as data. `data/corpus/qubitick_source.md` is the corpus: **458**
 blocks of pure LaTeX symbols, one English paragraph each — six axioms, 416
 definitions and theorems over the strata BT, QB, BO, FR, HD, AT, IT, and 19 method
 blocks (kind `M`) stating the standard mathematics a tier leans on, each with the
@@ -10,7 +10,7 @@ byte, and SQLite is created on demand and thrown away. Git tracks the markdown.
 
 ## Files
 
-- `data/corpus/qubitick_source.md` — the corpus. 443 blocks over the strata
+- `data/corpus/qubitick_source.md` — the corpus. 458 blocks over the strata
   BT, QB, BO, FR, HD, AT, IT, plus six axioms.
 - `data/corpus/qubitick_annotations.md` — the English layer, one card per block,
   joined by id. Hand-written; not emitted.
@@ -49,7 +49,7 @@ honour both `sp` and `nl`, or every proof collapses onto one line.
 | `python3 tools/dep_report.py` | citations, the 19 method blocks, fan-in/out, DAG verdict |
 | `python3 tools/dag_ledger.py` | applies the capacity law to the corpus's own citation DAG |
 | `python3 tools/check_table.py` | the check-to-id table, and how much of the corpus a check names |
-| `cd checks && /home/dsh/genspace/qubitick_formal/venv/bin/python runner.py` | 240 corpus checks |
+| `cd checks && /home/dsh/genspace/qubitick_formal/venv/bin/python runner.py` | 250 corpus checks |
 | `python3 tools/emit_pdf.py` | the corpus as LaTeX, compiled to `build/corpus.pdf` |
 | `python3 tools/doi_resolve.py` | resolves every cited DOI through Crossref into `tools/references.json` |
 | `python3 tools/mcp_dag.py` | the citation DAG as an MCP server on stdio; `--list`, `--call TOOL` |
@@ -123,16 +123,16 @@ declare their symbols in the header, so the missing edges are recoverable: a fie
 contains an earlier block's declared symbol is using that block. `qcorpus/symbols.py`
 derives them, under three stated rules — an axiom or a definition declares a symbol
 while a theorem or a method only names one; a symbol matches token-exactly and
-contiguously; a redeclared symbol resolves to the nearest earlier declarer. 8976 symbol
-edges over 4243 pairs.
+contiguously; a redeclared symbol resolves to the nearest earlier declarer. 9235 symbol
+edges over 4375 pairs.
 
-The sets are **not nested** — 1064 pairs are citation-only, 3823 are symbol-only — so
-the dependency graph is their union: **5307 pairs**, and the grounding invariants are
+The sets are **not nested** — 1082 pairs are citation-only, 3943 are symbol-only — so
+the dependency graph is their union: **5457 pairs**, and the grounding invariants are
 stated over it.
 
-    roots                     A.1, A.2 (2 of 443 blocks)
-    reaching an atom          443 of 443
-    definitions with an edge  140 of 140
+    roots                     A.1, A.2 (2 of 458 blocks)
+    reaching an atom          458 of 458
+    definitions with an edge  146 of 146
 
 `tools/mcp_dag.py` puts that union behind the Model Context Protocol, so a model walks
 the corpus instead of grepping it. Every traversal takes `via` — `both` (the union,
