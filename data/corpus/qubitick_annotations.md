@@ -808,7 +808,7 @@ For a $\deg_\Gamma$-regular graph the Ihara determinant factors at the top eigen
 
 **T.BO.9.3** $\mathbf{F}_{\mathrm{full}},\mathbf{F}_{\mathrm{core}},\mathsf{U},\mathbf{V}$ — **The Vertices Are A Conjugation, Not A Sum** · Phys.
 
-Take the force matrix to be unitary and Hermitian. Then it is a conjugation of the block-diagonal one, and every consequence follows without a vertex term: the square is the identity, the dagger is itself, and each sector block is an involution. The additive form is the linearisation, $O(\|\mathbf{V}\|^2)$ accurate, and it is not unitary: squaring it leaves $\mathbf{V}\mathbf{V}^\dagger$ plus its transpose, whose trace is twice the Frobenius norm squared and vanishes only with the vertex. So writing the interfaces as a sum is an approximation that breaks unitarity exactly at second order in the coupling — which is the order at which a complex mass appears. The conjugation keeps both: the off-diagonal blocks survive, $[P^{(\mathrm{EM})},\mathbf{F}_{\mathrm{full}}]$ stays nonzero, and the square stays the identity.
+Take the force matrix to be unitary and Hermitian. Then it is a conjugation of the block-diagonal one, and every consequence follows without a vertex term: the square is the identity, the dagger is itself, and each sector block is an involution. The additive form is the linearisation, $O(\|\mathbf{V}\|^2)$ accurate, and it is not unitary: squaring it leaves $\mathbf{V}\mathbf{V}^\dagger$ plus its transpose, whose trace is twice the Frobenius norm squared and vanishes only with the vertex. So writing the interfaces as a sum is an approximation that breaks unitarity exactly at second order in the coupling — which is the order at which a complex mass appears. The conjugation keeps both: the off-diagonal blocks survive, $[P^{(\mathrm{EM})},\mathbf{F}_{\mathrm{full}}]$ stays nonzero, and the square stays the identity. The rotation is by an anti-Hermitian generator: the unitary algebra is what makes the first-order correction Hermitian, so the linearisation is consistent with the frame's Hermiticity — a Hermitian generator would break it and the correction would vanish identically. And because the full frame is a conjugation of a square-one frame, its spectrum lies in $\{+1,-1\}$ and is identical to the unrotated one for every generator: at most two distinct eigenvalues, so the thirteen-distinct extraction is impossible at the outset.
 
 ---
 
@@ -1598,7 +1598,7 @@ A level's energy is the binding of one charge number at that level, carried by t
 
 **T.AT.1.1** $E_n,\Delta E_{n\to m},a_{\mathrm{B}},\mathrm{cap},\mathrm{Cum}$ — **Atom Spectrum** · Phys.
 
-The hydrogen-like tower has the ground energy fixed by the reduced mass of the hydrogen atom, each higher level falling as the inverse square of its number, the spacings equal to that same inverse-square difference and the first three of them in the ratio five to twenty-seven. The Bohr radius is the reciprocal of the coupling times that reduced mass, its ratio to the floor extent fixed by the defect and its mass dimension minus one half, while the cumulant of the capacity is the sum of the squares up to that level with the observed closures met only at $2$ and $28$, and the atom itself is neutral with parity the product of its shell's and its level's.
+The hydrogen-like tower has the ground energy fixed by the reduced mass of the hydrogen atom, each higher level falling as the inverse square of its number, the spacings equal to that same inverse-square difference and the first three of them in the ratio five to twenty-seven. The Bohr radius is the reciprocal of the coupling times that reduced mass, its ratio to the floor extent fixed by the defect and its mass dimension minus one half, while the cumulant of the capacity is the sum of the squares up to that level with the observed closures met only at $2$ and $28$, and the atom itself is neutral with parity the product of its shell's and its level's. The closure gaps are the spin-orbit capacities, not a new input: the seven gaps $2, 6, 12, 8, 22, 32, 44$ cumulate exactly to the seven closures, the intruder ones are $m^2+m+2$ at $m = 4, 5, 6$ with $2$ and $8$ at $m = 0, 2$, and $6$, $12$ are the two-seeded and three-seeded products — each orbital's capacity is $2j+1$ for $j = l\pm\tfrac12$, splitting the shell in the ratio $(l+1):l$. The limitation is the ordering, which partner closes when; the capacities themselves are derived.
 
 **D.AT.2.1** $\kappa_{\mathrm{B}},\mathfrak{M}_n,\Delta_n$ — **Atom Coupling** · Phys.
 
@@ -1848,6 +1848,52 @@ The nuclear matrix's trace is one more than the strand count, its determinant th
 **T.IT.6.2** $M_{\mathrm{nuc}},\Delta M_\beta,r_{\mathrm{dil}}$ — **Isotope Beta** · Math.
 
 The unit nucleus is the identity, and the chargeless one splits into the identity, the first Pauli matrix and the third with weights summing to one; the beta kernel splits the same way, one third carried by the symmetric part and two thirds by the first Pauli matrix, with unit trace. Adding a multiple of the identity doubles the coefficient of the trace while leaving the trace-free norm alone, and the dilution factor decreases monotonically in the offset whenever the coupling condition holds, approaching one without reaching it.
+---
+
+**D.IT.8.1** $\vartheta_{\mathrm{edge}}$ — **Edge Phase Step** · Phys.
+
+One bit per registered edge on the two-point phase set, and six interior edges per nucleon: so one edge advances the phase by one sixth of a radian measure — a twelfth of a full turn at the interior energy six. The twelve is not a coincidence: its numerator is twice the interior energy, and it is the same twelve as the family grid and the endpoint count.
+
+**D.IT.8.2** $\mathrm{q}_{\mathrm{r}}$ — **The Family Ratio** · Math.
+
+One over the block dimension times the cosine-squared latitude. The degenerate branch sits at zero latitude, one third; the Koide triple sits at the latitude one quarter pi, two thirds. The tangent of a twelfth of a circle is two less the square root of three, and that one ratio recombines to exactly two thirds.
+
+**D.IT.8.3** $\mathfrak{N}_{\ell},\mathfrak{N}_{\nu},\mathfrak{w},\mathfrak{N}_{\mathrm{cells}}$ — **The Family Grid** · Phys.
+
+Twelve cells: three projectors times four phase points, where the four phase points are the two bits — light against heavy, particle against antiparticle — so the endpoint count three times two times two is the same twelve. The lepton's cell count is the strong block's dimension, eight; the neutrino's is one short — the missing CP cell — and the quark families ride off the grid by their strong angle. The angle is a continuous measure and is not the number that would make the ratio come out right: the reading runs from the angle to the ratio, never back, and the per-object values stay open.
+
+**D.IT.8.4** $\mathfrak{K}_{\mathrm{sym}},\mathfrak{K}_{\mathrm{anti}},\varepsilon_q^{(\mathrm{vac})}$ — **The Vacuum Phase Split** · Math.
+
+The sixteen-dimensional core splits ten symmetric to six antisymmetric; the vacuum phase is the identity's supertrace over that split — four sixteenths, one quarter.
+
+**T.IT.8.1** $\mathrm{q}_{\mathrm{r}},\vartheta_{\mathrm{edge}}$ — **Koide Latitude** · Math.
+
+The quarter circle divided by the three J projectors is a twelfth of a circle; its tangent is two less the square root of three; and that ratio alone recombines to two thirds. The Koide relation is the threefold dividing the quarter circle, no free step.
+
+**T.IT.8.2** $\mathrm{q}_{\mathrm{r}},\mathfrak{N}_{\ell},\mathfrak{w}_{\ell}$ — **Lepton on the Pole** · Phys.
+
+The lepton's eight cells over twelve give exactly two thirds, and the latitude read returns the Koide latitude itself, one quarter pi. The one zero-angle family sits on the pole by construction.
+
+**T.IT.8.3** $\mathrm{q}_{\mathrm{r}},\mathfrak{N}_{\nu},\mathfrak{N}_{\mathrm{cp}}$ — **Neutrino One Cell Short** · Phys.
+
+The neutrino's count is the W, J⁻ and D⁻ line total, seven — one cell short of the lepton, the missing CP cell — so its ratio is seven twelfths, exact.
+
+**T.IT.8.4** $\mathrm{q}_{\mathrm{r}},\mathfrak{w}_{\mathsf{d}},\mathfrak{w}_{\mathsf{u}}$ — **Coloured Families Ride Off the Grid** · Phys.
+
+For the coloured families the strong angle is positive, so they never land on the grid: the ratio differs from the cell quantum by a continuous, per-object angle. The direction of the reading is fixed — the angle enters the ratio, never the reverse.
+
+**T.IT.8.5** $\vartheta_{\mathrm{edge}},\mathfrak{N}_{\mathrm{cells}}$ — **The One Twelve** · Math.
+
+The twelve is one object: twice the interior energy, the endpoint count three times two times two, and the grid three times four. The edge step is a twelfth of a turn at the interior energy six — the same twelfth as the grid quantum.
+
+**T.IT.8.6** $\mathfrak{N}_{\mathrm{col}},\mathfrak{N}_{\mathrm{lh}}$ — **The Maximum-Entropy Hadron** · Phys.
+
+Six is the colour count times the light-heavy count, both one-bit; the binomial over six is maximised at the middle, and the proton's multiplicity over the neutron's is four thirds. The hadron that sets the currency is the maximally mixed one.
+
+**T.IT.8.7** $\varepsilon_q^{(\mathrm{vac})},\varpi_A,\mathcal{N}_{k,E}$ — **The Vacuum Is on the Horizon** · Phys.
+
+The vacuum phase is one quarter: the phase projection vanishes, the sector phase reads zero, the angle is half a circle, and the lapse closes — the vacuum sits on its own horizon. The phase domain from zero to one quarter is therefore the exterior of the horizon, derived and not imposed.
+
 ---
 
 **Composing.** `parse_corpus.py` needs `Name` in the field regex; `build_html.js` prints
