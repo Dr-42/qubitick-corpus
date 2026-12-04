@@ -926,14 +926,20 @@ def render_interlude(path):
     """Render one interlude file to a reading frame before the next era.
     A .tex file is a raw-TikZ entry with % ID/% TITLE/% FIG/% MATH/PHYS
     markers; a .md file is the markdown dialect below, whose '```tikz
-    <caption>' fences become the numbered figures of the FIG field."""
+    <caption>' fences become the numbered figures of the FIG field.
+    One numbered item per page: each figure (and its own MATH/PHYS field)
+    starts on a fresh page; a trailing \\clearpage closes the entry."""
     if path.endswith(".tex"):
         ent = _parse_tex_entry(path)
         out = [_interlude_head(ent["id"], ent["title"]),
                "".join(ent["prefix"])]
+        fig_n = 0
         for sec in ent["secs"]:
             if sec[0] == "fig":
+                fig_n += 1
                 fg = sec[1]
+                if fig_n > 1:
+                    out.append("\n\\clearpage\n")
                 out.append(_fig_pic(fg["id"], fg["sub"], fg["mode"],
                                     "".join(fg["body"])))
             else:
@@ -943,7 +949,7 @@ def render_interlude(path):
                 for p in paras:
                     out.append(p.strip() + r"\par")
                 out.append(r"\endgroup")
-        return "\n".join(out) + "\n"
+        return "\n".join(out) + "\n\n\\clearpage\n"
     return render_md_entry(path)
 
 
@@ -991,6 +997,8 @@ def render_md_entry(path):
                 phase = "figs"
                 if fk == "tikz":
                     sub_n += 1
+                    if sub_n > 1:                # one numbered item per page
+                        out.append(r"\clearpage")
                     ent_id = (head or "I").split()[0]
                     out.append(_fig_pic("%s.%d" % (ent_id, sub_n), cap or "",
                                         "native", body))
@@ -1002,6 +1010,8 @@ def render_md_entry(path):
                     #   $\left[\begin{array}...\end{array}\right]$
                     # (bracketed matrix, perfect column alignment).
                     sub_n += 1
+                    if sub_n > 1:                # one numbered item per page
+                        out.append(r"\clearpage")
                     ent_id = (head or "I").split()[0]
                     k = body.find(r"$\left[")
                     if k < 0:
@@ -1064,6 +1074,12 @@ def render_md_entry(path):
                 disp.append(line)
             i += 1
             continue
+        if line.strip().startswith("\\"):
+            # raw TeX passthrough line (markdown dialect escape hatch,
+            # e.g. \\enlargethispage) — taken verbatim, never escaped
+            out.append(line.strip() + r"\par")
+            i += 1
+            continue
         if line.startswith("$$"):
             rest = line[2:].strip()
             k = rest.find("$$")
@@ -1121,7 +1137,7 @@ def render_md_entry(path):
     if open_prose:
         out.append(r"\endgroup")
     ent_id, title = (head or "Interlude").split(None, 1) if head else ("I", "")
-    return _interlude_head(ent_id, title) + "\n" + "\n".join(out) + "\n"
+    return _interlude_head(ent_id, title) + "\n" + "\n".join(out) + "\n\n\\clearpage\n"
 
 
 def build_tex(conn, widths):

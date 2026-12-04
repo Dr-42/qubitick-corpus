@@ -5,7 +5,7 @@
 \definecolor{qgold}{RGB}{178,136,26}
 \definecolor{qgray}{RGB}{108,110,116}
 \arraycolsep=2.2pt
-\fboxsep=1.0pt
+\fboxsep=0.8pt
 \setlength{\tabcolsep}{1.55mm}
 $\left[\begin{array}{cccccccccccccc}
 \renewcommand{\arraystretch}{1.3}
@@ -25,6 +25,8 @@ $\left[\begin{array}{cccccccccccccc}
 \textcolor{black!35}{0} & \textcolor{black!35}{0} & \textcolor{black!35}{0} & \colorbox{qgray!14}{$\Lambda_\star$} & \textcolor{black!35}{0} & \textcolor{black!35}{0} & \textcolor{black!35}{0} & \textcolor{black!35}{0} & \textcolor{black!35}{0} & \textcolor{black!35}{0} & \textcolor{black!35}{0} & \textcolor{black!35}{0} & \textcolor{black!35}{0} & \colorbox{qorange!14}{$F_{D^-}$} \\
 \end{array}\right]$
 ```
+
+\enlargethispage{\baselineskip}
 
 PHYS:
 The block form of the full generator, one picture: the four core registers pack the sixteen entries of the $4\times4$ — diagonal $(G_1, Z, H, \mathrm{D}^+)$ plus symmetric $(G_2, G_3, G_4, G_5, W^\pm)$ plus antisymmetric $(J^\pm_{1,2,3})$ — $\operatorname{Str}_{\mathbb{S}}(I_{16}) = 10-6 = 4$ ([T.BT.3.2]). The photon owns one slot: $F_{\mathrm{EM}} = +1$ at $(5,5)$, whose mass read vanishes ($M_A^2 = 0$, $\ker M_{\mathrm{EW}}$, [T.HD.16.3], [T.AT.11.1]); the octet owns eight, the vacuum one. The lattice corner $(4,14) = (14,4)$ carries $\Lambda_\star := \Lambda\mathfrak{h}_0^2 = +1$, the dimensionless unit coupling of the $\mathrm{D}^+\mathrm{D}^-$ corner ($v_{\mathrm{D}^-}(\mathrm{D}^+) = \Lambda_\star$, [T.BO.9.5], [T.BO.9.4]) — not the cosmological constant $\Lambda = \mathfrak{h}_0^{-2}$. The tower read stands at $(14,14)$: $F_{\mathrm{D}^-} = F_\star = -1$ ([T.BO.9.4], [D.BO.9.2]); the corner adds a defect $c^2$ to both diagonal slots, so $\mathrm{D}^+$: $+1 \to +2$ and $\mathrm{D}^-$: $-1 \to 0$ — the pole ([T.BO.9.3]). Row 4 crosses every strong column ($g_{s,J}$ eight times) and the EM column ($e_J$): the single gateway row; by the layout the vacuum reaches its row only at second order in $\Lambda_\star / g_{s,J}$.
