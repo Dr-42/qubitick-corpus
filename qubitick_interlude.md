@@ -1,30 +1,90 @@
-<!-- qubitick_interlude.md — era-boundary reading frame for the corpus PDF.
-     Build hook: tools/emit_pdf.py INTERLUDES = [(era_title, filename)].
-     This file is NOT corpus content: no D./T. numbering, no fields, no DB
-     ingestion. Dialect: '#' chapter title | '##' subheading | ``` verbatim
-     grid | '|' tables ('`x`' -> texttt, '$x$' -> inline math, '[ID]' ->
-     hyperlink) | '$$..$$' display math | '>' sidebar | plain paragraphs. -->
+# I.1 Interlude 1 — Force and Particles
 
-# Interlude — the fully expanded force and particle matrix
+```tikz The 44-State Register
+\definecolor{qorange}{RGB}{221,126,48}
+\definecolor{qgold}{RGB}{178,136,26}
+\definecolor{qgray}{RGB}{108,110,116}
+\tikzset{
+  bc/.style={fill=qblue!14, text=qblue!88!black},
+  jc/.style={fill=qpurple!13, text=qpurple!90!black},
+  lc/.style={fill=qgreen!12, text=qgreen!85!black},
+  qc/.style={fill=qred!8, text=qred!88!black},
+  qa/.style={fill=qred!5, text=qred!72!black},
+  dc/.style={fill=qteal!15, text=qteal!90!black},
+  dn/.style={fill=qorange!14, text=qorange!80!black},
+  lm/.style={fill=qgray!14, text=qgray!90!black},
+  ph/.style={fill=qgold!13, text=qgold!80!black},
+  zc/.style={text=black!35}
+}
+\begin{tikzpicture}[x=1cm, y=1cm]
+\matrix[matrix of nodes, nodes={inner sep=1.6pt, outer sep=0pt, font=\scriptsize, minimum height=3.6mm}, column sep=1.7mm, row sep=1.4mm] (M1) {
+|[bc]| $G_1$ & |[bc]| $G_2$ & |[bc]| $G_4$ & |[jc]| $J_1^+$ & |[lc]| $\nu_e$ & |[qc]| $u_{\mathrm{R}}$ & |[qc]| $u_{\mathrm{G}}$ & |[qc]| $u_{\mathrm{B}}$ & |[qc]| $d_{\mathrm{R}}$ & |[qc]| $d_{\mathrm{G}}$ & |[qc]| $d_{\mathrm{B}}$ & |[qc]| $u_{\mathrm{L}}$ & |[qc]| $d_{\mathrm{L}}$ & |[zc]| $0$ \\
+|[bc]| $G_3$ & |[bc]| $Z$ & |[bc]| $W^+$ & |[jc]| $J_2^+$ & |[lc]| $\nu_\mu$ & |[qc]| $c_{\mathrm{R}}$ & |[qc]| $c_{\mathrm{G}}$ & |[qc]| $c_{\mathrm{B}}$ & |[qc]| $s_{\mathrm{R}}$ & |[qc]| $s_{\mathrm{G}}$ & |[qc]| $s_{\mathrm{B}}$ & |[qc]| $c_{\mathrm{L}}$ & |[qc]| $s_{\mathrm{L}}$ & |[zc]| $0$ \\
+|[bc]| $G_5$ & |[bc]| $W^-$ & |[bc]| $H$ & |[jc]| $J_3^+$ & |[lc]| $\nu_\tau$ & |[qc]| $t_{\mathrm{R}}$ & |[qc]| $t_{\mathrm{G}}$ & |[qc]| $t_{\mathrm{B}}$ & |[qc]| $b_{\mathrm{R}}$ & |[qc]| $b_{\mathrm{G}}$ & |[qc]| $b_{\mathrm{B}}$ & |[qc]| $t_{\mathrm{L}}$ & |[qc]| $b_{\mathrm{L}}$ & |[zc]| $0$ \\
+|[jc]| $J_1^-$ & |[jc]| $J_2^-$ & |[jc]| $J_3^-$ & |[dc]| $D^+$ & |[lc]| $e^-,\mu^-,\tau^-$ & |[qa]| $\bar{u}_{\mathrm{R}}$ & |[qa]| $\bar{u}_{\mathrm{G}}$ & |[qa]| $\bar{u}_{\mathrm{B}}$ & |[qa]| $\bar{d}_{\mathrm{R}}$ & |[qa]| $\bar{d}_{\mathrm{G}}$ & |[qa]| $\bar{d}_{\mathrm{B}}$ & |[qa]| $\bar{u}_{\mathrm{L}}$ & |[qa]| $\bar{d}_{\mathrm{L}}$ & |[lm]| $\Lambda_\star$ \\
+|[lc]| $\bar{\nu}_e$ & |[lc]| $\bar{\nu}_\mu$ & |[lc]| $\bar{\nu}_\tau$ & |[lc]| $e^+,\mu^+,\tau^+$ & |[ph]| $\gamma$ & |[zc]| $0$ & |[zc]| $\dots$ & |[zc]| $0$ & |[zc]| $0$ & |[zc]| $0$ & |[zc]| $0$ & |[zc]| $0$ & |[zc]| $0$ & |[zc]| $0$ \\
+|[qa]| $\bar{u}_{\mathrm{R}}^*$ & |[qa]| $\bar{c}_{\mathrm{R}}^*$ & |[qa]| $\bar{t}_{\mathrm{R}}^*$ & |[qa]| $\bar{u}_{\mathrm{R}}^*$ & |[zc]| $0$ & |[qa]| $F_{s,11}$ & |[qa]| $\dots$ & |[qa]| $F_{s,18}$ & |[zc]| $0$ & |[zc]| $\dots$ & |[zc]| $0$ & |[zc]| $\dots$ & |[zc]| $0$ & |[zc]| $0$ \\
+|[zc]| $\vdots$ & |[zc]| $\vdots$ & |[zc]| $\vdots$ & |[zc]| $\vdots$ & |[zc]| $\vdots$ & |[qa]| $\vdots$ & |[qa]| $\ddots$ & |[qa]| $\vdots$ & |[zc]| $\vdots$ & |[zc]| $\ddots$ & |[zc]| $\vdots$ & |[zc]| $\ddots$ & |[zc]| $\vdots$ & |[zc]| $\vdots$ \\
+|[qa]| $u_{\mathrm{L}}^*$ & |[qa]| $c_{\mathrm{L}}^*$ & |[qa]| $t_{\mathrm{L}}^*$ & |[qa]| $u_{\mathrm{L}}^*$ & |[zc]| $0$ & |[qa]| $F_{s,81}$ & |[qa]| $\dots$ & |[qa]| $F_{s,88}$ & |[zc]| $0$ & |[zc]| $\dots$ & |[zc]| $0$ & |[zc]| $\dots$ & |[zc]| $0$ & |[zc]| $0$ \\
+|[zc]| $\vdots$ & |[zc]| $\vdots$ & |[zc]| $\vdots$ & |[zc]| $\vdots$ & |[zc]| $\vdots$ & |[qa]| $\vdots$ & |[qa]| $\ddots$ & |[qa]| $\vdots$ & |[zc]| $\vdots$ & |[zc]| $\ddots$ & |[zc]| $\vdots$ & |[zc]| $\ddots$ & |[zc]| $\vdots$ & |[zc]| $\vdots$ \\
+|[zc]| $\vdots$ & |[zc]| $\vdots$ & |[zc]| $\vdots$ & |[zc]| $\vdots$ & |[zc]| $\vdots$ & |[qa]| $\vdots$ & |[qa]| $\ddots$ & |[qa]| $\vdots$ & |[zc]| $\vdots$ & |[zc]| $\ddots$ & |[zc]| $\vdots$ & |[zc]| $\ddots$ & |[zc]| $\vdots$ & |[zc]| $\vdots$ \\
+|[zc]| $\vdots$ & |[zc]| $\vdots$ & |[zc]| $\vdots$ & |[zc]| $\vdots$ & |[zc]| $\vdots$ & |[qa]| $\vdots$ & |[qa]| $\ddots$ & |[qa]| $\vdots$ & |[zc]| $\vdots$ & |[zc]| $\ddots$ & |[zc]| $\vdots$ & |[zc]| $\ddots$ & |[zc]| $\vdots$ & |[zc]| $\vdots$ \\
+|[zc]| $\vdots$ & |[zc]| $\vdots$ & |[zc]| $\vdots$ & |[zc]| $\vdots$ & |[zc]| $\vdots$ & |[qa]| $\vdots$ & |[qa]| $\ddots$ & |[qa]| $\vdots$ & |[zc]| $\vdots$ & |[zc]| $\ddots$ & |[zc]| $\vdots$ & |[zc]| $\ddots$ & |[zc]| $\vdots$ & |[zc]| $\vdots$ \\
+|[zc]| $\vdots$ & |[zc]| $\vdots$ & |[zc]| $\vdots$ & |[zc]| $\vdots$ & |[zc]| $\vdots$ & |[qa]| $\vdots$ & |[qa]| $\ddots$ & |[qa]| $\vdots$ & |[zc]| $\vdots$ & |[zc]| $\ddots$ & |[zc]| $\vdots$ & |[zc]| $\ddots$ & |[zc]| $\vdots$ & |[zc]| $\vdots$ \\
+|[zc]| $0$ & |[zc]| $0$ & |[zc]| $0$ & |[lm]| $\Lambda_\star$ & |[zc]| $0$ & |[zc]| $0$ & |[zc]| $\dots$ & |[zc]| $0$ & |[zc]| $0$ & |[zc]| $\dots$ & |[zc]| $0$ & |[zc]| $\dots$ & |[zc]| $0$ & |[dn]| $F_{D^-}$ \\
+};
+\draw[black!35, line width=0.45pt] (M1-5-1.south west) -- (M1-5-14.south east);
+\draw[black!35, line width=0.45pt] (M1-6-1.south west) -- (M1-6-14.south east);
+\draw[black!35, line width=0.45pt] (M1-9-1.south west) -- (M1-9-14.south east);
+\draw[black!35, line width=0.45pt] (M1-14-1.south west) -- (M1-14-14.south east);
+\draw[black!35, line width=0.45pt] (M1-1-5.south east) -- (M1-14-5.south east);
+\draw[black!35, line width=0.45pt] (M1-1-6.south east) -- (M1-14-6.south east);
+\draw[black!35, line width=0.45pt] (M1-1-14.south east) -- (M1-14-14.south east);
+\node[anchor=north west, font=\tiny, inner sep=0pt, align=left] at (M1.south west) {%
+  {\color{qblue!80!black}$\blacksquare$} core $\mathfrak{g}_{EW}$%
+  \qquad {\color{qpurple!80}$\blacksquare$} $J^\pm$ (rank $3$ each)%
+  \qquad {\color{qgreen!75!black}$\blacksquare$} leptons ($12$)%
+  \qquad {\color{qred!75!black}$\blacksquare$} quarks ($24$)\\[0.4mm]
+  {\color{qteal!85!black}$\blacksquare$} $D^+$ ($F_{D^+} = \Lambda_\star\mathbb{I}$)%
+  \qquad {\color{qorange!80!black}$\blacksquare$} $D^-$ ($n \ge 4$ regress)%
+  \qquad {\color{qgray!85}$\blacksquare$} $\Lambda_\star = +1$ corner%
+  \qquad {\color{qgold!80}$\blacksquare$} $\gamma$ ($F_{\mathrm{EM}} = +1$)};
+\end{tikzpicture}
+```
+
+```tikz The 26-Cross Block Structure
+\begin{tikzpicture}[x=1cm, y=1cm]
+\matrix[matrix of nodes, nodes={inner sep=1.6pt, outer sep=0pt, font=\scriptsize, minimum height=3.8mm}, column sep=1.8mm, row sep=1.6mm] (M2) {
+|[bc]| $G_1$ & |[bc]| $G_2$ & |[bc]| $G_4$ & |[jc]| $J^+_1$ & |[lc]| $e_W$ & |[qc]| $g_{s,1}$ & |[qc]| $\dots$ & |[qc]| $g_{s,8}$ & |[zc]| $0$ \\
+|[bc]| $G_3$ & |[bc]| $Z$ & |[bc]| $W^+$ & |[jc]| $J^+_2$ & |[lc]| $e_W$ & |[qc]| $g_{s,1}$ & |[qc]| $\dots$ & |[qc]| $g_{s,8}$ & |[zc]| $0$ \\
+|[bc]| $G_5$ & |[bc]| $W^-$ & |[bc]| $H$ & |[jc]| $J^+_3$ & |[lc]| $e_W$ & |[qc]| $g_{s,1}$ & |[qc]| $\dots$ & |[qc]| $g_{s,8}$ & |[zc]| $0$ \\
+|[jc]| $J^-_1$ & |[jc]| $J^-_2$ & |[jc]| $J^-_3$ & |[dc]| $D^+$ & |[lc]| $e_J$ & |[qc]| $g_{s,J}$ & |[qc]| $\dots$ & |[qc]| $g_{s,J}$ & |[lm]| $\Lambda_\star$ \\
+|[lc]| $e_W^*$ & |[lc]| $e_W^*$ & |[lc]| $e_W^*$ & |[lc]| $e_J^*$ & |[ph]| $F_{\mathrm{EM}}$ & |[zc]| $0$ & |[zc]| $\dots$ & |[zc]| $0$ & |[zc]| $0$ \\
+|[qa]| $g_{s,1}^*$ & |[qa]| $g_{s,1}^*$ & |[qa]| $g_{s,1}^*$ & |[qa]| $g_{s,J}^*$ & |[zc]| $0$ & |[qa]| $F_{s,11}$ & |[qa]| $\dots$ & |[qa]| $F_{s,18}$ & |[zc]| $0$ \\
+|[qa]| $\vdots$ & |[qa]| $\vdots$ & |[qa]| $\vdots$ & |[qa]| $\vdots$ & |[zc]| $\vdots$ & |[qa]| $\vdots$ & |[qa]| $\ddots$ & |[qa]| $\vdots$ & |[zc]| $\vdots$ \\
+|[qa]| $g_{s,8}^*$ & |[qa]| $g_{s,8}^*$ & |[qa]| $g_{s,8}^*$ & |[qa]| $g_{s,J}^*$ & |[zc]| $0$ & |[qa]| $F_{s,81}$ & |[qa]| $\dots$ & |[qa]| $F_{s,88}$ & |[zc]| $0$ \\
+|[zc]| $0$ & |[zc]| $0$ & |[zc]| $0$ & |[lm]| $\Lambda_\star$ & |[zc]| $0$ & |[zc]| $0$ & |[zc]| $\dots$ & |[zc]| $0$ & |[dn]| $F_{D^-}$ \\
+};
+\draw[black!35, line width=0.5pt] (M2-4-1.south west) -- (M2-4-9.south east);
+\draw[black!35, line width=0.5pt] (M2-5-1.south west) -- (M2-5-9.south east);
+\draw[black!35, line width=0.5pt] (M2-8-1.south west) -- (M2-8-9.south east);
+\draw[black!35, line width=0.5pt] (M2-1-4.south east) -- (M2-9-4.south east);
+\draw[black!35, line width=0.5pt] (M2-1-5.south east) -- (M2-9-5.south east);
+\draw[black!35, line width=0.5pt] (M2-1-8.south east) -- (M2-9-8.south east);
+\node[anchor=north west, font=\tiny, inner sep=0pt, align=left] at (M2.south west) {%
+  {\color{qblue!80!black}$\blacksquare$} $\mathbf{F}_{\mathrm{core}}$ ($16\times16$): $\mathfrak{g}_{EW} = \mathfrak{su}(2)\oplus\mathfrak{u}(1)$ [D.BO.3.1]; the $J^\pm$ pairings are the raising/lowering operators for the core charge $q_{\mathrm{core}}$ [D.BO.2.2]\\[0.3mm]
+  {\color{qgold!80!black}$\blacksquare$} $F_{\mathrm{EM}}$ ($1\times1$): the photon $A = \sin\theta_W W_3 + \cos\theta_W Y_A$ [T.BO.3.1]\quad
+  {\color{qred!75!black}$\blacksquare$} $\mathbf{F}_{S}$ ($8\times8$): the $\mathfrak{su}(3)$ colour algebra [T.BO.1.5]\\[0.3mm]
+  {\color{qorange!80!black}$\blacksquare$} $F_{D^-}$ ($1\times1$): the deep-connectivity regress ($n \ge 4$)\quad
+  {\color{qgray!85}$\blacksquare$} $\Lambda_\star$: the $D^+D^-$ corner, $v_{D^-}(D^+) = \Lambda_\star = +1$ [T.BO.9.5]};
+\end{tikzpicture}
+```
 
 A reading frame, not a theorem: the block form of [D.BO.6.1] expanded into one
 picture. Four core registers pack the sixteen entries of a $4\times4$; the photon
 owns one slot, the octet eight, the vacuum one — $4+1+8+1 = 14$ blocks,
 $16+1+8+1 = 26$ dimensions. Every statement is a cited corpus theorem or the
 figure's own, marked **(declared)**.
-
-```
-        G1    G2    G4    J+1   eW    g1  ...  g8     0
-  G1 [  G1    G2    G4    J+1   eW    g1  ...  g8     0  ]
-  G3 [  G3     Z    W+    J+2   eW    g1  ...  g8     0  ]
-  G5 [  G5    W-     H    J+3   eW    g1  ...  g8     0  ]
-  J- [ J-1   J-2   J-3    D+    eJ    gJ  ...  gJ    Λ  ]
-  EM [ e*W   e*W   e*W   e*J   FEM     0  ...   0     0  ]
-  g1 [ g*1   g*1   g*1   g*J     0   Fs,11 ... Fs,18   0  ]
-  .. [  .     .     .     .      .     .        .     .  ]
-  g8 [ g*8   g*8   g*8   g*J     0   Fs,81 ... Fs,88   0  ]
-  Vac[  0     0     0     Λ*     0     0  ...   0    FD- ]
-```
 
 ## The sixteen entries of the core block
 
@@ -40,13 +100,13 @@ $\operatorname{Str}_{\mathbb{S}}(I_{16}) = 10-6 = 4$.
 | $F_{\mathrm{EM}}$ | `(5,5)` | $F_{\mathrm{EM}} = +1$, the photon's sign — its *mass read* vanishes: $M_A^2 = 0$ ([T.HD.16.3]), $\ker M_{\mathrm{EW}}$ ([T.AT.11.1]); mass is projection, not eigenvalue |
 | $e_W$ | `(1..3,5)` | EM ↔ the three metric rows — **(declared)** |
 | $e_J$ | `(4,5)` | EM ↔ the $J^-/\mathrm{D}^+$ row — **(declared)** |
-| $g_{s,J}$ | `(4,6..13)` | row 4 ↔ the eight strong slots — **(declared)** |
-| $\Lambda$ | `(4,14)` | vacuum ↔ row 4 only: $\Lambda_\star = \Lambda\mathfrak{h}_0^2 = +1$, $\Lambda = \mathfrak{h}_0^{-2}$ ([T.BO.9.5], [T.BO.9.4]) |
+| $g_{s,J}$ | `(4,6..8)` | row 4 ↔ the eight strong slots — **(declared)** |
+| $\Lambda_\star$ | `(4,14)` | the $\mathrm{D}^+\mathrm{D}^-$ corner: $v_{D^-}(\mathrm{D}^+) = \Lambda_\star = \Lambda\mathfrak{h}_0^2 = +1$ ([T.BO.9.5], [T.BO.9.4]) — the dimensionless unit coupling, not the cosmological constant $\Lambda = \mathfrak{h}_0^{-2}$ |
 | $F_{D^-}$ | `(14,14)` | $F_{D^-} = F_\star = -1$; the tower collapses ([T.BO.9.4], [D.BO.9.2]) |
 
 Visible, where the block form is not: the EM row is zero in all eight strong
 columns ($v_{\mathrm{EM}} = 0$ on $\{G,H,\mathrm{D}^+,\mathrm{S}\}$, [D.IT.9.1]), and row 4 is the
-*only* gateway — the vacuum enters at $(\Lambda/g_{s,J})^2$, second order, by the layout.
+*only* gateway — the vacuum enters at $(\Lambda_\star/g_{s,J})^2$, second order, by the layout.
 
 ## The 44 physical items
 
@@ -103,7 +163,7 @@ so row 4 is a *virtual* gateway, not a read slot: the vacuum cannot appear
 linearly. And the line that ties the page to the mass — **a target, not a
 derivation**, since $g_{s,J}$ is undeclared:
 
-$$\boxed{\ \frac{B}{A\,m_n}=\left(\frac{\Lambda}{g_{s,J}}\right)^{2}\ }$$
+$$\boxed{\ \frac{B}{A\,m_n}=\left(\frac{\Lambda_\star}{g_{s,J}}\right)^{2}\ }$$
 
 the binding fraction reads off the layout as the squared ratio of the vacuum
 coupling to the strong coupling: the one relation to test.

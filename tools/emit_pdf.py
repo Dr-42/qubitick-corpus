@@ -88,7 +88,7 @@ PREAMBLE = r"""\documentclass[10pt,twoside,fleqn,openany]{book}
 \usepackage[hidelinks,bookmarks=true,bookmarksnumbered=false]{hyperref}
 \usepackage{graphicx}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta, decorations.pathmorphing, positioning, calc}
+\usetikzlibrary{arrows.meta, decorations.pathmorphing, positioning, calc, matrix}
 \usepackage{dsfont}
 \allowdisplaybreaks[2]
 
@@ -729,11 +729,16 @@ def render_proof(displays, widths):
 
 
 # ---------------------------------------------------------------------------
-# interlude pages: era-boundary reading frames, built from markdown files
-# (.md, rendered with render_interlude) or raw TikZ panels (.tex, rendered
-# with render_panel_tex) at the repo root. Each entry is (era title to
-# precede, filename). A page is a chapter* with a TOC entry; the dialect is
-# documented in the file itself.
+# ---------------------------------------------------------------------------
+# interlude pages: era-boundary reading frames in corpus-native style — a top
+# <id> block header ("I.0 Interlude 0 — Genesis"), then a "Fig" field holding
+# the numbered figures (I.0.1, I.0.2, ...), then a "Math/Phys" field with the
+# prose. Each entry is (era title to precede, filename); the ingest loop stays
+# exactly the (era_title -> render_interlude(path) -> pop) mechanism below.
+# Dialects: a .tex file carries "% ID:", "% TITLE:", "% FIG: <id> <mode> | <subtitle>"
+# markers and a final "% MATH/PHYS" section; a .md file carries the '# I.1 — …'
+# title, '```tikz <caption>' figure fences (rendered as numbered figures in a
+# FIG field) and the interlude markdown prose as its MATH/PHYS field.
 
 INTERLUDES = [
     ("Era 1 — Subatomic", "qubitick_era01_panel.tex"),
@@ -795,53 +800,162 @@ def _interlude_table(rows):
     return "\n".join(tex)
 
 
-def render_panel_tex(path):
-    """Render a raw-TikZ interlude panel (e.g. the era0-1 genesis figures).
+_FIG_RX = re.compile(r"^%\s*FIG:\s*([A-Z0-9.]+)\s+(\w+)(?:\s*\|\s*(.*))?$")
 
-    The file is a standalone document; everything before the custom-macro
-    marker (documentclass, geometry, fontspec/babel, pagestyle) is dropped
-    because the book supplies its own preamble. The custom macros and the
-    colour palette are kept, and each figure is scaled to the book's text
-    width so nothing clips.
+
+def _parse_tex_entry(path):
+    """Split a raw-TikZ interlude entry (a .tex file) into its parts.
+
+    Markers, each on its own line as a comment:
+      % ID: I.0
+      % TITLE: Interlude 0 — Genesis
+      % FIG: I.0.1 width | Graph $\\Gamma$ at A1      (one per picture;
+      % MATH/PHYS                                     raw TeX prose to EOF)
+    Everything before the first % FIG marker (colour palette, custom macros)
+    is kept verbatim. mode: width -> scale to the line width, height -> scale
+    to the text height (the book's text block is 168mm wide and ~25cm tall).
     """
     with open(path, encoding="utf-8") as f:
-        raw = f.read()
-    pre, _, rest = raw.partition(r"\begin{document}")
-    body, _, _post = rest.partition(r"\end{document}")
-    marker = "% --- COLOR PALETTE"
-    keep = pre[pre.index(marker):] if marker in pre else ""
-    # scale each picture by height: the panel's 1cm/unit grid was designed
-    # for a ~17cm x ~26cm page; the book's text block is 168mm wide and about
-    # 25cm tall, and the chapter head needs ~2cm, so cap the height.
-    scale = r"\resizebox{!}{\dimexpr\textheight-24mm\relax}{"
-    body = body.replace(r"\begin{tikzpicture}", scale + r"\begin{tikzpicture}")
-    body = body.replace(r"\end{tikzpicture}", r"\end{tikzpicture}}")
-    title = "The Genesis Panel"
-    note = ("a reading frame between the eras — not a block; "
-            "the six root motifs, the ring identities, and the "
-            "edge-ladder saturation that Era 1 is built on")
+        lines = f.read().splitlines(keepends=True)
+    ent = {"id": None, "title": None, "prefix": [], "figs": [], "mathphys": []}
+    state, cur = "head", None
+    for ln in lines:
+        s = ln.strip()
+        m = re.match(r"^%\s*ID:\s*(.+)$", s)
+        if m and state == "head":
+            ent["id"] = m.group(1).strip()
+            continue
+        m = re.match(r"^%\s*TITLE:\s*(.+)$", s)
+        if m and state == "head":
+            ent["title"] = m.group(1).strip()
+            continue
+        m = _FIG_RX.match(s)
+        if m:
+            if cur:
+                ent["figs"].append(cur)
+            cur = {"id": m.group(1), "mode": m.group(2),
+                   "sub": (m.group(3) or "").strip(), "body": []}
+            state = "figs"
+            continue
+        if s.startswith("% MATH/PHYS") and state in ("head", "figs"):
+            if cur:
+                ent["figs"].append(cur)
+                cur = None
+            state = "mp"
+            continue
+        if state == "head":
+            ent["prefix"].append(ln)
+        elif state == "figs":
+            cur["body"].append(ln)
+        else:
+            ent["mathphys"].append(ln)
+    if cur:
+        ent["figs"].append(cur)
+    return ent
+
+
+def _interlude_head(ent_id, title):
+    """The corpus-style block head: big <id>, title, rule, reading-frame note."""
+    label = (ent_id + " " + title) if title else (ent_id or "Interlude")
     return ("\n\\clearpage\n\\enlargethispage{2\\baselineskip}\n\\chapter*{%s}\n"
-            % title
-            + "\n\\addcontentsline{toc}{chapter}{%s}\n" % title
-            + "\n\\markboth{%s}{%s}\n" % (title, title)
-            + r"\vspace{-2mm}{\sffamily\scriptsize\color{black!55}" + note
-              + r"}\par\vspace{2.4mm}"
-            + keep
-            + "\n" + body + "\n")
+            % tex_escape(label)
+            + "\n\\addcontentsline{toc}{chapter}{%s}\n"
+            % tex_escape((ent_id + " — " + title) if (ent_id and title) else label)
+            + "\n\\markboth{%s}{%s}\n" % (tex_escape(label), tex_escape(label))
+            + r"\par{\sffamily\small\itshape\color{black!55}"
+              r"a reading frame between the eras — not a block}\par\vspace{2.2mm}"
+            + r"{\sffamily\bfseries\Large\color{mthc}%s}" % tex_escape(ent_id or "")
+            + r"\hspace{2.6mm}{\sffamily\bfseries\Large %s}\par" % tex_escape(title or "")
+            + r"{\color{mthc!45!white}\rule{\linewidth}{0.5pt}}\par\vspace{0.8mm}"
+            + "\n")
+
+
+def _fig_field_label():
+    return (r"\par\vspace{2.4mm}{\sffamily\scriptsize\color{black!55}FIG}"
+            r"\par\vspace{-0.4mm}{\color{mthc!40!white}\rule{\linewidth}{0.4pt}}"
+            r"\par\vspace{0.8mm}")
+
+
+def _mathphys_field_label():
+    return (r"\par\vspace{2.4mm}{\sffamily\scriptsize\color{black!55}MATH/PHYS}"
+            r"\par\vspace{-0.4mm}{\color{mthc!40!white}\rule{\linewidth}{0.4pt}}"
+            r"\par\vspace{0.8mm}")
+
+
+def _fig_pic(subid, subtitle, mode, body):
+    """One corpus-style numbered figure: sub-id header, the picture, caption.
+    mode: width -> scale to the line width, height -> scale to the text
+    height, native -> no scaling (matrix-of-nodes pictures cannot live inside
+    \\resizebox — the |[cell options]| catcode trick breaks when graphicx
+    reads its argument)."""
+    if mode == "height":
+        scale = r"\resizebox{!}{\dimexpr\textheight-24mm\relax}{"
+        close = "}"
+    elif mode == "width":
+        scale = r"\resizebox{\linewidth}{!}{"
+        close = "}"
+    else:
+        scale, close = "", ""
+    head = (r"\par\vspace{2.2mm}\needspace{2\baselineskip}" +
+            r"{\sffamily\bfseries\color{mthc}%s}" % tex_escape(subid) +
+            (r"\hspace{2.4mm}{\sffamily\bfseries\small %s}" % subtitle
+             if subtitle else "") +
+            r"\par" +
+            r"{\color{mthc!40!white}\rule{\linewidth}{0.4pt}}\par\vspace{1.0mm}")
+    # anything before the picture (defines, tikzset) must stay at top level:
+    # \\begin{center} is a group, and pgfkeys styles defined inside it are
+    # discarded at \\end{center}, breaking later pictures that reuse them.
+    k = body.find(r"\begin{tikzpicture}")
+    pre = body[:k] if k >= 0 else ""
+    pic = body[k:] if k >= 0 else body
+    return (head + "\n" + pre + "\n\\begin{center}\n"
+            + pic.replace(r"\begin{tikzpicture}", scale + r"\begin{tikzpicture}")
+                  .replace(r"\end{tikzpicture}", r"\end{tikzpicture}" + close)
+            + "\n\\end{center}\n")
 
 def render_interlude(path):
     """Render one interlude file to a reading frame before the next era.
-    A .tex file is a raw TikZ panel (its own standalone preamble stripped,
-    custom macros and colour palette kept); a .md file is the markdown
-    dialect renderer below."""
+    A .tex file is a raw-TikZ entry with % ID/% TITLE/% FIG/% MATH/PHYS
+    markers; a .md file is the markdown dialect below, whose '```tikz
+    <caption>' fences become the numbered figures of the FIG field."""
     if path.endswith(".tex"):
-        return render_panel_tex(path)
+        ent = _parse_tex_entry(path)
+        out = [_interlude_head(ent["id"], ent["title"]),
+               "".join(ent["prefix"])]
+        if ent["figs"]:
+            out.append(_fig_field_label())
+            for fg in ent["figs"]:
+                out.append(_fig_pic(fg["id"], fg["sub"], fg["mode"],
+                                    "".join(fg["body"])))
+        if ent["mathphys"]:
+            out.append(_mathphys_field_label())
+            paras = [p for p in "".join(ent["mathphys"]).split("\n\n") if p.strip()]
+            out.append(r"\begingroup\scriptsize\linespread{0.98}\selectfont"
+                       r"\setlength{\parskip}{0.5mm}\setlength{\parindent}{0pt}"
+                       r"\setlength{\abovedisplayskip}{0.7mm}\setlength{\belowdisplayskip}{0.9mm}"
+                       r"\setlength{\abovedisplayshortskip}{0.2mm}\setlength{\belowdisplayshortskip}{0.4mm}")
+            for p in paras:
+                out.append(p.strip() + r"\par")
+            out.append(r"\endgroup")
+        return "\n".join(out) + "\n"
+    return render_md_entry(path)
+
+
+def render_md_entry(path):
+    """Render a markdown interlude file in the interlude dialect.
+
+    The '# I.1 — Interlude 1 — ...' heading is the block id and title; the
+    '```tikz <caption>' fences become the numbered figures of the FIG field
+    (ids I.1.1, I.1.2, ...), and everything after the figures is the MATH/PHYS
+    field."""
     with open(path, encoding="utf-8") as f:
         raw = f.read().splitlines()
     head, out = None, []
     in_verb, verb = False, []
     in_disp, disp = False, []
     table, i = [], 0
+    sent_fig, sent_mp, sent_prose = False, False, False
+    sub_n = 0
     while i < len(raw):
         line = raw[i]
         if line.startswith("<!--"):                       # file header comment
@@ -851,32 +965,30 @@ def render_interlude(path):
             continue
         if in_verb:
             if line.startswith("```"):
-                body = _verb_escape("\n".join(verb))
-                out.append(r"\par\vspace{1.2mm}\begin{center}\small\fbox{"
-                           r"\begin{minipage}{\dimexpr\linewidth-8mm\relax}"
-                           r"\ttfamily\scriptsize\setlength\baselineskip{8.4pt}\raggedright "
-                           + body + r"\end{minipage}}\end{center}\par\vspace{1.6mm}")
+                body = "\n".join(verb)
+                if fk == "tikz":
+                    if not sent_fig:
+                        out.append(_fig_field_label())
+                        sent_fig = True
+                    sub_n += 1
+                    ent_id = (head or "I").split()[0]
+                    out.append(_fig_pic("%s.%d" % (ent_id, sub_n), cap or "",
+                                        "native", body))
+                else:
+                    out.append(r"\par\vspace{1.2mm}\begin{center}\small\fbox{"
+                               r"\begin{minipage}{\dimexpr\linewidth-8mm\relax}"
+                               r"\ttfamily\scriptsize\setlength\baselineskip{8.4pt}\raggedright "
+                               + _verb_escape(body)
+                               + r"\end{minipage}}\end{center}\par\vspace{1.6mm}")
                 in_verb, verb = False, []
             else:
                 verb.append(line)
             i += 1
             continue
-        if line.startswith("```"):
+        m = re.match(r"^```(\w*)\s*(.*)$", line)
+        if m:
+            fk, cap = m.group(1), m.group(2).strip()
             in_verb = True
-            i += 1
-            continue
-        if line.startswith("$$"):
-            rest = line[2:].strip()
-            k = rest.find("$$")
-            if k >= 0:                                  # display closes on this line
-                out.append("\\[\n" + rest[:k].strip() + "\n\\]\n")
-                tail = rest[k + 2:].strip()
-                if tail.startswith("$$"):
-                    in_disp, disp = True, [tail[2:].strip()]
-                elif tail:
-                    out.append(_interlude_inline(tail) + r"\par")
-            else:
-                in_disp, disp = True, [rest]
             i += 1
             continue
         if in_disp:
@@ -895,6 +1007,27 @@ def render_interlude(path):
                 disp.append(line)
             i += 1
             continue
+        if line.startswith("$$"):
+            rest = line[2:].strip()
+            k = rest.find("$$")
+            if k >= 0:                                  # display closes on this line
+                out.append("\\[\n" + rest[:k].strip() + "\n\\]\n")
+                tail = rest[k + 2:].strip()
+                if tail.startswith("$$"):
+                    in_disp, disp = True, [tail[2:].strip()]
+                elif tail:
+                    out.append(_interlude_inline(tail) + r"\par")
+            else:
+                in_disp, disp = True, [rest]
+            i += 1
+            continue
+        if sent_fig and not sent_mp and line.strip():
+            out.append(_mathphys_field_label() +
+                       r"\begingroup\scriptsize\linespread{0.98}\selectfont"
+                       r"\setlength{\parskip}{0.5mm}\setlength{\parindent}{0pt}"
+                       r"\setlength{\abovedisplayskip}{0.7mm}\setlength{\belowdisplayskip}{0.9mm}"
+                       r"\setlength{\abovedisplayshortskip}{0.2mm}\setlength{\belowdisplayshortskip}{0.4mm}")
+            sent_mp = True
         if line.startswith("# "):
             head = line[2:].strip()
             i += 1
@@ -925,17 +1058,10 @@ def render_interlude(path):
         i += 1
     if table:
         out.append(_interlude_table(table))
-    title = tex_escape(head or "Interlude")
-    return ("\n\\clearpage\n\\enlargethispage{3\\baselineskip}\n\\chapter*{%s}\n" % title
-            + "\n\\addcontentsline{toc}{chapter}{%s}\n" % title
-            + "\n\\markboth{%s}{%s}\n" % (title, title)
-            + r"\vspace{-2mm}{\sffamily\scriptsize\color{black!55}"
-              r"a reading frame between the eras — not a block}\par\vspace{2.4mm}"
-            + "\n\\begingroup\\scriptsize\\linespread{0.98}\\selectfont"
-              r"\setlength{\parskip}{0.5mm}\setlength{\parindent}{0pt}"
-              r"\setlength{\abovedisplayskip}{0.7mm}\setlength{\belowdisplayskip}{0.9mm}"
-              r"\setlength{\abovedisplayshortskip}{0.2mm}\setlength{\belowdisplayshortskip}{0.4mm}"
-            + "\n" + "\n".join(out) + "\n\\endgroup\n")
+    if sent_mp:
+        out.append(r"\endgroup")
+    ent_id, title = (head or "Interlude").split(None, 1) if head else ("I", "")
+    return _interlude_head(ent_id, title) + "\n" + "\n".join(out) + "\n"
 
 
 def build_tex(conn, widths):

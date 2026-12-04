@@ -1,18 +1,5 @@
-\documentclass[10pt, a4paper]{article}
-
-% --- UNIVERSAL PREAMBLE BLOCK ---
-\usepackage[a4paper, top=1.2cm, bottom=1.2cm, left=1.2cm, right=1.2cm]{geometry}
-\usepackage{fontspec}
-\usepackage[english, bidi=basic, provide=*]{babel}
-\babelprovide[import, onchar=ids fonts]{english}
-\babelfont{rm}{Noto Sans}
-
-% --- MATH & GRAPHICS PACKAGES ---
-\usepackage{amsmath, amssymb, dsfont}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta, decorations.pathmorphing, positioning, calc}
-
-\pagestyle{empty}
+% ID: I.0
+% TITLE: Interlude 0 — Genesis
 
 % --- COLOR PALETTE (matching sketch color coding) ---
 \definecolor{qblue}{RGB}{20, 105, 190}
@@ -22,6 +9,12 @@
 \definecolor{qpink}{RGB}{215, 55, 125}
 \definecolor{qteal}{RGB}{15, 130, 120}
 \definecolor{qdark}{RGB}{28, 32, 38}
+
+\tikzset{
+  smallnode/.style={circle, draw=qgreen, fill=white, inner sep=1.6pt, line width=0.9pt},
+  bluenode/.style={circle, draw=qblue, fill=white, inner sep=2.2pt, line width=1pt},
+  purplenode/.style={circle, draw=qpurple, fill=white, inner sep=1.4pt, line width=0.85pt}
+}
 
 % ============================================================================
 % CUSTOM TIKZ MACROS FOR FIGURE 2 (Node-Edge Diagrams & Custom Ket Notation)
@@ -239,19 +232,8 @@
   \end{scope}%
 }
 
-\begin{document}
-
-% ============================================================================
-% PAGE 1: FIGURE 1
-% ============================================================================
-\begin{center}
-\begin{tikzpicture}[
-  x=1cm, y=1cm,
-  >=Stealth,
-  smallnode/.style={circle, draw=qgreen, fill=white, inner sep=1.6pt, line width=0.9pt},
-  bluenode/.style={circle, draw=qblue, fill=white, inner sep=2.2pt, line width=1pt},
-  purplenode/.style={circle, draw=qpurple, fill=white, inner sep=1.4pt, line width=0.85pt}
-]
+% FIG: I.0.1 width | Graph $\Gamma$ at A1
+\begin{tikzpicture}[x=1cm, y=1cm, >=Stealth]
 
 % --- TITLE ---
 \node[qpurple, font=\Large\bfseries] at (9.0, 24.5) {$\langle \mathrm{qu}(\mathrm{b}(\mathrm{i}(\mathrm{t}|\mathrm{t})\mathrm{ick})) \rangle$};
@@ -325,8 +307,10 @@
 \draw[->, qgreen, line width=0.95pt] (inC) -- (12.65, 17.46);
 \draw[->, qgreen, line width=0.95pt] (inC) -- (13.75, 17.46);
 
-% Subtle section separator
-\draw[gray!30, dashed, line width=0.6pt] (0.5, 15.6) -- (17.6, 15.6);
+\end{tikzpicture}
+
+% FIG: I.0.2 width | Graph Transformation
+\begin{tikzpicture}[x=1cm, y=1cm, >=Stealth]
 
 % ============================================================================
 % SECTION B]
@@ -497,18 +481,9 @@
   \draw[qblue, dashed, line width=0.75pt] (-0.55, -0.16) -- (0.55, -0.16);
 \end{scope}
 
-% Figure Caption
-\node[qdark, font=\normalsize\bfseries] at (9.0, 0.1) {Figure 1};
-
 \end{tikzpicture}
-\end{center}
 
-\newpage
-
-% ============================================================================
-% PAGE 2: FIGURE 2
-% ============================================================================
-\begin{center}
+% FIG: I.0.3 height | Graph $\Gamma$ Completed State at A1–A5
 \begin{tikzpicture}[x=1cm, y=1cm, >=Stealth]
 
 % --- TITLE ---
@@ -733,10 +708,24 @@
 \drawketsat{7.95}{0.45}
 \node[qteal, anchor=west, font=\normalsize\itshape] at (8.8, 0.45) {(Same state, no way to distinguish)};
 
-% Figure Caption
-\node[qdark, font=\normalsize\bfseries] at (9.0, -0.35) {Figure 2};
-
 \end{tikzpicture}
-\end{center}
 
-\end{document}
+% MATH/PHYS
+This is the picture the axioms are about, before any theorem: the six root
+motifs are the ring operations of \hyperlink{blk:A.1}{A.1} — $\phi$/Vacuum, the
+single move (Creation), its repetition (Persistence), the symmetric difference
+$\Delta$/Choice, the intersection $\cap$/Coincidence, and the undecided total
+$\mathds{1}$ (the axioms' $\mathcal{K}$, with $1 \neq \mathcal{K}$ by
+\hyperlink{blk:A.2}{A.2}). The middle panel walks the number systems the corpus
+borrows: the $\mathbb{Z}_2$ cycle of the $\{\Delta, \cap\}$ pair, the monotone
+ladder $\|\mathfrak{L}(\tau_n)\| < \|\mathfrak{L}(\tau_{n+1})\|$
+(\hyperlink{blk:T.BT.0.1}{T.BT.0.1}: $|\mathfrak{L}({}^+t)| =
+|\mathfrak{L}(t)| + \nu_{\mathcal{R}}(t)$), the shares identity
+$b \to c \cong b \to e \to c$, the Dedekind cut $\mathbb{Q} \to \mathbb{R}$
+with $i$ and the phase $0 \to \pi$ (\hyperlink{blk:A.2}{A.2}), and the
+identical realm $\mathbb{C}_2 \times \mathbb{C}_2$. The completed graph: one
+node, $n$ edges split across its two registers ($0..5$ shown), level-$n$ value
+$2^{n}$, totals $4, 16, 48, 128$ — and at $n \ge 4$ the states saturate into
+one indistinguishable $\varphi$-ket (\hyperlink{blk:T.QB.1.5}{T.QB.1.5}:
+$\mathrm{D}^-$ enters only at $n \ge 4$). The Saturn ring marks the saturated
+state.
