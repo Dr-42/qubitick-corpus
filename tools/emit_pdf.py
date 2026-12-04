@@ -724,6 +724,174 @@ def render_proof(displays, widths):
     return "\n".join(chunks)
 
 
+# ---------------------------------------------------------------------------
+# interlude pages: era-boundary reading frames, built from markdown files at
+# the repo root. Each entry is (era title to precede, filename). A page is a
+# chapter* with a TOC entry; the dialect is documented in the file itself.
+
+INTERLUDES = [
+    ("Era 2 — Chemical", "qubitick_interlude.md"),
+]
+
+_ID_HYPERLINK = re.compile(r"(\[([ADTM])\.[A-Z0-9]+\.[0-9]+(?:\.[0-9]+)?\])")
+_VERB_CHARS = r"\\{}_$&#%^~"
+_INLINE_TOK = re.compile(r"(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\$[^$]*\$|\[[ADTM]\.[A-Z0-9]+\.[0-9]+(?:\.[0-9]+)?\])")
+
+
+def _verb_escape(s):
+    return (s.replace("\\", r"\textbackslash{}").replace("{", r"\{").replace("}", r"\}")
+             .replace("$", r"\$").replace("&", r"\&").replace("#", r"\#")
+             .replace("%", r"\%").replace("_", r"\_").replace("^", r"\^{}")
+             .replace("~", r"\textasciitilde{}"))
+
+
+def _interlude_inline(text):
+    """One prose line: **b** -> textbf, *i* -> emph, `x` -> texttt, $..$ kept
+    as LaTeX, [ID] -> hyperlink to the block target, else escaped."""
+    out, pos = [], 0
+    for m in _INLINE_TOK.finditer(text):
+        out.append(tex_escape(text[pos:m.start()]))
+        tok = m.group(0)
+        if tok.startswith("**"):
+            out.append(r"\textbf{%s}" % tex_escape(tok[2:-2]))
+        elif tok.startswith("*"):
+            out.append(r"\emph{%s}" % tex_escape(tok[1:-1]))
+        elif tok.startswith("`"):
+            out.append(r"{\ttfamily\scriptsize %s}" % tex_escape(tok[1:-1]))
+        elif tok.startswith("$"):
+            out.append(tok)
+        else:
+            out.append(r"\hyperlink{blk:%s}{%s}" % (tok[1:-1], tok[1:-1]))
+        pos = m.end()
+    out.append(tex_escape(text[pos:]))
+    return "".join(out)
+
+
+def _interlude_table(rows):
+    cells = [[c.strip() for c in r.strip().strip("|").split("|")] for r in rows]
+    ncol = max(len(c) for c in cells)
+    head, body = None, []
+    for c in cells:
+        if all(re.fullmatch(r":?-{2,}:?", x) for x in c):
+            continue
+        if head is None:
+            head = (c + [""] * ncol)[:ncol]
+        else:
+            body.append((c + [""] * ncol)[:ncol])
+    tex = [r"\par\vspace{1.2mm}{\scriptsize\renewcommand\arraystretch{1.25}",
+           r"\begin{tabular}{%s}" % ("l" * max(0, ncol - 1)
+             + r"p{\dimexpr\linewidth-52mm\relax}"), r"\hline"]
+    tex.append(" & ".join(_interlude_inline(h) for h in head) + r" \\ \hline")
+    for r in body:
+        tex.append(" & ".join(_interlude_inline(x) for x in r) + r" \\")
+    tex.append(r"\hline\end{tabular}}\par\vspace{1.6mm}")
+    return "\n".join(tex)
+
+
+def render_interlude(path):
+    """Render one interlude markdown file to the body of a chapter* page."""
+    with open(path, encoding="utf-8") as f:
+        raw = f.read().splitlines()
+    head, out = None, []
+    in_verb, verb = False, []
+    in_disp, disp = False, []
+    table, i = [], 0
+    while i < len(raw):
+        line = raw[i]
+        if line.startswith("<!--"):                       # file header comment
+            while i < len(raw) and "-->" not in raw[i]:
+                i += 1
+            i += 1
+            continue
+        if in_verb:
+            if line.startswith("```"):
+                body = _verb_escape("\n".join(verb))
+                out.append(r"\par\vspace{1.2mm}\begin{center}\small\fbox{"
+                           r"\begin{minipage}{\dimexpr\linewidth-8mm\relax}"
+                           r"\ttfamily\scriptsize\setlength\baselineskip{8.4pt}\raggedright "
+                           + body + r"\end{minipage}}\end{center}\par\vspace{1.6mm}")
+                in_verb, verb = False, []
+            else:
+                verb.append(line)
+            i += 1
+            continue
+        if line.startswith("```"):
+            in_verb = True
+            i += 1
+            continue
+        if line.startswith("$$"):
+            rest = line[2:].strip()
+            k = rest.find("$$")
+            if k >= 0:                                  # display closes on this line
+                out.append("\\[\n" + rest[:k].strip() + "\n\\]\n")
+                tail = rest[k + 2:].strip()
+                if tail.startswith("$$"):
+                    in_disp, disp = True, [tail[2:].strip()]
+                elif tail:
+                    out.append(_interlude_inline(tail) + r"\par")
+            else:
+                in_disp, disp = True, [rest]
+            i += 1
+            continue
+        if in_disp:
+            k = line.find("$$")
+            if k >= 0:
+                disp.append(line[:k].strip())
+                out.append("\\[\n" + "\n".join(disp) + "\n\\]\n")
+                in_disp, disp = False, []
+                if line[k + 2:].strip():
+                    tail = line[k + 2:].strip()
+                    if tail.startswith("$$"):
+                        in_disp, disp = True, [tail[2:].strip()]
+                    else:
+                        out.append(_interlude_inline(tail) + r"\par")
+            else:
+                disp.append(line)
+            i += 1
+            continue
+        if line.startswith("# "):
+            head = line[2:].strip()
+            i += 1
+            continue
+        if line.startswith("## "):
+            out.append(r"\par\vspace{1.4mm}{\sffamily\bfseries\small %s}\par\vspace{0.6mm}"
+                       % _interlude_inline(line[3:].strip()))
+            i += 1
+            continue
+        if line.startswith("|"):
+            table.append(line)
+            i += 1
+            continue
+        if table:
+            out.append(_interlude_table(table))
+            table = []
+            continue
+        if line.startswith("> "):
+            out.append(r"\par\begin{quote}%s\end{quote}\par\vspace{1.0mm}"
+                       % _interlude_inline(line[2:].strip()))
+            i += 1
+            continue
+        if not line.strip():
+            out.append(r"\par\vspace{1.4mm}")
+            i += 1
+            continue
+        out.append(_interlude_inline(line.strip()) + r"\par")
+        i += 1
+    if table:
+        out.append(_interlude_table(table))
+    title = tex_escape(head or "Interlude")
+    return ("\n\\clearpage\n\\enlargethispage{3\\baselineskip}\n\\chapter*{%s}\n" % title
+            + "\n\\addcontentsline{toc}{chapter}{%s}\n" % title
+            + "\n\\markboth{%s}{%s}\n" % (title, title)
+            + r"\vspace{-2mm}{\sffamily\scriptsize\color{black!55}"
+              r"a reading frame between the eras — not a block}\par\vspace{2.4mm}"
+            + "\n\\begingroup\\scriptsize\\linespread{0.98}\\selectfont"
+              r"\setlength{\parskip}{0.5mm}\setlength{\parindent}{0pt}"
+              r"\setlength{\abovedisplayskip}{0.7mm}\setlength{\belowdisplayskip}{0.9mm}"
+              r"\setlength{\abovedisplayshortskip}{0.2mm}\setlength{\belowdisplayshortskip}{0.4mm}"
+            + "\n" + "\n".join(out) + "\n\\endgroup\n")
+
+
 def build_tex(conn, widths):
     blocks = conn.execute(
         "SELECT id, kind, strata, tier, seq, symbol, ord, name, field_kind, annotation"
@@ -768,13 +936,19 @@ def build_tex(conn, widths):
            r"}\end{center}", r"\vspace*{12mm}", r"\tableofcontents", r"\mainmatter"]
 
     cur = object()
+    interludes = {}
+    for era_title, fname in INTERLUDES:
+        path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), fname)
+        if os.path.exists(path):
+            interludes[era_title] = render_interlude(path)
     for b in blocks:
         key = b["strata"] or "AX"
         if key != cur:
             cur = key
             era, name = (("Foundations", "Axioms") if key == "AX"
                          else ERA.get(b["strata"], ("", b["strata"] or "")))
-            out.append("\n\\stratum{%s}{%s}\n" % (tex_escape(era), tex_escape(name)))
+            frame = interludes.pop(era, "") if era in interludes else ""
+            out.append(frame + "\n\\stratum{%s}{%s}\n" % (tex_escape(era), tex_escape(name)))
         kind_name, colour = KIND[b["kind"]]
         body = []
         if b["annotation"]:

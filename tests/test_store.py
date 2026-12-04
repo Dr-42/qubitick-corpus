@@ -58,7 +58,7 @@ class TestParity(unittest.TestCase):
         # every judgement tag is an M block, so there are no tag rows; the nineteen
         # imports each carry a Proof, whose 53 citation rows are in the count.
         # T.BO.4.4's closure cites one theorem per conjunct, not a span.
-        self.assertEqual(got["block"], 2359)
+        self.assertEqual(got["block"], 2378)
         self.assertEqual(got.get("tag", 0), 0)
 
     def test_tokens_are_the_only_field_storage(self):
@@ -72,12 +72,12 @@ class TestParity(unittest.TestCase):
         # The fields carry no English; the nineteen M blocks add their own symbols
         # and DOI strings, and two letter runs only their proofs write: gH, gx.
         # a citation names its ids one at a time, so no span literal is a token.
-        self.assertEqual(n, 1208)
+        self.assertEqual(n, 1221)
 
     def test_symbol_master_is_complete(self):
         """One row per distinct declared symbol, every one with a plain meaning."""
         n = self.conn.execute("SELECT count(*) FROM symbol_master").fetchone()[0]
-        self.assertEqual(n, 592)
+        self.assertEqual(n, 619)
         blank = self.conn.execute(
             "SELECT count(*) FROM symbol_master WHERE meaning = ''").fetchone()[0]
         self.assertEqual(blank, 0)

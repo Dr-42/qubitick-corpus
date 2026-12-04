@@ -1130,10 +1130,13 @@ The virtual ray would require a rank of $8/\pi$ and the antialigned ray a rank o
 
 The nine ranks are $1$, $3$, $5$ and $8$, and only the rank-one value lies inside the negativity band, so exactly the four rank-one channels — the charged Higgs, the two poles and the photon line — have a negative projection. Their projection is the cosine of four, or $-0.65364$; the remaining three values are $0.23524$, $0.69671$ and $0.87758$. A negative projection marks a channel with no internal structure left to spend, whose content is curvature rather than configuration.
 
-**T.FR.8.4** $\theta_A,\varkappa_A,\varpi_A,\varrho_A$ — **The Alignment Order** · Math.
 **D.FR.8.2** $a_{\varrho=1},\varepsilon_q^{(\varrho=1)}$ — **The Rank-One Amplitude** · Phys.
 
 The rank-one sector's phase charge is one half of the sine of two squared, and the unit amplitude built from it is the rectangular root pair of the branching tree: the real part the square root of one minus twice the charge, the imaginary part the square root of twice the charge. In the rank-one fold the charge reads the complement: the real part is positive cosine of $\pi-2$ and the imaginary part the sine of $\pi-2$, so the amplitude is exactly $e^{i(\pi-2)}$.
+
+**T.FR.8.4** $\theta_A,\varkappa_A,\varpi_A,\varrho_A$ — **The Alignment Order** · Math.
+
+On the flat side of the carrier a larger rank means a smaller angle, and over the admissible range the half-angle sine rises while the cosine falls. So rank orders the sectors: the phase is strictly decreasing in the rank and the real-axis projection strictly increasing, and the largest rank sits closest to the aligned ray.
 
 **T.FR.8.5** $\mathsf{w}_\nu,\varkappa_\nu,\theta_{\varrho=1},C_{\mathfrak{q}},a_{\varrho=1}$ — **The Seal as a Root** · Math.
 
@@ -1142,8 +1145,6 @@ The rank-one angle is four, and half of it over the qubit count is one eighth, t
 **T.FR.8.6** $\varrho_A,\theta_A,\varepsilon_q$ — **Integrality Is Isolated** · Math.
 
 The recovered rank is the four over the arc-cosine of the phase charge complement. At the isolated levels four over an integer at least two it recovers that integer exactly; at the rank-one charge the cosine folds and the recovery is $4/(2\pi-4)$, not an integer. So integral recovery is a set of isolated points, and a composite rank — a continuous object — lands on an integer only at the null rate; no integer is hunted where none is.
-
-On the flat side of the carrier a larger rank means a smaller angle, and over the admissible range the half-angle sine rises while the cosine falls. So rank orders the sectors: the phase is strictly decreasing in the rank and the real-axis projection strictly increasing, and the largest rank sits closest to the aligned ray.
 
 **D.FR.5.6** $\mathsf{w},\varphi_j,\mathfrak{r}_j,\hat Q_r,\mathfrak{C}^{\cos}_{1},\mathfrak{C}^{\cos}_{2},\sigma^{\mathrm{br}}_j,Q_r^{\mathrm{sb}},\Phi_{\mathrm{adm}},\mathsf{D}_{\mathrm{fam}},\mathsf{s}_j$ — **Spacing, Branch and the Admissible Arc** · Math.
 
@@ -1456,6 +1457,9 @@ The logarithmic step is the difference between the thermal map and the identity 
 The fixed-point map is a decreasing rational function, and its positive fixed point lies strictly below the uncorrected value. The derivative's magnitude there is a number in the open unit interval, so the fixed point is attracting and the iteration converges to it.
 
 **T.HD.14.3** $R_{\mathrm{mom}},\sigma_{\mathrm{pair}},\sigma_{\mathrm{ann}}$ — **Resolvent Pole** · Phys.
+
+The momentum resolvent's pole is exactly the mass-shell condition, and any linear combination vanishing identically on shell is the mass-shell operator up to scale — at unit lapse and zero shift the coefficients normalise to one, minus one and zero. The cross-section follows from the squared coupling, and the supremum vertex is nilpotent.
+
 **T.HD.14.4** $\mathcal{N}_{k,E},\varpi_A,\varepsilon_q,r_s$ — **The Lapse Is the Phase** · Math.
 
 The lapse squared is one minus the compactness, and the sector phase is one minus four times the phase charge; the two coincide exactly when the compactness is four times the phase charge. The horizon condition and the phase bound are one statement: the lapse is real, the phase charge is at most a quarter, the radius is outside the Schwarzschild radius. And the geometric reading: the rank-one sectors are the ones inside their horizon — their lapse squared is negative — which is why they are virtual.
@@ -1467,8 +1471,6 @@ The mass is the logarithm of two over the fundamental length times the sum of th
 **T.HD.14.6** $E_{\mathrm{int}},E_{\mathrm{int}}^{\mathrm{cryst}},C_{\mathfrak{q}},\varrho_{J^\pm},V(K_4)$ — **The Two Constants Are Over-Determined** · Math.
 
 The interior energy six is the sum of the two transition ranks, and the crystal interior energy is fixed by the one-over-a-hundred-and-forty-four equalities. The qubit count sixteen is the two to the four vertices of the box, the square of four, the real dimension of the Hermitian pair algebra, the eight epsilon counting and the dimension of the first rung — and two to the power $n$ equals $n$ squared at $n=4$ uniquely for $n\ge3$.
-
-The momentum resolvent's pole is exactly the mass-shell condition, and any linear combination vanishing identically on shell is the mass-shell operator up to scale — at unit lapse and zero shift the coefficients normalise to one, minus one and zero. The cross-section follows from the squared coupling, and the supremum vertex is nilpotent.
 
 **D.HD.15.1** $D_n,w_{\mathrm{mat}}^{(n)},\mathcal{B}_{\mathrm{ens}}^{(n)},J_3,J_2$ — **Fluctuation Ratios** · Phys.
 
@@ -1565,10 +1567,13 @@ Six fundamental lengths make one bit and one nat: six times the length times the
 
 The pole mass times the fundamental length is the logarithm of the maximal strand count, six bits and the neutral multiplicity, and at the interior energy six it is the reference rest mass. The binding phase is dimensionless, and its maximum across the chart sits below two pi thirds — which is four pi over the interior energy — by five point four four parts in ten thousand: the drip line is a phase bound.
 
-**T.IT.7.4** $W_{3m},\Delta S_{\mathrm{mix}}$ — **Entropy of Mixing** · Math.
 **D.IT.7.4** $\varrho_{(A,Z)}$ — **The Composite Rank** · Phys.
 
 The composite rank is declared as the rank of the flat-metric sector, the G-rank times the interior energy, plus the one-over-cube-root of the mass number — the surface-to-volume column as the shear departure from the flat-metric rank. The band stability over the six mass-number bands is the empirical context held by the checker, together with the rejected per-nucleus inversion, which is ill-posed.
+
+**T.IT.7.4** $W_{3m},\Delta S_{\mathrm{mix}}$ — **Entropy of Mixing** · Math.
+
+The entropy of mixing is exactly the logarithm of the binomial coefficient of the mass number over the proton count: the composite's free multiplicities and the separated ones cancel to the selection alone. And the weight of the three-strand floor at zero and one charge is the six-pick-three and six-pick-four binomial — twenty and fifteen.
 
 **T.IT.7.5** $a_c,a_s,\varepsilon_{\mathrm{EM}}$ — **Six Incoherent Bounces** · Math.
 
@@ -1577,8 +1582,6 @@ The boundary coefficient over the surface one is six electromagnetic couplings, 
 **T.IT.7.6** $\varrho_{(A,Z)},\varrho_G,E_{\mathrm{int}}$ — **The Other Direction** · Math.
 
 The composite rank minus thirty is the one-over-cube-root of the mass number, and thirty is the G-rank times the interior energy: the surface-to-volume column is the shear departure of the composite read from the flat-metric rank.
-
-The entropy of mixing is exactly the logarithm of the binomial coefficient of the mass number over the proton count: the composite's free multiplicities and the separated ones cancel to the selection alone. And the weight of the three-strand floor at zero and one charge is the six-pick-three and six-pick-four binomial — twenty and fifteen.
 
 ---
 
@@ -1847,7 +1850,7 @@ The nuclear matrix's trace is one more than the strand count, its determinant th
 
 **T.IT.6.2** $M_{\mathrm{nuc}},\Delta M_\beta,r_{\mathrm{dil}}$ — **Isotope Beta** · Math.
 
-The unit nucleus is the identity, and the chargeless one splits into the identity, the first Pauli matrix and the third with weights summing to one; the beta kernel splits the same way, one third carried by the symmetric part and two thirds by the first Pauli matrix, with unit trace. Adding a multiple of the identity doubles the coefficient of the trace while leaving the trace-free norm alone, and the dilution factor decreases monotonically in the offset whenever the coupling condition holds, approaching one without reaching it.
+The chargeless nucleus is the identity, and the unit-charged one splits into the identity, the first Pauli matrix and the third with weights summing to one; the beta kernel splits the same way, one third carried by the symmetric part and two thirds by the first Pauli matrix, with unit trace. Adding a multiple of the identity doubles the coefficient of the trace while leaving the trace-free norm alone, and the dilution factor decreases monotonically in the offset whenever the coupling condition holds, approaching one without reaching it.
 ---
 
 **D.IT.8.1** $\vartheta_{\mathrm{edge}}$ — **Edge Phase Step** · Phys.
@@ -1892,7 +1895,7 @@ Six is the colour count times the light-heavy count, both one-bit; the binomial 
 
 **T.IT.8.7** $\varepsilon_q^{(\mathrm{vac})},\varpi_A,\mathcal{N}_{k,E}$ — **The Vacuum Is on the Horizon** · Phys.
 
-The vacuum phase is one quarter: the phase projection vanishes, the sector phase reads zero, the angle is half a circle, and the lapse closes — the vacuum sits on its own horizon. The phase domain from zero to one quarter is therefore the exterior of the horizon, derived and not imposed.
+The vacuum phase is one quarter: the phase projection vanishes, the sector phase reads zero, the angle is a quarter circle, and the lapse closes — the vacuum sits on its own horizon. The phase domain from zero to one quarter is therefore the exterior of the horizon, derived and not imposed.
 
 **D.IT.9.1** $\mathsf{R},\mathfrak{I}_+,\mathfrak{I}_-,v_{\mathrm{EM}}$ — **The Reachable Set** · Math.
 
@@ -1953,6 +1956,26 @@ The valve is a quarter less the reciprocal: negative below four, and zero only a
 **T.IT.9.9** $\mathsf{M}_\sigma,\mathfrak{f},M_{\mathrm{nuc}},m_{\mathrm{pole}}$ — **Which Nucleon Owns Which Constant** · Phys.
 
 The proton owns the golden pair and the root-five discriminant, and the majority flux class sits on the same pair; the neutron owns the degenerate pair and the currency — the pole mass over twelve-eighty log two — so the two constants never cross.
+
+**D.IT.9.7** $x_C,Z^*,\varepsilon_q^{(\mathrm{edge})},f_u,D_m,D_r,D_j,S_\tau,w_{\mathrm{HO}},w_{\mathrm{SO}}$ — **The Nuclear Register** · Math.
+
+The Coulomb radius reads the three surface coefficients off the binding chain, and the effective charge is the stationarity of that binding at half the fissile line; the edge mixing is the middle Koide radius's share of the closed radius sum, and the proton fraction is the nucleon census's centre. The closure gaps split into a radial and a spin-orbit part, and the strand entropy is the concentrated binomial; the shell weights are the interior weight split by the twenty-four shell boundary.
+
+**D.IT.9.8** $\hat{h}_{\mathrm{ax}},\Delta E_{\mathrm{mac}},H_{\mathrm{Nil}}$ — **The Axial Oscillator** · Math.
+
+The axial generator is the G-sector shear: traceless and symmetric, the same five degrees as the traceless symmetric Pauli pairs — the quadrupole of the deformed oscillator. The macroscopic deformation energy is the surface over the Coulomb curvature at the fissile offset, and the Nilsson well is the stretched oscillator whose single-particle spectrum carries the spin-orbit and orbital terms of the standard split.
+
+**T.IT.9.10** $x_C,Z^*,\mathcal{E}_0,\varepsilon_q^{(\mathrm{edge})},f_u$ — **The Coulomb Radius and the Fissile Line** · Math.
+
+The Coulomb radius coefficient is eighty-one over fifty-two log two electromagnetic couplings: the surface coefficient's reading of the binding chain, exact. The effective charge is where the binding's charge derivative vanishes — the stationarity of the chain with its pair-counted Coulomb term — and the fissile line is half the surface-over-Coulomb ratio, one over three couplings. The volume term falls with the asymmetry term because log two is below one. The edge mixing is one twelfth of the middle radius squared, four qubit counts of it being sixteen thirds of that square; the proton fraction's complement squares to the charge asymmetry over nine times the total count squared.
+
+**T.IT.9.11** $D_m,D_r,D_j,S_\tau,w_{\mathrm{HO}},w_{\mathrm{SO}}$ — **The Gaps, the Weights, and the Neutrino Angle** · Math.
+
+The closure gap is the radial and spin-orbit parts summed: twenty-two is twelve plus ten, and each higher gap keeps the pattern, the seventh gap fifty-eight carrying the shell past one hundred twenty-six to one hundred eighty-four. The strand entropy vanishes exactly at the two ends of its interval, and the two shell weights are complementary indicators of one interior weight. The neutrino's seven-twelfths ratio unfolds to a cosine-squared of four sevenths and a tangent of root three over two — the angle the one-cell-short family makes with its pole.
+
+**T.IT.9.12** $\hat{h}_{\mathrm{ax}},\Delta E_{\mathrm{mac}}$ — **The Deformation Curvature** · Math.
+
+The axial generator is trace-free at every deformation, one half above and the same below in the flat direction twice over. The macroscopic curvature at zero deformation is one fifth of the Coulomb coefficient times the mass-scaled fissile comparison, so the deformation energy is stable while the count sits under the fissile line, exactly critical on it, and unstable past it.
 
 ---
 

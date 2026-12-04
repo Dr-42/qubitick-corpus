@@ -3465,6 +3465,14 @@ D.IT.9.6 [\mathsf{b}_1]
 Type: \mathsf{b}_1 : \mathbf{Set} \to \mathbb{Z}_{\ge 0}
 Sema: \mathsf{b}_1(\Gamma) := |E_\Gamma| - |V_\Gamma| + c(\Gamma) \wedge \Gamma_A := \bigsqcup_{a=1}^{A} K_4 \wedge |E(\Gamma_A)| = 6A \wedge |V(\Gamma_A)| = 4A \wedge c(\Gamma_A) = A \wedge \Gamma_A^{\mathrm{bond}} := \bigl( |V|, |E|, c \bigr) = (4A, 7A - 1, 1) \wedge \mathrm{br}(\Gamma, \Gamma') :\iff \bigl( |V_{\Gamma'}| = |V_\Gamma| \wedge |E_{\Gamma'}| = |E_\Gamma| + 1 \wedge c(\Gamma') = c(\Gamma) - 1 \bigr)
 
+D.IT.9.7 [x_C,Z^*,\varepsilon_q^{(\mathrm{edge})},f_u,D_m,D_r,D_j,S_\tau,w_{\mathrm{HO}},w_{\mathrm{SO}},d_{\mathrm{sh}},d_{\min}]
+Type: x_C, Z^* : \tau_+ \to \mathbb{R}_{>0} \wedge \varepsilon_q^{(\mathrm{edge})} \in \mathbb{R}_{>0} \wedge f_u : \tau_+^2 \to \mathbb{R} \wedge D_m, D_r, D_j : \tau \to \tau_+ \wedge S_\tau : \tau_+^2 \to \mathbb{R} \wedge w_{\mathrm{HO}}, w_{\mathrm{SO}}, d_{\mathrm{sh}} : \tau \to \mathbb{R} \wedge d_{\min} \in \mathbb{R}_{>0}
+Sema: x_C(A) := \frac{a_c}{4 a_a}\, A^{2/3} \wedge Z^*(A) := \frac{A + x_C(A)}{2\bigl(1 + x_C(A)\bigr)} \wedge \varepsilon_q^{(\mathrm{edge})} := \frac{r_1(\delta_\ell)^2}{2\sum_{i=0}^{2} r_i(\delta_\ell)^2} \wedge f_u(N, Z) := \frac{N + 2Z}{3(N + Z)} \wedge D_m(m) := m^2 + m + 2 \wedge D_r(m) := m(m - 1) \wedge D_j(m) := 2m + 2 \wedge S_\tau(n_\tau; D_\tau) := \frac{n_\tau (D_\tau - n_\tau)}{D_\tau} \wedge w_{\mathrm{HO}}(x) := \mathbf{1}_{[x \le 24]}\, \ln\bigl(d_{\mathrm{sh}}(x) + d_{\min}\bigr) \wedge w_{\mathrm{SO}}(x) := \mathbf{1}_{[x > 24]}\, \ln\bigl(d_{\mathrm{sh}}(x) + d_{\min}\bigr)
+
+D.IT.9.8 [\hat{h}_{\mathrm{ax}},\Delta E_{\mathrm{mac}},H_{\mathrm{Nil}},\varepsilon_{\mathrm{Nil}},\kappa_{\mathrm{SO}},\mu_{\mathrm{Nil}},N_{\mathrm{osc}},\varrho_s,\theta_s,P_2,\mathbf{l}_s,\mathbf{s},l_s,\hbar,\omega_0,\mathcal{H}_{\mathrm{osc}}]
+Type: \hat{h}_{\mathrm{ax}} : \mathbb{R} \to \mathfrak{H}(\mathbb{C}^3) \wedge \Delta E_{\mathrm{mac}} : \tau_+ \times \tau_+ \times \mathbb{R} \to \mathbb{R} \wedge H_{\mathrm{Nil}} : \mathbb{R} \to \mathfrak{H}(\mathcal{H}_{\mathrm{osc}}) \wedge \mathcal{H}_{\mathrm{osc}} : \mathbf{Set} \wedge N_{\mathrm{osc}} \in \mathbb{N} \wedge \varepsilon_{\mathrm{Nil}}, \kappa_{\mathrm{SO}}, \mu_{\mathrm{Nil}}, \hbar, \omega_0 \in \mathbb{R}_{>0} \wedge \varrho_s, \theta_s \in \mathbb{R} \wedge P_2 : \mathbb{R} \to \mathbb{R} \wedge \mathbf{l}_s, \mathbf{s} \in \mathbb{R}^3 \wedge l_s \in \mathbb{R}_{\ge 0}
+Sema: \hat{h}_{\mathrm{ax}}(\beta_2) := \operatorname{diag}\bigl(-\tfrac{1}{2}\beta_2, -\tfrac{1}{2}\beta_2, \beta_2\bigr) \wedge \Delta E_{\mathrm{mac}}(A, Z; \beta_2) := \Bigl( \tfrac{2}{5}\, a_s\, A^{2/3} - \tfrac{1}{5}\, a_c\, \frac{Z^2}{A^{1/3}} \Bigr) \beta_2^2 + O(\beta_2^3) \wedge l_s := |\mathbf{l}_s| \wedge \frac{H_{\mathrm{Nil}}(\varepsilon_{\mathrm{Nil}})}{\hbar\, \omega_0} := \Bigl(1 - \tfrac{1}{3}\varepsilon_{\mathrm{Nil}}^2 - \tfrac{2}{27}\varepsilon_{\mathrm{Nil}}^3\Bigr)^{-1/3} \Bigl[ \Bigl(N_{\mathrm{osc}} + \tfrac{3}{2}\Bigr) - \tfrac{2}{3}\,\varepsilon_{\mathrm{Nil}}\, \varrho_s^2\, P_2(\cos\theta_s) - \kappa_{\mathrm{SO}}\Bigl( 2\,\mathbf{l}_s \cdot \mathbf{s} + \mu_{\mathrm{Nil}}\bigl( l_s^2 - \tfrac{1}{2} N_{\mathrm{osc}} (N_{\mathrm{osc}} + 3) \bigr) \Bigr) \Bigr]
+
 T.IT.9.1 [\mathsf{R},v_{\mathrm{EM}}]
 Stmt: \Bigl( \mathsf{R} = \{ W, J^-, D^- \} \wedge |\mathsf{R}| = \varrho_W + \varrho_{J^-} + \varrho_{D^-} = 3 + 3 + 1 = 7 \Bigr) \wedge \Bigl( \forall A \in \{ G, H, D^+, \mathrm{S} \} : v_{\mathrm{EM}}(A) = 0 \wedge \varrho_G + \varrho_H + \varrho_{D^+} + \varrho_{\mathrm{S}} = 5 + 1 + 1 + 8 = 15 \Bigr) \wedge \Bigl( v_{\mathrm{EM}}(\mathrm{EM}) = 0 \Bigr) \wedge \Bigl( 7 + 15 + 1 + \varrho_{J^+} = 26 = \dim_{\mathbb{R}} \mathcal{K}_A \Bigr)
 Proof:
@@ -3551,3 +3559,30 @@ Proof:
 \mathfrak{f}(\sigma) = 2 \implies \operatorname{spec}(\mathsf{M}_\sigma) = \{ -\sqrt{5}, -1, 1, \sqrt{5} \} &\implies \{ \pm\sqrt{5} \} \subseteq \operatorname{spec}(\mathsf{M}_\sigma) \wedge \sqrt{5} = \sqrt{\operatorname{disc} M_{\mathrm{nuc}}(0,1)} && [\text{T.IT.9.4}] \\
 m_{\mathrm{pole}} := \frac{\ln 1280}{\mathfrak{h}_0} &\implies \mathfrak{h}_0^{-1} = \frac{m_{\mathrm{pole}}}{\ln 1280} && [\text{D.IT.7.2}] \quad \blacksquare
 \end{aligned}
+
+T.IT.9.10 [x_C,Z^*,\mathcal{E}_0,\varepsilon_q^{(\mathrm{edge})},f_u,(Z^2/A)_{\mathrm{fiss}}]
+Stmt: \Bigl( x_C(A) = \frac{81 \ln 2}{52}\, \varepsilon_{\mathrm{EM}}\, A^{2/3} \wedge \partial_Z \mathcal{E}_0(A - Z, Z)\big|_{Z = Z^*(A)} = 0 \wedge \Bigl( \frac{Z^2}{A} \Bigr)_{\mathrm{fiss}} := \frac{2 a_s}{a_c} = \frac{1}{3\,\varepsilon_{\mathrm{EM}}} \wedge a_v - a_a = \frac{\ln 2 - 1}{6\,\mathfrak{h}_0} < 0 \Bigr) \wedge \Bigl( \varepsilon_q^{(\mathrm{edge})} = \frac{r_1(\delta_\ell)^2}{12} \wedge 4\,C_{\mathfrak{q}}\, \varepsilon_q^{(\mathrm{edge})} = \frac{16}{3}\, r_1(\delta_\ell)^2 \Bigr) \wedge \Bigl( 1 - 4 f_u(N, Z)\bigl(1 - f_u(N, Z)\bigr) = \frac{(N - Z)^2}{9\,(N + Z)^2} \Bigr)
+Proof:
+\[\begin{aligned}
+\frac{a_c}{4 a_a} = \frac{3\,\varepsilon_{\mathrm{EM}}}{5\,\varrho_{\mathrm{nuc}}} \cdot \frac{6\,\mathfrak{h}_0}{4} = \frac{81 \ln 2}{52}\,\varepsilon_{\mathrm{EM}} &\wedge \partial_Z \mathcal{E}_0(A - Z, Z) = \frac{4 a_a}{A}(A - 2Z) - \frac{a_c}{A^{1/3}}(2Z - 1) = 0 \iff Z = \frac{A + x_C(A)}{2(1 + x_C(A))} && [\text{D.IT.7.1}, \text{D.IT.7.2}, \text{M.QB.2.2}] \\
+\frac{2 a_s}{a_c} = \frac{2}{6\,\varepsilon_{\mathrm{EM}}} = \frac{1}{3\,\varepsilon_{\mathrm{EM}}} &\wedge a_v - a_a = \frac{\ln 2 - 1}{6\,\mathfrak{h}_0} < 0 && [\text{T.IT.7.1}, \text{D.IT.7.1}, \text{M.QB.2.2}] \\
+\sum_{i=0}^{2} r_i(\delta_\ell)^2 = 6 \implies \varepsilon_q^{(\mathrm{edge})} = \frac{r_1(\delta_\ell)^2}{2 \cdot 6} = \frac{r_1(\delta_\ell)^2}{12} &\wedge 4\,C_{\mathfrak{q}}\, \varepsilon_q^{(\mathrm{edge})} = \frac{64}{12}\, r_1(\delta_\ell)^2 = \frac{16}{3}\, r_1(\delta_\ell)^2 && [\text{D.IT.9.7}, \text{T.HD.16.5}, \text{T.BT.3.2}] \\
+1 - 4 f_u (1 - f_u) = (1 - 2 f_u)^2 = \Bigl( \frac{N - Z}{3(N + Z)} \Bigr)^2 &= \frac{(N - Z)^2}{9\,(N + Z)^2} && [\text{D.IT.9.7}] \quad \blacksquare
+\end{aligned}\]
+
+T.IT.9.11 [D_m,D_r,D_j,S_\tau,w_{\mathrm{HO}},w_{\mathrm{SO}},\mathrm{q}_{\mathrm{r}}]
+Stmt: \Bigl( \forall m \in \tau_+ : D_m(m) = D_r(m) + D_j(m) \wedge \bigl( (D_m, D_r(m), D_j(m)) \bigr)_{m=4}^{7} = \bigl( (22, 12, 10), (32, 20, 12), (44, 30, 14), (58, 42, 16) \bigr) \wedge 126 + D_7 = 184 \Bigr) \wedge \Bigl( \forall n_\tau \in [0, D_\tau] : \bigl( S_\tau(n_\tau; D_\tau) = 0 \iff n_\tau \in \{ 0, D_\tau \} \bigr) \wedge \forall x \in \tau : w_{\mathrm{HO}}(x) + w_{\mathrm{SO}}(x) = \ln\bigl( d_{\mathrm{sh}}(x) + d_{\min} \bigr) \Bigr) \wedge \Bigl( \mathrm{q}_{\mathrm{r}}(\nu) = \frac{7}{12} \implies \cos^2\theta_\nu = \frac{4}{7} \wedge \tan\theta_\nu = \frac{\sqrt{3}}{2} \Bigr)
+Proof:
+\[\begin{aligned}
+m(m - 1) + (2m + 2) = m^2 + m + 2 = D_m(m) &\wedge D_7 = 7^2 + 7 + 2 = 58 \implies 126 + D_7 = 184 && [\text{D.IT.9.7}, \text{T.AT.1.1}] \\
+\frac{n_\tau (D_\tau - n_\tau)}{D_\tau} = 0 \iff n_\tau \in \{ 0, D_\tau \} &\wedge \mathbf{1}_{[x \le 24]} + \mathbf{1}_{[x > 24]} = 1 \implies w_{\mathrm{HO}} + w_{\mathrm{SO}} = \ln(d_{\mathrm{sh}} + d_{\min}) && [\text{D.IT.9.7}] \\
+\mathrm{q}_{\mathrm{r}}(\nu) = \frac{7}{12} = \frac{1}{3 \cos^2\theta_\nu} \implies \cos^2\theta_\nu = \frac{4}{7} &\wedge \tan\theta_\nu = \sqrt{\frac{7}{4} - 1} = \frac{\sqrt{3}}{2} && [\text{T.IT.8.3}, \text{D.IT.8.2}, \text{D.IT.9.7}] \quad \blacksquare
+\end{aligned}\]
+
+T.IT.9.12 [\hat{h}_{\mathrm{ax}},\Delta E_{\mathrm{mac}}]
+Stmt: \Bigl( \forall \beta_2 \in \mathbb{R} : \operatorname{tr}\hat{h}_{\mathrm{ax}}(\beta_2) = 0 \wedge \hat{h}_{\mathrm{ax}}(\beta_2) = \beta_2 \operatorname{diag}\bigl( -\tfrac{1}{2}, -\tfrac{1}{2}, 1 \bigr) \Bigr) \wedge \Bigl( \tfrac{1}{2}\, \partial_{\beta_2}^2 \Delta E_{\mathrm{mac}}(A, Z; 0) = \frac{1}{5}\, a_c\, A^{2/3} \Bigl( \frac{1}{3\,\varepsilon_{\mathrm{EM}}} - \frac{Z^2}{A} \Bigr) \wedge \Bigl( \partial_{\beta_2}^2 \Delta E_{\mathrm{mac}}(A, Z; 0) = 0 \iff \frac{Z^2}{A} = \frac{1}{3\,\varepsilon_{\mathrm{EM}}} \Bigr) \Bigr)
+Proof:
+\[\begin{aligned}
+-\tfrac{1}{2}\beta_2 - \tfrac{1}{2}\beta_2 + \beta_2 = 0 &\implies \operatorname{tr}\hat{h}_{\mathrm{ax}}(\beta_2) = 0 \wedge \hat{h}_{\mathrm{ax}}(\beta_2) = \beta_2 \operatorname{diag}\bigl( -\tfrac{1}{2}, -\tfrac{1}{2}, 1 \bigr) && [\text{D.IT.9.8}] \\
+\frac{2}{5}\, a_s\, A^{2/3} - \frac{1}{5}\, a_c\, \frac{Z^2}{A^{1/3}} = \frac{1}{5}\, a_c\, A^{2/3} \Bigl( \frac{2 a_s}{a_c} - \frac{Z^2}{A} \Bigr) &= \frac{1}{5}\, a_c\, A^{2/3} \Bigl( \frac{1}{3\,\varepsilon_{\mathrm{EM}}} - \frac{Z^2}{A} \Bigr) && [\text{T.IT.9.10}, \text{D.IT.9.8}] \quad \blacksquare
+\end{aligned}\]
