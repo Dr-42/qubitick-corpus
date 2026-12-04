@@ -81,7 +81,7 @@ PREAMBLE = r"""\documentclass[10pt,twoside,fleqn,openany]{book}
 \usepackage[a4paper,top=20mm,bottom=22mm,left=21mm,right=21mm,headheight=14pt]{geometry}
 \usepackage{amsmath,amssymb,mathtools}
 \usepackage{array}
-\usepackage{xcolor}
+\usepackage[table]{xcolor}
 \usepackage{fancyhdr}
 \usepackage{needspace}
 \usepackage{longtable}
@@ -887,31 +887,33 @@ def _fig_pic(subid, subtitle, mode, body):
     mode: width -> scale to the line width, height -> scale to the text
     height, native -> no scaling (matrix-of-nodes pictures cannot live inside
     \\resizebox — the |[cell options]| catcode trick breaks when graphicx
-    reads its argument)."""
+    reads its argument). The header and the picture live in one minipage so
+    the figure never splits across pages with its title stranded."""
     if mode == "height":
-        scale = r"\resizebox{!}{\dimexpr\textheight-24mm\relax}{"
+        scale = r"\resizebox{!}{\dimexpr\textheight-32mm\relax}{"
         close = "}"
     elif mode == "width":
         scale = r"\resizebox{\linewidth}{!}{"
         close = "}"
     else:
         scale, close = "", ""
-    head = (r"\par\vspace{2.2mm}\needspace{2\baselineskip}" +
-            r"{\sffamily\bfseries\color{mthc}%s}" % tex_escape(subid) +
+    head = (r"{\sffamily\bfseries\color{mthc}%s}" % tex_escape(subid) +
             (r"\hspace{2.4mm}{\sffamily\bfseries\small %s}" % subtitle
              if subtitle else "") +
             r"\par" +
             r"{\color{mthc!40!white}\rule{\linewidth}{0.4pt}}\par\vspace{1.0mm}")
-    # anything before the picture (defines, tikzset) must stay at top level:
-    # \\begin{center} is a group, and pgfkeys styles defined inside it are
-    # discarded at \\end{center}, breaking later pictures that reuse them.
     k = body.find(r"\begin{tikzpicture}")
-    pre = body[:k] if k >= 0 else ""
-    pic = body[k:] if k >= 0 else body
-    return (head + "\n" + pre + "\n\\begin{center}\n"
+    if k >= 0:
+        pre, pic = body[:k], body[k:]
+    else:
+        pre, pic = "", body
+    return ("\n\\par\\vspace{2.2mm}\n" + pre
+            + "\n\\noindent\\begin{minipage}{\\linewidth}\n"
+            + head
+            + "\n\\begin{center}\n"
             + pic.replace(r"\begin{tikzpicture}", scale + r"\begin{tikzpicture}")
-                  .replace(r"\end{tikzpicture}", r"\end{tikzpicture}" + close)
-            + "\n\\end{center}\n")
+                 .replace(r"\end{tikzpicture}", r"\end{tikzpicture}" + close)
+            + "\n\\end{center}\n\\end{minipage}\\par\n")
 
 def render_interlude(path):
     """Render one interlude file to a reading frame before the next era.
@@ -974,6 +976,28 @@ def render_md_entry(path):
                     ent_id = (head or "I").split()[0]
                     out.append(_fig_pic("%s.%d" % (ent_id, sub_n), cap or "",
                                         "native", body))
+                elif fk == "latex":
+                    # raw LaTeX: defines/macros before the first tabular stay
+                    # at top level (begin{center} is a group), the tabular is
+                    # centred unframed. Used for the clean force/particle
+                    # matrices (standard LaTeX tabular, not tikZ).
+                    if not sent_fig:
+                        out.append(_fig_field_label())
+                        sent_fig = True
+                    sub_n += 1
+                    ent_id = (head or "I").split()[0]
+                    k = body.find(r"\begin{tabular}")
+                    pre = body[:k] if k >= 0 else ""
+                    tab = body[k:] if k >= 0 else body
+                    out.append("\n\\par\\vspace{2.2mm}\n" + pre
+                               + "\n\\noindent\\begin{minipage}{\\linewidth}\n"
+                               + r"{\sffamily\bfseries\color{mthc}%s}"
+                                 % tex_escape("%s.%d" % (ent_id, sub_n))
+                               + (r"\hspace{2.4mm}{\sffamily\bfseries\small %s}"
+                                  % cap if cap else "")
+                               + r"\par{\color{mthc!40!white}\rule{\linewidth}{0.4pt}}\par\vspace{1.0mm}"
+                               + "\n\\begin{center}\n" + tab
+                               + "\n\\end{center}\n\\end{minipage}\\par\n")
                 else:
                     out.append(r"\par\vspace{1.2mm}\begin{center}\small\fbox{"
                                r"\begin{minipage}{\dimexpr\linewidth-8mm\relax}"

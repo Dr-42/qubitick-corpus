@@ -1,84 +1,54 @@
 # I.1 Interlude 1 — Force and Particles
 
-```tikz The 44-State Register
+```latex Force
+\def\ccc#1#2{\cellcolor{#1}#2}
 \definecolor{qorange}{RGB}{221,126,48}
 \definecolor{qgold}{RGB}{178,136,26}
 \definecolor{qgray}{RGB}{108,110,116}
-\tikzset{
-  bc/.style={fill=qblue!14, text=qblue!88!black},
-  jc/.style={fill=qpurple!13, text=qpurple!90!black},
-  lc/.style={fill=qgreen!12, text=qgreen!85!black},
-  qc/.style={fill=qred!8, text=qred!88!black},
-  qa/.style={fill=qred!5, text=qred!72!black},
-  dc/.style={fill=qteal!15, text=qteal!90!black},
-  dn/.style={fill=qorange!14, text=qorange!80!black},
-  lm/.style={fill=qgray!14, text=qgray!90!black},
-  ph/.style={fill=qgold!13, text=qgold!80!black},
-  zc/.style={text=black!35}
-}
-\begin{tikzpicture}[x=1cm, y=1cm]
-\matrix[matrix of nodes, nodes={inner sep=1.6pt, outer sep=0pt, font=\scriptsize, minimum height=3.6mm}, column sep=1.7mm, row sep=1.4mm] (M1) {
-|[bc]| $G_1$ & |[bc]| $G_2$ & |[bc]| $G_4$ & |[jc]| $J_1^+$ & |[lc]| $\nu_e$ & |[qc]| $u_{\mathrm{R}}$ & |[qc]| $u_{\mathrm{G}}$ & |[qc]| $u_{\mathrm{B}}$ & |[qc]| $d_{\mathrm{R}}$ & |[qc]| $d_{\mathrm{G}}$ & |[qc]| $d_{\mathrm{B}}$ & |[qc]| $u_{\mathrm{L}}$ & |[qc]| $d_{\mathrm{L}}$ & |[zc]| $0$ \\
-|[bc]| $G_3$ & |[bc]| $Z$ & |[bc]| $W^+$ & |[jc]| $J_2^+$ & |[lc]| $\nu_\mu$ & |[qc]| $c_{\mathrm{R}}$ & |[qc]| $c_{\mathrm{G}}$ & |[qc]| $c_{\mathrm{B}}$ & |[qc]| $s_{\mathrm{R}}$ & |[qc]| $s_{\mathrm{G}}$ & |[qc]| $s_{\mathrm{B}}$ & |[qc]| $c_{\mathrm{L}}$ & |[qc]| $s_{\mathrm{L}}$ & |[zc]| $0$ \\
-|[bc]| $G_5$ & |[bc]| $W^-$ & |[bc]| $H$ & |[jc]| $J_3^+$ & |[lc]| $\nu_\tau$ & |[qc]| $t_{\mathrm{R}}$ & |[qc]| $t_{\mathrm{G}}$ & |[qc]| $t_{\mathrm{B}}$ & |[qc]| $b_{\mathrm{R}}$ & |[qc]| $b_{\mathrm{G}}$ & |[qc]| $b_{\mathrm{B}}$ & |[qc]| $t_{\mathrm{L}}$ & |[qc]| $b_{\mathrm{L}}$ & |[zc]| $0$ \\
-|[jc]| $J_1^-$ & |[jc]| $J_2^-$ & |[jc]| $J_3^-$ & |[dc]| $D^+$ & |[lc]| $e^-,\mu^-,\tau^-$ & |[qa]| $\bar{u}_{\mathrm{R}}$ & |[qa]| $\bar{u}_{\mathrm{G}}$ & |[qa]| $\bar{u}_{\mathrm{B}}$ & |[qa]| $\bar{d}_{\mathrm{R}}$ & |[qa]| $\bar{d}_{\mathrm{G}}$ & |[qa]| $\bar{d}_{\mathrm{B}}$ & |[qa]| $\bar{u}_{\mathrm{L}}$ & |[qa]| $\bar{d}_{\mathrm{L}}$ & |[lm]| $\Lambda_\star$ \\
-|[lc]| $\bar{\nu}_e$ & |[lc]| $\bar{\nu}_\mu$ & |[lc]| $\bar{\nu}_\tau$ & |[lc]| $e^+,\mu^+,\tau^+$ & |[ph]| $\gamma$ & |[zc]| $0$ & |[zc]| $\dots$ & |[zc]| $0$ & |[zc]| $0$ & |[zc]| $0$ & |[zc]| $0$ & |[zc]| $0$ & |[zc]| $0$ & |[zc]| $0$ \\
-|[qa]| $\bar{u}_{\mathrm{R}}^*$ & |[qa]| $\bar{c}_{\mathrm{R}}^*$ & |[qa]| $\bar{t}_{\mathrm{R}}^*$ & |[qa]| $\bar{u}_{\mathrm{R}}^*$ & |[zc]| $0$ & |[qa]| $F_{s,11}$ & |[qa]| $\dots$ & |[qa]| $F_{s,18}$ & |[zc]| $0$ & |[zc]| $\dots$ & |[zc]| $0$ & |[zc]| $\dots$ & |[zc]| $0$ & |[zc]| $0$ \\
-|[zc]| $\vdots$ & |[zc]| $\vdots$ & |[zc]| $\vdots$ & |[zc]| $\vdots$ & |[zc]| $\vdots$ & |[qa]| $\vdots$ & |[qa]| $\ddots$ & |[qa]| $\vdots$ & |[zc]| $\vdots$ & |[zc]| $\ddots$ & |[zc]| $\vdots$ & |[zc]| $\ddots$ & |[zc]| $\vdots$ & |[zc]| $\vdots$ \\
-|[qa]| $u_{\mathrm{L}}^*$ & |[qa]| $c_{\mathrm{L}}^*$ & |[qa]| $t_{\mathrm{L}}^*$ & |[qa]| $u_{\mathrm{L}}^*$ & |[zc]| $0$ & |[qa]| $F_{s,81}$ & |[qa]| $\dots$ & |[qa]| $F_{s,88}$ & |[zc]| $0$ & |[zc]| $\dots$ & |[zc]| $0$ & |[zc]| $\dots$ & |[zc]| $0$ & |[zc]| $0$ \\
-|[zc]| $\vdots$ & |[zc]| $\vdots$ & |[zc]| $\vdots$ & |[zc]| $\vdots$ & |[zc]| $\vdots$ & |[qa]| $\vdots$ & |[qa]| $\ddots$ & |[qa]| $\vdots$ & |[zc]| $\vdots$ & |[zc]| $\ddots$ & |[zc]| $\vdots$ & |[zc]| $\ddots$ & |[zc]| $\vdots$ & |[zc]| $\vdots$ \\
-|[zc]| $\vdots$ & |[zc]| $\vdots$ & |[zc]| $\vdots$ & |[zc]| $\vdots$ & |[zc]| $\vdots$ & |[qa]| $\vdots$ & |[qa]| $\ddots$ & |[qa]| $\vdots$ & |[zc]| $\vdots$ & |[zc]| $\ddots$ & |[zc]| $\vdots$ & |[zc]| $\ddots$ & |[zc]| $\vdots$ & |[zc]| $\vdots$ \\
-|[zc]| $\vdots$ & |[zc]| $\vdots$ & |[zc]| $\vdots$ & |[zc]| $\vdots$ & |[zc]| $\vdots$ & |[qa]| $\vdots$ & |[qa]| $\ddots$ & |[qa]| $\vdots$ & |[zc]| $\vdots$ & |[zc]| $\ddots$ & |[zc]| $\vdots$ & |[zc]| $\ddots$ & |[zc]| $\vdots$ & |[zc]| $\vdots$ \\
-|[zc]| $\vdots$ & |[zc]| $\vdots$ & |[zc]| $\vdots$ & |[zc]| $\vdots$ & |[zc]| $\vdots$ & |[qa]| $\vdots$ & |[qa]| $\ddots$ & |[qa]| $\vdots$ & |[zc]| $\vdots$ & |[zc]| $\ddots$ & |[zc]| $\vdots$ & |[zc]| $\ddots$ & |[zc]| $\vdots$ & |[zc]| $\vdots$ \\
-|[zc]| $\vdots$ & |[zc]| $\vdots$ & |[zc]| $\vdots$ & |[zc]| $\vdots$ & |[zc]| $\vdots$ & |[qa]| $\vdots$ & |[qa]| $\ddots$ & |[qa]| $\vdots$ & |[zc]| $\vdots$ & |[zc]| $\ddots$ & |[zc]| $\vdots$ & |[zc]| $\ddots$ & |[zc]| $\vdots$ & |[zc]| $\vdots$ \\
-|[zc]| $0$ & |[zc]| $0$ & |[zc]| $0$ & |[lm]| $\Lambda_\star$ & |[zc]| $0$ & |[zc]| $0$ & |[zc]| $\dots$ & |[zc]| $0$ & |[zc]| $0$ & |[zc]| $\dots$ & |[zc]| $0$ & |[zc]| $\dots$ & |[zc]| $0$ & |[dn]| $F_{D^-}$ \\
-};
-\draw[black!35, line width=0.45pt] (M1-5-1.south west) -- (M1-5-14.south east);
-\draw[black!35, line width=0.45pt] (M1-6-1.south west) -- (M1-6-14.south east);
-\draw[black!35, line width=0.45pt] (M1-9-1.south west) -- (M1-9-14.south east);
-\draw[black!35, line width=0.45pt] (M1-14-1.south west) -- (M1-14-14.south east);
-\draw[black!35, line width=0.45pt] (M1-1-5.south east) -- (M1-14-5.south east);
-\draw[black!35, line width=0.45pt] (M1-1-6.south east) -- (M1-14-6.south east);
-\draw[black!35, line width=0.45pt] (M1-1-14.south east) -- (M1-14-14.south east);
-\node[anchor=north west, font=\tiny, inner sep=0pt, align=left] at (M1.south west) {%
-  {\color{qblue!80!black}$\blacksquare$} core $\mathfrak{g}_{EW}$%
-  \qquad {\color{qpurple!80}$\blacksquare$} $J^\pm$ (rank $3$ each)%
-  \qquad {\color{qgreen!75!black}$\blacksquare$} leptons ($12$)%
-  \qquad {\color{qred!75!black}$\blacksquare$} quarks ($24$)\\[0.4mm]
-  {\color{qteal!85!black}$\blacksquare$} $D^+$ ($F_{D^+} = \Lambda_\star\mathbb{I}$)%
-  \qquad {\color{qorange!80!black}$\blacksquare$} $D^-$ ($n \ge 4$ regress)%
-  \qquad {\color{qgray!85}$\blacksquare$} $\Lambda_\star = +1$ corner%
-  \qquad {\color{qgold!80}$\blacksquare$} $\gamma$ ($F_{\mathrm{EM}} = +1$)};
-\end{tikzpicture}
+\setlength{\tabcolsep}{1.9mm}
+\begin{tabular}{ccccccccc}
+\renewcommand{\arraystretch}{1.3}
+\ccc{qblue!13}{$G_1$} \ccc{qblue!13}{$G_2$} \ccc{qblue!13}{$G_4$} \ccc{qpurple!13}{$J^+_1$} \ccc{qgreen!12}{$e_W$} \ccc{qred!9}{$g_{s,1}$} \ccc{qred!9}{$\dots$} \ccc{qred!9}{$g_{s,8}$} \textcolor{black!35}{$0$} \\
+\ccc{qblue!13}{$G_3$} \ccc{qblue!13}{$Z$} \ccc{qblue!13}{$W^+$} \ccc{qpurple!13}{$J^+_2$} \ccc{qgreen!12}{$e_W$} \ccc{qred!9}{$g_{s,1}$} \ccc{qred!9}{$\dots$} \ccc{qred!9}{$g_{s,8}$} \textcolor{black!35}{$0$} \\
+\ccc{qblue!13}{$G_5$} \ccc{qblue!13}{$W^-$} \ccc{qblue!13}{$H$} \ccc{qpurple!13}{$J^+_3$} \ccc{qgreen!12}{$e_W$} \ccc{qred!9}{$g_{s,1}$} \ccc{qred!9}{$\dots$} \ccc{qred!9}{$g_{s,8}$} \textcolor{black!35}{$0$} \\
+\ccc{qpurple!13}{$J^-_1$} \ccc{qpurple!13}{$J^-_2$} \ccc{qpurple!13}{$J^-_3$} \ccc{qteal!15}{$D^+$} \ccc{qgreen!12}{$e_J$} \ccc{qred!9}{$g_{s,J}$} \ccc{qred!9}{$\dots$} \ccc{qred!9}{$g_{s,J}$} \ccc{qgray!14}{$\Lambda_\star$} \\
+\ccc{qgreen!12}{$e_W^*$} \ccc{qgreen!12}{$e_W^*$} \ccc{qgreen!12}{$e_W^*$} \ccc{qgreen!12}{$e_J^*$} \ccc{qgold!13}{$F_{\mathrm{EM}}$} \textcolor{black!35}{$0$} \textcolor{black!35}{$\dots$} \textcolor{black!35}{$0$} \textcolor{black!35}{$0$} \\
+\hline
+\ccc{qred!5}{$g_{s,1}^*$} \ccc{qred!5}{$g_{s,1}^*$} \ccc{qred!5}{$g_{s,1}^*$} \ccc{qred!5}{$g_{s,J}^*$} \textcolor{black!35}{$0$} \ccc{qred!5}{$F_{s,11}$} \ccc{qred!5}{$\dots$} \ccc{qred!5}{$F_{s,18}$} \textcolor{black!35}{$0$} \\
+\hline
+\ccc{qred!5}{$\vdots$} \ccc{qred!5}{$\vdots$} \ccc{qred!5}{$\vdots$} \ccc{qred!5}{$\vdots$} \textcolor{black!35}{$\vdots$} \ccc{qred!5}{$\vdots$} \ccc{qred!5}{$\ddots$} \ccc{qred!5}{$\vdots$} \textcolor{black!35}{$\vdots$} \\
+\ccc{qred!5}{$g_{s,8}^*$} \ccc{qred!5}{$g_{s,8}^*$} \ccc{qred!5}{$g_{s,8}^*$} \ccc{qred!5}{$g_{s,J}^*$} \textcolor{black!35}{$0$} \ccc{qred!5}{$F_{s,81}$} \ccc{qred!5}{$\dots$} \ccc{qred!5}{$F_{s,88}$} \textcolor{black!35}{$0$} \\
+\textcolor{black!35}{$0$} \textcolor{black!35}{$0$} \textcolor{black!35}{$0$} \ccc{qgray!14}{$\Lambda_\star$} \textcolor{black!35}{$0$} \textcolor{black!35}{$0$} \textcolor{black!35}{$\dots$} \textcolor{black!35}{$0$} \ccc{qorange!14}{$F_{D^-}$} \\
+\hline
+\end{tabular}
 ```
 
-```tikz The 26-Cross Block Structure
-\begin{tikzpicture}[x=1cm, y=1cm]
-\matrix[matrix of nodes, nodes={inner sep=1.6pt, outer sep=0pt, font=\scriptsize, minimum height=3.8mm}, column sep=1.8mm, row sep=1.6mm] (M2) {
-|[bc]| $G_1$ & |[bc]| $G_2$ & |[bc]| $G_4$ & |[jc]| $J^+_1$ & |[lc]| $e_W$ & |[qc]| $g_{s,1}$ & |[qc]| $\dots$ & |[qc]| $g_{s,8}$ & |[zc]| $0$ \\
-|[bc]| $G_3$ & |[bc]| $Z$ & |[bc]| $W^+$ & |[jc]| $J^+_2$ & |[lc]| $e_W$ & |[qc]| $g_{s,1}$ & |[qc]| $\dots$ & |[qc]| $g_{s,8}$ & |[zc]| $0$ \\
-|[bc]| $G_5$ & |[bc]| $W^-$ & |[bc]| $H$ & |[jc]| $J^+_3$ & |[lc]| $e_W$ & |[qc]| $g_{s,1}$ & |[qc]| $\dots$ & |[qc]| $g_{s,8}$ & |[zc]| $0$ \\
-|[jc]| $J^-_1$ & |[jc]| $J^-_2$ & |[jc]| $J^-_3$ & |[dc]| $D^+$ & |[lc]| $e_J$ & |[qc]| $g_{s,J}$ & |[qc]| $\dots$ & |[qc]| $g_{s,J}$ & |[lm]| $\Lambda_\star$ \\
-|[lc]| $e_W^*$ & |[lc]| $e_W^*$ & |[lc]| $e_W^*$ & |[lc]| $e_J^*$ & |[ph]| $F_{\mathrm{EM}}$ & |[zc]| $0$ & |[zc]| $\dots$ & |[zc]| $0$ & |[zc]| $0$ \\
-|[qa]| $g_{s,1}^*$ & |[qa]| $g_{s,1}^*$ & |[qa]| $g_{s,1}^*$ & |[qa]| $g_{s,J}^*$ & |[zc]| $0$ & |[qa]| $F_{s,11}$ & |[qa]| $\dots$ & |[qa]| $F_{s,18}$ & |[zc]| $0$ \\
-|[qa]| $\vdots$ & |[qa]| $\vdots$ & |[qa]| $\vdots$ & |[qa]| $\vdots$ & |[zc]| $\vdots$ & |[qa]| $\vdots$ & |[qa]| $\ddots$ & |[qa]| $\vdots$ & |[zc]| $\vdots$ \\
-|[qa]| $g_{s,8}^*$ & |[qa]| $g_{s,8}^*$ & |[qa]| $g_{s,8}^*$ & |[qa]| $g_{s,J}^*$ & |[zc]| $0$ & |[qa]| $F_{s,81}$ & |[qa]| $\dots$ & |[qa]| $F_{s,88}$ & |[zc]| $0$ \\
-|[zc]| $0$ & |[zc]| $0$ & |[zc]| $0$ & |[lm]| $\Lambda_\star$ & |[zc]| $0$ & |[zc]| $0$ & |[zc]| $\dots$ & |[zc]| $0$ & |[dn]| $F_{D^-}$ \\
-};
-\draw[black!35, line width=0.5pt] (M2-4-1.south west) -- (M2-4-9.south east);
-\draw[black!35, line width=0.5pt] (M2-5-1.south west) -- (M2-5-9.south east);
-\draw[black!35, line width=0.5pt] (M2-8-1.south west) -- (M2-8-9.south east);
-\draw[black!35, line width=0.5pt] (M2-1-4.south east) -- (M2-9-4.south east);
-\draw[black!35, line width=0.5pt] (M2-1-5.south east) -- (M2-9-5.south east);
-\draw[black!35, line width=0.5pt] (M2-1-8.south east) -- (M2-9-8.south east);
-\node[anchor=north west, font=\tiny, inner sep=0pt, align=left] at (M2.south west) {%
-  {\color{qblue!80!black}$\blacksquare$} $\mathbf{F}_{\mathrm{core}}$ ($16\times16$): $\mathfrak{g}_{EW} = \mathfrak{su}(2)\oplus\mathfrak{u}(1)$ [D.BO.3.1]; the $J^\pm$ pairings are the raising/lowering operators for the core charge $q_{\mathrm{core}}$ [D.BO.2.2]\\[0.3mm]
-  {\color{qgold!80!black}$\blacksquare$} $F_{\mathrm{EM}}$ ($1\times1$): the photon $A = \sin\theta_W W_3 + \cos\theta_W Y_A$ [T.BO.3.1]\quad
-  {\color{qred!75!black}$\blacksquare$} $\mathbf{F}_{S}$ ($8\times8$): the $\mathfrak{su}(3)$ colour algebra [T.BO.1.5]\\[0.3mm]
-  {\color{qorange!80!black}$\blacksquare$} $F_{D^-}$ ($1\times1$): the deep-connectivity regress ($n \ge 4$)\quad
-  {\color{qgray!85}$\blacksquare$} $\Lambda_\star$: the $D^+D^-$ corner, $v_{D^-}(D^+) = \Lambda_\star = +1$ [T.BO.9.5]};
-\end{tikzpicture}
+
+
+```latex Particles
+\setlength{\tabcolsep}{1.75mm}
+\begin{tabular}{cccccccccccccc}
+\renewcommand{\arraystretch}{1.3}
+\ccc{qblue!13}{$G_1$} \ccc{qblue!13}{$G_2$} \ccc{qblue!13}{$G_4$} \ccc{qpurple!13}{$J_1^+$} \ccc{qgreen!12}{$\nu_e$} \ccc{qred!9}{$u_{\mathrm{R}}$} \ccc{qred!9}{$u_{\mathrm{G}}$} \ccc{qred!9}{$u_{\mathrm{B}}$} \ccc{qred!9}{$d_{\mathrm{R}}$} \ccc{qred!9}{$d_{\mathrm{G}}$} \ccc{qred!9}{$d_{\mathrm{B}}$} \ccc{qred!9}{$u_{\mathrm{L}}$} \ccc{qred!9}{$d_{\mathrm{L}}$} \textcolor{black!35}{$0$} \\
+\ccc{qblue!13}{$G_3$} \ccc{qblue!13}{$Z$} \ccc{qblue!13}{$W^+$} \ccc{qpurple!13}{$J_2^+$} \ccc{qgreen!12}{$\nu_\mu$} \ccc{qred!9}{$c_{\mathrm{R}}$} \ccc{qred!9}{$c_{\mathrm{G}}$} \ccc{qred!9}{$c_{\mathrm{B}}$} \ccc{qred!9}{$s_{\mathrm{R}}$} \ccc{qred!9}{$s_{\mathrm{G}}$} \ccc{qred!9}{$s_{\mathrm{B}}$} \ccc{qred!9}{$c_{\mathrm{L}}$} \ccc{qred!9}{$s_{\mathrm{L}}$} \textcolor{black!35}{$0$} \\
+\ccc{qblue!13}{$G_5$} \ccc{qblue!13}{$W^-$} \ccc{qblue!13}{$H$} \ccc{qpurple!13}{$J_3^+$} \ccc{qgreen!12}{$\nu_\tau$} \ccc{qred!9}{$t_{\mathrm{R}}$} \ccc{qred!9}{$t_{\mathrm{G}}$} \ccc{qred!9}{$t_{\mathrm{B}}$} \ccc{qred!9}{$b_{\mathrm{R}}$} \ccc{qred!9}{$b_{\mathrm{G}}$} \ccc{qred!9}{$b_{\mathrm{B}}$} \ccc{qred!9}{$t_{\mathrm{L}}$} \ccc{qred!9}{$b_{\mathrm{L}}$} \textcolor{black!35}{$0$} \\
+\ccc{qpurple!13}{$J_1^-$} \ccc{qpurple!13}{$J_2^-$} \ccc{qpurple!13}{$J_3^-$} \ccc{qteal!15}{$D^+$} \ccc{qgreen!12}{$e^-,\mu^-,\tau^-$} \ccc{qred!5}{$\bar{u}_{\mathrm{R}}$} \ccc{qred!5}{$\bar{u}_{\mathrm{G}}$} \ccc{qred!5}{$\bar{u}_{\mathrm{B}}$} \ccc{qred!5}{$\bar{d}_{\mathrm{R}}$} \ccc{qred!5}{$\bar{d}_{\mathrm{G}}$} \ccc{qred!5}{$\bar{d}_{\mathrm{B}}$} \ccc{qred!5}{$\bar{u}_{\mathrm{L}}$} \ccc{qred!5}{$\bar{d}_{\mathrm{L}}$} \ccc{qgray!14}{$\Lambda_\star$} \\
+\ccc{qgreen!12}{$\bar{\nu}_e$} \ccc{qgreen!12}{$\bar{\nu}_\mu$} \ccc{qgreen!12}{$\bar{\nu}_\tau$} \ccc{qgreen!12}{$e^+,\mu^+,\tau^+$} \ccc{qgold!13}{$\gamma$} \textcolor{black!35}{$0$} \textcolor{black!35}{$\dots$} \textcolor{black!35}{$0$} \textcolor{black!35}{$0$} \textcolor{black!35}{$0$} \textcolor{black!35}{$0$} \textcolor{black!35}{$0$} \textcolor{black!35}{$0$} \textcolor{black!35}{$0$} \\
+\hline
+\ccc{qred!5}{$\bar{u}_{\mathrm{R}}^*$} \ccc{qred!5}{$\bar{c}_{\mathrm{R}}^*$} \ccc{qred!5}{$\bar{t}_{\mathrm{R}}^*$} \ccc{qred!5}{$\bar{u}_{\mathrm{R}}^*$} \textcolor{black!35}{$0$} \ccc{qred!5}{$F_{s,11}$} \ccc{qred!5}{$\dots$} \ccc{qred!5}{$F_{s,18}$} \textcolor{black!35}{$0$} \textcolor{black!35}{$\dots$} \textcolor{black!35}{$0$} \textcolor{black!35}{$\dots$} \textcolor{black!35}{$0$} \textcolor{black!35}{$0$} \\
+\hline
+\ccc{qred!5}{$\vdots$} \ccc{qred!5}{$\vdots$} \ccc{qred!5}{$\vdots$} \ccc{qred!5}{$\vdots$} \textcolor{black!35}{$\vdots$} \ccc{qred!5}{$\vdots$} \ccc{qred!5}{$\ddots$} \ccc{qred!5}{$\vdots$} \textcolor{black!35}{$\vdots$} \textcolor{black!35}{$\ddots$} \textcolor{black!35}{$\vdots$} \textcolor{black!35}{$\ddots$} \textcolor{black!35}{$\vdots$} \textcolor{black!35}{$\vdots$} \\
+\ccc{qred!5}{$u_{\mathrm{L}}^*$} \ccc{qred!5}{$c_{\mathrm{L}}^*$} \ccc{qred!5}{$t_{\mathrm{L}}^*$} \ccc{qred!5}{$u_{\mathrm{L}}^*$} \textcolor{black!35}{$0$} \ccc{qred!5}{$F_{s,81}$} \ccc{qred!5}{$\dots$} \ccc{qred!5}{$F_{s,88}$} \textcolor{black!35}{$0$} \textcolor{black!35}{$\dots$} \textcolor{black!35}{$0$} \textcolor{black!35}{$\dots$} \textcolor{black!35}{$0$} \textcolor{black!35}{$0$} \\
+\ccc{qred!5}{$\vdots$} \ccc{qred!5}{$\vdots$} \ccc{qred!5}{$\vdots$} \ccc{qred!5}{$\vdots$} \textcolor{black!35}{$\vdots$} \ccc{qred!5}{$\vdots$} \ccc{qred!5}{$\ddots$} \ccc{qred!5}{$\vdots$} \textcolor{black!35}{$\vdots$} \textcolor{black!35}{$\ddots$} \textcolor{black!35}{$\vdots$} \textcolor{black!35}{$\ddots$} \textcolor{black!35}{$\vdots$} \textcolor{black!35}{$\vdots$} \\
+\hline
+\ccc{qred!5}{$\vdots$} \ccc{qred!5}{$\vdots$} \ccc{qred!5}{$\vdots$} \ccc{qred!5}{$\vdots$} \textcolor{black!35}{$\vdots$} \ccc{qred!5}{$\vdots$} \ccc{qred!5}{$\ddots$} \ccc{qred!5}{$\vdots$} \textcolor{black!35}{$\vdots$} \textcolor{black!35}{$\ddots$} \textcolor{black!35}{$\vdots$} \textcolor{black!35}{$\ddots$} \textcolor{black!35}{$\vdots$} \textcolor{black!35}{$\vdots$} \\
+\ccc{qred!5}{$\vdots$} \ccc{qred!5}{$\vdots$} \ccc{qred!5}{$\vdots$} \ccc{qred!5}{$\vdots$} \textcolor{black!35}{$\vdots$} \ccc{qred!5}{$\vdots$} \ccc{qred!5}{$\ddots$} \ccc{qred!5}{$\vdots$} \textcolor{black!35}{$\vdots$} \textcolor{black!35}{$\ddots$} \textcolor{black!35}{$\vdots$} \textcolor{black!35}{$\ddots$} \textcolor{black!35}{$\vdots$} \textcolor{black!35}{$\vdots$} \\
+\ccc{qred!5}{$\vdots$} \ccc{qred!5}{$\vdots$} \ccc{qred!5}{$\vdots$} \ccc{qred!5}{$\vdots$} \textcolor{black!35}{$\vdots$} \ccc{qred!5}{$\vdots$} \ccc{qred!5}{$\ddots$} \ccc{qred!5}{$\vdots$} \textcolor{black!35}{$\vdots$} \textcolor{black!35}{$\ddots$} \textcolor{black!35}{$\vdots$} \textcolor{black!35}{$\ddots$} \textcolor{black!35}{$\vdots$} \textcolor{black!35}{$\vdots$} \\
+\textcolor{black!35}{$0$} \textcolor{black!35}{$0$} \textcolor{black!35}{$0$} \ccc{qgray!14}{$\Lambda_\star$} \textcolor{black!35}{$0$} \textcolor{black!35}{$0$} \textcolor{black!35}{$\dots$} \textcolor{black!35}{$0$} \textcolor{black!35}{$0$} \textcolor{black!35}{$\dots$} \textcolor{black!35}{$0$} \textcolor{black!35}{$\dots$} \textcolor{black!35}{$0$} \ccc{qorange!14}{$F_{D^-}$} \\
+\end{tabular}
 ```
+
+
 
 A reading frame, not a theorem: the block form of [D.BO.6.1] expanded into one
 picture. Four core registers pack the sixteen entries of a $4\times4$; the photon
