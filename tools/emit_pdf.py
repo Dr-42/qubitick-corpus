@@ -741,8 +741,8 @@ def render_proof(displays, widths):
 # FIG field) and the interlude markdown prose as its MATH/PHYS field.
 
 INTERLUDES = [
-    ("Era 1 — Subatomic", "qubitick_era01_panel.tex"),
-    ("Era 2 — Chemical", "qubitick_interlude.md"),
+    ("Era 1 — Subatomic", "data/corpus/qubitick_era01_panel.tex"),
+    ("Era 2 — Chemical", "data/corpus/qubitick_interlude.md"),
 ]
 
 _ID_HYPERLINK = re.compile(r"(\[([ADTM])\.[A-Z0-9]+\.[0-9]+(?:\.[0-9]+)?\])")
@@ -934,7 +934,6 @@ def render_interlude(path):
         for sec in ent["secs"]:
             if sec[0] == "fig":
                 fg = sec[1]
-                out.append(_fig_field_label())
                 out.append(_fig_pic(fg["id"], fg["sub"], fg["mode"],
                                     "".join(fg["body"])))
             else:
@@ -989,7 +988,6 @@ def render_md_entry(path):
                 if open_prose:
                     out.append(r"\endgroup")
                     open_prose = None
-                out.append(_fig_field_label())
                 phase = "figs"
                 if fk == "tikz":
                     sub_n += 1
@@ -997,13 +995,19 @@ def render_md_entry(path):
                     out.append(_fig_pic("%s.%d" % (ent_id, sub_n), cap or "",
                                         "native", body))
                 elif fk == "latex":
-                    # raw LaTeX: defines/macros before the first tabular stay
-                    # at top level (begin{center} is a group), the tabular is
-                    # centred unframed. Used for the clean force/particle
-                    # matrices (standard LaTeX tabular, not tikZ).
+                    # raw LaTeX: defines/macros before the first environment
+                    # stay at top level (begin{center} is a group), the matrix
+                    # body is centred unframed. Used for the clean force/
+                    # particle matrices: a math array
+                    #   $\left[\begin{array}...\end{array}\right]$
+                    # (bracketed matrix, perfect column alignment).
                     sub_n += 1
                     ent_id = (head or "I").split()[0]
-                    k = body.find(r"\begin{tabular}")
+                    k = body.find(r"$\left[")
+                    if k < 0:
+                        k = body.find(r"\begin{tabular}")
+                        if k >= 0 and body[max(0, k - 6):k] == r"\left[":
+                            k -= 6      # keep the bracket with the table
                     pre = body[:k] if k >= 0 else ""
                     tab = body[k:] if k >= 0 else body
                     out.append("\n\\par\\vspace{2.2mm}\n" + pre
