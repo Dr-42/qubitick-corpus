@@ -86,6 +86,10 @@ PREAMBLE = r"""\documentclass[10pt,twoside,fleqn,openany]{book}
 \usepackage{needspace}
 \usepackage{longtable}
 \usepackage[hidelinks,bookmarks=true,bookmarksnumbered=false]{hyperref}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, decorations.pathmorphing, positioning, calc}
+\usepackage{dsfont}
 \allowdisplaybreaks[2]
 
 \definecolor{axmc}{HTML}{B3455E}
@@ -725,11 +729,14 @@ def render_proof(displays, widths):
 
 
 # ---------------------------------------------------------------------------
-# interlude pages: era-boundary reading frames, built from markdown files at
-# the repo root. Each entry is (era title to precede, filename). A page is a
-# chapter* with a TOC entry; the dialect is documented in the file itself.
+# interlude pages: era-boundary reading frames, built from markdown files
+# (.md, rendered with render_interlude) or raw TikZ panels (.tex, rendered
+# with render_panel_tex) at the repo root. Each entry is (era title to
+# precede, filename). A page is a chapter* with a TOC entry; the dialect is
+# documented in the file itself.
 
 INTERLUDES = [
+    ("Era 1 — Subatomic", "qubitick_era01_panel.tex"),
     ("Era 2 — Chemical", "qubitick_interlude.md"),
 ]
 
@@ -788,8 +795,47 @@ def _interlude_table(rows):
     return "\n".join(tex)
 
 
+def render_panel_tex(path):
+    """Render a raw-TikZ interlude panel (e.g. the era0-1 genesis figures).
+
+    The file is a standalone document; everything before the custom-macro
+    marker (documentclass, geometry, fontspec/babel, pagestyle) is dropped
+    because the book supplies its own preamble. The custom macros and the
+    colour palette are kept, and each figure is scaled to the book's text
+    width so nothing clips.
+    """
+    with open(path, encoding="utf-8") as f:
+        raw = f.read()
+    pre, _, rest = raw.partition(r"\begin{document}")
+    body, _, _post = rest.partition(r"\end{document}")
+    marker = "% --- COLOR PALETTE"
+    keep = pre[pre.index(marker):] if marker in pre else ""
+    # scale each picture by height: the panel's 1cm/unit grid was designed
+    # for a ~17cm x ~26cm page; the book's text block is 168mm wide and about
+    # 25cm tall, and the chapter head needs ~2cm, so cap the height.
+    scale = r"\resizebox{!}{\dimexpr\textheight-24mm\relax}{"
+    body = body.replace(r"\begin{tikzpicture}", scale + r"\begin{tikzpicture}")
+    body = body.replace(r"\end{tikzpicture}", r"\end{tikzpicture}}")
+    title = "The Genesis Panel"
+    note = ("a reading frame between the eras — not a block; "
+            "the six root motifs, the ring identities, and the "
+            "edge-ladder saturation that Era 1 is built on")
+    return ("\n\\clearpage\n\\enlargethispage{2\\baselineskip}\n\\chapter*{%s}\n"
+            % title
+            + "\n\\addcontentsline{toc}{chapter}{%s}\n" % title
+            + "\n\\markboth{%s}{%s}\n" % (title, title)
+            + r"\vspace{-2mm}{\sffamily\scriptsize\color{black!55}" + note
+              + r"}\par\vspace{2.4mm}"
+            + keep
+            + "\n" + body + "\n")
+
 def render_interlude(path):
-    """Render one interlude markdown file to the body of a chapter* page."""
+    """Render one interlude file to a reading frame before the next era.
+    A .tex file is a raw TikZ panel (its own standalone preamble stripped,
+    custom macros and colour palette kept); a .md file is the markdown
+    dialect renderer below."""
+    if path.endswith(".tex"):
+        return render_panel_tex(path)
     with open(path, encoding="utf-8") as f:
         raw = f.read().splitlines()
     head, out = None, []

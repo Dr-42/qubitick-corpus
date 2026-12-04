@@ -1,0 +1,742 @@
+\documentclass[10pt, a4paper]{article}
+
+% --- UNIVERSAL PREAMBLE BLOCK ---
+\usepackage[a4paper, top=1.2cm, bottom=1.2cm, left=1.2cm, right=1.2cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+
+% --- MATH & GRAPHICS PACKAGES ---
+\usepackage{amsmath, amssymb, dsfont}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, decorations.pathmorphing, positioning, calc}
+
+\pagestyle{empty}
+
+% --- COLOR PALETTE (matching sketch color coding) ---
+\definecolor{qblue}{RGB}{20, 105, 190}
+\definecolor{qgreen}{RGB}{22, 125, 58}
+\definecolor{qred}{RGB}{195, 32, 38}
+\definecolor{qpurple}{RGB}{125, 40, 165}
+\definecolor{qpink}{RGB}{215, 55, 125}
+\definecolor{qteal}{RGB}{15, 130, 120}
+\definecolor{qdark}{RGB}{28, 32, 38}
+
+% ============================================================================
+% CUSTOM TIKZ MACROS FOR FIGURE 2 (Node-Edge Diagrams & Custom Ket Notation)
+% ============================================================================
+
+% \drawnode{x}{y}{leftRed}{rightRed}
+% Draws a blue node with 8 radiating spokes:
+%   - Top (90) and Bottom (270) are always green wavy (V edges)
+%   - Left spokes (145, 180, 215): 0..3 of them are red straight (R edges)
+%   - Right spokes (35, 0, -35): 0..3 of them are red straight (R edges)
+\newcommand{\drawnode}[4]{%
+  \begin{scope}[shift={(#1,#2)}]
+    % Top and bottom V edges
+    \draw[qgreen, line width=0.7pt, decorate, decoration={snake, amplitude=0.75pt, segment length=3.2pt}]
+      (90:0.15) -- (90:0.44);
+    \draw[qgreen, line width=0.7pt, decorate, decoration={snake, amplitude=0.75pt, segment length=3.2pt}]
+      (270:0.15) -- (270:0.44);
+
+    % Left side spokes: 145, 180, 215
+    \ifnum#3=0
+      \foreach \a in {145, 180, 215}{%
+        \draw[qgreen, line width=0.7pt, decorate, decoration={snake, amplitude=0.75pt, segment length=3.2pt}]
+          (\a:0.15) -- (\a:0.44);
+      }%
+    \fi
+    \ifnum#3=1
+      \draw[qred, line width=0.85pt] (180:0.15) -- (180:0.44);
+      \foreach \a in {145, 215}{%
+        \draw[qgreen, line width=0.7pt, decorate, decoration={snake, amplitude=0.75pt, segment length=3.2pt}]
+          (\a:0.15) -- (\a:0.44);
+      }%
+    \fi
+    \ifnum#3=2
+      \foreach \a in {145, 215}{%
+        \draw[qred, line width=0.85pt] (\a:0.15) -- (\a:0.44);
+      }%
+      \draw[qgreen, line width=0.7pt, decorate, decoration={snake, amplitude=0.75pt, segment length=3.2pt}]
+        (180:0.15) -- (180:0.44);
+    \fi
+    \ifnum#3=3
+      \foreach \a in {145, 180, 215}{%
+        \draw[qred, line width=0.85pt] (\a:0.15) -- (\a:0.44);
+      }%
+    \fi
+
+    % Right side spokes: 35, 0, -35
+    \ifnum#4=0
+      \foreach \a in {35, 0, -35}{%
+        \draw[qgreen, line width=0.7pt, decorate, decoration={snake, amplitude=0.75pt, segment length=3.2pt}]
+          (\a:0.15) -- (\a:0.44);
+      }%
+    \fi
+    \ifnum#4=1
+      \draw[qred, line width=0.85pt] (0:0.15) -- (0:0.44);
+      \foreach \a in {35, -35}{%
+        \draw[qgreen, line width=0.7pt, decorate, decoration={snake, amplitude=0.75pt, segment length=3.2pt}]
+          (\a:0.15) -- (\a:0.44);
+      }%
+    \fi
+    \ifnum#4=2
+      \foreach \a in {35, -35}{%
+        \draw[qred, line width=0.85pt] (\a:0.15) -- (\a:0.44);
+      }%
+      \draw[qgreen, line width=0.7pt, decorate, decoration={snake, amplitude=0.75pt, segment length=3.2pt}]
+        (0:0.15) -- (0:0.44);
+    \fi
+    \ifnum#4=3
+      \foreach \a in {35, 0, -35}{%
+        \draw[qred, line width=0.85pt] (\a:0.15) -- (\a:0.44);
+      }%
+    \fi
+
+    % Central blue hollow node
+    \draw[qblue, fill=white, line width=0.9pt] (0,0) circle (0.15);
+  \end{scope}%
+}
+
+% \drawket{x}{y}{leftN}{rightN}
+% Draws compact (phase-hidden) ket | (leftN edges) phi (rightN edges) >
+\newcommand{\drawket}[4]{%
+  \begin{scope}[shift={(#1,#2)}]
+    % Core phi symbol
+    \draw[qdark, line width=0.8pt] (0,0) circle (0.105);
+    \draw[qdark, line width=0.8pt] (0,-0.19) -- (0,0.19);
+
+    % Left edges (0..5)
+    \ifnum#3=1
+      \draw[qdark, line width=0.75pt] (-0.105,0) -- (-0.33,0);
+    \fi
+    \ifnum#3=2
+      \draw[qdark, line width=0.75pt] (-0.105,0) -- ++(148:0.25);
+      \draw[qdark, line width=0.75pt] (-0.105,0) -- ++(212:0.25);
+    \fi
+    \ifnum#3=3
+      \foreach \a in {138, 180, 222}{%
+        \draw[qdark, line width=0.75pt] (-0.105,0) -- ++(\a:0.25);
+      }%
+    \fi
+    \ifnum#3=4
+      \foreach \a in {132, 164, 196, 228}{%
+        \draw[qdark, line width=0.75pt] (-0.105,0) -- ++(\a:0.25);
+      }%
+    \fi
+    \ifnum#3=5
+      \foreach \a in {126, 153, 180, 207, 234}{%
+        \draw[qdark, line width=0.75pt] (-0.105,0) -- ++(\a:0.25);
+      }%
+    \fi
+
+    % Right edges (0..5)
+    \ifnum#4=1
+      \draw[qdark, line width=0.75pt] (0.105,0) -- (0.33,0);
+    \fi
+    \ifnum#4=2
+      \draw[qdark, line width=0.75pt] (0.105,0) -- ++(32:0.25);
+      \draw[qdark, line width=0.75pt] (0.105,0) -- ++(-32:0.25);
+    \fi
+    \ifnum#4=3
+      \foreach \a in {42, 0, -42}{%
+        \draw[qdark, line width=0.75pt] (0.105,0) -- ++(\a:0.25);
+      }%
+    \fi
+    \ifnum#4=4
+      \foreach \a in {48, 16, -16, -48}{%
+        \draw[qdark, line width=0.75pt] (0.105,0) -- ++(\a:0.25);
+      }%
+    \fi
+    \ifnum#4=5
+      \foreach \a in {54, 27, 0, -27, -54}{%
+        \draw[qdark, line width=0.75pt] (0.105,0) -- ++(\a:0.25);
+      }%
+    \fi
+
+    % Left vertical bar |
+    \ifnum#3>0
+      \draw[qdark, line width=0.85pt] (-0.42,-0.25) -- (-0.42,0.25);
+    \else
+      \draw[qdark, line width=0.85pt] (-0.21,-0.25) -- (-0.21,0.25);
+    \fi
+
+    % Right angle bracket >
+    \ifnum#4>0
+      \draw[qdark, line width=0.85pt] (0.39,0.25) -- (0.52,0) -- (0.39,-0.25);
+    \else
+      \draw[qdark, line width=0.85pt] (0.19,0.25) -- (0.32,0) -- (0.19,-0.25);
+    \fi
+  \end{scope}%
+}
+
+% \drawketsat{x}{y}
+% Draws the saturated / indistinguishable ket (n >= 4) with Saturn-like ring around phi
+\newcommand{\drawketsat}[2]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \draw[qdark, line width=0.8pt] (0,0) circle (0.105);
+    \draw[qdark, line width=0.8pt] (0,-0.20) -- (0,0.20);
+    \draw[qdark, line width=0.8pt] (0,0) ellipse (0.29 and 0.065);
+    \draw[qdark, line width=0.85pt] (-0.38,-0.25) -- (-0.38,0.25);
+    \draw[qdark, line width=0.85pt] (0.36,0.25) -- (0.49,0) -- (0.36,-0.25);
+  \end{scope}%
+}
+
+% \drawketonephase{x}{y}{side: 0=left, 1=right}{sign}
+% Draws n=1 full ket with phase label (+ or -)
+\newcommand{\drawketonephase}[4]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \draw[qdark, line width=0.8pt] (0,0) circle (0.105);
+    \draw[qdark, line width=0.8pt] (0,-0.19) -- (0,0.19);
+    \ifnum#3=0
+      \draw[qdark, line width=0.75pt] (-0.105,0) -- (-0.36,0);
+      \node[qdark, font=\tiny, inner sep=0pt] at (-0.24, 0.11) {$#4$};
+      \draw[qdark, line width=0.85pt] (-0.44,-0.25) -- (-0.44,0.25);
+      \draw[qdark, line width=0.85pt] (0.19,0.25) -- (0.32,0) -- (0.19,-0.25);
+    \else
+      \draw[qdark, line width=0.75pt] (0.105,0) -- (0.36,0);
+      \node[qdark, font=\tiny, inner sep=0pt] at (0.24, 0.11) {$#4$};
+      \draw[qdark, line width=0.85pt] (-0.21,-0.25) -- (-0.21,0.25);
+      \draw[qdark, line width=0.85pt] (0.42,0.25) -- (0.55,0) -- (0.42,-0.25);
+    \fi
+  \end{scope}%
+}
+
+% \drawkettwophase{x}{y}{mode: 0=2R, 1=1L1R, 2=2L}{sign1}{sign2}
+% Draws n=2 full ket with phase labels (+ or -)
+\newcommand{\drawkettwophase}[5]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \draw[qdark, line width=0.8pt] (0,0) circle (0.105);
+    \draw[qdark, line width=0.8pt] (0,-0.19) -- (0,0.19);
+    \ifnum#3=0
+      % 2 edges on right
+      \draw[qdark, line width=0.75pt] (0.105,0) -- ++(32:0.27);
+      \draw[qdark, line width=0.75pt] (0.105,0) -- ++(-32:0.27);
+      \node[qdark, font=\tiny, inner sep=0pt] at (0.29, 0.17) {$#4$};
+      \node[qdark, font=\tiny, inner sep=0pt] at (0.29, -0.17) {$#5$};
+      \draw[qdark, line width=0.85pt] (-0.21,-0.26) -- (-0.21,0.26);
+      \draw[qdark, line width=0.85pt] (0.44,0.26) -- (0.57,0) -- (0.44,-0.26);
+    \fi
+    \ifnum#3=1
+      % 1 edge left, 1 edge right
+      \draw[qdark, line width=0.75pt] (-0.105,0) -- (-0.35,0);
+      \draw[qdark, line width=0.75pt] (0.105,0) -- (0.35,0);
+      \node[qdark, font=\tiny, inner sep=0pt] at (-0.23, 0.11) {$#4$};
+      \node[qdark, font=\tiny, inner sep=0pt] at (0.23, 0.11) {$#5$};
+      \draw[qdark, line width=0.85pt] (-0.43,-0.26) -- (-0.43,0.26);
+      \draw[qdark, line width=0.85pt] (0.41,0.26) -- (0.54,0) -- (0.41,-0.26);
+    \fi
+    \ifnum#3=2
+      % 2 edges on left
+      \draw[qdark, line width=0.75pt] (-0.105,0) -- ++(148:0.27);
+      \draw[qdark, line width=0.75pt] (-0.105,0) -- ++(212:0.27);
+      \node[qdark, font=\tiny, inner sep=0pt] at (-0.29, 0.17) {$#4$};
+      \node[qdark, font=\tiny, inner sep=0pt] at (-0.29, -0.17) {$#5$};
+      \draw[qdark, line width=0.85pt] (-0.45,-0.26) -- (-0.45,0.26);
+      \draw[qdark, line width=0.85pt] (0.19,0.26) -- (0.32,0) -- (0.19,-0.26);
+    \fi
+  \end{scope}%
+}
+
+\begin{document}
+
+% ============================================================================
+% PAGE 1: FIGURE 1
+% ============================================================================
+\begin{center}
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  >=Stealth,
+  smallnode/.style={circle, draw=qgreen, fill=white, inner sep=1.6pt, line width=0.9pt},
+  bluenode/.style={circle, draw=qblue, fill=white, inner sep=2.2pt, line width=1pt},
+  purplenode/.style={circle, draw=qpurple, fill=white, inner sep=1.4pt, line width=0.85pt}
+]
+
+% --- TITLE ---
+\node[qpurple, font=\Large\bfseries] at (9.0, 24.5) {$\langle \mathrm{qu}(\mathrm{b}(\mathrm{i}(\mathrm{t}|\mathrm{t})\mathrm{ick})) \rangle$};
+
+% ============================================================================
+% SECTION A]
+% ============================================================================
+\node[qpurple, font=\large\bfseries] at (0.7, 23.2) {A]};
+
+% Legend Row
+\node[anchor=west, align=left] at (1.5, 23.0) {%
+  {\color{qblue}$\phi \rightarrow \text{Vacuum}$}\\[-2pt]
+  \hspace{0.85cm}{\color{qgreen}\small Empty}%
+};
+\node[anchor=west, align=left] at (5.0, 23.0) {%
+  {\color{qblue}$\Delta \rightarrow \text{Choice}$}\\[-2pt]
+  \hspace{0.85cm}{\color{qgreen}\small Symmetric difference}%
+};
+\node[anchor=west, align=left] at (10.1, 23.0) {%
+  {\color{qblue}$\cap \rightarrow \text{Coincidence}$}\\[-2pt]
+  \hspace{0.85cm}{\color{qgreen}\small Intersection}%
+};
+\node[anchor=west, align=left] at (14.4, 23.0) {%
+  {\color{qblue}$\mathds{1} \rightarrow \text{Undecided total}$}\\[-2pt]
+  \hspace{0.85cm}{\color{qgreen}\small Full}%
+};
+
+% --- 6 MOTIFS (2x3 Grid) ---
+% 1. Vacuum
+\node[qred, font=\normalsize\bfseries] at (4.8, 21.3) {1. Vacuum};
+\node[smallnode] (v1) at (4.8, 20.55) {};
+\node[smallnode] (v2) at (4.8, 19.85) {};
+\node[smallnode] (v3) at (4.8, 19.15) {};
+
+% 2. Creation
+\node[qred, font=\normalsize\bfseries] at (9.0, 21.3) {2. Creation};
+\node[smallnode] (c1) at (9.0, 20.55) {};
+\node[smallnode] (c2) at (9.0, 19.85) {};
+\node[smallnode] (c3) at (9.0, 19.15) {};
+\draw[->, qgreen, line width=0.95pt] (c2) -- (c1);
+
+% 3. Persistence
+\node[qred, font=\normalsize\bfseries] at (13.2, 21.3) {3. Persistence};
+\node[smallnode] (p1) at (13.2, 20.55) {};
+\node[smallnode] (p2) at (13.2, 19.85) {};
+\node[smallnode] (p3) at (13.2, 19.15) {};
+\draw[->, qgreen, line width=0.95pt] (p3) -- (p2);
+\draw[->, qgreen, line width=0.95pt] (p2) -- (p1);
+
+% 4. Choice
+\node[qred, font=\normalsize\bfseries] at (4.8, 18.0) {4. Choice};
+\node[smallnode] (chB) at (4.8, 16.5) {};
+\node[smallnode] (chL) at (4.2, 17.35) {};
+\node[smallnode] (chR) at (5.4, 17.35) {};
+\draw[->, qgreen, line width=0.95pt] (chB) -- (chL);
+\draw[->, qgreen, line width=0.95pt] (chB) -- (chR);
+
+% 5. Coincidence
+\node[qred, font=\normalsize\bfseries] at (9.0, 18.0) {5. Coincidence};
+\node[smallnode] (coT) at (9.0, 17.35) {};
+\node[smallnode] (coL) at (8.4, 16.5) {};
+\node[smallnode] (coR) at (9.6, 16.5) {};
+\draw[->, qgreen, line width=0.95pt] (coL) -- (coT);
+\draw[->, qgreen, line width=0.95pt] (coR) -- (coT);
+
+% 6. Indecision
+\node[qred, font=\normalsize\bfseries] at (13.2, 18.0) {6. Indecision};
+\node[smallnode] (inC) at (13.2, 16.92) {};
+\draw[->, qgreen, line width=0.95pt] (12.65, 16.38) -- (inC);
+\draw[->, qgreen, line width=0.95pt] (13.75, 16.38) -- (inC);
+\draw[->, qgreen, line width=0.95pt] (inC) -- (12.65, 17.46);
+\draw[->, qgreen, line width=0.95pt] (inC) -- (13.75, 17.46);
+
+% Subtle section separator
+\draw[gray!30, dashed, line width=0.6pt] (0.5, 15.6) -- (17.6, 15.6);
+
+% ============================================================================
+% SECTION B]
+% ============================================================================
+\node[qpurple, font=\large\bfseries] at (0.7, 14.5) {B]};
+
+% --- TOP LEFT: Z_2 Cycle ---
+\node[bluenode] (zL) at (2.8, 14.2) {};
+\node[bluenode] (zR) at (4.4, 14.2) {};
+\draw[->, qblue, line width=1pt] (zL) to[bend left=48] (zR);
+\draw[->, qblue, line width=1pt] (zR) to[bend left=48] (zL);
+\node[qgreen, font=\large\bfseries] at (3.6, 14.2) {$\mathbb{Z}_2$};
+
+% Algebraic identities below Z_2
+\node[qred, align=left, font=\normalsize] at (3.7, 12.6) {%
+  $a \Delta a = \phi$\\[2pt]
+  $a \cap \mathds{1} = a$%
+};
+
+% --- TOP MIDDLE: Monotonicity Arrow ---
+\draw[->, qgreen, line width=1.15pt] (5.1, 14.0) -- (10.0, 14.0);
+\node[qblue, font=\normalsize] at (7.55, 14.55) {$\|\mathcal{L}(\tau_n)\| < \|\mathcal{L}(\tau_{n+1})\|$};
+\node[qpurple, font=\normalsize\itshape] at (7.55, 13.55) {Monotonicity};
+
+% --- TOP RIGHT: N Chain ---
+\node[qgreen, font=\large\bfseries] at (12.6, 14.7) {$\mathbb{N}$};
+\node[bluenode] (n1) at (10.7, 14.0) {};
+\node[bluenode] (n2) at (11.9, 14.0) {};
+\node[bluenode] (n3) at (13.1, 14.0) {};
+\node[bluenode] (n4) at (14.3, 14.0) {};
+\draw[->, qblue, line width=1pt] (n1) -- (n2);
+\draw[->, qblue, line width=1pt] (n2) -- (n3);
+\draw[->, qblue, line width=1pt] (n3) -- (n4);
+\draw[->, qblue, line width=1pt] (n4) -- (15.1, 14.0);
+\node[qred, font=\normalsize] at (12.8, 13.2) {$\tau_n \rightarrow \tau_{n+1} \rightarrow \tau_{n+2} \dots$};
+
+% --- RIGHT SIDE: Shares Arrow & Path Decomposition ---
+\draw[->, qgreen, line width=1.15pt] (12.5, 12.6) -- (12.5, 10.1);
+\node[qpurple, font=\normalsize\itshape, anchor=east] at (12.3, 11.4) {Shares};
+
+% Path decomposition graph (a -> b -> c -> d with b -> e -> c)
+\node[circle, draw=qblue, fill=white, inner sep=1.4pt, line width=0.8pt, label={[qblue, font=\small]above:$a$}] (ga) at (13.1, 12.1) {};
+\node[circle, draw=qblue, fill=white, inner sep=1.4pt, line width=0.8pt, label={[qblue, font=\small]above:$b$}] (gb) at (14.0, 12.1) {};
+\node[circle, draw=qblue, fill=white, inner sep=1.4pt, line width=0.8pt, label={[qblue, font=\small]above:$c$}] (gc) at (15.0, 12.1) {};
+\node[circle, draw=qblue, fill=white, inner sep=1.4pt, line width=0.8pt, label={[qblue, font=\small]above:$d$}] (gd) at (15.9, 12.1) {};
+\node[circle, draw=qblue, fill=white, inner sep=1.4pt, line width=0.8pt, label={[qblue, font=\small]below:$e$}] (ge) at (14.5, 11.45) {};
+\draw[->, qblue, line width=0.85pt] (ga) -- (gb);
+\draw[->, qblue, line width=0.85pt] (gb) -- (gc);
+\draw[->, qblue, line width=0.85pt] (gc) -- (gd);
+\draw[->, qblue, line width=0.85pt] (gb) -- (ge);
+\draw[->, qblue, line width=0.85pt] (ge) -- (gc);
+
+% Shares equations
+\node[qblue, font=\small, anchor=west] at (12.85, 10.75) {$\therefore\; b \rightarrow c \cong b \rightarrow e \rightarrow c$};
+\node[qblue, font=\small, anchor=west] at (12.85, 9.95) {%
+  $\Leftrightarrow\; \mathds{1} = \dfrac{\|b \rightarrow e\|}{\|b \rightarrow c\|} + \dfrac{\|e \rightarrow c\|}{\|b \rightarrow c\|}$%
+};
+
+% --- MIDDLE RIGHT: Q Segment ---
+\node[bluenode] (qL) at (10.9, 8.6) {};
+\node[bluenode] (qR) at (13.9, 8.6) {};
+\draw[qblue, line width=1.1pt] (qL) -- (qR);
+\foreach \x in {11.5, 12.1, 12.7, 13.3}{%
+  \draw[qblue, line width=0.95pt] (\x, 8.4) -- (\x, 8.8);
+}
+\node[qred, font=\normalsize] at (12.1, 9.25) {$\dfrac{p}{q}$};
+\node[qgreen, font=\Large\bfseries] at (12.4, 7.65) {$\mathbb{Q}$};
+
+% --- MIDDLE: Dedekind Cut Arrow (Q -> R) ---
+\draw[->, qgreen, line width=1.15pt] (10.2, 8.6) -- (7.6, 8.6);
+\node[qpurple, font=\normalsize\itshape] at (8.25, 9.1) {Left};
+\draw[qpurple, line width=0.9pt, decorate, decoration={snake, amplitude=0.9pt, segment length=4pt}]
+  (8.95, 8.85) -- (8.95, 9.45);
+\node[qpurple, font=\normalsize\itshape] at (9.65, 9.1) {Right};
+
+% --- MIDDLE LEFT: R Dedekind Cut ---
+\node[bluenode] (rL) at (3.2, 8.6) {};
+\node[bluenode] (rR) at (6.0, 8.6) {};
+\draw[qblue, line width=1.1pt] (rL) -- (rR);
+\draw[qblue, line width=0.95pt] (4.05, 8.35) -- (4.05, 8.85);
+\draw[qblue, line width=0.95pt] (5.15, 8.35) -- (5.15, 8.85);
+\draw[qblue, dashed, line width=1pt] (4.6, 7.8) -- (4.6, 9.65);
+\node[qgreen, font=\normalsize\bfseries] at (4.6, 10.0) {$\neg \mathbb{Q}$};
+\node[qgreen, font=\normalsize\bfseries] at (3.85, 9.25) {$\mathbb{Q}$};
+\node[qgreen, font=\normalsize\bfseries] at (5.35, 9.25) {$\mathbb{Q}$};
+\node[qgreen, font=\Large\bfseries] at (4.6, 7.25) {$\mathbb{R}$};
+
+% --- LOWER LEFT: Transition R -> C ---
+\draw[->, qgreen, line width=1.15pt] (4.1, 6.7) -- (4.1, 4.4);
+
+% Rotation icons & i on the left
+\draw[->, qpurple, line width=0.9pt] (2.4, 5.7) arc (240:-40:0.22);
+\draw[->, qpurple, line width=0.9pt] (3.1, 6.05) arc (120:-150:0.22);
+\node[qpurple, font=\large\itshape] at (3.55, 5.5) {$i$};
+
+% 0 -> pi phase arrow on the right
+\node[circle, draw=qblue, fill=white, inner sep=1.8pt, line width=0.9pt, label={[qpurple, font=\small]below:$0$}] (p0) at (5.0, 5.3) {};
+\node[circle, draw=qblue, fill=white, inner sep=2.4pt, line width=0.9pt, label={[qpurple, font=\small]above right:$\pi$}] (ppi) at (5.0, 6.5) {};
+\draw[->, qblue, line width=0.95pt] (p0) -- (ppi);
+
+% --- BOTTOM LEFT: C Unit Circle ---
+\draw[qblue, line width=0.9pt] (2.1, 2.5) -- (5.5, 2.5);
+\draw[qblue, line width=0.9pt] (3.7, 1.2) -- (3.7, 3.8);
+\draw[qblue, line width=1.05pt] (3.7, 2.5) circle (0.72);
+\draw[->, qblue, line width=1pt] (3.7, 2.5) -- ++(52:0.72);
+\node[qgreen, font=\Large\bfseries] at (4.2, 0.9) {$\mathbb{C}$};
+
+% --- BOTTOM MIDDLE: Arrow to Z_2 <-> C_2 ---
+\draw[->, qgreen, line width=1.15pt] (5.9, 2.9) -- (7.7, 2.9);
+% Vertical double arrow with circle above
+\draw[<->, qpurple, line width=0.85pt] (6.8, 3.25) -- (6.8, 4.1);
+\draw[qpurple, fill=white, line width=0.85pt] (6.8, 3.68) circle (0.12);
+% {Delta, cap} below
+\node[qpurple, font=\large] at (6.8, 2.35) {$\{\Delta, \cap\}$};
+
+% Z_2 <-> C_2 and 3D dashed Bloch box
+\node[qgreen, font=\Large\bfseries] at (8.5, 3.8) {$\mathbb{Z}_2$};
+\draw[<->, qblue, line width=1pt] (9.1, 3.8) -- (9.7, 3.8);
+\node[qgreen, font=\Large\bfseries] at (10.4, 3.8) {$\mathbb{C}_2$};
+
+% 3D dashed coordinate sphere / planes
+\begin{scope}[shift={(10.3, 2.15)}]
+  % Dashed axes
+  \draw[qblue, dashed, line width=0.75pt] (-1.15, 0) -- (1.15, 0);
+  \draw[qblue, dashed, line width=0.75pt] (0, -1.1) -- (0, 1.1);
+  \draw[qblue, dashed, line width=0.75pt] (-0.75, -0.55) -- (0.75, 0.55);
+  % Dashed perspective plane frames
+  \draw[qblue, dashed, line width=0.7pt] (-0.65, -0.85) -- (0.65, -0.35) -- (0.65, 0.85) -- (-0.65, 0.35) -- cycle;
+  \draw[qblue, dashed, line width=0.7pt] (-0.85, -0.15) -- (0.15, -0.55) -- (0.85, 0.15) -- (-0.15, 0.55) -- cycle;
+  % Dashed sphere & equator
+  \draw[qblue, dashed, line width=0.85pt] (0,0) circle (0.62);
+  \draw[qblue, dashed, line width=0.7pt] (0,0) ellipse (0.62 and 0.22);
+  % State vector
+  \draw[->, qblue, line width=1.1pt] (0,0) -- (0.58, 0.45);
+\end{scope}
+
+% --- BOTTOM RIGHT: Identical Realm & C_2 x C_2 ---
+\draw[->, qgreen, line width=1.15pt] (11.7, 3.8) -- (13.6, 3.8);
+\node[qpurple, font=\small\itshape, align=center] at (12.65, 3.2) {Identical\\[-2pt]Realm};
+
+% Branching purple tree above Identical Realm arrow
+\begin{scope}[shift={(12.65, 4.15)}]
+  \node[purplenode] (t0) at (0, 0) {};
+  \node[purplenode] (t1) at (0.15, 0.45) {};
+  \node[purplenode] (t2) at (-0.2, 0.9) {};
+  \node[purplenode] (t3) at (0.55, 0.9) {};
+  \node[purplenode] (t4) at (-0.45, 1.4) {};
+  \node[purplenode] (t5) at (0.1, 1.35) {};
+  \node[purplenode] (t6) at (0.75, 1.35) {};
+  \node[purplenode] (t7) at (1.05, 1.55) {};
+  \draw[qpurple, line width=0.8pt] (t0) -- (t1) -- (t2) -- (t4);
+  \draw[qpurple, line width=0.8pt] (t2) -- (t5);
+  \draw[qpurple, line width=0.8pt] (t1) -- (t3) -- (t6) -- (t7);
+\end{scope}
+
+% C_2 x C_2 label & dotted field channel
+\node[qgreen, font=\Large\bfseries] at (15.4, 4.15) {$\mathbb{C}_2 \times \mathbb{C}_2$};
+\begin{scope}[shift={(15.2, 2.35)}]
+  % Scattered field dots/dashes
+  \foreach \px/\py in {-1.2/0.8, -0.7/1.0, 0.1/0.9, 0.9/0.75, 1.3/0.4, -1.4/-0.2, -0.9/-0.7, -0.2/-1.0, 0.6/-0.85, 1.2/-0.5, -0.4/0.5, 0.5/0.45, -0.5/-0.4, 0.4/-0.45, 1.1/-1.1, -1.3/-1.05}{%
+    \fill[qblue!65] (\px, \py) circle (0.032);
+  }
+  % Two nodes with dashed-bordered channel arrow
+  \node[bluenode] (ccL) at (-0.75, 0) {};
+  \node[bluenode] (ccR) at (0.75, 0) {};
+  \draw[->, qblue, line width=1.1pt] (ccL) -- (ccR);
+  \draw[qblue, dashed, line width=0.75pt] (-0.55, 0.16) -- (0.55, 0.16);
+  \draw[qblue, dashed, line width=0.75pt] (-0.55, -0.16) -- (0.55, -0.16);
+\end{scope}
+
+% Figure Caption
+\node[qdark, font=\normalsize\bfseries] at (9.0, 0.1) {Figure 1};
+
+\end{tikzpicture}
+\end{center}
+
+\newpage
+
+% ============================================================================
+% PAGE 2: FIGURE 2
+% ============================================================================
+\begin{center}
+\begin{tikzpicture}[x=1cm, y=1cm, >=Stealth]
+
+% --- TITLE ---
+\node[qred, font=\Large\bfseries] at (8.5, 25.4) {$\langle \mathrm{qu}(\mathrm{b}(\mathrm{i}(\mathrm{t}|\mathrm{t})\mathrm{ick})) \rangle$};
+
+% --- TOP RIGHT LEGEND ---
+\draw[qblue, fill=white, line width=1pt] (13.8, 25.55) circle (0.14);
+\draw[->, qdark, line width=0.85pt] (14.25, 25.55) -- (14.85, 25.55);
+\node[qdark, anchor=west, font=\normalsize] at (15.05, 25.55) {Node};
+
+\draw[qgreen, line width=0.85pt, decorate, decoration={snake, amplitude=0.85pt, segment length=3.8pt}]
+  (13.5, 24.95) -- (14.1, 24.95);
+\draw[->, qdark, line width=0.85pt] (14.25, 24.95) -- (14.85, 24.95);
+\node[qdark, anchor=west, font=\normalsize] at (15.05, 24.95) {$\mathbb{V}\text{ edge}$};
+
+\draw[qred, line width=1pt] (13.5, 24.35) -- (14.1, 24.35);
+\draw[->, qdark, line width=0.85pt] (14.25, 24.35) -- (14.85, 24.35);
+\node[qdark, anchor=west, font=\normalsize] at (15.05, 24.35) {$\mathbb{R}\text{ edge}$};
+
+% ============================================================================
+% n = 0
+% ============================================================================
+\node[qdark, anchor=west, font=\large\bfseries] at (0.2, 23.4) {$n = 0$};
+\drawnode{2.6}{23.4}{0}{0}
+\node[qdark, font=\normalsize] at (4.4, 23.4) {$\equiv$};
+\drawket{5.8}{23.4}{0}{0}
+\node[qpink, anchor=west, font=\normalsize] at (6.5, 23.4) {$= 0q$};
+
+% ============================================================================
+% n = 1
+% ============================================================================
+\node[qdark, anchor=west, font=\large\bfseries] at (0.2, 21.8) {$n = 1$};
+
+% Row 1: [0L] -> [1R]
+\drawnode{2.6}{21.8}{0}{0}
+\draw[->, qdark, line width=1pt] (3.3, 21.8) -- (4.0, 21.8);
+\drawnode{4.7}{21.8}{0}{1}
+\node[qdark, font=\normalsize] at (5.75, 21.8) {$\equiv$};
+\drawketonephase{6.65}{21.8}{1}{+}
+\node[qdark, font=\normalsize] at (7.55, 21.8) {$+$};
+\drawketonephase{8.35}{21.8}{1}{-}
+\node[qdark, font=\normalsize] at (9.4, 21.8) {$\equiv$};
+\drawket{10.35}{21.8}{0}{1}
+\node[qpink, anchor=west, font=\normalsize] at (11.15, 21.8) {$= 1q = 2$};
+
+% Row 2: [1L] -> [0R]
+\drawnode{2.6}{20.35}{1}{0}
+\draw[->, qdark, line width=1pt] (3.3, 20.35) -- (4.0, 20.35);
+\drawnode{4.7}{20.35}{0}{0}
+\node[qdark, font=\normalsize] at (5.75, 20.35) {$\equiv$};
+\drawketonephase{6.8}{20.35}{0}{+}
+\node[qdark, font=\normalsize] at (7.55, 20.35) {$+$};
+\drawketonephase{8.5}{20.35}{0}{-}
+\node[qdark, font=\normalsize] at (9.4, 20.35) {$\equiv$};
+\drawket{10.45}{20.35}{1}{0}
+\node[qpink, anchor=west, font=\normalsize] at (11.15, 20.35) {$= 1q = 2$};
+
+% Pink summary for n=1
+\node[qpink, anchor=west, font=\small] at (9.4, 19.5) {Total info of $n = 1 = 2q = 4$};
+
+% ============================================================================
+% n = 2
+% ============================================================================
+\node[qdark, anchor=west, font=\large\bfseries] at (0.2, 18.6) {$n = 2$};
+\node[qdark, anchor=west, font=\normalsize\bfseries] at (2.1, 18.6) {Possible 1 node level configurations:};
+
+% Row 1: [0L] -> [2R]
+\drawnode{2.6}{17.4}{0}{0}
+\draw[->, qdark, line width=1pt] (3.3, 17.4) -- (4.0, 17.4);
+\drawnode{4.7}{17.4}{0}{2}
+\node[qdark, font=\normalsize] at (5.65, 17.4) {$\equiv$};
+\drawkettwophase{6.45}{17.4}{0}{+}{+}
+\node[qdark, font=\small] at (7.35, 17.4) {$+$};
+\drawkettwophase{8.05}{17.4}{0}{+}{-}
+\node[qdark, font=\small] at (8.95, 17.4) {$+$};
+\drawkettwophase{9.65}{17.4}{0}{-}{+}
+\node[qdark, font=\small] at (10.55, 17.4) {$+$};
+\drawkettwophase{11.25}{17.4}{0}{-}{-}
+\node[qdark, font=\normalsize] at (12.3, 17.4) {$\equiv$};
+\drawket{13.15}{17.4}{0}{2}
+\node[qpink, anchor=west, font=\normalsize] at (13.95, 17.4) {$= 2q = 4$};
+
+% Row 2: [1L] -> [1R]
+\drawnode{2.6}{16.0}{1}{0}
+\draw[->, qdark, line width=1pt] (3.3, 16.0) -- (4.0, 16.0);
+\drawnode{4.7}{16.0}{0}{1}
+\node[qdark, font=\normalsize] at (5.65, 16.0) {$\equiv$};
+\drawkettwophase{6.6}{16.0}{1}{+}{+}
+\node[qdark, font=\small] at (7.42, 16.0) {$+$};
+\drawkettwophase{8.22}{16.0}{1}{+}{-}
+\node[qdark, font=\small] at (9.04, 16.0) {$+$};
+\drawkettwophase{9.84}{16.0}{1}{-}{+}
+\node[qdark, font=\small] at (10.66, 16.0) {$+$};
+\drawkettwophase{11.46}{16.0}{1}{-}{-}
+\node[qdark, font=\normalsize] at (12.35, 16.0) {$\equiv$};
+\drawket{13.25}{16.0}{1}{1}
+\node[qpink, anchor=west, font=\normalsize] at (13.95, 16.0) {$= 2q = 4$};
+
+% Row 3: [2L] -> [0R]
+\drawnode{2.6}{14.6}{2}{0}
+\draw[->, qdark, line width=1pt] (3.3, 14.6) -- (4.0, 14.6);
+\drawnode{4.7}{14.6}{0}{0}
+\node[qdark, font=\normalsize] at (5.65, 14.6) {$\equiv$};
+\drawkettwophase{6.65}{14.6}{2}{+}{+}
+\node[qdark, font=\small] at (7.35, 14.6) {$+$};
+\drawkettwophase{8.25}{14.6}{2}{+}{-}
+\node[qdark, font=\small] at (8.95, 14.6) {$+$};
+\drawkettwophase{9.85}{14.6}{2}{-}{+}
+\node[qdark, font=\small] at (10.55, 14.6) {$+$};
+\drawkettwophase{11.45}{14.6}{2}{-}{-}
+\node[qdark, font=\normalsize] at (12.3, 14.6) {$\equiv$};
+\drawket{13.3}{14.6}{2}{0}
+\node[qpink, anchor=west, font=\normalsize] at (13.95, 14.6) {$= 2q = 4$};
+
+% Notes & Pink summary below n=2
+\node[qdark, anchor=west, font=\small, align=left] at (1.4, 13.35) {%
+  Pair production for $n_{\text{edges}} \in \mathbb{N}$\\[-1pt]
+  \hspace{3.6cm} 2-subset example%
+};
+\node[qpink, anchor=west, font=\small, align=left] at (10.0, 13.4) {%
+  Total info of $n \le 2 = 6q + 2q = 8q = 16$\\[2pt]
+  \hspace{2.1cm}$\therefore\;\text{per channel} = \dfrac{16}{2} = 8$%
+};
+
+% ============================================================================
+% n = 3
+% ============================================================================
+\node[qdark, anchor=west, font=\large\bfseries] at (0.2, 12.1) {$n = 3$};
+\node[qdark, anchor=west, font=\normalsize\bfseries] at (2.1, 12.1) {Possible 1 node level configurations.};
+
+% Row 1: [0L] -> [3R]
+\drawnode{2.6}{11.0}{0}{0}
+\draw[->, qdark, line width=1pt] (3.3, 11.0) -- (4.0, 11.0);
+\drawnode{4.7}{11.0}{0}{3}
+\node[qdark, font=\normalsize] at (5.75, 11.0) {$\equiv$};
+\drawket{6.65}{11.0}{0}{3}
+\node[qpink, anchor=west, font=\normalsize] at (7.55, 11.0) {$\equiv 3q = 8$};
+
+% Row 2: [1L] -> [2R]
+\drawnode{2.6}{9.8}{1}{0}
+\draw[->, qdark, line width=1pt] (3.3, 9.8) -- (4.0, 9.8);
+\drawnode{4.7}{9.8}{0}{2}
+\node[qdark, font=\normalsize] at (5.75, 9.8) {$\equiv$};
+\drawket{6.8}{9.8}{1}{2}
+\node[qpink, anchor=west, font=\normalsize] at (7.55, 9.8) {$\equiv 3q = 8$};
+
+% Row 3: [2L] -> [1R]
+\drawnode{2.6}{8.6}{2}{0}
+\draw[->, qdark, line width=1pt] (3.3, 8.6) -- (4.0, 8.6);
+\drawnode{4.7}{8.6}{0}{1}
+\node[qdark, font=\normalsize] at (5.75, 8.6) {$\equiv$};
+\drawket{6.8}{8.6}{2}{1}
+\node[qpink, anchor=west, font=\normalsize] at (7.55, 8.6) {$\equiv 3q = 8$};
+
+% Row 4: [3L] -> [0R]
+\drawnode{2.6}{7.4}{3}{0}
+\draw[->, qdark, line width=1pt] (3.3, 7.4) -- (4.0, 7.4);
+\drawnode{4.7}{7.4}{0}{0}
+\node[qdark, font=\normalsize] at (5.75, 7.4) {$\equiv$};
+\drawket{6.8}{7.4}{3}{0}
+\node[qpink, anchor=west, font=\normalsize] at (7.55, 7.4) {$\equiv 3q = 8$};
+
+% Pink summary for n=3
+\node[qpink, anchor=west, font=\small, align=left] at (9.6, 7.0) {%
+  Total $= 16q + 8q = 24q = 48$\\[2pt]
+  \hspace{1.8cm}$\text{per channel} = \dfrac{48}{3} = 16$%
+};
+
+% ============================================================================
+% n >= 4
+% ============================================================================
+\node[qdark, anchor=west, font=\large\bfseries] at (0.2, 5.9) {$n \ge 4$};
+\node[qdark, anchor=west, font=\normalsize\bfseries] at (2.1, 5.9) {Possible 1 node configs.};
+
+% --- n = 4 ---
+\node[qdark, anchor=west, font=\normalsize\bfseries] at (1.2, 4.9) {$n = 4$};
+\drawket{3.2}{4.9}{4}{0}
+\node[qdark, font=\small] at (3.95, 4.9) {$+$};
+\drawket{4.7}{4.9}{3}{1}
+\node[qdark, font=\small] at (5.5, 4.9) {$+$};
+\drawket{6.3}{4.9}{2}{2}
+\node[qdark, font=\small] at (7.1, 4.9) {$+$};
+\drawket{7.9}{4.9}{1}{3}
+\node[qdark, font=\small] at (8.7, 4.9) {$+$};
+\drawket{9.4}{4.9}{0}{4}
+
+\node[qpink, anchor=west, font=\small, align=left] at (10.3, 4.5) {%
+  $\equiv 4q \times 5 = 16 \times 5 = 80$\\[2pt]
+  Total $n \le 4 = 80 + 48 = 128$\\[2pt]
+  \hspace{1.2cm}$\text{per channel} = \dfrac{128}{4} = 32$%
+};
+
+% Red deduction for n = 4
+\node[qred, anchor=west, font=\normalsize\bfseries] at (7.3, 3.25) {$32 > 16 \;\;\therefore\;\; n = 4 \;\equiv$};
+\drawketsat{11.95}{3.25}
+
+% --- n = 5 ---
+\node[qdark, anchor=west, font=\normalsize\bfseries] at (1.2, 2.15) {$n = 5$};
+\drawket{3.2}{2.15}{5}{0}
+\node[qdark, font=\small] at (3.95, 2.15) {$+$};
+\drawket{4.7}{2.15}{4}{1}
+\node[qdark, font=\small] at (5.5, 2.15) {$+$};
+\drawket{6.3}{2.15}{3}{2}
+\node[qdark, font=\small] at (7.1, 2.15) {$+$};
+\drawket{7.9}{2.15}{2}{3}
+\node[qdark, font=\small] at (8.7, 2.15) {$+$};
+\drawket{9.5}{2.15}{1}{4}
+\node[qdark, font=\small] at (10.3, 2.15) {$+$};
+\drawket{11.0}{2.15}{0}{5}
+
+\node[qpurple, anchor=west, font=\small, align=left] at (11.9, 1.9) {%
+  $\equiv 5q \times 6$\\[-1pt]
+  $= 32 \times 6$\\[-1pt]
+  $= 192 > 16$%
+};
+
+% Final red deductions
+\node[qred, anchor=west, font=\normalsize\bfseries] at (7.7, 1.15) {$\therefore\; n = 5 \;\equiv$};
+\drawketsat{10.5}{1.15}
+
+\node[qred, anchor=west, font=\normalsize\bfseries] at (5.1, 0.45) {$\therefore\; n \ge 4 \;\cong$};
+\drawketsat{7.95}{0.45}
+\node[qteal, anchor=west, font=\normalsize\itshape] at (8.8, 0.45) {(Same state, no way to distinguish)};
+
+% Figure Caption
+\node[qdark, font=\normalsize\bfseries] at (9.0, -0.35) {Figure 2};
+
+\end{tikzpicture}
+\end{center}
+
+\end{document}
