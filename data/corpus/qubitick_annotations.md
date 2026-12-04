@@ -520,7 +520,7 @@ Reversal conjugates a chain's weight and weights multiply across a left-right sp
 
 **T.BO.0.7** $M,\int g$ — **Four-Dimensional Limit** · Phys.
 
-Under the continuum hypothesis the ledger produces a four-dimensional smooth metric; the coordinate step is the chart parameterization $\Delta x_e^\mu = \mathfrak{h}_0\dot{x}^\mu(\lambda_e) + O(\mathfrak{h}_0^2)$ in the tick-scale limit, so the proper edge interval is $\mathfrak{h}_0^2 g_{\mu\nu}\dot{x}^\mu\dot{x}^\nu$ up to the cube — of which the time-like form is $ds^2(e) = -\Omega^2(\Delta\tau)^2$ — and a path's length is the metric integral along it up to a correction of the tick scale. Its proper length vanishes exactly when every step is null, in all three normalizations of the edge interval.
+The ledger produces a four-dimensional smooth metric in the tick-scale limit proved here from the family of D.BO.0.6; the coordinate step is the chart parameterization $\Delta x_e^\mu = \mathfrak{h}_0\dot{x}^\mu(\lambda_e) + O(\mathfrak{h}_0^2)$ in the tick-scale limit, so the proper edge interval is $\mathfrak{h}_0^2 g_{\mu\nu}\dot{x}^\mu\dot{x}^\nu$ up to the cube — of which the time-like form is $ds^2(e) = -\Omega^2(\Delta\tau)^2$ — and a path's length is the metric integral along it up to a correction of the tick scale. Its proper length vanishes exactly when every step is null, in all three normalizations of the edge interval.
 
 **T.BO.0.8** $S_{\mathrm{g}},G_{\mu\nu}$ — **Einstein–Hilbert Action** · Phys.
 
