@@ -801,6 +801,7 @@ def _interlude_table(rows):
 
 
 _FIG_RX = re.compile(r"^%\s*FIG:\s*([A-Z0-9.]+)\s+(\w+)(?:\s*\|\s*(.*))?$")
+_PROSE_RX = re.compile(r"^%\s*(MATH|PHYS|MATH/PHYS)\s*$")
 
 
 def _parse_tex_entry(path):
@@ -810,14 +811,17 @@ def _parse_tex_entry(path):
       % ID: I.0
       % TITLE: Interlude 0 — Genesis
       % FIG: I.0.1 width | Graph $\\Gamma$ at A1      (one per picture;
-      % MATH/PHYS                                     raw TeX prose to EOF)
+      % MATH / % PHYS / % MATH/PHYS                   raw TeX prose; sections
+                                                      may interleave with the
+                                                      % FIG blocks, one field
+                                                      label per block)
     Everything before the first % FIG marker (colour palette, custom macros)
     is kept verbatim. mode: width -> scale to the line width, height -> scale
     to the text height (the book's text block is 168mm wide and ~25cm tall).
     """
     with open(path, encoding="utf-8") as f:
         lines = f.read().splitlines(keepends=True)
-    ent = {"id": None, "title": None, "prefix": [], "figs": [], "mathphys": []}
+    ent = {"id": None, "title": None, "prefix": [], "secs": []}
     state, cur = "head", None
     for ln in lines:
         s = ln.strip()
@@ -832,25 +836,26 @@ def _parse_tex_entry(path):
         m = _FIG_RX.match(s)
         if m:
             if cur:
-                ent["figs"].append(cur)
-            cur = {"id": m.group(1), "mode": m.group(2),
-                   "sub": (m.group(3) or "").strip(), "body": []}
-            state = "figs"
+                ent["secs"].append(cur)
+            cur = ("fig", {"id": m.group(1), "mode": m.group(2),
+                           "sub": (m.group(3) or "").strip(), "body": []})
+            state = "secs"
             continue
-        if s.startswith("% MATH/PHYS") and state in ("head", "figs"):
+        m = _PROSE_RX.match(s)
+        if m:
             if cur:
-                ent["figs"].append(cur)
-                cur = None
-            state = "mp"
+                ent["secs"].append(cur)
+            cur = ("prose", m.group(1), [])
+            state = "secs"
             continue
         if state == "head":
             ent["prefix"].append(ln)
-        elif state == "figs":
-            cur["body"].append(ln)
-        else:
-            ent["mathphys"].append(ln)
+        elif cur and cur[0] == "fig":
+            cur[1]["body"].append(ln)
+        elif cur and cur[0] == "prose":
+            cur[2].append(ln)
     if cur:
-        ent["figs"].append(cur)
+        ent["secs"].append(cur)
     return ent
 
 
@@ -871,15 +876,17 @@ def _interlude_head(ent_id, title):
 
 
 def _fig_field_label():
-    return (r"\par\vspace{2.4mm}{\sffamily\scriptsize\color{black!55}FIG}"
+    return _field_label("FIG")
+
+
+def _field_label(txt):
+    return (r"\par\vspace{2.4mm}{\sffamily\scriptsize\color{black!55}%s}"
             r"\par\vspace{-0.4mm}{\color{mthc!40!white}\rule{\linewidth}{0.4pt}}"
-            r"\par\vspace{0.8mm}")
+            r"\par\vspace{0.8mm}" % txt)
 
 
 def _mathphys_field_label():
-    return (r"\par\vspace{2.4mm}{\sffamily\scriptsize\color{black!55}MATH/PHYS}"
-            r"\par\vspace{-0.4mm}{\color{mthc!40!white}\rule{\linewidth}{0.4pt}}"
-            r"\par\vspace{0.8mm}")
+    return _field_label("MATH/PHYS")
 
 
 def _fig_pic(subid, subtitle, mode, body):
@@ -924,40 +931,51 @@ def render_interlude(path):
         ent = _parse_tex_entry(path)
         out = [_interlude_head(ent["id"], ent["title"]),
                "".join(ent["prefix"])]
-        if ent["figs"]:
-            out.append(_fig_field_label())
-            for fg in ent["figs"]:
+        for sec in ent["secs"]:
+            if sec[0] == "fig":
+                fg = sec[1]
+                out.append(_fig_field_label())
                 out.append(_fig_pic(fg["id"], fg["sub"], fg["mode"],
                                     "".join(fg["body"])))
-        if ent["mathphys"]:
-            out.append(_mathphys_field_label())
-            paras = [p for p in "".join(ent["mathphys"]).split("\n\n") if p.strip()]
-            out.append(r"\begingroup\scriptsize\linespread{0.98}\selectfont"
-                       r"\setlength{\parskip}{0.5mm}\setlength{\parindent}{0pt}"
-                       r"\setlength{\abovedisplayskip}{0.7mm}\setlength{\belowdisplayskip}{0.9mm}"
-                       r"\setlength{\abovedisplayshortskip}{0.2mm}\setlength{\belowdisplayshortskip}{0.4mm}")
-            for p in paras:
-                out.append(p.strip() + r"\par")
-            out.append(r"\endgroup")
+            else:
+                out.append(_field_label(sec[1]))
+                paras = [p for p in "".join(sec[2]).split("\n\n") if p.strip()]
+                out.append(_prose_group_open())
+                for p in paras:
+                    out.append(p.strip() + r"\par")
+                out.append(r"\endgroup")
         return "\n".join(out) + "\n"
     return render_md_entry(path)
+
+
+def _prose_group_open():
+    return (r"\begingroup\scriptsize\linespread{0.98}\selectfont"
+            r"\setlength{\parskip}{0.5mm}\setlength{\parindent}{0pt}"
+            r"\setlength{\abovedisplayskip}{0.7mm}\setlength{\belowdisplayskip}{0.9mm}"
+            r"\setlength{\abovedisplayshortskip}{0.2mm}\setlength{\belowdisplayshortskip}{0.4mm}")
+
+
+_FIELD_MARK_RX = re.compile(r"^(MATH|PHYS|MATH/PHYS):\s*$")
 
 
 def render_md_entry(path):
     """Render a markdown interlude file in the interlude dialect.
 
     The '# I.1 — Interlude 1 — ...' heading is the block id and title; the
-    '```tikz <caption>' fences become the numbered figures of the FIG field
-    (ids I.1.1, I.1.2, ...), and everything after the figures is the MATH/PHYS
-    field."""
+    '```tikz <caption>' / '```latex <caption>' fences become the numbered
+    figures of the FIG field (ids I.1.1, I.1.2, ...), one FIG label before
+    each; a standalone 'MATH:' / 'PHYS:' line opens that field for the prose
+    that follows, so figures and fields interleave block by block."""
     with open(path, encoding="utf-8") as f:
         raw = f.read().splitlines()
     head, out = None, []
     in_verb, verb = False, []
     in_disp, disp = False, []
     table, i = [], 0
-    sent_fig, sent_mp, sent_prose = False, False, False
     sub_n = 0
+    phase = "intro"                 # intro | figs | prose
+    open_prose = None               # label of the open prose group (None = closed)
+    seen_marker = False
     while i < len(raw):
         line = raw[i]
         if line.startswith("<!--"):                       # file header comment
@@ -968,10 +986,12 @@ def render_md_entry(path):
         if in_verb:
             if line.startswith("```"):
                 body = "\n".join(verb)
+                if open_prose:
+                    out.append(r"\endgroup")
+                    open_prose = None
+                out.append(_fig_field_label())
+                phase = "figs"
                 if fk == "tikz":
-                    if not sent_fig:
-                        out.append(_fig_field_label())
-                        sent_fig = True
                     sub_n += 1
                     ent_id = (head or "I").split()[0]
                     out.append(_fig_pic("%s.%d" % (ent_id, sub_n), cap or "",
@@ -981,9 +1001,6 @@ def render_md_entry(path):
                     # at top level (begin{center} is a group), the tabular is
                     # centred unframed. Used for the clean force/particle
                     # matrices (standard LaTeX tabular, not tikZ).
-                    if not sent_fig:
-                        out.append(_fig_field_label())
-                        sent_fig = True
                     sub_n += 1
                     ent_id = (head or "I").split()[0]
                     k = body.find(r"\begin{tabular}")
@@ -996,7 +1013,7 @@ def render_md_entry(path):
                                + (r"\hspace{2.4mm}{\sffamily\bfseries\small %s}"
                                   % cap if cap else "")
                                + r"\par{\color{mthc!40!white}\rule{\linewidth}{0.4pt}}\par\vspace{1.0mm}"
-                               + "\n\\begin{center}\n" + tab
+                               + "\n\\begin{center}\\footnotesize\n" + tab
                                + "\n\\end{center}\n\\end{minipage}\\par\n")
                 else:
                     out.append(r"\par\vspace{1.2mm}\begin{center}\small\fbox{"
@@ -1013,6 +1030,18 @@ def render_md_entry(path):
         if m:
             fk, cap = m.group(1), m.group(2).strip()
             in_verb = True
+            i += 1
+            continue
+        m = _FIELD_MARK_RX.match(line.strip())
+        if m:
+            if open_prose:
+                out.append(r"\endgroup")
+                open_prose = None
+            seen_marker = True
+            out.append(_field_label(m.group(1)))
+            out.append(_prose_group_open())
+            open_prose = m.group(1)
+            phase = "prose"
             i += 1
             continue
         if in_disp:
@@ -1045,13 +1074,6 @@ def render_md_entry(path):
                 in_disp, disp = True, [rest]
             i += 1
             continue
-        if sent_fig and not sent_mp and line.strip():
-            out.append(_mathphys_field_label() +
-                       r"\begingroup\scriptsize\linespread{0.98}\selectfont"
-                       r"\setlength{\parskip}{0.5mm}\setlength{\parindent}{0pt}"
-                       r"\setlength{\abovedisplayskip}{0.7mm}\setlength{\belowdisplayskip}{0.9mm}"
-                       r"\setlength{\abovedisplayshortskip}{0.2mm}\setlength{\belowdisplayshortskip}{0.4mm}")
-            sent_mp = True
         if line.startswith("# "):
             head = line[2:].strip()
             i += 1
@@ -1075,14 +1097,24 @@ def render_md_entry(path):
             i += 1
             continue
         if not line.strip():
-            out.append(r"\par\vspace{1.4mm}")
+            if phase == "prose":
+                out.append(r"\par\vspace{1.4mm}")
             i += 1
             continue
+        # ordinary prose
+        if phase == "figs" and not seen_marker and not open_prose:
+            # backwards compatibility: unmarked prose after the figures
+            # becomes the MATH/PHYS field
+            seen_marker = True
+            out.append(_field_label("MATH/PHYS"))
+            out.append(_prose_group_open())
+            open_prose = "MATH/PHYS"
+            phase = "prose"
         out.append(_interlude_inline(line.strip()) + r"\par")
         i += 1
     if table:
         out.append(_interlude_table(table))
-    if sent_mp:
+    if open_prose:
         out.append(r"\endgroup")
     ent_id, title = (head or "Interlude").split(None, 1) if head else ("I", "")
     return _interlude_head(ent_id, title) + "\n" + "\n".join(out) + "\n"
