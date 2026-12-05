@@ -60,7 +60,7 @@ class TestParity(unittest.TestCase):
         # T.BO.4.4's closure cites one theorem per conjunct, not a span.
         # each D block's Basis field cites the blocks its Sema composes, adding
         # the definitional trace rows to the count.
-        self.assertEqual(got["block"], 3765)
+        self.assertEqual(got["block"], 3766)
         self.assertEqual(got.get("tag", 0), 0)
 
     def test_tokens_are_the_only_field_storage(self):

@@ -2883,9 +2883,9 @@ T.HD.14.7 [\Lambda_\star,\Omega,\varepsilon_q,\Lambda_\star^{(0)}]
 Stmt: \Bigl( \Lambda_\star(x) := \Omega(x)^2\,\Lambda_\star^{(0)} \wedge \Omega^2 = \varpi_A = 1 - 4\varepsilon_q \implies \Lambda_\star = \bigl(1 - 4\varepsilon_q\bigr)\Lambda_\star^{(0)} \Bigr) \wedge \Bigl( \varepsilon_q = 0 \implies \Lambda_\star = \Lambda_\star^{(0)} \wedge \Omega = 1 \Bigr) \wedge \Bigl( 0 \le \varepsilon_q \le \tfrac{1}{4} \implies \Lambda_\star^{(0)} \ge \Lambda_\star \ge 0 \Bigr)
 Proof:
 \[\begin{aligned}
-\Lambda_\star(x) := \Omega(x)^2\,\Lambda_\star^{(0)} \wedge \Omega^2 = \varpi_A := 1 - 4\varepsilon_q &\implies \Lambda_\star = \bigl(1 - 4\varepsilon_q\bigr)\Lambda_\star^{(0)} && [\text{D.QB.1.5}, \text{T.HD.14.4}, \text{D.FR.8.1}] \\
-\varepsilon_q = 0 \implies \varpi_A = 1 \implies \Omega^2 = 1 &\implies \Lambda_\star = \Lambda_\star^{(0)} && [\text{T.HD.14.4}, \text{D.FR.8.1}, \text{D.QB.1.5}] \\
-\Lambda_\star = \bigl(1 - 4\varepsilon_q\bigr)\Lambda_\star^{(0)} \wedge 0 \le \varepsilon_q \le \tfrac{1}{4} &\implies \bigl(1 - 4\varepsilon_q\bigr) \in [0, 1] \implies \Lambda_\star^{(0)} \ge \Lambda_\star \ge 0 && [\text{T.HD.14.7}, \text{D.FR.8.1}, \text{M.FR.1.1}] \quad \blacksquare
+\Lambda_\star(x) := \Omega(x)^2\,\Lambda_\star^{(0)} \wedge \Omega^2 = \varpi_A := 1 - 4\varepsilon_q &\implies \Lambda_\star = \bigl(1 - 4\varepsilon_q\bigr)\Lambda_\star^{(0)} && [\text{D.QB.1.5}, \text{T.HD.14.5}, \text{D.FR.8.1}] \\
+\varepsilon_q = 0 \implies \varpi_A = 1 \implies \Omega^2 = 1 &\implies \Lambda_\star = \Lambda_\star^{(0)} && [\text{T.HD.14.5}, \text{D.FR.8.1}, \text{D.QB.1.5}] \\
+\Lambda_\star = \bigl(1 - 4\varepsilon_q\bigr)\Lambda_\star^{(0)} \wedge 0 \le \varepsilon_q \le \tfrac{1}{4} &\implies \bigl(1 - 4\varepsilon_q\bigr) \in [0, 1] \implies \Lambda_\star^{(0)} \ge \Lambda_\star \ge 0 && [\text{D.QB.1.5}, \text{T.HD.14.5}, \text{D.FR.8.1}, \text{M.FR.1.1}] \quad \blacksquare
 \end{aligned}
 
 D.HD.15.1 [D_n,w_{\mathrm{mat}}^{(n)},\mathcal{B}_{\mathrm{ens}}^{(n)},J_3,J_2]

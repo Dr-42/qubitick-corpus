@@ -193,7 +193,7 @@ rows, emit, run the tests -- and an edit over the wire would skip the gate that 
    that breaks this splits at a comma and stops being a symbol, so the declaration
    leaves the graph with no error and no diff to show for it.
 
-Pinned counts live in `tests/test_store.py`: 3765 internal citation rows, 0 tag
+Pinned counts live in `tests/test_store.py`: 3766 internal citation rows, 0 tag
 rows, 1229 vocabulary tokens; and in `tests/test_grounding.py`: 2904 citation pairs,
 4464 symbol pairs, 5560 in the union, 2656 symbol-only and 1096 citation-only, roots
 `A.1` and `A.2`, 465 blocks reaching an atom, 148 definitions with an edge. Change them deliberately, with the corpus. A citation
