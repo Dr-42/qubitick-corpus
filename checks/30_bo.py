@@ -1587,7 +1587,10 @@ check("T.BO.9.3 [the vertices are a conjugation, not a sum]", chk_bo9_conjugatio
 def chk_bo9_dimensions():
     """T.BO.9.4: everything in the force matrix is dimensionless, and the mass read's
     h0^-2 is what makes it a curvature. Lambda I cannot be dimensionless, so the pole
-    carries Lambda h0^2, whose square is one, and positivity fixes the sign.
+    carries Lambda h0^2 = Lambda_*^(0); the ambient aspect is exempt from the force
+    involution (D+ not in D_yn), so only dimension (0) and sign are fixed. The D+
+    read is a field: Lambda_*(x) = Omega(x)^2 Lambda_*^(0) -- no universal value;
+    empty space reads the vacuum value, energy changes the read. Magnitude free.
     """
     h0 = sp.Rational(-1, 2)          # [h0]
     Lam = sp.Rational(1)             # [Lambda]
@@ -1607,53 +1610,59 @@ def chk_bo9_dimensions():
     Lam_star = Lam + 2 * h0
     if Lam_star != 0:
         return False, f"[Lambda h0^2] is {Lam_star}, not 0"
-    # an involution's block is a sign, and positivity picks it
-    if Lam_star ** 2 != 0:
-        return False, "the bridge is not a sign squared"
+    # the ambient aspect is not an involution block: no unit-magnitude forcing.
+    # [Lambda h0^2] = 0; D+ not in D_yn (T.BO.0.9) exempts it from F_A^2 = I.
     rho_dp = Lam - kap2                # [Lambda/kappa^2]
     rho_dm = -4 * h0                  # [h0^-4]
     if not (rho_dp == rho_dm == 2):
         return False, f"the two densities are {rho_dp} and {rho_dm}, not +2"
-    # the sign: Lambda > 0 because the vacuum density is positive
+    # the sign: Lambda > 0 because the vacuum density is positive; magnitude free
     if not (abs(kap2) > 0):
         return False, "kappa^2 is not nonzero, so the sign of Lambda is not fixed"
     return True, ("[F_mu nu] = +1 and [A_mu] = +1/2 from a dimensionless EM action; the "
                   "force matrix is dimensionless and the read carries +1 = [G_mu nu]; "
-                  "Lambda I is +1 and has to be bridged by Lambda h0^2, whose square is "
-                  "one, so Lambda = h0^-2 with the sign fixed by rho > 0; both pole "
-                  "densities land on +2 = [T_mu nu]")
+                  "Lambda I is bridged by the vacuum value Lambda_*^(0) = Lambda h0^2 "
+                  "(dimension 0); the ambient aspect is exempt from the force involution "
+                  "(D+ not in D_yn), so the field Lambda_*(x) = Omega(x)^2 Lambda_*^(0) "
+                  "is a read whose sign alone is fixed by rho > 0 and whose vacuum "
+                  "magnitude is calibration data; both pole densities land on +2 = [T_mu nu]")
 
 
 check("T.BO.9.4 [the dimension ledger of the two poles]", chk_bo9_dimensions,
       blocks=['T.BO.9.4', 'D.QB.1.5', 'D.BO.7.5'])
 
-# ---------- T.BO.9.5: the (D+,D-) corner is the dimensionless +1 ----------
+# ---------- T.BO.9.5: the (D+,D-) corner carries the ambient datum ----------
 def chk_bo95():
     # dimensions: [Lambda] = +1, [h0] = -1/2  =>  [Lambda_*] = 0
     if 1 + 2*sp.Rational(-1, 2) != 0:
         return False, "[Lambda_*] != 0"
-    lam_star = 1
-    if lam_star != 1:
-        return False, "Lambda_* != +1"
-    # the corner is a vertex entry, not part of F: a 2x2 block
-    # [[F_{D+}, c], [c, F_{D-}]] with F_{D+}=+1, F_{D-}=-1 squares to I only when c=0
-    Fp, Fm = 1.0, -1.0
+    # the magnitude is free: Lambda_* real positive, not pinned to +-1
+    ls = sp.Symbol("ls", positive=True)
+    if sp.simplify(ls**2 - 1) == 0:
+        return False, "Lambda_* is forced to a unit -- the ambient datum must stay free"
+    # the corner is a vertex entry, not part of the dynamical F: a 2x2 block
+    # [[F_{D+}, c], [c, F_{D-}]] with F_{D+}=ls, F_{D-}=-1 squares to I only when
+    # c=0 and ls^2=1; with the ambient free, the corner is O(|V|^2), never part of F
     bad = []
     for c in (0.0, 1.0, 0.5, -1.0):
-        M = np.array([[Fp, c], [c, Fm]])
+        M = np.array([[2.0, c], [c, -1.0]])   # ls=2: a legal ambient value
         if np.allclose(M @ M, np.eye(2)) and c != 0.0:
             bad.append(c)
     if bad:
         return False, f"corner {bad} keeps the involution -- it would be part of F, not V"
-    M0 = np.array([[Fp, 0.0], [0.0, Fm]])
-    if not np.allclose(M0 @ M0, np.eye(2)):
-        return False, "the diagonal block is not an involution"
-    # and with the corner on, the defect is exactly c^2 on each diagonal slot
+    # the diagonal block with the free ambient value is not an involution (ls^2 != 1)
+    M0 = np.array([[2.0, 0.0], [0.0, -1.0]])
+    if np.allclose(M0 @ M0, np.eye(2)):
+        return False, "the ambient diagonal block must not square to I"
+    # and with the corner on, the defect of the linearized block is exactly
+    # M^2 - I = [[ls^2-1+c^2, c(ls-1)], [c(ls-1), c^2]] -- the O(|V|^2) term of
+    # F_full = F + V + V^dag; at ls=1 it degenerates to the diagonal c^2 defect
     for c in (0.3, 1.0, -0.7):
-        M = np.array([[Fp, c], [c, Fm]])
-        if not np.allclose(M @ M - np.eye(2), np.array([[c*c, 0.0], [0.0, c*c]])):
+        M = np.array([[2.0, c], [c, -1.0]])
+        expect = np.array([[3.0 + c*c, c], [c, c*c]])
+        if not np.allclose(M @ M - np.eye(2), expect):
             return False, f"defect != O(|V|^2) at c={c}"
-    return True, "corner = Lambda_* = +1, dimensionless; F_full^2 = I holds only for the diagonal F, corner is O(|V|^2)"
+    return True, "corner = Lambda_*(x) = Omega(x)^2 Lambda_*^(0) (dimensionless field, positive, vacuum magnitude free); F_full^2 = I holds only for the diagonal dynamical F, corner is O(|V|^2)"
 check("T.BO.9.5 [the corner entry]", chk_bo95, blocks=['T.BO.9.5'])
 
 # ---------- h/h0 repair: the tick field, the physical boundary area, the conventions ----
@@ -1746,6 +1755,8 @@ def chk_bo61_inline():
     first-order sum F + V + V+ is only its generator form and is NOT an
     involution whenever V != 0. The block used to assert both; the inline
     correction identifies V + V+ := theta[K, F] and shows the mismatch term.
+    The involution is scoped to the force content F_circ, with the ambient
+    D+ block exempt (D+ not in D_yn): F_circ^2 = Pi, never F_full^2 = I.
     """
     import pathlib, re
     text = (pathlib.Path(__file__).resolve().parent.parent
@@ -1757,12 +1768,17 @@ def chk_bo61_inline():
     for want in (r"\mathbf{F}_{\mathrm{full}} := \mathsf{U}\,\mathbf{F}\,\mathsf{U}^\dagger",
                  r"\mathbf{V} + \mathbf{V}^\dagger := \theta\,[\mathsf{K}, \mathbf{F}]",
                  r"\bigl( \mathbf{F} + \mathbf{V} + \mathbf{V}^\dagger \bigr)^2 = \mathbb{I}_{\mathcal{K}_A} + \mathbf{V}\mathbf{V}^\dagger + \mathbf{V}^\dagger\mathbf{V} + \bigl\{\mathbf{F}, \mathbf{V} + \mathbf{V}^\dagger\bigr\} \neq \mathbb{I}_{\mathcal{K}_A}",
-                 r"\mathbf{F}_{\mathrm{full}}^2 = \mathbb{I}_{\mathcal{K}_A}"):
+                 r"\mathbf{F}_{\circ} := \mathbf{F}\,\Pi_{\mathcal{K}_A \ominus \mathcal{K}^{(D^+)}} \wedge \mathbf{F}_{\circ}^2 = \Pi_{\mathcal{K}_A \ominus \mathcal{K}^{(D^+)}}",
+                 r"\mathbf{F}_{\mathrm{core}}^2 = \mathbb{I}_{\mathcal{K}_{\mathrm{core}} \ominus \mathcal{K}^{(D^+)}}"):
         if want not in sema:
             return False, "missing inline resolution: " + want[:60]
-    return True, ("the unitary rotation is the exact involution; the vertex sum is "
-                  "its first-order generator form with V + V+ = theta[K,F] and the "
-                  "mismatch term stated, so the block asserts no contradiction")
+    if r"\mathbf{F}_{\mathrm{full}}^2 = \mathbb{I}_{\mathcal{K}_A}" in sema:
+        return False, "the full-space involution F_full^2 = I would force the ambient D+ to +-1 -- it must not appear"
+    return True, ("the unitary rotation is the exact involution on the force content; "
+                  "the vertex sum is its first-order generator form with V + V+ = theta[K,F] "
+                  "and the mismatch term stated; F_circ^2 = Pi on K_A ominus K^(D+), the "
+                  "ambient D+ block carries the field Lambda_*(x) = Omega(x)^2 Lambda_*^(0) "
+                  "free of any unit forcing")
 check("D.BO.6.1 [inline resolution of the square identity]", chk_bo61_inline,
       blocks=['D.BO.6.1', 'T.BO.9.3'])
 

@@ -536,7 +536,7 @@ A boundary condition reads the state as its overlap with that boundary, the stat
 
 **T.BO.0.11** $S_{\partial\mathcal{B}},G_N,\kappa$ — **Boundary Entropy** · Phys.
 
-A boundary's dimension count is exponential in its registered edges, and its entropy is one bit per edge. The area is the physical one — the integral of the induced metric's area element on the boundary, which is what responds to the metric of the field equations — and the registered edge count tiles that proper area in cells of $\mathfrak{h}_0^2$ in the continuum limit: $n_{\mathcal{R}} = A_{\mathrm{phys}}/\mathfrak{h}_0^2$ up to boundary corrections, so in conformal coordinates the coordinate cell is $\mathfrak{h}_0^2/\Omega^2$ while the proper cell stays $\mathfrak{h}_0^2$. Matching the Bekenstein–Hawking form then fixes the tick scale against Newton's constant. Local gravitational redshift or time dilation changes $\Omega$, and with it proper time $\Delta t = \int \Omega\,dx^0$, proper temperature and how coordinate areas map to proper area — it never changes the proper Planck cell per bit $\mathfrak{h}_0^2 = 4 G_N \ln 2$, since $G_N$ is constant.
+A boundary's dimension count is exponential in its registered edges, and its entropy is one bit per edge. The area is the physical one — the integral of the induced metric's area element on the boundary, which is what responds to the metric of the field equations — and the registered edge count tiles that proper area in cells of $\mathfrak{h}_0^2$ in the continuum limit: $n_{\mathcal{R}} = A_{\mathrm{phys}}/\mathfrak{h}_0^2$ up to boundary corrections, so in conformal coordinates the coordinate cell is $\mathfrak{h}_0^2/\Omega^2$ while the proper cell stays $\mathfrak{h}_0^2$. Matching the Bekenstein–Hawking form then fixes the tick scale against Newton's constant. Local gravitational redshift or time dilation changes $\Omega$, and with it proper time $\Delta t = \int \Omega\,dx^0$, proper temperature and how coordinate areas map to proper area — it never changes the proper cell per bit $\mathfrak{h}_0^2 = 4 G_N \ln 2$, since $G_N$ is constant.
 
 **T.BO.0.12** $\Theta_{\mathcal{P}},\mathrm{Hol}^\circ,\bar{\kappa}$ — **Quantised Winding** · Phys.
 
@@ -814,13 +814,13 @@ Take the force matrix to be unitary and Hermitian. Then it is a conjugation of t
 
 **T.BO.9.4** $F_\star,\Lambda_\star,\rho_{D^+},\rho_{D^-}$ — **The Dimension Ledger Of The Two Poles** · Phys.
 
-Everything in the force matrix is dimensionless, and the mass read's $h_0^{-2}$ is what turns it into a curvature: $\mathbf{F}_{\mathrm{full}}$ has dimension zero, and the read carries $+1$, the dimension of $G_{\mu\nu}$. The sealed block already satisfies this, being a sign. The vacuum pole does not, as written: $\Lambda$ has dimension $+1$, so $\Lambda\mathbb{I}$ cannot sit in a dimensionless matrix. The bridge is $\Lambda_\star=\Lambda h_0^2$, dimensionless — and because an involution's block is a sign, $\Lambda_\star^2=1$. Positivity of the vacuum density picks $+1$, which fixes $\Lambda=h_0^{-2}$ exactly: the cosmological constant is the Planck scale squared, not a free parameter. Both densities then land on $+2$, the dimension of the stress tensor, one from $\Lambda/\kappa^2$ and one from the sealed count times $h_0^{-4}$.
+Everything in the force matrix is dimensionless, and the mass read's $h_0^{-2}$ is what turns it into a curvature: $\mathbf{F}_{\mathrm{full}}$ has dimension zero, and the read carries $+1$, the dimension of $G_{\mu\nu}$. The sealed block already satisfies this, being a sign. The vacuum pole does not, as written: $\Lambda$ has dimension $+1$, so $\Lambda\mathbb{I}$ cannot sit in a dimensionless matrix. The bridge is the vacuum value $\Lambda_\star^{(0)} = \Lambda h_0^2$, dimensionless — and the ambient aspect is exempt from the force involution: $\mathrm{D}^+$ is not a dynamical sector ($\mathrm{D}^+ \notin \mathfrak{D}_{\mathrm{yn}}$), so the field is never pinned to $\pm 1$ by the algebra. The $\mathrm{D}^+$ read is a field, $\Lambda_\star(x) = \Omega(x)^2 \Lambda_\star^{(0)}$: no universal value — empty space reads the vacuum value, and the presence of energy changes the read through the lapse. Positivity of the vacuum density fixes only the sign of the vacuum value, $\Lambda_\star^{(0)} > 0$; its magnitude is calibration data — $\Lambda$ is a free P4 parameter whose value is issued by calibration, not derived (the ambient term is not locked; the calibrated vacuum read is what the Calibration step supplies). Both densities land on $+2$, the dimension of the stress tensor, one from $\Lambda/\kappa^2$ and one from the sealed count times $h_0^{-4}$.
 
 ---
 
-**T.BO.9.5** $\Lambda_\star$ — **The Corner Entry Is One** · Phys.
+**T.BO.9.5** $\Lambda_\star$ — **The Corner Entry Is The Ambient Datum** · Phys.
 
-The $(\mathrm{D}^+,\mathrm{D}^-)$ corner of $\mathbf{F}_{\mathrm{full}}$ is $v_{D^-}(\mathrm{D}^+)=\Lambda_\star=+1$: dimensionless, exactly one, the same $+1$ that $\rho_{D^+}>0$ forces. It is a vertex entry rather than part of $\mathbf{F}$ — the diagonal block $\operatorname{diag}(+1,-1)$ squares to the identity on its own, and the corner adds a defect of $c^2$ to both diagonal slots, which is the $O(\|\mathbf{V}\|^2)$ term of $\mathbf{F}_{\mathrm{full}}=\mathsf{U}\mathbf{F}\mathsf{U}^\dagger$.
+The $(\mathrm{D}^+,\mathrm{D}^-)$ corner of $\mathbf{F}_{\mathrm{full}}$ is $v_{D^-}(\mathrm{D}^+)=\Lambda_\star(x)$: the dimensionless ambient field, positive by the vacuum density, with vacuum value $\Lambda_\star^{(0)}$ whose magnitude is calibration data — the ambient coupling is not a derived unit. It is a vertex entry rather than part of the dynamical $\mathbf{F}$: $\mathrm{D}^+ \notin \mathfrak{D}_{\mathrm{yn}}$, so no involution pins the field to $\pm 1$; only $\Lambda_\star^{(0)} > 0$ and the field law $\Lambda_\star(x) = \Omega(x)^2\Lambda_\star^{(0)}$ hold as algebra, and the corner contributes the $O(\|\mathbf{V}\|^2)$ defect of $\mathbf{F}_{\mathrm{full}}=\mathsf{U}\mathbf{F}\mathsf{U}^\dagger$ (at the unit value $\Lambda_\star=1$ that defect is $c^2$ on both diagonal slots).
 
 **D.FR.0.1** $\gamma(o,\Sigma),I_{o\leftarrow\Sigma},\mathcal{F},\mathcal{F}_\rho,N_{\perp},A_{\perp,\mathrm{phys}}$ — **Observation Path** · Phys.
 
@@ -1200,7 +1200,7 @@ The stepped difference quotients telescope to the total change, matching the der
 
 **D.HD.2.1** $\Delta x_{\mathrm{B}},V_{\mathrm{eff}},\rho_{\mathrm{B}},\ell_R,r_s,\ell_G$ — **Floor Scale** · Phys.
 
-The floor's length is the reciprocal of its hidden mass, its volume the cube of that length, and its density the mass over the volume. From those follow the curvature radius of that density, the Schwarzschild radius of the mass, and the Planck length fixed by Newton's constant.
+The floor's length is the reciprocal of its hidden mass, its volume the cube of that length, and its density the mass over the volume. From those follow the curvature radius of that density, the Schwarzschild radius of the mass, and the tick scale fixed by Newton's constant.
 
 **T.HD.2.1** $\Delta x_{\mathrm{B}},\rho_{\mathrm{B}},R$ — **Floor Curvature** · Phys.
 
@@ -1208,11 +1208,11 @@ The floor's length falls below the tick scale once it carries at least two units
 
 **T.HD.2.2** $\Delta x_{\mathrm{B}}^2\kappa^2\rho_{\mathrm{B}},r_s,\ell_G$ — **Scale Ordering** · Phys.
 
-The curvature radius is always shorter than the floor's own length, so a floor sits inside its own curvature horizon. The Schwarzschild radius exceeds that length from two units of energy upward with the ratio growing as the square of the energy, and the floor drops below the Planck length from three units on.
+The curvature radius is always shorter than the floor's own length, so a floor sits inside its own curvature horizon. The Schwarzschild radius exceeds that length from two units of energy upward with the ratio growing as the square of the energy, and the floor drops below the tick scale from three units on.
 
 **T.HD.2.3** $C_{\mathfrak q},D_\tau,N_{\mathrm{c}},\Delta x_{\mathrm{B}}$ — **Threefold Threshold** · Phys.
 
-Three ceilings that land on three are one ceiling read three ways: the vertex degree, the dimension of the Lie algebra that would have to fit, and the point where the floor drops below the Planck length. Each is the level count reaching the tick count that the capacity saturates at, which is why the number is the same in all three.
+Three ceilings that land on three are one ceiling read three ways: the vertex degree, the dimension of the Lie algebra that would have to fit, and the point where the floor drops below the tick scale. Each is the level count reaching the tick count that the capacity saturates at, which is why the number is the same in all three.
 
 **D.HD.3.1** $\mathcal{B},E_\pm$ — **Binding Functional** · Phys.
 

@@ -127,9 +127,9 @@ contiguously; a redeclared symbol resolves to the nearest earlier declarer. 9383
 edges over 4435 pairs.
 
 The sets are **not nested** — 1089 pairs are citation-only, 2633 are symbol-only — so
-the dependency graph is their union: **5524 pairs**, and the grounding invariants are
+the dependency graph is their union: **5535 pairs**, and the grounding invariants are
 stated over it. Every definition carries a `Basis` field citing the blocks its Sema
-composes, so the citation graph alone (2891 pairs, 3742 rows) anchors the whole
+composes, so the citation graph alone (2895 pairs, 3750 rows) anchors the whole
 corpus.
 
     roots                     A.1, A.2 (2 of 463 blocks)
@@ -193,9 +193,9 @@ rows, emit, run the tests -- and an edit over the wire would skip the gate that 
    that breaks this splits at a comma and stops being a symbol, so the declaration
    leaves the graph with no error and no diff to show for it.
 
-Pinned counts live in `tests/test_store.py`: 3742 internal citation rows, 0 tag
+Pinned counts live in `tests/test_store.py`: 3750 internal citation rows, 0 tag
 rows, 1226 vocabulary tokens; and in `tests/test_grounding.py`: 2891 citation pairs,
-4435 symbol pairs, 5524 in the union, 2633 symbol-only and 1089 citation-only, roots
+4444 symbol pairs, 5535 in the union, 2640 symbol-only and 1091 citation-only, roots
 `A.1` and `A.2`, 463 blocks reaching an atom, 148 definitions with an edge. Change them deliberately, with the corpus. A citation
 names its ids one at a time; a span literal is refused by a test, because a span
 expands against reading order, so a block inserted inside it would join the

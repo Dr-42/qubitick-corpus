@@ -57,12 +57,12 @@ class TestGrounding(unittest.TestCase):
         self.assertEqual(backwards, [])
 
     def test_the_two_edge_sets_are_not_nested(self):
-        self.assertEqual(self.ground["symbol_only"], 2633)
-        self.assertEqual(self.ground["citation_only"], 1089)
-        self.assertEqual(self.ground["symbol_pairs"], 4435)
-        self.assertEqual(self.ground["citation_pairs"], 2891)
-        self.assertEqual(self.ground["union_pairs"], 5524)
-        self.assertEqual(len(self.syms), 9383)
+        self.assertEqual(self.ground["symbol_only"], 2640)
+        self.assertEqual(self.ground["citation_only"], 1091)
+        self.assertEqual(self.ground["symbol_pairs"], 4444)
+        self.assertEqual(self.ground["citation_pairs"], 2895)
+        self.assertEqual(self.ground["union_pairs"], 5535)
+        self.assertEqual(len(self.syms), 9409)
 
     # -------------------------------------------------------------- invariants
     def test_the_only_roots_are_the_two_atoms(self):

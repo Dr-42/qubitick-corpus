@@ -17,7 +17,7 @@ def pauli():
 
 # ---------- T.HD.2.3: three ceilings, one capacity bound ----------
 def chk_threefold():
-    """T.HD.2.3: the vertex-degree, Lie-algebra and Planck ceilings all land on 3
+    """T.HD.2.3: the vertex-degree, Lie-algebra and tick-scale ceilings all land on 3
     because each is the level count reaching the capacity the tick count saturates at."""
     Dtau = lambda n: 2 ** (n + 1)
     Cq = 16
@@ -34,10 +34,10 @@ def chk_threefold():
     for N in range(4, 13):                       # Lie ceiling
         if N ** 2 - 1 <= dim_obs:
             return False, f"an su({N}) embedding would fit"
-    ln2 = sp.log(2)                              # Planck ceiling
+    ln2 = sp.log(2)                              # tick-scale ceiling
     for E in range(1, 13):
         if (float(4 / (E ** 2 * ln2)) < 1.0) != (E >= 3):
-            return False, f"the Planck threshold fails at E_int={E}"
+            return False, f"the tick-scale threshold fails at E_int={E}"
     return True, "D_tau(3)=C_q=16; cutoff iff n<=3; N_c=3; dim su(N)>=15>9 for N>=4; x_B<l_G iff E_int>=3"
 check("T.HD.2.3 [three ceilings, one capacity bound]", chk_threefold, blocks=['T.HD.2.3'])
 

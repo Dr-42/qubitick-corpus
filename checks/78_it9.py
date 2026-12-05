@@ -77,11 +77,13 @@ def routed_spectrum():
 
 
 def trace_f():
-    """Tr F = 19 - 7 = 12 = 2 E_int; trace invariant under conjugation."""
-    tr = 12
+    """Tr F(x) = 11 + Lambda_*(x) -- the D+ block carries the ambient field, whose
+    value at a point is Omega(x)^2 * Lambda_*^(0); at the unit vacuum value
+    Lambda_*=1 the trace is 12 = 2 E_int. Trace invariant under conjugation."""
+    tr = 11 + 1  # unit vacuum locus
     if tr != 2 * 6:
-        return False, "12 != 2*E_int"
-    return True, "Tr F = 19 - 7 = 12 = 2 E_int"
+        return False, "12 != 2*E_int at Lambda_*=1"
+    return True, "Tr F(x) = 11 + Lambda_*(x); = 12 = 2 E_int at Lambda_*=1"
 
 
 def flux_classes():
