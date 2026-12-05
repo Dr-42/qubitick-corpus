@@ -368,7 +368,7 @@ A vertex carries a flux, the difference of its outgoing and incoming signs, and 
 
 **D.QB.1.5** $\mathbf{F},\mathcal{K}_n,\mathcal{P}_M^{(n)}$ — **Field Content** · Phys.
 
-The nine interfaces are assembled into four signed sectors together with a vacuum part, and $\mathbf{F}$ bundles them; the projectors select the part available at each degree.
+The nine interfaces are assembled into four signed sectors together with a vacuum part, and $\mathbf{F}$ bundles them; the projectors select the part available at each degree. The locked-pole ambient field reads the lapse squared times the vacuum value: at a point the read is $\Omega(x)^2\Lambda_\star^{(0)}$, where the conformal factor is the lapse of the phase identity, one object shared with the gravitational read (T.HD.14.4, T.HD.14.7).
 
 **D.QB.1.6** $w,Z,\mathfrak{U}_\star$ — **Weights and Poles** · Phys.
 
@@ -1477,6 +1477,10 @@ The mass is the logarithm of two over the fundamental length times the sum of th
 **T.HD.14.6** $E_{\mathrm{int}},E_{\mathrm{int}}^{\mathrm{cryst}},C_{\mathfrak{q}},\varrho_{J^\pm},V(K_4)$ — **The Two Constants Are Over-Determined** · Math.
 
 The interior energy six is the sum of the two transition ranks, and the crystal interior energy is fixed by the one-over-a-hundred-and-forty-four equalities. The qubit count sixteen is the two to the four vertices of the box, the square of four, the real dimension of the Hermitian pair algebra, the eight epsilon counting and the dimension of the first rung — and two to the power $n$ equals $n$ squared at $n=4$ uniquely for $n\ge3$.
+
+**T.HD.14.7** $\Lambda_\star,\Omega,\varepsilon_q,\Lambda_\star^{(0)}$ — **The Ambient Read Is the Lapse Squared** · Math.
+
+The ambient field of the locked pole reads the lapse squared: the ambient value is the vacuum value times one minus four times the sector coupling. Where the coupling vanishes the lapse is one and the read is exactly the vacuum value; where energy is present the coupling is positive and the read drops, bounded below by zero and above by the vacuum value. The field law's conformal factor is the lapse of the phase identity — one object, one read.
 
 **D.HD.15.1** $D_n,w_{\mathrm{mat}}^{(n)},\mathcal{B}_{\mathrm{ens}}^{(n)},J_3,J_2$ — **Fluctuation Ratios** · Phys.
 
