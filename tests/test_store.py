@@ -58,7 +58,9 @@ class TestParity(unittest.TestCase):
         # every judgement tag is an M block, so there are no tag rows; the nineteen
         # imports each carry a Proof, whose 53 citation rows are in the count.
         # T.BO.4.4's closure cites one theorem per conjunct, not a span.
-        self.assertEqual(got["block"], 2378)
+        # each D block's Basis field cites the blocks its Sema composes, adding
+        # the definitional trace rows to the count.
+        self.assertEqual(got["block"], 3742)
         self.assertEqual(got.get("tag", 0), 0)
 
     def test_tokens_are_the_only_field_storage(self):
@@ -71,8 +73,9 @@ class TestParity(unittest.TestCase):
         # a first-time citation label is a vocabulary token (T.FR.1.4, T.BT.0.5).
         # The fields carry no English; the nineteen M blocks add their own symbols
         # and DOI strings, and two letter runs only their proofs write: gH, gx.
-        # a citation names its ids one at a time, so no span literal is a token.
-        self.assertEqual(n, 1221)
+        # a citation names its ids one at a time, so no span literal is a token;
+        # the Basis field name itself is, plus the four lemma ids it first quotes.
+        self.assertEqual(n, 1226)
 
     def test_symbol_master_is_complete(self):
         """One row per distinct declared symbol, every one with a plain meaning."""

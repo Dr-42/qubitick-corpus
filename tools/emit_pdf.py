@@ -75,7 +75,7 @@ ERA = {
     "U": ("Era 5 — Cosmological", "Universal"),
 }
 FIELD_LABEL = {"Stmt": "Statement", "Type": "Type", "Sema": "Semantics",
-               "Proof": "Proof", "DOI": "DOI"}
+               "Proof": "Proof", "DOI": "DOI", "Basis": "Basis"}
 
 PREAMBLE = r"""\documentclass[10pt,twoside,fleqn,openany]{book}
 \usepackage[a4paper,top=20mm,bottom=22mm,left=21mm,right=21mm,headheight=14pt]{geometry}

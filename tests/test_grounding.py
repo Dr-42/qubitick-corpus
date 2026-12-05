@@ -43,11 +43,12 @@ class TestGrounding(unittest.TestCase):
 
     # ------------------------------------------------------------------ shapes
     def test_the_citation_graph_ends_at_every_definition(self):
-        """The reason this module exists: a definition has no Proof to cite from."""
+        """Every definition carries a Basis field naming the blocks it composes,
+        so the citation DAG alone anchors the whole corpus."""
         defs = [bid for bid in self.order if self.by_id[bid].kind == "D"]
         self.assertEqual(len(defs), 148)
         citing = {r["src"] for r in self.rows if r["kind"] == "block"}
-        self.assertEqual([d for d in defs if d in citing], [])
+        self.assertEqual([d for d in defs if d not in citing], [])
 
     def test_the_union_is_forward_only(self):
         """Both edge sets point at a block that reads earlier, so no cycle can exist."""
@@ -56,10 +57,10 @@ class TestGrounding(unittest.TestCase):
         self.assertEqual(backwards, [])
 
     def test_the_two_edge_sets_are_not_nested(self):
-        self.assertEqual(self.ground["symbol_only"], 3997)
+        self.assertEqual(self.ground["symbol_only"], 2633)
         self.assertEqual(self.ground["citation_only"], 1089)
         self.assertEqual(self.ground["symbol_pairs"], 4435)
-        self.assertEqual(self.ground["citation_pairs"], 1527)
+        self.assertEqual(self.ground["citation_pairs"], 2891)
         self.assertEqual(self.ground["union_pairs"], 5524)
         self.assertEqual(len(self.syms), 9383)
 

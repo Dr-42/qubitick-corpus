@@ -135,7 +135,7 @@ class TestMcpServer(unittest.TestCase):
         union = self.call("qbit_impact", {"id": "A.1"})
         self.assertIn("461 blocks rest on A.1", union)          # over both edge sets
         cited = self.call("qbit_impact", {"id": "A.1", "via": "citation"})
-        self.assertIn("222 blocks rest on A.1", cited)          # citations alone
+        self.assertIn("435 blocks rest on A.1", cited)          # citations alone
         self.assertIn("checks that would need re-running", union)
 
     def test_path_names_the_row_each_step_is_made_in(self):
@@ -147,9 +147,13 @@ class TestMcpServer(unittest.TestCase):
                       self.call("qbit_path", {"from": "A.1", "to": "T.BO.4.4"}))
 
     def test_via_selects_an_edge_set(self):
-        """A chain only the symbol graph has, and the same block's two edge sets."""
-        self.assertIn("no citation chain",
+        """The Basis fields let citation alone reach any theorem's axiom spine;
+        a method block never cites outward, so it still has no citation chain."""
+        self.assertIn("rests on A.2 through 3 steps over citation edges",
                       self.call("qbit_path", {"from": "T.IT.6.2", "to": "A.2",
+                                              "via": "citation"}))
+        self.assertIn("no citation chain",
+                      self.call("qbit_path", {"from": "M.BT.3.1", "to": "A.2",
                                               "via": "citation"}))
         self.assertIn("rests on A.2", self.call("qbit_path", {"from": "T.IT.6.2",
                                                               "to": "A.2"}))
@@ -184,8 +188,8 @@ class TestMcpServer(unittest.TestCase):
     def test_validate_is_clean(self):
         text = self.call("qbit_validate")
         self.assertIn("463", text)
-        self.assertIn("2378", text)
-        self.assertIn("1221", text)
+        self.assertIn("3742", text)
+        self.assertIn("1226", text)
         self.assertIn("dangling citations  0", text)
         self.assertIn("emit(db) == markdown  True", text)
         self.assertIn("4435 symbol pairs", text)
