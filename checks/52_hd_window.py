@@ -143,11 +143,11 @@ def chk_hd911():
                        "data", "corpus", "qubitick_source.md")
     text = open(src, encoding="utf-8").read()
     i = text.find("D.IT.7.2 [")
-    i = text.find("m_{\\mathrm{pole}} := \\frac{\\ln 1280}{\\mathfrak{h}_0}", i)
+    i = text.find("m_{\\mathrm{pole}} := \\frac{\\ln 1280}{\\mathfrak{h}}", i)
     j = text.find("D.HD.6.1 [")
     j = text.find(
         "\\mu_{\\mathrm{rest}}^{\\mathrm{ref}}(Q) := \\frac{E_{\\mathrm{int}}\\ln 2 + "
-        "\\Sigma_{\\mathrm{cl}}(Q)}{\\mathfrak{h}_0} + c\\,\\varepsilon_{\\mathrm{EM}}\\, Q^2 \\mu_{\\mathrm{hid}}", j)
+        "\\Sigma_{\\mathrm{cl}}(Q)}{\\mathfrak{h}} + c\\,\\varepsilon_{\\mathrm{EM}}\\, Q^2 \\mu_{\\mathrm{hid}}", j)
     if i == -1 or j == -1:
         return False, "cannot find the defining Semas of the window masses"
     for tok in ("v^r", "v^\\theta", "L_z", "p^r", "p^\\theta",
@@ -155,7 +155,7 @@ def chk_hd911():
         if tok in text[i:i + 200] or tok in text[j:j + 250]:
             return False, "kinematic token inside a window-mass Sema: " + tok
     # the proton-side register from T.HD.9.1's window: 6w ln2 + ln15 + 3 Nwg eps ln2
-    k = text.find("\\Delta m_w\\,\\mathfrak{h}_0")
+    k = text.find("\\Delta m_w\\,\\mathfrak{h}")
     if k == -1:
         return False, "cannot find the window definition"
     for tok in ("v^r", "v^\\theta", "L_z", "\\omega_{\\mathrm{drag}}"):

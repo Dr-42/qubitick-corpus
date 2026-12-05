@@ -295,7 +295,7 @@
 | $3$ | $+\text{strong}$ ($\dim\mathcal{K}_3=25$, $N_{\mathrm{col}}=3$, $N_{\mathrm{gluon}}=8$, confinement) | Derived `[CT3.13, CT3.20, CT3.22]` |
 | $\ge 4$ | $D^-$ absorption $O(n)=2^{n+1}-16$, $w=0$ dust, no gauge structure | Derived no-go `[CT0.11, CT4.1–CT4.5]` |
 
-* **Parameter census:** the model declares $8$ internal configuration parameters $(g,g',h_0,c_W,\varTheta,\varkappa,\beta,\alpha_\Omega)$ ($6$ dependent) and one dimensionful scale $\mathfrak{h}$, versus `[EXT]` SM's $19$ parameters ($13$ flavour alone).
+* **Parameter census:** the model declares $8$ internal configuration parameters $(g,g',\mathfrak{h},c_W,\varTheta,\varkappa,\beta,\alpha_\Omega)$ ($6$ dependent) and one dimensionful scale $\mathfrak{h}$, versus `[EXT]` SM's $19$ parameters ($13$ flavour alone).
 
 ### FT.84 — Deficit table and two-ceiling synthesis (Pass D)
 

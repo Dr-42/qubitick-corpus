@@ -815,7 +815,7 @@ def chk_bo73():
     body = _block_body(text, "D.BO.7.3")
     if body is None:
         return False, "D.BO.7.3 missing"
-    for want in [r"\Pi_{\mathrm{EM}}(\mathbf{F}_{\mathrm{full}} \mid \Sigma) := \langle \Sigma_{\rightarrow} | P^{(\mathrm{EM})} \mathbf{F}_{\mathrm{full}} | \Sigma_{\leftarrow} \rangle\,\mathfrak{h}_0^{-2}",
+    for want in [r"\Pi_{\mathrm{EM}}(\mathbf{F}_{\mathrm{full}} \mid \Sigma) := \langle \Sigma_{\rightarrow} | P^{(\mathrm{EM})} \mathbf{F}_{\mathrm{full}} | \Sigma_{\leftarrow} \rangle\,\mathfrak{h}^{-2}",
                  r"m_a := \operatorname{Re} \Pi_{\mathrm{EM}}",
                  r"m_b := \operatorname{Im} \Pi_{\mathrm{EM}}",
                  r"m_{|\mathbb{C}|} := \frac{|m_a + i m_b|}{\|\mathbf{A}\|}"]:
@@ -903,7 +903,7 @@ def chk_bo74():
     if bo011 is None:
         return False, "T.BO.0.11 missing"
     rows = {
-        r"[\mathfrak{h}_0]": sp.Rational(-1, 2),
+        r"[\mathfrak{h}]": sp.Rational(-1, 2),
         r"[L]": sp.Rational(-1, 2),
         r"[E]": sp.Rational(1, 2),
         r"[G_{\mu\nu}]": sp.Rational(1, 1),
@@ -1072,7 +1072,7 @@ def chk_bo76():
     if body is None:
         return False, "D.BO.7.5 missing"
     for want in [r"\rho_{D^+} := \frac{\varTheta}{\kappa^2}",
-                 r"\rho_{D^-} := \langle \rho_{D^-} \rangle_\Gamma \mathfrak{h}_0^{-4}",
+                 r"\rho_{D^-} := \langle \rho_{D^-} \rangle_\Gamma \mathfrak{h}^{-4}",
                  r"\rho_{\mathrm{vac}} := \rho_{D^+} + \rho_{D^-}",
                  r"w_{\mathrm{vac}} := \frac{p_{\mathrm{vac}}}{\rho_{\mathrm{vac}}}"]:
         if want not in body:
@@ -1673,9 +1673,9 @@ def chk_hh_repair():
     defined, T.BO.0.11 defined area tautologically from the edge count, and the
     coordinate vs proper step convention was implicit. These checks hold the
     repair: every bare `\mathfrak{h}` in D.QB.1.1 and D.QB.1.3 has a closed form
-    in Omega and h_0 (and Omega is dimensionless); the boundary area is the
+    in Omega and h (and Omega is dimensionless); the boundary area is the
     induced metric's and the edge count tiles it in proper cells; both step
-    conventions are declared; and G_N is still the constant h_0^2/(4 ln2) the
+    conventions are declared; and G_N is still the constant h^2/(4 ln2) the
     entropy match requires.
     """
     import pathlib, re
@@ -1694,16 +1694,16 @@ def chk_hh_repair():
         if b is None:
             return False, f"{bid} missing"
     # (1) the tick field equation, its calibration, and constant G_N with Omega dimensionless
-    if r"\mathfrak{h}(e) := \Omega(e)\,\mathfrak{h}_0" not in qb11:
-        return False, "D.QB.1.1 does not define the tick field in Omega and h_0"
-    if r"e^{\Upsilon(e)}\,\mathfrak{h}_0" not in qb11:
+    if r"\mathfrak{h}(e) := \Omega(e)\,\mathfrak{h}" not in qb11:
+        return False, "D.QB.1.1 does not define the tick field in Omega and h"
+    if r"e^{\Upsilon(e)}\,\mathfrak{h}" not in qb11:
         return False, "D.QB.1.1 does not tie the tick field to Upsilon"
-    if r"\mathfrak{h}_0 = \mathfrak{h}(e)\big|_{\Omega(e) = 1}" not in qb11:
+    if r"\mathfrak{h} = \mathfrak{h}(e)\big|_{\Omega(e) = 1}" not in qb11:
         return False, "D.QB.1.1 does not fix the calibration locus"
     if r"[\Omega] = [\Upsilon] = 0" not in qb11:
         return False, "D.QB.1.1 does not make the lapse dimensionless"
-    if r"G_N := \frac{\mathfrak{h}_0^2}{4\ln 2}" not in qb11:
-        return False, "G_N is no longer the constant h_0^2/(4 ln2)"
+    if r"G_N := \frac{\mathfrak{h}^2}{4\ln 2}" not in qb11:
+        return False, "G_N is no longer the constant h^2/(4 ln2)"
     # (2) the reference and background normalizations, with nulls identical
     if r"\widehat{ds}_0^{\,2}(e) := \widehat{ds}^{\,2}(e)" not in qb13:
         return False, "D.QB.1.3 does not name the reference-normalized interval"
@@ -1712,17 +1712,17 @@ def chk_hh_repair():
     if r"\widehat{ds}^{\,2}(e) = 0 \iff \widehat{ds}_{\bar{g}}^{\,2}(e) = 0 \iff ds^2(e) = 0" not in qb13:
         return False, "the null set is not the same in all three normalizations"
     # (3) T.BO.0.7 declares the coordinate parameterization; T.AT.5.2 the proper quantum
-    if r"\Delta x_e^\mu = \mathfrak{h}_0\,\dot{x}^\mu(\lambda_e) + O(\mathfrak{h}_0^2)" not in bo07:
+    if r"\Delta x_e^\mu = \mathfrak{h}\,\dot{x}^\mu(\lambda_e) + O(\mathfrak{h}^2)" not in bo07:
         return False, "T.BO.0.7 does not declare the chart coordinate step"
-    if r"ds^2(e) = \mathfrak{h}_0^2\, g_{\mu\nu}(x_e)\,\dot{x}_e^\mu\,\dot{x}_e^\nu + O(\mathfrak{h}_0^3)" not in bo07:
+    if r"ds^2(e) = \mathfrak{h}^2\, g_{\mu\nu}(x_e)\,\dot{x}_e^\mu\,\dot{x}_e^\nu + O(\mathfrak{h}^3)" not in bo07:
         return False, "T.BO.0.7 does not state the proper interval to the cube"
-    if r"ds^2(e) = \kappa_e\,\mathfrak{h}_0^2" not in at52:
+    if r"ds^2(e) = \kappa_e\,\mathfrak{h}^2" not in at52:
         return False, "T.AT.5.2 does not quantize in proper quantum units"
     # (4) the physical area and the tiling, and no tautological A := n h0^2 remains
     if r"A_{\mathrm{phys}}(\partial\mathcal{B}) := \int_{\partial\mathcal{B}} \sqrt{\det(\iota^* g)}\,d^2x" not in bo011:
         return False, "T.BO.0.11 does not define the induced-metric boundary area"
-    if r"n_{\mathcal{R}}(\partial\mathcal{B}) = \frac{A_{\mathrm{phys}}(\partial\mathcal{B})}{\mathfrak{h}_0^2} + O(\mathfrak{h}_0)" not in bo011:
-        return False, "the tiling n_R = A_phys/h_0^2 is not stated"
+    if r"n_{\mathcal{R}}(\partial\mathcal{B}) = \frac{A_{\mathrm{phys}}(\partial\mathcal{B})}{\mathfrak{h}^2} + O(\mathfrak{h})" not in bo011:
+        return False, "the tiling n_R = A_phys/h^2 is not stated"
     if r"\sqrt{\det(\iota^* g)} = \Omega^2 \sqrt{\det(\iota^* \bar{g})}" not in bo011:
         return False, "the conformal area mapping is missing"
     if "A := n_{\\mathcal{R}}(\\partial\\mathcal{B})" in bo011:
@@ -1734,15 +1734,15 @@ def chk_hh_repair():
     # (5) the scale invariance now carries G_N, h(e) and A_phys
     if r"G_N \mapsto \lambda^2 G_N \wedge \mathfrak{h}(e) \mapsto \lambda\,\mathfrak{h}(e) \wedge A_{\mathrm{phys}}(\partial\mathcal{B}) \mapsto \lambda^2 A_{\mathrm{phys}}(\partial\mathcal{B})" not in bo44:
         return False, "T.BO.4.4 does not scale G_N, h(e) and A_phys"
-    # arithmetic: ln2/h_0^2 = 1/(4 G_N) with G_N = h_0^2/(4 ln2), and the tiling dims
+    # arithmetic: ln2/h^2 = 1/(4 G_N) with G_N = h^2/(4 ln2), and the tiling dims
     h0, ln2, GN = sp.symbols("h0 ln2 G_N", positive=True)
     if sp.simplify((ln2/h0**2) - 1/(4*GN)).subs(GN, h0**2/(4*ln2)) != 0:
-        return False, "ln2/h_0^2 != 1/(4 G_N)"
+        return False, "ln2/h^2 != 1/(4 G_N)"
     if sp.Rational(-1, 2) * 2 != -1:
-        return False, "[A_phys] = [h_0]^2 does not hold"
-    return True, ("h(e) = Omega h_0, calibration at Omega=1, G_N constant; ds0^2 reference and "
+        return False, "[A_phys] = [h]^2 does not hold"
+    return True, ("h(e) = Omega h, calibration at Omega=1, G_N constant; ds0^2 reference and "
                   "ds_g^2 background normalizations with one null set; A_phys = int sqrt(det iota*g), "
-                  "n_R = A_phys/h_0^2 + O(h_0); chart vs proper conventions declared; "
+                  "n_R = A_phys/h^2 + O(h); chart vs proper conventions declared; "
                   "[A_phys] = -1, [S_dB] = [G_E] = 0; scaling G_N -> l^2 G_N, h -> l h")
 check("T.BO.0.11/T.BO.4.4 [the tick field and the physical area]", chk_hh_repair,
       blocks=['D.QB.1.1', 'D.QB.1.3', 'D.BO.0.6', 'T.BO.0.7', 'T.BO.0.11', 'T.BO.4.4', 'T.AT.5.2'])

@@ -350,9 +350,9 @@ An edge leaves a site exactly when it is routed by the degree of its target toge
 
 A site's degree stays within the capacity exactly while it is at most three, the largest internal dimension is three, and the degree is at least twice the number of distinct neighbours — so a site shared by two pairs overflows.
 
-**D.QB.1.1** $g_{\mu\nu},\Upsilon,\mathfrak{h},\mathfrak{h}_0$ — **Emergent Metric** · Phys.
+**D.QB.1.1** $g_{\mu\nu},\Upsilon,\mathfrak{h},\mathfrak{h}$ — **Emergent Metric** · Phys.
 
-The eight model parameters $h_0, g, g', c_W, \varTheta, \varkappa, \beta, \alpha_\Omega$ are declared in the type, and a pair's two sector components supply the volume and the shape from which the lapse, the shift and the spatial metric are read off. The tick scale is the informational distance across one step, a field $\mathfrak{h}(e) := \Omega(e)\,\mathfrak{h}_0$ whose calibration value $\mathfrak{h}_0$ at $\Omega = 1$ — where informational and metric distance agree — fixes Newton's constant, which remains constant and never varies; dimension is carried by that length with $c$, $\hbar$ and $k_B$ at one, the lapse and its logarithm being dimensionless; $\Upsilon$ is the logarithm of the lapse.
+The eight model parameters $\mathfrak{h}, g, g', c_W, \varTheta, \varkappa, \beta, \alpha_\Omega$ are declared in the type, and a pair's two sector components supply the volume and the shape from which the lapse, the shift and the spatial metric are read off. The tick scale is the informational distance across one step, a field $\mathfrak{h}(e) := \Omega(e)\,\mathfrak{h}$ whose calibration value $\mathfrak{h}$ at $\Omega = 1$ — where informational and metric distance agree — fixes Newton's constant, which remains constant and never varies; dimension is carried by that length with $c$, $\hbar$ and $k_B$ at one, the lapse and its logarithm being dimensionless; $\Upsilon$ is the logarithm of the lapse.
 
 **D.QB.1.2** $\delta h,J^\pm,\mathfrak{C}(\mathcal{R})$ — **Chains** · Phys.
 
@@ -360,7 +360,7 @@ An edge runs from its source to its target, and a path's step count is the numbe
 
 **D.QB.1.3** $\mathcal{P}_{\mathcal{R}},ds^2,\widehat{ds}^{\,2},\widehat{ds}_0^{\,2},\widehat{ds}_{\bar{g}}^{\,2},\mathrm{Hol}$ — **Paths and Holonomy** · Phys.
 
-A path is a finite chain of real edges with matching endpoints, closed when it returns to its source and balanced when its junctions balance; each edge carries a length from the metric, normalized two ways: $\widehat{ds}^{\,2} = \widehat{ds}_0^{\,2}$ against the universal proper quantum $\mathfrak{h}_0^2$, and $\widehat{ds}_{\bar{g}}^{\,2}$ against the local tick scale $\mathfrak{h}(e)^2$ — the background step ratio, which reads the background metric per cell. The two normalizations vanish together with $ds^2$, so the null set and the holonomy are untouched by the scale. A path accumulates that length as its winding and the edge angles against it as a spatial phase, whose exponential is the holonomy; the zero-length paths then split by the degree of the vertices they meet.
+A path is a finite chain of real edges with matching endpoints, closed when it returns to its source and balanced when its junctions balance; each edge carries a length from the metric, normalized two ways: $\widehat{ds}^{\,2} = \widehat{ds}_0^{\,2}$ against the universal proper quantum $\mathfrak{h}^2$, and $\widehat{ds}_{\bar{g}}^{\,2}$ against the local tick scale $\mathfrak{h}(e)^2$ — the background step ratio, which reads the background metric per cell. The two normalizations vanish together with $ds^2$, so the null set and the holonomy are untouched by the scale. A path accumulates that length as its winding and the edge angles against it as a spatial phase, whose exponential is the holonomy; the zero-length paths then split by the degree of the vertices they meet.
 
 **D.QB.1.4** $f_v,\aleph,q_{\mathrm{EM}},G,\mathcal{J}$ — **Flux and Charge** · Phys.
 
@@ -520,7 +520,7 @@ Reversal conjugates a chain's weight and weights multiply across a left-right sp
 
 **T.BO.0.7** $M,\int g$ — **Four-Dimensional Limit** · Phys.
 
-The ledger produces a four-dimensional smooth metric in the tick-scale limit proved here from the family of D.BO.0.6; the coordinate step is the chart parameterization $\Delta x_e^\mu = \mathfrak{h}_0\dot{x}^\mu(\lambda_e) + O(\mathfrak{h}_0^2)$ in the tick-scale limit, so the proper edge interval is $\mathfrak{h}_0^2 g_{\mu\nu}\dot{x}^\mu\dot{x}^\nu$ up to the cube — of which the time-like form is $ds^2(e) = -\Omega^2(\Delta\tau)^2$ — and a path's length is the metric integral along it up to a correction of the tick scale. Its proper length vanishes exactly when every step is null, in all three normalizations of the edge interval.
+The ledger produces a four-dimensional smooth metric in the tick-scale limit proved here from the family of D.BO.0.6; the coordinate step is the chart parameterization $\Delta x_e^\mu = \mathfrak{h}\dot{x}^\mu(\lambda_e) + O(\mathfrak{h}^2)$ in the tick-scale limit, so the proper edge interval is $\mathfrak{h}^2 g_{\mu\nu}\dot{x}^\mu\dot{x}^\nu$ up to the cube — of which the time-like form is $ds^2(e) = -\Omega^2(\Delta\tau)^2$ — and a path's length is the metric integral along it up to a correction of the tick scale. Its proper length vanishes exactly when every step is null, in all three normalizations of the edge interval.
 
 **T.BO.0.8** $S_{\mathrm{g}},G_{\mu\nu}$ — **Einstein–Hilbert Action** · Phys.
 
@@ -536,7 +536,7 @@ A boundary condition reads the state as its overlap with that boundary, the stat
 
 **T.BO.0.11** $S_{\partial\mathcal{B}},G_N,\kappa$ — **Boundary Entropy** · Phys.
 
-A boundary's dimension count is exponential in its registered edges, and its entropy is one bit per edge. The area is the physical one — the integral of the induced metric's area element on the boundary, which is what responds to the metric of the field equations — and the registered edge count tiles that proper area in cells of $\mathfrak{h}_0^2$ in the continuum limit: $n_{\mathcal{R}} = A_{\mathrm{phys}}/\mathfrak{h}_0^2$ up to boundary corrections, so in conformal coordinates the coordinate cell is $\mathfrak{h}_0^2/\Omega^2$ while the proper cell stays $\mathfrak{h}_0^2$. Matching the Bekenstein–Hawking form then fixes the tick scale against Newton's constant. Local gravitational redshift or time dilation changes $\Omega$, and with it proper time $\Delta t = \int \Omega\,dx^0$, proper temperature and how coordinate areas map to proper area — it never changes the proper cell per bit $\mathfrak{h}_0^2 = 4 G_N \ln 2$, since $G_N$ is constant.
+A boundary's dimension count is exponential in its registered edges, and its entropy is one bit per edge. The area is the physical one — the integral of the induced metric's area element on the boundary, which is what responds to the metric of the field equations — and the registered edge count tiles that proper area in cells of $\mathfrak{h}^2$ in the continuum limit: $n_{\mathcal{R}} = A_{\mathrm{phys}}/\mathfrak{h}^2$ up to boundary corrections, so in conformal coordinates the coordinate cell is $\mathfrak{h}^2/\Omega^2$ while the proper cell stays $\mathfrak{h}^2$. Matching the Bekenstein–Hawking form then fixes the tick scale against Newton's constant. Local gravitational redshift or time dilation changes $\Omega$, and with it proper time $\Delta t = \int \Omega\,dx^0$, proper temperature and how coordinate areas map to proper area — it never changes the proper cell per bit $\mathfrak{h}^2 = 4 G_N \ln 2$, since $G_N$ is constant.
 
 **T.BO.0.12** $\Theta_{\mathcal{P}},\mathrm{Hol}^\circ,\bar{\kappa}$ — **Quantised Winding** · Phys.
 
@@ -654,7 +654,7 @@ The $D^-$ stress is pressureless dust, its weight is zero, and its density vanis
 
 The two dark sectors are distinct because their weights differ. The extremal entropy pairs are $\ln 4$ against zero, zero against zero, and at most $\ln 3$ against more than $3\ln 2$; a region with no registered edges carries no entropy, no ledger entropy and no dark density.
 
-**T.BO.4.4** $\mathfrak{S},\mathfrak{h}_0$ — **Scale Invariance** · Phys.
+**T.BO.4.4** $\mathfrak{S},\mathfrak{h}$ — **Scale Invariance** · Phys.
 
 The law ring admits at least one valid ledger. Rescaling the tick scale by a positive factor squares Newton's constant, rescales the tick field and the physical boundary area with the same powers the dimensions demand, rescales every charge by a fixed power, and leaves the capacity, the counts, the mass ratio and the two dark weights untouched — and any one of the listed failures refutes the axioms jointly with the real/virtual split and the weights.
 
@@ -662,7 +662,7 @@ The law ring admits at least one valid ledger. Rescaling the tick scale by a pos
 
 The three thresholds that decide whether an interior mode is resolved: a critical energy and a critical entropy, both linear in the radius and inversely proportional to the tick scale, and a critical level count that is the interior energy squared times half the logarithm of two.
 
-**T.BO.5.1** $E_{\mathrm{crit}},S_{\mathrm{crit}},k_{\mathrm{crit}},\mathfrak{h}_0$ — **Universal Continuum** · Phys.
+**T.BO.5.1** $E_{\mathrm{crit}},S_{\mathrm{crit}},k_{\mathrm{crit}},\mathfrak{h}$ — **Universal Continuum** · Phys.
 
 The tick scale is the corpus's only dimensionful input, and its dimensionless content does not see it: rescaling the tick scale inverts the two critical thresholds while the critical level count and every count, ratio and dark weight in the list stay fixed. Both thresholds diverge as the tick scale goes to zero, so the limit is reached from inside the structure rather than imported; nothing beyond the six axioms and the two definitions is asked for.
 
@@ -814,7 +814,7 @@ Take the force matrix to be unitary and Hermitian. Then it is a conjugation of t
 
 **T.BO.9.4** $F_\star,\varTheta_\star,\rho_{D^+},\rho_{D^-}$ — **The Dimension Ledger Of The Two Poles** · Phys.
 
-Everything in the force matrix is dimensionless, and the mass read's $h_0^{-2}$ is what turns it into a curvature: $\mathbf{F}_{\mathrm{full}}$ has dimension zero, and the read carries $+1$, the dimension of $G_{\mu\nu}$. The sealed block already satisfies this, being a sign. The vacuum pole does not, as written: $\varTheta$ has dimension $+1$, so $\varTheta\mathbb{I}$ cannot sit in a dimensionless matrix. The bridge is the vacuum value $\varTheta_\star^{(0)} = \varTheta h_0^2$, dimensionless — and the ambient aspect is exempt from the force involution: $\mathrm{D}^+$ is not a dynamical sector ($\mathrm{D}^+ \notin \mathfrak{D}_{\mathrm{yn}}$), so the field is never pinned to $\pm 1$ by the algebra. The $\mathrm{D}^+$ read is a field, $\varTheta_\star(x) = \Omega(x)^2 \varTheta_\star^{(0)}$: no universal value — empty space reads the vacuum value, and the presence of energy changes the read through the lapse. Positivity of the vacuum density fixes only the sign of the vacuum value, $\varTheta_\star^{(0)} > 0$; its magnitude is calibration data — $\varTheta$ is a free model parameter whose value is issued by calibration, not derived (the ambient term is not locked; the calibrated vacuum read is what the Calibration step supplies). Both densities land on $+2$, the dimension of the stress tensor, one from $\varTheta/\kappa^2$ and one from the sealed count times $h_0^{-4}$.
+Everything in the force matrix is dimensionless, and the mass read's $\mathfrak{h}^{-2}$ is what turns it into a curvature: $\mathbf{F}_{\mathrm{full}}$ has dimension zero, and the read carries $+1$, the dimension of $G_{\mu\nu}$. The sealed block already satisfies this, being a sign. The vacuum pole does not, as written: $\varTheta$ has dimension $+1$, so $\varTheta\mathbb{I}$ cannot sit in a dimensionless matrix. The bridge is the vacuum value $\varTheta_\star^{(0)} = \varTheta \mathfrak{h}^2$, dimensionless — and the ambient aspect is exempt from the force involution: $\mathrm{D}^+$ is not a dynamical sector ($\mathrm{D}^+ \notin \mathfrak{D}_{\mathrm{yn}}$), so the field is never pinned to $\pm 1$ by the algebra. The $\mathrm{D}^+$ read is a field, $\varTheta_\star(x) = \Omega(x)^2 \varTheta_\star^{(0)}$: no universal value — empty space reads the vacuum value, and the presence of energy changes the read through the lapse. Positivity of the vacuum density fixes only the sign of the vacuum value, $\varTheta_\star^{(0)} > 0$; its magnitude is calibration data — $\varTheta$ is a free model parameter whose value is issued by calibration, not derived (the ambient term is not locked; the calibrated vacuum read is what the Calibration step supplies). Both densities land on $+2$, the dimension of the stress tensor, one from $\varTheta/\kappa^2$ and one from the sealed count times $\mathfrak{h}^{-4}$.
 
 ---
 
@@ -824,7 +824,7 @@ The $(\mathrm{D}^+,\mathrm{D}^-)$ corner of $\mathbf{F}_{\mathrm{full}}$ is $v_{
 
 **D.FR.0.1** $\gamma(o,\Sigma),I_{o\leftarrow\Sigma},\mathcal{F},\mathcal{F}_\rho,N_{\perp},A_{\perp,\mathrm{phys}}$ — **Observation Path** · Phys.
 
-An observer outside a region is joined to it by the registered edges crossing the boundary together with the paths that stay outside. Along that path the length and the time are the lapse-weighted integrals, the information carried is the largest open-path energy among its sub-paths, and the flux is that information per tick. The transverse count $N_{\perp}$ counts proper area quanta of $\mathfrak{h}_0^2$ each, so the physical transverse area is $A_{\perp,\mathrm{phys}} = N_{\perp}\mathfrak{h}_0^2$, the lapse-weighted integral of the background area element, and the density divides the flux by that proper area.
+An observer outside a region is joined to it by the registered edges crossing the boundary together with the paths that stay outside. Along that path the length and the time are the lapse-weighted integrals, the information carried is the largest open-path energy among its sub-paths, and the flux is that information per tick. The transverse count $N_{\perp}$ counts proper area quanta of $\mathfrak{h}^2$ each, so the physical transverse area is $A_{\perp,\mathrm{phys}} = N_{\perp}\mathfrak{h}^2$, the lapse-weighted integral of the background area element, and the density divides the flux by that proper area.
 
 **D.FR.0.2** $\mathfrak{F}_\circ,\Pi_v,m_{\mathrm{hid}},\Theta_{\mathrm{int}}$ — **Hidden Energy** · Phys.
 
@@ -1470,7 +1470,7 @@ The momentum resolvent's pole is exactly the mass-shell condition, and any linea
 
 The lapse squared is one minus the compactness, and the sector phase is one minus four times the phase charge; the two coincide exactly when the compactness is four times the phase charge. The horizon condition and the phase bound are one statement: the lapse is real, the phase charge is at most a quarter, the radius is outside the Schwarzschild radius. And the geometric reading: the rank-one sectors are the ones inside their horizon — their lapse squared is negative — which is why they are virtual.
 
-**T.HD.14.5** $m_{|\mathbb{C}|},\Omega,\mathfrak{h}_0,E_{\mathcal{R}}$ — **The Mass Sums Squared Ticks** · Math.
+**T.HD.14.5** $m_{|\mathbb{C}|},\Omega,\mathfrak{h},E_{\mathcal{R}}$ — **The Mass Sums Squared Ticks** · Math.
 
 The mass is the logarithm of two over the fundamental length times the sum of the squared tick factors over the registered edges — the sum of the squared local ticks is the only object with the mass's dimension built from the field. Its complement is the phase charge and the compactness. And the exponent is forced: if every tick squares to the sector phase, then the $p$-th power average equals the phase only at $p=2$ — the feature that joins the field to the mass.
 
@@ -1481,6 +1481,14 @@ The interior energy six is the sum of the two transition ranks, and the crystal 
 **T.HD.14.7** $\varTheta_\star,\Omega,\varepsilon_q,\varTheta_\star^{(0)}$ — **The Ambient Read Is the Lapse Squared** · Math.
 
 The ambient field of the locked pole reads the lapse squared: the ambient value is the vacuum value times one minus four times the sector coupling. Where the coupling vanishes the lapse is one and the read is exactly the vacuum value; where energy is present the coupling is positive and the read drops, bounded below by zero and above by the vacuum value. The field law's conformal factor is the lapse of the phase identity — one object, one read.
+
+**T.HD.14.8** $G_N,\Omega,\mathfrak{h}$ — **The Local Coupling Is the Tick Squared** · Phys.
+
+The gravitational coupling is constant at the vacuum locus and is read at a point as the local tick squared over four log two: the read is the constant times the lapse squared. The same field law governs the ambient curvature field and the gravitational coupling — one factor, two couplings — so the ratio of the local read to the vacuum value is the same dimensionless number for both. The constant itself never varies; the ambient carries the modulation through the tick field.
+
+**T.HD.14.9** $\mathfrak{h},\Omega,\varepsilon_q$ — **The Running Tick** · Phys.
+
+The tick read at a point is the base read times the square root of one minus four times the sector coupling: at empty space the coupling is zero and the read is the base value, and as the coupling approaches one quarter the read vanishes at the horizon. The tick is one field; its value at a locus is the running — the vacuum read, the reality read, and the reads at the heavier rung levels are the same field at different ambient couplings.
 
 **D.HD.15.1** $D_n,w_{\mathrm{mat}}^{(n)},\mathcal{B}_{\mathrm{ens}}^{(n)},J_3,J_2$ — **Fluctuation Ratios** · Phys.
 
@@ -1651,7 +1659,7 @@ The visible register is sharp and the hidden one carries a third of the weight, 
 
 **T.AT.5.2** $E_\mu,B^\mu,u^\mu(s),w$ — **Atom Flow** · Phys.
 
-The frame's acceleration and rotation are orthogonal to the worldline it flows along, and the two field invariants reduce to the squared accelerations. The quantized step is taken in units of the proper quantum — $\widehat{ds}^{\,2} = \kappa_e$ means the proper interval $ds^2 = \kappa_e \mathfrak{h}_0^2$ — which is a local reparameterization of the coordinate mesh to cells of $\mathfrak{h}_0/\Omega$ at fixed proper cell $\mathfrak{h}_0$. Under a boost the acceleration's sign flips with the shift, and the displacement's norm is bounded below by the square of the timelike step wherever the shift and the mass matrix vanish; the shift itself is read off from the step and the mass matrix.
+The frame's acceleration and rotation are orthogonal to the worldline it flows along, and the two field invariants reduce to the squared accelerations. The quantized step is taken in units of the proper quantum — $\widehat{ds}^{\,2} = \kappa_e$ means the proper interval $ds^2 = \kappa_e \mathfrak{h}^2$ — which is a local reparameterization of the coordinate mesh to cells of $\mathfrak{h}/\Omega$ at fixed proper cell $\mathfrak{h}$. Under a boost the acceleration's sign flips with the shift, and the displacement's norm is bounded below by the square of the timelike step wherever the shift and the mass matrix vanish; the shift itself is read off from the step and the mass matrix.
 
 **T.AT.5.3** $\psi,E_i^{\mathrm{mix}}$ — **Atom Mixing** · Phys.
 
@@ -1711,7 +1719,7 @@ The averaged signed powers are integers, the one-strand kernel constant and the 
 
 **D.AT.10.1** $\mathrm{Hol}_w,\Theta_{\mathrm{drag}},\widehat{D}_{\mathrm{drag}},W_i^{\mathrm{ext}},\mathcal{F}_0,\widehat{M}$ — **Atom Clock** · Phys.
 
-The holonomy of a closed path is the sum of the shift contracted with each step, and the drag phase is that sum weighted by the timelike steps, so both are additive over a chain — the drag phase normalizes by the proper quantum $\mathfrak{h}_0^2$, the quantization $ds^2 = \kappa_e \mathfrak{h}_0^2$ holding in the drag frame as in every frame. The drag operator is the diagonal phase the drag angle rotates, the external frame sits on the second factor alone, and the mass operator of a path is the sum of its interior weights times the product of the four gamma factors.
+The holonomy of a closed path is the sum of the shift contracted with each step, and the drag phase is that sum weighted by the timelike steps, so both are additive over a chain — the drag phase normalizes by the proper quantum $\mathfrak{h}^2$, the quantization $ds^2 = \kappa_e \mathfrak{h}^2$ holding in the drag frame as in every frame. The drag operator is the diagonal phase the drag angle rotates, the external frame sits on the second factor alone, and the mass operator of a path is the sum of its interior weights times the product of the four gamma factors.
 
 **T.AT.10.1** $\mathrm{Hol}_w,\Theta_{\mathrm{drag}},\widehat{D}_{\mathrm{drag}}$ — **Atom Holonomy** · Phys.
 

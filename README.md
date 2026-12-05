@@ -1,7 +1,7 @@
 # qubitick_db
 
-The formal corpus as data. `data/corpus/qubitick_source.md` is the corpus: **465**
-blocks of pure LaTeX symbols, one English paragraph each — six axioms, 438
+The formal corpus as data. `data/corpus/qubitick_source.md` is the corpus: **467**
+blocks of pure LaTeX symbols, one English paragraph each — six axioms, 440
 definitions and theorems over the strata BT, QB, BO, FR, HD, AT, IT, and 19 method
 blocks (kind `M`) stating the standard mathematics a tier leans on, each with the
 source's proof and its DOI. It is both the
@@ -10,7 +10,7 @@ byte, and SQLite is created on demand and thrown away. Git tracks the markdown.
 
 ## Files
 
-- `data/corpus/qubitick_source.md` — the corpus. 465 blocks over the strata
+- `data/corpus/qubitick_source.md` — the corpus. 467 blocks over the strata
   BT, QB, BO, FR, HD, AT, IT, plus six axioms.
 - `data/corpus/qubitick_annotations.md` — the English layer, one card per block,
   joined by id. Hand-written; not emitted.
