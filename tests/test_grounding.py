@@ -62,7 +62,7 @@ class TestGrounding(unittest.TestCase):
         self.assertEqual(self.ground["symbol_pairs"], 4444)
         self.assertEqual(self.ground["citation_pairs"], 2895)
         self.assertEqual(self.ground["union_pairs"], 5535)
-        self.assertEqual(len(self.syms), 9409)
+        self.assertEqual(len(self.syms), 9410)
 
     # -------------------------------------------------------------- invariants
     def test_the_only_roots_are_the_two_atoms(self):

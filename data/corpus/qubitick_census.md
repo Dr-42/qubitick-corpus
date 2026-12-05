@@ -295,14 +295,14 @@
 | $3$ | $+\text{strong}$ ($\dim\mathcal{K}_3=25$, $N_{\mathrm{col}}=3$, $N_{\mathrm{gluon}}=8$, confinement) | Derived `[CT3.13, CT3.20, CT3.22]` |
 | $\ge 4$ | $D^-$ absorption $O(n)=2^{n+1}-16$, $w=0$ dust, no gauge structure | Derived no-go `[CT0.11, CT4.1–CT4.5]` |
 
-* **Parameter census:** `P4` declares $8$ internal configuration parameters $(g,g',h_0,c_W,\Lambda,\varkappa,\beta,\alpha_\Omega)$ ($6$ dependent) and `P1` one dimensionful scale $\mathfrak{h}$, versus `[EXT]` SM's $19$ parameters ($13$ flavour alone).
+* **Parameter census:** the model declares $8$ internal configuration parameters $(g,g',h_0,c_W,\Lambda,\varkappa,\beta,\alpha_\Omega)$ ($6$ dependent) and one dimensionful scale $\mathfrak{h}$, versus `[EXT]` SM's $19$ parameters ($13$ flavour alone).
 
 ### FT.84 — Deficit table and two-ceiling synthesis (Pass D)
 
 | # | Deficit | Pre-Part-4 Status | Class |
 | :---: | :--- | :--- | :--- |
 | $1$ | Chirality (Weyl / projector) | $\omega$ vocabulary only `[D2.6]` | (iii) open (root) |
-| $2$ | Yukawa sector / fermion masses | No read; no P4 parameter | (iii) open |
+| $2$ | Yukawa sector / fermion masses | No read; no model parameter | (iii) open |
 | $3$ | Three generations / flavour | No read | (iii) open |
 | $4$ | CKM/PMNS mixing, CP phase | No read | (iii) open (needs $1,3$) |
 | $5$ | Gauge-anomaly structure | Not poseable | (ii) blocked by $1$ |
