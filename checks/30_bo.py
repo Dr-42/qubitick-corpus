@@ -1071,7 +1071,7 @@ def chk_bo76():
     body = _block_body(text, "D.BO.7.5")
     if body is None:
         return False, "D.BO.7.5 missing"
-    for want in [r"\rho_{D^+} := \frac{\Lambda}{\kappa^2}",
+    for want in [r"\rho_{D^+} := \frac{\varTheta}{\kappa^2}",
                  r"\rho_{D^-} := \langle \rho_{D^-} \rangle_\Gamma \mathfrak{h}_0^{-4}",
                  r"\rho_{\mathrm{vac}} := \rho_{D^+} + \rho_{D^-}",
                  r"w_{\mathrm{vac}} := \frac{p_{\mathrm{vac}}}{\rho_{\mathrm{vac}}}"]:
@@ -1138,7 +1138,7 @@ def chk_bo76():
         return False, "the sealed density is not of dimension +2"
     if (dim_Lam - dim_kap2) != (0 - 4 * dim_L):
         return False, "the two densities do not share a dimension"
-    return True, ("rho_vac = Lambda/kappa^2 + <rho_D-> h0^-4, both of dimension +2; "
+    return True, ("rho_vac = Theta/kappa^2 + <rho_D-> h0^-4, both of dimension +2; "
                   "x_D+ + x_D- = 1, w_vac = -x_D+ = -1 + x_D- in [-1, 0); the seal "
                   "zeroes the sealed share and reads w = -1, equipartition reads "
                   "-1/2, and the two limits are the two poles' own values")
@@ -1586,14 +1586,14 @@ check("T.BO.9.3 [the vertices are a conjugation, not a sum]", chk_bo9_conjugatio
 # ---------- T.BO.9.4: the dimension ledger ---------------------------------
 def chk_bo9_dimensions():
     """T.BO.9.4: everything in the force matrix is dimensionless, and the mass read's
-    h0^-2 is what makes it a curvature. Lambda I cannot be dimensionless, so the pole
-    carries Lambda h0^2 = Lambda_*^(0); the ambient aspect is exempt from the force
+    h0^-2 is what makes it a curvature. Theta I cannot be dimensionless, so the pole
+    carries Theta h0^2 = Theta_*^(0); the ambient aspect is exempt from the force
     involution (D+ not in D_yn), so only dimension (0) and sign are fixed. The D+
-    read is a field: Lambda_*(x) = Omega(x)^2 Lambda_*^(0) -- no universal value;
+    read is a field: Theta_*(x) = Omega(x)^2 Theta_*^(0) -- no universal value;
     empty space reads the vacuum value, energy changes the read. Magnitude free.
     """
     h0 = sp.Rational(-1, 2)          # [h0]
-    Lam = sp.Rational(1)             # [Lambda]
+    Lam = sp.Rational(1)             # [Theta]
     kap2 = sp.Rational(-1)           # [kappa^2]
     # [F_(mu nu)] from a dimensionless EM action
     Fdim = sp.solve(sp.Eq(4 * h0 + 2 * sp.Symbol('f'), 0), sp.Symbol('f'))[0]
@@ -1606,24 +1606,24 @@ def chk_bo9_dimensions():
         return False, "the read does not carry the dimension of the Einstein tensor"
     # the pole as written is not dimensionless; the bridged one is
     if Lam == 0:
-        return False, "Lambda I is already dimensionless, so the ledger is empty"
+        return False, "Theta I is already dimensionless, so the ledger is empty"
     Lam_star = Lam + 2 * h0
     if Lam_star != 0:
-        return False, f"[Lambda h0^2] is {Lam_star}, not 0"
+        return False, f"[Theta h0^2] is {Lam_star}, not 0"
     # the ambient aspect is not an involution block: no unit-magnitude forcing.
-    # [Lambda h0^2] = 0; D+ not in D_yn (T.BO.0.9) exempts it from F_A^2 = I.
-    rho_dp = Lam - kap2                # [Lambda/kappa^2]
+    # [Theta h0^2] = 0; D+ not in D_yn (T.BO.0.9) exempts it from F_A^2 = I.
+    rho_dp = Lam - kap2                # [Theta/kappa^2]
     rho_dm = -4 * h0                  # [h0^-4]
     if not (rho_dp == rho_dm == 2):
         return False, f"the two densities are {rho_dp} and {rho_dm}, not +2"
     # the sign: Lambda > 0 because the vacuum density is positive; magnitude free
     if not (abs(kap2) > 0):
-        return False, "kappa^2 is not nonzero, so the sign of Lambda is not fixed"
+        return False, "kappa^2 is not nonzero, so the sign of Theta is not fixed"
     return True, ("[F_mu nu] = +1 and [A_mu] = +1/2 from a dimensionless EM action; the "
                   "force matrix is dimensionless and the read carries +1 = [G_mu nu]; "
-                  "Lambda I is bridged by the vacuum value Lambda_*^(0) = Lambda h0^2 "
+                  "Theta I is bridged by the vacuum value Theta_*^(0) = Theta h0^2 "
                   "(dimension 0); the ambient aspect is exempt from the force involution "
-                  "(D+ not in D_yn), so the field Lambda_*(x) = Omega(x)^2 Lambda_*^(0) "
+                  "(D+ not in D_yn), so the field Theta_*(x) = Omega(x)^2 Theta_*^(0) "
                   "is a read whose sign alone is fixed by rho > 0 and whose vacuum "
                   "magnitude is calibration data; both pole densities land on +2 = [T_mu nu]")
 
@@ -1633,13 +1633,13 @@ check("T.BO.9.4 [the dimension ledger of the two poles]", chk_bo9_dimensions,
 
 # ---------- T.BO.9.5: the (D+,D-) corner carries the ambient datum ----------
 def chk_bo95():
-    # dimensions: [Lambda] = +1, [h0] = -1/2  =>  [Lambda_*] = 0
+    # dimensions: [Theta] = +1, [h0] = -1/2  =>  [Theta_*] = 0
     if 1 + 2*sp.Rational(-1, 2) != 0:
-        return False, "[Lambda_*] != 0"
-    # the magnitude is free: Lambda_* real positive, not pinned to +-1
+        return False, "[Theta_*] != 0"
+    # the magnitude is free: Theta_* real positive, not pinned to +-1
     ls = sp.Symbol("ls", positive=True)
     if sp.simplify(ls**2 - 1) == 0:
-        return False, "Lambda_* is forced to a unit -- the ambient datum must stay free"
+        return False, "Theta_* is forced to a unit -- the ambient datum must stay free"
     # the corner is a vertex entry, not part of the dynamical F: a 2x2 block
     # [[F_{D+}, c], [c, F_{D-}]] with F_{D+}=ls, F_{D-}=-1 squares to I only when
     # c=0 and ls^2=1; with the ambient free, the corner is O(|V|^2), never part of F
@@ -1662,7 +1662,7 @@ def chk_bo95():
         expect = np.array([[3.0 + c*c, c], [c, c*c]])
         if not np.allclose(M @ M - np.eye(2), expect):
             return False, f"defect != O(|V|^2) at c={c}"
-    return True, "corner = Lambda_*(x) = Omega(x)^2 Lambda_*^(0) (dimensionless field, positive, vacuum magnitude free); F_full^2 = I holds only for the diagonal dynamical F, corner is O(|V|^2)"
+    return True, "corner = Theta_*(x) = Omega(x)^2 Theta_*^(0) (dimensionless field, positive, vacuum magnitude free); F_full^2 = I holds only for the diagonal dynamical F, corner is O(|V|^2)"
 check("T.BO.9.5 [the corner entry]", chk_bo95, blocks=['T.BO.9.5'])
 
 # ---------- h/h0 repair: the tick field, the physical boundary area, the conventions ----
@@ -1777,7 +1777,7 @@ def chk_bo61_inline():
     return True, ("the unitary rotation is the exact involution on the force content; "
                   "the vertex sum is its first-order generator form with V + V+ = theta[K,F] "
                   "and the mismatch term stated; F_circ^2 = Pi on K_A ominus K^(D+), the "
-                  "ambient D+ block carries the field Lambda_*(x) = Omega(x)^2 Lambda_*^(0) "
+                  "ambient D+ block carries the field Theta_*(x) = Omega(x)^2 Theta_*^(0) "
                   "free of any unit forcing")
 check("D.BO.6.1 [inline resolution of the square identity]", chk_bo61_inline,
       blocks=['D.BO.6.1', 'T.BO.9.3'])

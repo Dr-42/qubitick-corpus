@@ -352,7 +352,7 @@ A site's degree stays within the capacity exactly while it is at most three, the
 
 **D.QB.1.1** $g_{\mu\nu},\Upsilon,\mathfrak{h},\mathfrak{h}_0$ — **Emergent Metric** · Phys.
 
-The eight model parameters $h_0, g, g', c_W, \Lambda, \varkappa, \beta, \alpha_\Omega$ are declared in the type, and a pair's two sector components supply the volume and the shape from which the lapse, the shift and the spatial metric are read off. The tick scale is the informational distance across one step, a field $\mathfrak{h}(e) := \Omega(e)\,\mathfrak{h}_0$ whose calibration value $\mathfrak{h}_0$ at $\Omega = 1$ — where informational and metric distance agree — fixes Newton's constant, which remains constant and never varies; dimension is carried by that length with $c$, $\hbar$ and $k_B$ at one, the lapse and its logarithm being dimensionless; $\Upsilon$ is the logarithm of the lapse.
+The eight model parameters $h_0, g, g', c_W, \varTheta, \varkappa, \beta, \alpha_\Omega$ are declared in the type, and a pair's two sector components supply the volume and the shape from which the lapse, the shift and the spatial metric are read off. The tick scale is the informational distance across one step, a field $\mathfrak{h}(e) := \Omega(e)\,\mathfrak{h}_0$ whose calibration value $\mathfrak{h}_0$ at $\Omega = 1$ — where informational and metric distance agree — fixes Newton's constant, which remains constant and never varies; dimension is carried by that length with $c$, $\hbar$ and $k_B$ at one, the lapse and its logarithm being dimensionless; $\Upsilon$ is the logarithm of the lapse.
 
 **D.QB.1.2** $\delta h,J^\pm,\mathfrak{C}(\mathcal{R})$ — **Chains** · Phys.
 
@@ -368,7 +368,7 @@ A vertex carries a flux, the difference of its outgoing and incoming signs, and 
 
 **D.QB.1.5** $\mathbf{F},\mathcal{K}_n,\mathcal{P}_M^{(n)}$ — **Field Content** · Phys.
 
-The nine interfaces are assembled into four signed sectors together with a vacuum part, and $\mathbf{F}$ bundles them; the projectors select the part available at each degree. The locked-pole ambient field reads the lapse squared times the vacuum value: at a point the read is $\Omega(x)^2\Lambda_\star^{(0)}$, where the conformal factor is the lapse of the phase identity, one object shared with the gravitational read (T.HD.14.4, T.HD.14.7).
+The nine interfaces are assembled into four signed sectors together with a vacuum part, and $\mathbf{F}$ bundles them; the projectors select the part available at each degree. The locked-pole ambient field reads the lapse squared times the vacuum value: at a point the read is $\Omega(x)^2\varTheta_\star^{(0)}$, where the conformal factor is the lapse of the phase identity, one object shared with the gravitational read (T.HD.14.4, T.HD.14.7).
 
 **D.QB.1.6** $w,Z,\mathfrak{U}_\star$ — **Weights and Poles** · Phys.
 
@@ -812,15 +812,15 @@ Take the force matrix to be unitary and Hermitian. Then it is a conjugation of t
 
 ---
 
-**T.BO.9.4** $F_\star,\Lambda_\star,\rho_{D^+},\rho_{D^-}$ — **The Dimension Ledger Of The Two Poles** · Phys.
+**T.BO.9.4** $F_\star,\varTheta_\star,\rho_{D^+},\rho_{D^-}$ — **The Dimension Ledger Of The Two Poles** · Phys.
 
-Everything in the force matrix is dimensionless, and the mass read's $h_0^{-2}$ is what turns it into a curvature: $\mathbf{F}_{\mathrm{full}}$ has dimension zero, and the read carries $+1$, the dimension of $G_{\mu\nu}$. The sealed block already satisfies this, being a sign. The vacuum pole does not, as written: $\Lambda$ has dimension $+1$, so $\Lambda\mathbb{I}$ cannot sit in a dimensionless matrix. The bridge is the vacuum value $\Lambda_\star^{(0)} = \Lambda h_0^2$, dimensionless — and the ambient aspect is exempt from the force involution: $\mathrm{D}^+$ is not a dynamical sector ($\mathrm{D}^+ \notin \mathfrak{D}_{\mathrm{yn}}$), so the field is never pinned to $\pm 1$ by the algebra. The $\mathrm{D}^+$ read is a field, $\Lambda_\star(x) = \Omega(x)^2 \Lambda_\star^{(0)}$: no universal value — empty space reads the vacuum value, and the presence of energy changes the read through the lapse. Positivity of the vacuum density fixes only the sign of the vacuum value, $\Lambda_\star^{(0)} > 0$; its magnitude is calibration data — $\Lambda$ is a free model parameter whose value is issued by calibration, not derived (the ambient term is not locked; the calibrated vacuum read is what the Calibration step supplies). Both densities land on $+2$, the dimension of the stress tensor, one from $\Lambda/\kappa^2$ and one from the sealed count times $h_0^{-4}$.
+Everything in the force matrix is dimensionless, and the mass read's $h_0^{-2}$ is what turns it into a curvature: $\mathbf{F}_{\mathrm{full}}$ has dimension zero, and the read carries $+1$, the dimension of $G_{\mu\nu}$. The sealed block already satisfies this, being a sign. The vacuum pole does not, as written: $\varTheta$ has dimension $+1$, so $\varTheta\mathbb{I}$ cannot sit in a dimensionless matrix. The bridge is the vacuum value $\varTheta_\star^{(0)} = \varTheta h_0^2$, dimensionless — and the ambient aspect is exempt from the force involution: $\mathrm{D}^+$ is not a dynamical sector ($\mathrm{D}^+ \notin \mathfrak{D}_{\mathrm{yn}}$), so the field is never pinned to $\pm 1$ by the algebra. The $\mathrm{D}^+$ read is a field, $\varTheta_\star(x) = \Omega(x)^2 \varTheta_\star^{(0)}$: no universal value — empty space reads the vacuum value, and the presence of energy changes the read through the lapse. Positivity of the vacuum density fixes only the sign of the vacuum value, $\varTheta_\star^{(0)} > 0$; its magnitude is calibration data — $\varTheta$ is a free model parameter whose value is issued by calibration, not derived (the ambient term is not locked; the calibrated vacuum read is what the Calibration step supplies). Both densities land on $+2$, the dimension of the stress tensor, one from $\varTheta/\kappa^2$ and one from the sealed count times $h_0^{-4}$.
 
 ---
 
-**T.BO.9.5** $\Lambda_\star$ — **The Corner Entry Is The Ambient Datum** · Phys.
+**T.BO.9.5** $\varTheta_\star$ — **The Corner Entry Is The Ambient Datum** · Phys.
 
-The $(\mathrm{D}^+,\mathrm{D}^-)$ corner of $\mathbf{F}_{\mathrm{full}}$ is $v_{D^-}(\mathrm{D}^+)=\Lambda_\star(x)$: the dimensionless ambient field, positive by the vacuum density, with vacuum value $\Lambda_\star^{(0)}$ whose magnitude is calibration data — the ambient coupling is not a derived unit. It is a vertex entry rather than part of the dynamical $\mathbf{F}$: $\mathrm{D}^+ \notin \mathfrak{D}_{\mathrm{yn}}$, so no involution pins the field to $\pm 1$; only $\Lambda_\star^{(0)} > 0$ and the field law $\Lambda_\star(x) = \Omega(x)^2\Lambda_\star^{(0)}$ hold as algebra, and the corner contributes the $O(\|\mathbf{V}\|^2)$ defect of $\mathbf{F}_{\mathrm{full}}=\mathsf{U}\mathbf{F}\mathsf{U}^\dagger$ (at the unit value $\Lambda_\star=1$ that defect is $c^2$ on both diagonal slots).
+The $(\mathrm{D}^+,\mathrm{D}^-)$ corner of $\mathbf{F}_{\mathrm{full}}$ is $v_{D^-}(\mathrm{D}^+)=\varTheta_\star(x)$: the dimensionless ambient field, positive by the vacuum density, with vacuum value $\varTheta_\star^{(0)}$ whose magnitude is calibration data — the ambient coupling is not a derived unit. It is a vertex entry rather than part of the dynamical $\mathbf{F}$: $\mathrm{D}^+ \notin \mathfrak{D}_{\mathrm{yn}}$, so no involution pins the field to $\pm 1$; only $\varTheta_\star^{(0)} > 0$ and the field law $\varTheta_\star(x) = \Omega(x)^2\varTheta_\star^{(0)}$ hold as algebra, and the corner contributes the $O(\|\mathbf{V}\|^2)$ defect of $\mathbf{F}_{\mathrm{full}}=\mathsf{U}\mathbf{F}\mathsf{U}^\dagger$ (at the unit value $\varTheta_\star=1$ that defect is $c^2$ on both diagonal slots).
 
 **D.FR.0.1** $\gamma(o,\Sigma),I_{o\leftarrow\Sigma},\mathcal{F},\mathcal{F}_\rho,N_{\perp},A_{\perp,\mathrm{phys}}$ — **Observation Path** · Phys.
 
@@ -1478,7 +1478,7 @@ The mass is the logarithm of two over the fundamental length times the sum of th
 
 The interior energy six is the sum of the two transition ranks, and the crystal interior energy is fixed by the one-over-a-hundred-and-forty-four equalities. The qubit count sixteen is the two to the four vertices of the box, the square of four, the real dimension of the Hermitian pair algebra, the eight epsilon counting and the dimension of the first rung — and two to the power $n$ equals $n$ squared at $n=4$ uniquely for $n\ge3$.
 
-**T.HD.14.7** $\Lambda_\star,\Omega,\varepsilon_q,\Lambda_\star^{(0)}$ — **The Ambient Read Is the Lapse Squared** · Math.
+**T.HD.14.7** $\varTheta_\star,\Omega,\varepsilon_q,\varTheta_\star^{(0)}$ — **The Ambient Read Is the Lapse Squared** · Math.
 
 The ambient field of the locked pole reads the lapse squared: the ambient value is the vacuum value times one minus four times the sector coupling. Where the coupling vanishes the lapse is one and the read is exactly the vacuum value; where energy is present the coupling is positive and the read drops, bounded below by zero and above by the vacuum value. The field law's conformal factor is the lapse of the phase identity — one object, one read.
 
@@ -1689,7 +1689,7 @@ The shell's net charge is the lag of the exterior potential, and the horizon are
 
 A chain's total edge flux is half of its end-to-end difference and so is the negative of its charge: exactly half of the chains of a given length are neutral, and of those all but the two uniform ones do carry flux. The set of chains of length up to a bound has an exponential count of its own and a linear count once boundary identification is imposed, while the shell's exterior potential and horizon area follow from the critical radius and the floor step, the radius always exceeding the step.
 
-**T.AT.8.2** $\Lambda_c,\mathrm{Rot},\mathrm{Aut}$ — **Atom Symmetry** · Phys.
+**T.AT.8.2** $\varTheta_c,\mathrm{Rot},\mathrm{Aut}$ — **Atom Symmetry** · Phys.
 
 The Cauchy-Schwarz bound on the step lengths holds with equality exactly when all steps are equal, and a uniform shell fixes the displacement through the mass matrix. Every sphere's rotation group has order twice its edge count and its automorphism group twice that again, with the edge's rotation stabiliser trivial and its automorphism stabiliser two — the nontrivial automorphism reversing orientation and fixing a plane.
 

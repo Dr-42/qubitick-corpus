@@ -280,7 +280,7 @@
 ## Family 5 — Audit Ledgers (`FT.81`, `FT.83`, `FT.84`, `FT.114`, `FT.120`)
 
 ### FT.81 — Particle-content census (Pass A; `[EXT]` comparison)
-* **24-entry scorecard:** $10$ **PRESENT** (gluons $8$, $W^\pm$, $Z$, photon, confinement/singlet, $\theta_W/e$ relations, $G_N$, spin ladder, fermion/boson content, $D^\pm$), $6$ **PARTIAL** (Higgs doublet, quark triplet, lepton doublet, charged-lepton singlet, observable charge, EW VEV), $8$ **ABSENT** (neutrino, generations/flavour, CKM/PMNS/CP phase, Yukawa sector, chirality/Weyl, gauge anomalies, $\Lambda_{\mathrm{QCD}}$, spin-statistics).
+* **24-entry scorecard:** $10$ **PRESENT** (gluons $8$, $W^\pm$, $Z$, photon, confinement/singlet, $\theta_W/e$ relations, $G_N$, spin ladder, fermion/boson content, $D^\pm$), $6$ **PARTIAL** (Higgs doublet, quark triplet, lepton doublet, charged-lepton singlet, observable charge, EW VEV), $8$ **ABSENT** (neutrino, generations/flavour, CKM/PMNS/CP phase, Yukawa sector, chirality/Weyl, gauge anomalies, $\varTheta_{\mathrm{QCD}}$, spin-statistics).
   * Completeness: $13/24$ ($0.541\overline{6}$); gauge species $4/4$; fermion sector $3/16$ ($0.1875$).
 * **Charge projection:** `[EXT]` SM quark charges $\{0,\pm\tfrac{1}{3},\pm\tfrac{2}{3},\pm 1\}$ project under `CT3.17`/`D3.9` singlets to mesons $\{-1,0,+1\}$ (exact match to `EM.9`) and baryons $\{-1,0,1,2\}$.
 * **Frozen Parts 1–2 scan:** $0$ hits for Yukawa, neutrino, Weyl, CKM, PMNS, left/right-handed, $\gamma_5$, flavour, black hole, spin-statistics, $P_L,P_R$.
@@ -295,7 +295,7 @@
 | $3$ | $+\text{strong}$ ($\dim\mathcal{K}_3=25$, $N_{\mathrm{col}}=3$, $N_{\mathrm{gluon}}=8$, confinement) | Derived `[CT3.13, CT3.20, CT3.22]` |
 | $\ge 4$ | $D^-$ absorption $O(n)=2^{n+1}-16$, $w=0$ dust, no gauge structure | Derived no-go `[CT0.11, CT4.1–CT4.5]` |
 
-* **Parameter census:** the model declares $8$ internal configuration parameters $(g,g',h_0,c_W,\Lambda,\varkappa,\beta,\alpha_\Omega)$ ($6$ dependent) and one dimensionful scale $\mathfrak{h}$, versus `[EXT]` SM's $19$ parameters ($13$ flavour alone).
+* **Parameter census:** the model declares $8$ internal configuration parameters $(g,g',h_0,c_W,\varTheta,\varkappa,\beta,\alpha_\Omega)$ ($6$ dependent) and one dimensionful scale $\mathfrak{h}$, versus `[EXT]` SM's $19$ parameters ($13$ flavour alone).
 
 ### FT.84 — Deficit table and two-ceiling synthesis (Pass D)
 
@@ -307,7 +307,7 @@
 | $4$ | CKM/PMNS mixing, CP phase | No read | (iii) open (needs $1,3$) |
 | $5$ | Gauge-anomaly structure | Not poseable | (ii) blocked by $1$ |
 | $6$ | Neutrino species / mass / mixing | No read | (iii) open (needs $1,3$) |
-| $7$ | $\Lambda_{\mathrm{QCD}}$ / second scale | No read | (ii) no-go `[P1, P5]` |
+| $7$ | $\varTheta_{\mathrm{QCD}}$ / second scale | No read | (ii) no-go `[P1, P5]` |
 | $8$ | Higgs as $4$ real dof | $\dim F_H=1$ | (ii) no-go `[CT0.12]` |
 | $9$ | Fractional confined charges | Ternary read | (ii) partial no-go `[EM.9, CT3.22]` |
 | $10$ | $|q|=2$ observable states | Single-chain read | (iii) open |
