@@ -1380,6 +1380,12 @@ The mass ordering turns over where the product of site count, screening factor a
 
 ---
 
+**T.HD.9.11** $m_{\mathrm{pole}},\mu_{\mathrm{rest}}^{\mathrm{ref}},v^r,v^\theta,L_z,\Phi_{\mathrm{N}},m_{|\mathbb{C}|},E$ — **The Window is a Rest Read** · Phys.
+
+Both window masses are pure register counts: the pole side is the logarithm of 1280 over the tick, the lepton-and-proton side adds only the multiplicity logarithms and the electroweak path energy. Neither sees a velocity, an angular momentum, or a potential anywhere in its defining expression, so every kinematic partial derivative vanishes identically. The metric decomposition of T.BO.7.2 therefore has nothing to strip: at the rest locus its three brackets vanish and the energy is exactly the |C|-quantum, and at unit interaction six the pole read equals the rest reference at zero charge. The ratio fixed by epsilon is thus already a rest-mass ratio.
+
+---
+
 **T.HD.10.1** $\rho_{\mathrm{B}},J_Q^\nu,W_3$ — **Mass Dimension** · Phys.
 
 The tick scale carries dimension minus one half while the density is dimensionless, and the electromagnetic field and current then take the dimensions their own equation forces, the potential times the current being a half. The trinomial cube rewrites as a shifted sixth power, so the charge weight is the binomial row and the weights sum to sixty-four.

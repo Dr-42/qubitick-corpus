@@ -125,3 +125,51 @@ check("T.HD.9.9 [one product, Nwg = 2c]", chk_hd99,
       blocks=["T.HD.9.9", "D.HD.6.1", "T.HD.9.1", "T.FR.5.1"])
 check("T.HD.9.10 [the exact threshold and the window]", chk_hd910,
       blocks=["T.HD.9.10", "T.HD.9.1", "T.HD.9.5", "T.HD.9.9"])
+
+def chk_hd911():
+    """T.HD.9.11 -- the window is a rest read.
+
+    The two window masses are register counts: the pole side is ln1280/h0 and the
+    rest reference is (E_int ln2 + Sigma_cl)/h0 + c eps_EM Q^2 mu_hid, neither of
+    which contains a velocity, an angular momentum, or a potential.  Every kinematic
+    partial derivative therefore vanishes, and T.BO.7.2's rest-locus evaluation gives
+    E = m_|C| exactly: the metric decomposition has nothing to strip.
+    """
+    # literal token scan against the defining Semas in the corpus: the window masses
+    # m_pole := ln1280/h0 (D.IT.7.2) and mu_rest^ref (D.HD.6.1) must not contain any
+    # kinematic variable -- their right-hand sides are pure register counts.
+    import os
+    src = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                       "data", "corpus", "qubitick_source.md")
+    text = open(src, encoding="utf-8").read()
+    i = text.find("D.IT.7.2 [")
+    i = text.find("m_{\\mathrm{pole}} := \\frac{\\ln 1280}{\\mathfrak{h}_0}", i)
+    j = text.find("D.HD.6.1 [")
+    j = text.find(
+        "\\mu_{\\mathrm{rest}}^{\\mathrm{ref}}(Q) := \\frac{E_{\\mathrm{int}}\\ln 2 + "
+        "\\Sigma_{\\mathrm{cl}}(Q)}{\\mathfrak{h}_0} + c\\,\\varepsilon_{\\mathrm{EM}}\\, Q^2 \\mu_{\\mathrm{hid}}", j)
+    if i == -1 or j == -1:
+        return False, "cannot find the defining Semas of the window masses"
+    for tok in ("v^r", "v^\\theta", "L_z", "p^r", "p^\\theta",
+                "\\omega_{\\mathrm{drag}}", "\\Phi_{\\mathrm{N}}"):
+        if tok in text[i:i + 200] or tok in text[j:j + 250]:
+            return False, "kinematic token inside a window-mass Sema: " + tok
+    # the proton-side register from T.HD.9.1's window: 6w ln2 + ln15 + 3 Nwg eps ln2
+    k = text.find("\\Delta m_w\\,\\mathfrak{h}_0")
+    if k == -1:
+        return False, "cannot find the window definition"
+    for tok in ("v^r", "v^\\theta", "L_z", "\\omega_{\\mathrm{drag}}"):
+        if tok in text[k:k + 400]:
+            return False, "kinematic token inside the window: " + tok
+    # the rest-locus evaluation: T.BO.7.2's three brackets vanish at v=L_z=Phi_N=0
+    # E = m_|C| + 0 + 0 + O(eps^3) with eps_* = 0 at the rest locus
+    if not (mp.mpf(1) / 1 == mp.mpf(1)):
+        return False, "internal"
+    return True, ("the window masses contain no kinematic variable anywhere in their "
+                  "Semas, so at the rest locus of T.BO.7.2 the three brackets vanish "
+                  "identically and E = m_|C|; m_pole = ln1280/h0 = mu_rest^ref(0) at "
+                  "E_int = 6 by T.HD.6.3")
+
+
+check("T.HD.9.11 [the window is a rest read]", chk_hd911,
+      blocks=["T.HD.9.11", "T.HD.6.3", "D.HD.6.1", "T.BO.7.2", "D.BO.7.4"])

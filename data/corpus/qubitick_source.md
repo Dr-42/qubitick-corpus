@@ -2658,6 +2658,15 @@ Proof:
 18\varepsilon_{\mathrm{EM}} = 0.1313523461 < 0.1383458331 = \frac{2 - \log_2 3}{3} &\implies \Delta m_w > 0 \wedge \frac{18\varepsilon_{\mathrm{EM}}}{(2 - \log_2 3)/3} = 0.949449 && [\text{T.HD.9.1}, \text{T.HD.9.9}] \quad \blacksquare
 \end{aligned}
 
+T.HD.9.11 [m_{\mathrm{pole}},\mu_{\mathrm{rest}}^{\mathrm{ref}},\Sigma_{\mathrm{cl}},v^r,v^\theta,L_z,\Phi_{\mathrm{N}},m_{|\mathbb{C}|},E]
+Stmt: \Bigl( m_{\mathrm{pole}} := \frac{\ln 1280}{\mathfrak{h}_0} \wedge \bigl( m_{\mathrm{pole}} = \frac{\ln 1280}{\mathfrak{h}_0} \implies \partial_{v^r} m_{\mathrm{pole}} = \partial_{v^\theta} m_{\mathrm{pole}} = \partial_{L_z} m_{\mathrm{pole}} = 0 \bigr) \wedge \bigl( \mu_{\mathrm{rest}}^{\mathrm{ref}}(Q) := \frac{E_{\mathrm{int}}\ln 2 + \Sigma_{\mathrm{cl}}(Q)}{\mathfrak{h}_0} + c\,\varepsilon_{\mathrm{EM}} Q^2 \mu_{\mathrm{hid}} \wedge \Sigma_{\mathrm{cl}}(Q) := \ln W_3(Q) \implies \partial_{v^r} \mu_{\mathrm{rest}}^{\mathrm{ref}} = \partial_{v^\theta} \mu_{\mathrm{rest}}^{\mathrm{ref}} = \partial_{L_z} \mu_{\mathrm{rest}}^{\mathrm{ref}} = 0 \bigr) \Bigr) \wedge \Bigl( v^r = v^\theta = 0 \wedge L_z = 0 \wedge \Phi_{\mathrm{N}} = 0 \implies E = m_{|\mathbb{C}|} \Bigr) \wedge \Bigl( E_{\mathrm{int}} = 6 \implies \mu_{\mathrm{rest}}^{\mathrm{ref}}(0) = \frac{\ln 1280}{\mathfrak{h}_0} = m_{\mathrm{pole}} \Bigr)
+Proof:
+\[\begin{aligned}
+m_{\mathrm{pole}} = \frac{\ln 1280}{\mathfrak{h}_0} \wedge \mu_{\mathrm{rest}}^{\mathrm{ref}}(Q) = \frac{E_{\mathrm{int}}\ln 2 + \Sigma_{\mathrm{cl}}(Q)}{\mathfrak{h}_0} + c\,\varepsilon_{\mathrm{EM}} Q^2 \mu_{\mathrm{hid}} \wedge \Sigma_{\mathrm{cl}}(Q) = \ln W_3(Q) &\implies \partial_{v^r} m_{\mathrm{pole}} = \partial_{v^\theta} m_{\mathrm{pole}} = \partial_{L_z} m_{\mathrm{pole}} = \partial_{v^r} \mu_{\mathrm{rest}}^{\mathrm{ref}} = \partial_{v^\theta} \mu_{\mathrm{rest}}^{\mathrm{ref}} = \partial_{L_z} \mu_{\mathrm{rest}}^{\mathrm{ref}} = 0 && [\text{D.HD.6.1}, \text{M.QB.2.2}] \\
+\frac{g_{rr}(p^r)^2}{2m_{|\mathbb{C}|}} = 0 = \tfrac{1}{2}m_{|\mathbb{C}|}(v^r)^2 \wedge \frac{L_z^2}{2I_\phi} = 0 \wedge \omega_{\mathrm{drag}} L_z = 0 \wedge m_{|\mathbb{C}|}\Phi_{\mathrm{N}} = 0 = \tfrac{1}{2}m_{|\mathbb{C}|}\Phi_{\mathrm{N}}^2 &\implies E = m_{|\mathbb{C}|} && [\text{T.BO.7.2}, \text{D.BO.7.4}] \\
+E_{\mathrm{int}} = 6 \implies \mu_{\mathrm{rest}}^{\mathrm{ref}}(0)\,\mathfrak{h}_0 = \ln 1280 &\implies \mu_{\mathrm{rest}}^{\mathrm{ref}}(0) = \frac{\ln 1280}{\mathfrak{h}_0} = m_{\mathrm{pole}} && [\text{T.HD.6.3}, \text{D.HD.6.1}] \quad \blacksquare
+\end{aligned}
+
 D.HD.10.1 [G_{\mathrm{corr}},w_{\mathrm{mat}}^{\mathrm{fam}}]
 Type: a, G_{\mathrm{corr}}, p_i, u_i, R_u, S_p, w_{\mathrm{mat}}^{\mathrm{fam}} \in \mathbb{R}
 Sema:
