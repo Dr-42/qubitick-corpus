@@ -16,12 +16,12 @@ blocks (the §26 leak scan over all fields returns zero for every anchor below).
 
 Each row names the anchor, the symbol the corpus declares in its place, the blocks that consume it, and the exact
 way the value enters. In every case the corpus carries the *symbol* and the structural relation; the *number* is
-supplied by the external analysis scripts (`work/particle/`, `scratch/`).
+supplied by the external analysis scripts (`tmp/particle/`, `/home/dsh/genspace/scratch/`).
 
 | anchor | value | corpus slot | consumer blocks | how the value enters |
 |---|---|---|---|---|
-| nucleon mass | `m_n = 939.56542 MeV` | `\mathfrak{h}`, `m_{\mathrm{pole}}` | `T.HD.9.11`, `D.IT.7.1`, `D.IT.7.2` | fixes the tick unit through the pole read `m_{\mathrm{pole}} := \ln 1280/\mathfrak{h}`; `D.IT.7.1`'s coefficients `a_v, a_a, a_s, \varrho_{\mathrm{nuc}}` are all `1/\mathfrak{h}`, and the nuclear chain `D.IT.7.2` is scaled by `m_{\mathrm{pole}}` |
-| electron mass | `m_e = 0.51099895 MeV` | `\lambda(\mathrm{ch})` (family scale) | `T.HD.16.5`, `T.HD.16.6` | sets the charged-lepton scale in `m_i^{(\mathrm{ch})} = \lambda(\mathrm{ch})\, z_i^{(\mathrm{ch})}`; the ratios `z` are corpus-native, the overall scale is external |
+| nucleon mass | `m_n = 939.56542 MeV` | `\mathfrak{h}`, `m_{\mathrm{pole}}` | `T.HD.9.11`, `D.IT.7.1`, `D.IT.7.2` | fixes the tick unit through the pole read `m_{\mathrm{pole}} := \ln 1280/\mathfrak{h}`; `D.IT.7.1`'s coefficients are `a_v = \ln 2/(6\mathfrak{h})`, `a_a = 1/(6\mathfrak{h})`, `a_s = a_v(1 + 1/26)`, `\varrho_{\mathrm{nuc}} = (26/45)\,\mathfrak{h}/\ln 2` (and `a_c = 3\varepsilon_{\mathrm{EM}}/(5\varrho_{\mathrm{nuc}})`), and the nuclear chain `D.IT.7.2` is scaled by `m_{\mathrm{pole}}` |
+| electron mass | `m_e = 0.51099895 MeV` | `\lambda(\mathrm{ch})` (family scale) | `T.HD.16.6` (ratios `z_i^{(\mathrm{ch})}` from `T.HD.16.5`) | sets the charged-lepton scale in `m_i^{(\mathrm{ch})} = \lambda(\mathrm{ch})\, z_i^{(\mathrm{ch})}` — the `\lambda` relation is stated in `T.HD.16.6`; `T.HD.16.5` carries `z_i^{(\mathrm{ch})} = (r_i(\delta_{\mathrm{ch}}))^2` alone — the ratios `z` are corpus-native, the overall scale is external |
 | fine-structure constant | `\alpha_{\mathrm{EM}} = 1/137.035999` | `\varepsilon_{\mathrm{EM}}` (declared `D.HD.5.1`) | `D.IT.7.1`, `T.HD.9.10` | the symmetry coefficient `a_c := 3\varepsilon_{\mathrm{EM}}/(5\varrho_{\mathrm{nuc}})`; the threshold comparison `\mathcal{N}w\mathsf{g}\,\varepsilon^{\mathrm{amb}}_q < (2-\log_2 3)/3` of `T.HD.9.10` |
 | coupling root | `\varepsilon^\star = 0.00742276184077532` | `\varepsilon_q^{\mathrm{amb}}` (declared `D.FR.8.5`), `\varepsilon_{\mathrm{EM}}` | `T.HD.9.10`, `T.HD.14.8`, `T.HD.14.9`, `T.FR.5.8` (family read) | the exact root of the corpus's own nucleon-window inequality; instantiates the ambient read that drives `\varpi_A = 1 - 4\varepsilon_q`, the local couplings `G(e)/G_N` and the recording tick `\mathfrak{h}(e)/\mathfrak{h}` |
 | vacuum ambient value | `\varTheta_\star^{(0)}` | `\varTheta_\star^{(0)}` (declared `D.QB.1.5`) | `T.HD.14.7` | free magnitude, calibration-owned; the field law `\varTheta_\star = (1 - 4\varepsilon_q)\,\varTheta_\star^{(0)}` and every relation built on it are homogeneous in the vacuum value |
@@ -34,9 +34,12 @@ scripts substitute the number. Two anchors are easy to confuse and are kept dist
   locus. Its numerical ratio to `\alpha` (≈ 1.0172) is an external observation of the calibration layer, not a
   corpus identity, and is recorded as such.
 
-The corpus theorems that consume anchors from this ledger are exactly: **`D.IT.7.1`** (nuclear chain
-coefficients), **`T.HD.9.10`** (the exact sign-flip threshold), and **`T.HD.14.7`–`T.HD.14.9`** (the ambient
-read, the local gravitational coupling, and the running tick). No other block reads a measured quantity.
+The blocks that consume anchors from this ledger, matching the table above, are: **`D.IT.7.1`** (nuclear chain
+coefficients), **`D.IT.7.2`** (the pole-scaled nuclear chain), **`T.HD.9.10`** (the exact sign-flip threshold),
+**`T.HD.9.11`** (the pole read `m_{\mathrm{pole}} := \ln 1280/\mathfrak{h}`), **`T.HD.14.7`–`T.HD.14.9`** (the
+ambient read, the local gravitational coupling, and the running tick), **`T.HD.16.5`–`T.HD.16.6`** (the
+charged-lepton family scale), and **`T.FR.5.8`** (the family anchor points). Every one of them carries only the
+declared symbol; the numeral is substituted externally.
 
 ---
 
@@ -48,13 +51,18 @@ read, the local gravitational coupling, and the running tick). No other block re
 `\theta_j(\delta_{\mathrm{ch}}) := (\pi/6 - \delta_{\mathrm{ch}}) + 2\pi j/3`,
 `\varepsilon_q^{(j)} := (1 - \cos\Theta_j)/4 \in [0, \tfrac12]`, the exact three-zone partition with edges
 `(2 \mp \sqrt2)/8`, and the binding `\varepsilon_q(\mathrm{Or}(j)) = \varepsilon_q^{(j)}`. T.FR.5.8 supplies
-the family anchor points and `T.HD.14.9` derives the sign structure `\varpi_A(\mathrm{Or}(0)) > 0`,
-`\varpi_A(\mathrm{Or}(1)) < 0`, `\varpi_A(\mathrm{Or}(2)) < 0`.
+the family anchor points and `T.HD.14.9` derives the sign structure at `\delta_\ell = 2/9`:
+`\varpi_A(\mathrm{Or}(0)) > 0`, `\varpi_A(\mathrm{Or}(1)) < 0`, `\varpi_A(\mathrm{Or}(2)) < 0` (the corpus statement
+is conditioned on `\delta_\ell = 2/9`).
 
 **Deferred.** The assignment `\mathrm{Or}(0,1,2) = (e, \mu, \tau)` is *declared*, not derived: no corpus block
-fixes it from the directed causal chain `J^+ \to W^+ \to Z \to W^- \to J^-` (`T.FR.6.4`). v2 must supply the
-orientation theorem — the directed chain's order inducing the index-to-generation map — and the `+2\pi/3` /
-`+4\pi/3` step signs with it. Until then the map is a declared convention, stated as such in `D.FR.8.4`.
+fixes it. The ordered rotation chain `J^+ \to W^+ \to Z \to W^- \to J^-` used in the probes is the causal
+reading, not a corpus row — it occurs nowhere in the 470 blocks, and `T.FR.6.4` contains no `W^\pm`/`Z` chain
+(its `W` is only a member of the set `\{G, W, H, \mathrm{D}^+, J^+, J^-\}`). The corpus's single oriented
+object is the `C_3` generator `U_{C_3}` of `T.FR.5.1` (`X_i \mapsto X_{(i \bmod 3) + 1}`), which never
+identifies its family indices `\{X_i\}` with either the rung index or the `\theta` index. v2 must supply the
+orientation theorem — the directed order inducing the index-to-generation map, and the `+2\pi/3` / `+4\pi/3`
+step signs with it. Until then the map is a declared convention, stated as such in `D.FR.8.4`.
 
 ### B2. Nuclear microscopic and smooth macroscopic ramp
 
@@ -65,10 +73,9 @@ orientation theorem — the directed chain's order inducing the index-to-generat
 
 **Deferred.** Three things remain:
 
-1. pinning the spin–orbit and Nilsson parameters `(\kappa_{\mathrm{SO}}, \mu_{\mathrm{Nil}})` from the corpus;
+1. pinning the *values* of the spin–orbit and Nilsson parameters `(\kappa_{\mathrm{SO}}, \mu_{\mathrm{Nil}})` — both are declared symbols in `D.IT.9.8` (the Nilsson term `H_{\mathrm{Nil}}`), but no corpus dynamics fixes their numbers;
 2. the light-`A` / staggering boundary of the pairing treatment;
-3. the smooth macroscopic ramp `\mathfrak{h}(A, Z)` underneath the **3.95 MeV** unfitted `M2`-def shell
-   baseline.
+3. the smooth macroscopic ramp `\mathfrak{h}(A, Z)` underneath the unfitted `M2`-def (Nilsson–Strutinsky + BCS) shell baseline of the §19–§21b ribbon record: the external scripts carry `M2_def`, and the principal records the baseline as **3.95 MeV** — that numeral is present in neither the corpus, the annotations, nor the scripts.
 
 v2 must derive the ramp rather than read it, and must show the shell baseline is a limit of it.
 
@@ -80,17 +87,22 @@ column split `(u_R, d_R, u_L, d_L)`; `T.IT.8.4` states that the quark cell weigh
 
 **Deferred.** No corpus operator produces the cross-generation flip
 `m_d > m_u \to m_c \gg m_s \to m_t \gg m_b`. The probespace quark ladder `(26/12,\; 20,\; 12\cdot 49,\;
-44,\; 8\cdot 17)` is an **un-derived lookup, not a corpus theorem**: of its steps only `C(6,3) = 20` and
-`44 = D_6` exist in the corpus, and `49`, `8\cdot 17`, and `26/12` appear nowhere in it. v2 must exhibit the
-operator whose eigenvalue ordering flips between generations.
+44,\; 8\cdot 17)` is an **un-derived lookup, not a corpus theorem**: of its steps only `C(6,3) = 20` exists in
+the corpus as a structural constant, and `44 = D_m(6)` (`D.IT.9.7` declares `D_m(m) := m^2 + m + 2`). The
+ladder numerals themselves — `26/12`, `12\cdot 49`, `8\cdot 17`, `136`, `588` — have zero occurrences in the
+470 blocks; the only literal `49` is the rational `47/49` at `data/corpus/qubitick_source.md:2529` (plus DOI
+digits), and no corpus block uses it as a step. v2 must exhibit the operator whose eigenvalue ordering flips
+between generations.
 
 ### B4. Exclusive hadronic decay rates
 
 **In v1.0 (exact).** The gross `10:6` symmetric/antisymmetric split gives `62.5\% : 37.5\%`, against the PDG
 `\tau` hadronic/leptonic split `64.79\% : 35.21\%`; `T.IT.0.2`'s exact `\delta_{\mathrm{sh}}(6) = 3/5 = 60\%`
 sits in the same family of fractions. `T.BO.4.1` proves the `\mathrm{D}^-` pole is admittance-locked
-(`1 - f_{\mathrm{adm}}(n, p) = 0`) for every vertex degree `n \le 3`, so the overflow channel contributes nothing
-at low degree.
+(`P_M^{(n)} F_{\mathrm{D}^-} P_M^{(n)} = 0`) for every vertex degree `n \le 3`; the equivalent zero-mass statement
+`1 - f_{\mathrm{adm}}(n, p) = \sum_{k=4}^{n} \binom{n}{k} p^k (1-p)^{n-k} = 0` for `n \le 3` follows from
+`D.BO.4.1`'s definition of `f_{\mathrm{adm}}` with `T.AT.7.2`, so the overflow channel contributes nothing at low
+degree.
 
 **Deferred.** The `10.82\%` single-pion branching fraction is **not** derived from geometry. The v1.0 fit that
 reaches it is the data-inverted decay law `\mathrm{BR} = \exp(-n/192)` with the integer `n = 427`
