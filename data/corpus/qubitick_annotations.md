@@ -1152,6 +1152,10 @@ Three rungs sit one third of a turn apart, the first offset from the edge step b
 
 The ambient phase charge is a field on the flavour locus, running from zero at the flat floor to a quarter at the dense-matter horizon, and the ambient lapse is the complement of four times it. At the flat end the lapse is one; as the quarter is approached the lapse tends to zero. The reality seat of the family sector takes this field as its value, and the ambient lapse is the lapse itself: \Omega^{\mathrm{amb}} = \Omega.
 
+**D.FR.8.6** $\sigma_{\mathrm{rot}},\rho_{\mathrm{rot}}$ — **The Family Read Is a Rotation** · Math.
+
+The rung index that the family read follows is the cyclic step one onward, an even permutation with a positive registration sign, so the identification of the Koide rung with the family index is a proper rotation of the family circle, carried through a quarter and back. The sign is declared here, not derived: the causal sense that makes creation precede dissolution, and thereby fixes which of the two orientations is the physical one, is still deferred to a later stage.
+
 **T.FR.8.4** $\theta_A,\varkappa_A,\varpi_A,\varrho_A$ — **The Alignment Order** · Math.
 
 On the flat side of the carrier a larger rank means a smaller angle, and over the admissible range the half-angle sine rises while the cosine falls. So rank orders the sectors: the phase is strictly decreasing in the rank and the real-axis projection strictly increasing, and the largest rank sits closest to the aligned ray.
@@ -1163,6 +1167,10 @@ The rank-one angle is four, and half of it over the qubit count is one eighth, t
 **T.FR.8.6** $\varrho_A,\theta_A,\varepsilon_q$ — **Integrality Is Isolated** · Math.
 
 The recovered rank is the four over the arc-cosine of the phase charge complement. At the isolated levels four over an integer at least two it recovers that integer exactly; at the rank-one charge the cosine folds and the recovery is $4/(2\pi-4)$, not an integer. So integral recovery is a set of isolated points, and a composite rank — a continuous object — lands on an integer only at the null rate; no integer is hunted where none is.
+
+**T.FR.8.7** $\theta_j,\Theta_j,\mathrm{Or},\delta_\ell$ — **Three Members, Three Zones** · Math.
+
+At the charged-lepton step two ninths, the proper rotation lands the three members in three distinct bands: the first below a quarter turn, the second beyond three quarters of a turn, and the third between them. It is a conditional consequence of the declared rotation, not an unconditional property of the regon; the perpendicular or reflective identification would trade the second and third members. Nothing here claims this zone pattern is unique.
 
 **D.FR.5.6** $\mathsf{w},\varphi_j,\mathfrak{r}_j,\hat Q_r,\mathfrak{C}^{\cos}_{1},\mathfrak{C}^{\cos}_{2},\sigma^{\mathrm{br}}_j,Q_r^{\mathrm{sb}},\Phi_{\mathrm{adm}},\mathsf{D}_{\mathrm{fam}},\mathsf{s}_j$ — **Spacing, Branch and the Admissible Arc** · Math.
 
@@ -1565,6 +1573,15 @@ Koide's two thirds is not an extra assumption here. The three channel weights ar
 **T.HD.16.6** $r_i,z_i^{(\mathrm{ch})},\delta_{\mathrm{ch}},m_i^{(\mathrm{ch})}$ — **One Shape Per Channel** · Phys.
 
 Each channel's three masses are one scale times the squares of the three radii at that channel's step, so the intra-channel ratios see the step alone and the scale cancels out of them. That is what the absence of a Yukawa coupling amounts to here: nothing per particle is free, and a channel is specified by two numbers, its scale and its step. Two channels with the same step would have the same shape, so the only thing that distinguishes the leptonic, quark and neutrino spectra is the step — and the Koide ratio is the same two thirds for all of them because it carries no scale at all.
+
+**D.HD.16.2** $\mathfrak{w}_{\mathrm{dec}},\Delta n_{\mathrm{dec}},n_{\mathrm{dec}}$ — **The Decay Weight** · Phys.
+
+An exclusive-channel decay is suppressed by the exponential of the crossing number per pair, weighted by one third of the neutrino step squared, and the weight lies in the open unit interval. The single register-native step across the hadronic and the leptonic locus is the qubit root times the interior action, sixteen times six, i.e. ninety-six; the geometry that counts the integer crossings themselves is not carried by this row.
+
+
+**T.HD.16.7** $\mathfrak{w}_{\mathrm{dec}},\Delta n_{\mathrm{dec}},\delta_\nu$ — **The Half-One Weight** · Phys.
+
+At the neutrino step one eighth, one nominal crossing weighs the pair, giving exactly one half in the exponent, so the decay weight is the inverse square root of Euler's number, about six tenths — a number the corpus derives with no free parameter, though the scale and the absolute rates that set its unit are deliberately left to measurement.
 
 ---
 

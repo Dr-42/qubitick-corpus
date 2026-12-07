@@ -55,8 +55,15 @@ the family anchor points and `T.HD.14.9` derives the sign structure at `\delta_\
 `\varpi_A(\mathrm{Or}(0)) > 0`, `\varpi_A(\mathrm{Or}(1)) < 0`, `\varpi_A(\mathrm{Or}(2)) < 0` (the corpus statement
 is conditioned on `\delta_\ell = 2/9`).
 
-**Deferred.** The assignment `\mathrm{Or}(0,1,2) = (e, \mu, \tau)` is *declared*, not derived: no corpus block
-fixes it. The ordered rotation chain `J^+ \to W^+ \to Z \to W^- \to J^-` used in the probes is the causal
+**Promoted (v2 L1, §29).** `D.FR.8.6` now declares the proper rotation of the family read
+(`\sigma_{\mathrm{rot}}(j) := (j+1) \bmod 3`, `\rho_{\mathrm{rot}} = +1`, and the angle identity
+`\theta_j(\delta) = \varphi_{\sigma_{\mathrm{rot}}(j)}(\delta; \tfrac{2\pi}{3},\tfrac{2\pi}{3}) - (\tfrac{\pi}{2} + 2\delta)`);
+`T.FR.8.7` derives the conditional consequence at `\delta_\ell = 2/9` (`\Theta_0 < \pi/4`, `\Theta_1 > 3\pi/4`,
+`\pi/4 \le \Theta_2 \le 3\pi/4`) *conditional on* that declared premise. The sign `\det = +1` is still a declared
+premise, not a derivation: no earlier causal/gauge operator is cited as its source.
+
+**Deferred.** The assignment `\mathrm{Or}(0,1,2) = (e, \mu, \tau)` is *declared*, not derived: the causal/gauge
+derivation of `\det = +1` and of the index-to-generation map remains an open v2 item. The ordered rotation chain `J^+ \to W^+ \to Z \to W^- \to J^-` used in the probes is the causal
 reading, not a corpus row — it occurs nowhere in the 470 blocks, and `T.FR.6.4` contains no `W^\pm`/`Z` chain
 (its `W` is only a member of the set `\{G, W, H, \mathrm{D}^+, J^+, J^-\}`). The corpus's single oriented
 object is the `C_3` generator `U_{C_3}` of `T.FR.5.1` (`X_i \mapsto X_{(i \bmod 3) + 1}`), which never
@@ -104,10 +111,16 @@ sits in the same family of fractions. `T.BO.4.1` proves the `\mathrm{D}^-` pole 
 `D.BO.4.1`'s definition of `f_{\mathrm{adm}}` with `T.AT.7.2`, so the overflow channel contributes nothing at low
 degree.
 
-**Deferred.** The `10.82\%` single-pion branching fraction is **not** derived from geometry. The v1.0 fit that
-reaches it is the data-inverted decay law `\mathrm{BR} = \exp(-n/192)` with the integer `n = 427`
-(`\exp(-427/192) = 0.10818`, −0.02% vs PDG) — a lookup on measured branching fractions. v2 must derive the
-single-pion channel and the other exclusive rates from the cone geometry itself, beyond the gross split above.
+**Promoted (v2 L3, §29).** `D.HD.16.2` now declares the exclusive-channel decay weight
+`\mathfrak{w}_{\mathrm{dec}}(c,c') = \exp(-\Delta n_{\mathrm{dec}}(c,c')\,\delta_\nu^2/3)` with the corpus-native
+crossing value `\Delta n_{\mathrm{dec}} = C_{\mathfrak{q}} E_{\mathrm{int}} = 96`; `T.HD.16.7` derives from it the
+symbolic weight `\mathfrak{w}_{\mathrm{dec}} = e^{-1/2} = 0.6065306597` — still *conditional on* the declared integer
+crossing assignment `\Delta n_{\mathrm{dec}} = C_{\mathfrak{q}} E_{\mathrm{int}}`, which no corpus geometry proves.
+
+**Deferred.** The absolute rates they set a unit for — in particular the `10.82\%` single-pion branching fraction
+and the integer crossings `331`/`427` themselves — remain a data-inverted lookup, not corpus theorems. v2 must
+derive the single-pion channel and the other exclusive rates from the cone geometry itself, beyond the gross
+split above.
 
 ---
 

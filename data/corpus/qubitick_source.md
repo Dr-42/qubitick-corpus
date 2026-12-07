@@ -2159,6 +2159,12 @@ Sema:
 \varepsilon_q^{\mathrm{amb}}(x) \in \Bigl[ 0, \frac{1}{4} \Bigr] \wedge \Omega^{\mathrm{amb}}(x)^2 := 1 - 4\varepsilon_q^{\mathrm{amb}}(x) \wedge \Bigl( \varepsilon_q^{\mathrm{amb}} = 0 \implies \Omega^{\mathrm{amb}} = 1 \Bigr) \wedge \Bigl( \varepsilon_q^{\mathrm{amb}} \to \frac{1}{4} \implies \Omega^{\mathrm{amb}} \to 0 \Bigr) \wedge \varepsilon_q^{\mathrm{real}} = \varepsilon_q^{\mathrm{amb}} \wedge \Omega^{\mathrm{amb}} = \Omega
 Basis: \text{D.FR.8.1}, \text{D.FR.8.3}, \text{D.FR.8.4}, \text{D.FR.0.1}, \text{D.QB.1.1}
 
+D.FR.8.6 [\sigma_{\mathrm{rot}},\rho_{\mathrm{rot}}]
+Type: \sigma_{\mathrm{rot}} : \{0,1,2\} \to \{0,1,2\} \wedge \rho_{\mathrm{rot}} \in \{+1,-1\}
+Sema:
+\sigma_{\mathrm{rot}}(k) := (k+1) \bmod 3 \wedge \rho_{\mathrm{rot}} := \operatorname{sgn}\sigma_{\mathrm{rot}} = +1 \wedge \forall j \in \{0,1,2\} : \theta_j(\delta_{\mathrm{ch}}) = \varphi_{\sigma_{\mathrm{rot}}(j)}\Bigl( \delta_{\mathrm{ch}}; \tfrac{2\pi}{3}, \tfrac{2\pi}{3} \Bigr) - \Bigl( \tfrac{\pi}{2} + 2\delta_{\mathrm{ch}} \Bigr)
+Basis: \text{D.FR.5.1}, \text{D.FR.8.1}, \text{D.FR.8.4}, \text{T.FR.5.1}, \text{T.FR.5.3}
+
 T.FR.8.1 [\varpi_A,\varrho_A,\theta_A]
 Stmt: \Bigl( \varpi_A = \cos\frac{4}{\varrho_A} \wedge \varrho_A \ge 1 \Bigr) \implies \Bigl( \varpi_A < 0 \iff \frac{8}{3\pi} < \varrho_A < \frac{8}{\pi} \Bigr)
 Proof:
@@ -2216,6 +2222,19 @@ Proof:
 1 - 2\sin^2 2 = \cos 4 \wedge \pi < 4 < 2\pi &\implies \arccos(\cos 4) = 2\pi - 4 \implies \frac{4}{2\pi - 4} = 1.75193 && [\text{M.BT.2.2}] \\
 \varrho(\varepsilon_q) := \frac{4}{\arccos(1 - 4\varepsilon_q)} \in \mathbb{Z} \wedge \varrho \ge 1 &\implies \varrho = k \in \tau_+ \implies 1 - 4\varepsilon_q = \cos\tfrac{4}{k} \implies \varepsilon_q = \tfrac{1}{2}\sin^2\tfrac{2}{k} && [\text{D.FR.8.1}] \quad \blacksquare
 \end{aligned}
+
+T.FR.8.7 [\theta_j,\Theta_j,\mathrm{Or},\delta_\ell,\rho_{\mathrm{rot}},\sigma_{\mathrm{rot}}]
+Stmt: \Bigl( \delta_{\mathrm{ch}} = \delta_\ell = \tfrac{2}{9} \wedge \sigma_{\mathrm{rot}}(j) := (j+1) \bmod 3 \wedge \rho_{\mathrm{rot}} = +1 \wedge \forall j \in \{0,1,2\} : \theta_j(\delta_\ell) = \varphi_{\sigma_{\mathrm{rot}}(j)}\Bigl( \delta_\ell; \tfrac{2\pi}{3}, \tfrac{2\pi}{3} \Bigr) - \Bigl( \tfrac{\pi}{2} + 2\delta_\ell \Bigr) \Bigr) \implies \Bigl( \Theta_0(\delta_\ell) < \tfrac{\pi}{4} \wedge \Theta_1(\delta_\ell) > \tfrac{3\pi}{4} \wedge \tfrac{\pi}{4} \le \Theta_2(\delta_\ell) \le \tfrac{3\pi}{4} \Bigr)
+Proof:
+\[\begin{aligned}
+\delta_\ell = \tfrac{2}{9} \wedge \theta_j(\delta) := \tfrac{\pi}{6} - \delta + \tfrac{2\pi j}{3} &\implies \theta_0 = \tfrac{\pi}{6} - \tfrac{2}{9} \wedge \theta_1 = \tfrac{5\pi}{6} - \tfrac{2}{9} \wedge \theta_2 = \tfrac{3\pi}{2} - \tfrac{2}{9} && [\text{D.FR.8.4}] \\
+\Theta_j := \arccos(\cos\theta_j) \wedge \theta_0 \in \bigl(0, \tfrac{\pi}{4}\bigr) &\implies \Theta_0 < \tfrac{\pi}{4} && [\text{D.FR.8.4}, \text{M.BT.2.2}] \\
+\theta_1 \in \bigl(\tfrac{3\pi}{4}, \pi\bigr) &\implies \Theta_1 > \tfrac{3\pi}{4} && [\text{D.FR.8.4}, \text{M.BT.2.2}] \\
+\theta_2 - 2\pi \in \bigl[\tfrac{\pi}{4}, \tfrac{3\pi}{4}\bigr] &\implies \tfrac{\pi}{4} \le \Theta_2 \le \tfrac{3\pi}{4} && [\text{D.FR.8.4}, \text{M.BT.2.2}] \\
+\sigma_{\mathrm{rot}}(j) := (j+1) \bmod 3 &\implies \bigl( \sigma_{\mathrm{rot}}(0), \sigma_{\mathrm{rot}}(1), \sigma_{\mathrm{rot}}(2) \bigr) = (1,2,0) \wedge \mathrm{Or}(\sigma_{\mathrm{rot}}(j)) = \mathrm{Or}(j+1) && [\text{D.FR.8.6}, \text{D.FR.8.4}] \\
+\rho_{\mathrm{rot}} = +1 \wedge \sigma_{\mathrm{rot}}(j) = (j+1) \bmod 3 &\implies \mathrm{Or}(\sigma_{\mathrm{rot}}(j)) = \mathrm{Or}(j+1) \wedge \Theta_0 < \Theta_1 \wedge \Theta_0 < \Theta_2 && [\text{D.FR.8.6}, \text{D.FR.8.4}] \quad \blacksquare
+\end{aligned}
+\]
 
 D.HD.1.1 [T_\ell,D_\ell,\mathcal{L}_\phi,T^{\mathrm{H}},T^{\mathrm{C}},Z_N,X_N,\hat{L}_z]
 Type: T_\ell, D_\ell : \mathbb{Q}[x, \ell] \to \mathbb{Q}[x, \ell] \wedge \mathcal{L}_\phi \in C^\infty(M) \wedge T^{\mathrm{H}}_{\mu\nu}, T^{\mathrm{C}}_{\mu\nu} \in \mathcal{T}^0_2(M) \wedge Z_N, X_N \in \mathrm{U}(N) \wedge \hat{L}_z : C^\infty(S^1) \to C^\infty(S^1)
@@ -2975,6 +2994,12 @@ Sema:
 \mathfrak{A}_B := \{ E_{\mathrm{int}}, \rho_{\mathrm{B}}, D_S, \hat{\mu}'^2 \} \wedge \mathfrak{A}_\ell := \{ \varepsilon_q, x_\pm, w_c, \sigma_\ell, z^{(\ell)} \} \wedge \mu(m_1, m_2) := \frac{m_1 m_2}{m_1 + m_2} \wedge \mathcal{L}_{\mathrm{mix}} := \{ \mathcal{B}_{\mathrm{ens}}^{(n)}, \mathcal{W}_{\mathrm{channel}}, \chi_{\{\mathcal{N} E \ge \mathcal{T}_0\}} \}
 Basis: \text{D.BT.0.3}, \text{D.BT.0.5}, \text{D.BT.2.3}, \text{D.BT.3.2}, \text{D.BT.3.3}, \text{D.QB.1.6}, \text{D.QB.1.7}, \text{D.BO.0.1}, \text{D.FR.0.6}, \text{D.FR.7.1}, \text{D.HD.3.1}, \text{D.HD.4.1}, \text{D.HD.7.1}, \text{D.HD.8.1}, \text{D.HD.11.1}, \text{D.HD.11.2}, \text{D.HD.15.1}
 
+D.HD.16.2 [\mathfrak{w}_{\mathrm{dec}},\Delta n_{\mathrm{dec}},n_{\mathrm{dec}}]
+Type: n_{\mathrm{dec}}, \Delta n_{\mathrm{dec}} : \mathcal{M} \to \mathbb{Z} \wedge \mathfrak{w}_{\mathrm{dec}} : \mathcal{M} \times \mathcal{M} \to (0,1]
+Sema:
+\Delta n_{\mathrm{dec}}(c, c') := n_{\mathrm{dec}}(c) - n_{\mathrm{dec}}(c') \wedge \mathfrak{w}_{\mathrm{dec}}(c, c') := \exp\Bigl( -\Delta n_{\mathrm{dec}}(c,c')\, \tfrac{\delta_\nu^2}{3} \Bigr) \wedge 0 < \mathfrak{w}_{\mathrm{dec}} \le 1 \wedge \Delta n_{\mathrm{dec}} = C_{\mathfrak{q}}\, E_{\mathrm{int}} = 16 \cdot 6 = 96
+Basis: \text{D.FR.7.1}, \text{T.FR.5.3}, \text{T.FR.7.4}, \text{T.HD.14.6}
+
 T.HD.16.1 [\mathfrak{A}_B,\mathfrak{A}_\ell,\mathrm{Form},\mu]
 Stmt: \Bigl( \mathfrak{A}_B \cap \mathfrak{A}_\ell = \emptyset \wedge |\mathfrak{A}_B| = 4 \wedge |\mathfrak{A}_\ell| = 5 \Bigr) \wedge \Bigl( \mu(m_1, m_2)^{-1} = m_1^{-1} + m_2^{-1} \wedge \mu(m, m) = \tfrac{1}{2}m \Bigr) \wedge \Bigl( \mathrm{Form}(\mathfrak{A}_B) \cap \mathrm{Form}(\mathfrak{A}_\ell) = \emptyset \Bigr) \wedge \Bigl( \mu_{\mathrm{hid}} = \frac{E_{\mathrm{int}}\ln 2}{\mathfrak{h}} \wedge E_{\mathrm{int}} \in \mathfrak{A}_B \implies \mu_{\mathrm{hid}} \in \mathrm{Form}(\mathfrak{A}_B) \Bigr) \wedge \Bigl( \mu \notin \mathrm{Form}(\mathfrak{A}_B) \cup \mathrm{Form}(\mathfrak{A}_\ell) \Bigr) \wedge \Bigl( |\mathcal{L}_{\mathrm{mix}}| = 3 \Bigr)
 Proof:
@@ -3048,6 +3073,16 @@ Q_r(\delta_{\mathrm{ch}}) = \frac{2}{3} \wedge m_i = \lambda z_i &\implies \frac
 \delta_{\mathrm{ch}} \in \{ \delta_q, \delta_\nu, \delta_\ell \} \wedge \Theta_j := \arccos\bigl( \cos\theta_j(\delta_{\mathrm{ch}}) \bigr) &\implies \varepsilon_q^{(j)} = \frac{1 - \cos\Theta_j}{4} && [\text{D.FR.8.4}, \text{T.FR.5.3}] \\
 16\delta_\nu = 9\delta_\ell = 27\delta_q = 2 &\implies \bigl| \{ \delta_{\mathrm{ch}} \} \bigr| = 3 \wedge \delta_{\mathrm{ch}} \ne \delta_{\mathrm{ch}'}\ (\mathrm{ch} \ne \mathrm{ch}') && [\text{T.FR.5.3}] \quad \blacksquare
 \end{aligned}
+
+T.HD.16.7 [\mathfrak{w}_{\mathrm{dec}},\Delta n_{\mathrm{dec}},\delta_\nu,C_{\mathfrak{q}},E_{\mathrm{int}}]
+Stmt: \Bigl( \delta_\nu = \tfrac{1}{8} \wedge \Delta n_{\mathrm{dec}} = C_{\mathfrak{q}} E_{\mathrm{int}} = 96 \Bigr) \implies \Bigl( \tfrac{\delta_\nu^2}{3} = \tfrac{1}{192} \wedge \Delta n_{\mathrm{dec}} \tfrac{\delta_\nu^2}{3} = \tfrac{96}{192} = \tfrac{1}{2} \wedge \mathfrak{w}_{\mathrm{dec}} = \exp\bigl(-\tfrac{1}{2}\bigr) = 0.6065306597 \Bigr)
+Proof:
+\[\begin{aligned}
+\delta_\nu = \tfrac{2}{\dim \mathcal{K}_1} = \tfrac{1}{8} &\implies \tfrac{\delta_\nu^2}{3} = \tfrac{1}{192} && [\text{T.FR.5.3}, \text{T.QB.1.5}] \\
+C_{\mathfrak{q}} = 16 \wedge E_{\mathrm{int}} = 6 &\implies \Delta n_{\mathrm{dec}} = C_{\mathfrak{q}} E_{\mathrm{int}} = 16 \cdot 6 = 96 && [\text{T.HD.14.6}] \\
+\Delta n_{\mathrm{dec}} = 96 \wedge \tfrac{\delta_\nu^2}{3} = \tfrac{1}{192} &\implies \Delta n_{\mathrm{dec}} \tfrac{\delta_\nu^2}{3} = \tfrac{96}{192} = \tfrac{1}{2} \implies \mathfrak{w}_{\mathrm{dec}} = e^{-1/2} = 0.6065306597 && [\text{D.HD.16.2}, \text{M.QB.2.2}] \quad \blacksquare
+\end{aligned}
+\]
 
 D.AT.0.1 [G_\varepsilon,M,\mu_\ell,\mu_{\mathrm{r}},\mu_{\mathrm{r}}^{(A,Z)}]
 Type: G_\varepsilon : \tau_+ \to \tau_+ \wedge M : \tau_+ \times \tau \to \mathbb{R}_{>0} \wedge \mu_\ell, \mu_{\mathrm{r}}, \mu_{\mathrm{r}}^{(A,Z)}, \mu_{\mathrm{r}}^{(A)} \in \mathbb{R}_{>0}

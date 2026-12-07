@@ -60,7 +60,7 @@ class TestParity(unittest.TestCase):
         # T.BO.4.4's closure cites one theorem per conjunct, not a span.
         # each D block's Basis field cites the blocks its Sema composes, adding
         # the definitional trace rows to the count.
-        self.assertEqual(got["block"], 3813)
+        self.assertEqual(got["block"], 3838)
         self.assertEqual(got.get("tag", 0), 0)
 
     def test_tokens_are_the_only_field_storage(self):
@@ -75,12 +75,12 @@ class TestParity(unittest.TestCase):
         # and DOI strings, and two letter runs only their proofs write: gH, gx.
         # a citation names its ids one at a time, so no span literal is a token;
         # the Basis field name itself is, plus the four lemma ids it first quotes.
-        self.assertEqual(n, 1231)
+        self.assertEqual(n, 1236)
 
     def test_symbol_master_is_complete(self):
         """One row per distinct declared symbol, every one with a plain meaning."""
         n = self.conn.execute("SELECT count(*) FROM symbol_master").fetchone()[0]
-        self.assertEqual(n, 633)
+        self.assertEqual(n, 638)
         blank = self.conn.execute(
             "SELECT count(*) FROM symbol_master WHERE meaning = ''").fetchone()[0]
         self.assertEqual(blank, 0)
