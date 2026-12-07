@@ -8,7 +8,7 @@ grounding invariants over the union, pinned like the counts in `test_store.py`:
 * an axiom or a definition declares a symbol; a theorem or a method only names one
 * the only blocks with no outgoing edge are the two atoms, `A.1` and `A.2`
 * every block reaches an atom
-* all 125 definitions have an edge, and no definition emits a citation
+* all 151 definitions have an edge, and no definition emits a citation
 * the two edge sets are not nested, so the union is neither one alone
 * the union is forward-only, so it stays acyclic
 * a styled capital used in a formal field is declared by some header

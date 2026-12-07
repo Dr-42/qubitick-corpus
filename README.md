@@ -102,7 +102,7 @@ the DOI last as a link:
     Trans. Amer. Math. Soc. 40 (1936), no. 1, 37–111.
     doi:10.1090/s0002-9947-1936-1501865-8
 
-The same eighteen records are numbered in the order the corpus first borrows them
+The same nineteen records are numbered in the order the corpus first borrows them
 and listed once more as *References* at the back. A citation that names more than
 eight blocks — `T.BO.4.4` names twenty-three — is set as continuation lines inside
 its column rather than run past the margin, and `\allowdisplaybreaks` lets a long
@@ -129,7 +129,7 @@ edges over 4523 pairs.
 The sets are **not nested** — 1122 pairs are citation-only, 2703 are symbol-only — so
 the dependency graph is their union: **5645 pairs**, and the grounding invariants are
 stated over it. Every definition carries a `Basis` field citing the blocks its Sema
-composes, so the citation graph alone (2895 pairs, 3750 rows) anchors the whole
+composes, so the citation graph alone (2942 pairs, 3813 rows) anchors the whole
 corpus.
 
     roots                     A.1, A.2 (2 of 470 blocks)

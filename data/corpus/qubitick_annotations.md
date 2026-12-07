@@ -1144,7 +1144,7 @@ Every channel is read in one of four seats. The floor is the unentangled vacuum:
 
 **D.FR.8.4** $\theta_j,\Theta_j,\delta_{\mathrm{ch}},\varepsilon_q^{(j)},\mathrm{Or}$ — **The Family Read** · Math.
 
-Three rungs sit one third of a turn apart, the first offset from the edge step by the sector's own spacing, and each rung's cone half-angle is read against the positron pole. A rung's phase charge is the quarter of the complement of its cone-angle cosine, so the three zones — inside the leptonic wedge below a quarter turn, the hadronic band across the quarter-to-three-quarter arc, and the region beyond it — fall out of the cosine alone, with the band edges at the two conjugates of the half-square-root of two. The rung-to-lepton assignment is declared here rather than derived: the first rung is the electron, the second the muon, the third the tau.
+Three rungs sit one third of a turn apart, the first offset from the edge step by the sector's own spacing, and each rung's cone half-angle is read against the positron pole. A rung's phase charge is the quarter of the complement of its cone-angle cosine, so the three zones — inside the leptonic wedge below a quarter turn, the hadronic band across the quarter-to-three-quarter arc, and the region beyond it — fall out of the cosine alone, with the band edges at the two conjugates of the half-square-root of two. The rung-to-lepton assignment is declared here rather than derived: the first rung is the electron, the second the muon, the third the tau. Each member's phase charge is its own rung, so the family read is the per-member read.
 
 ---
 
