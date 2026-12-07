@@ -1134,6 +1134,24 @@ The nine ranks are $1$, $3$, $5$ and $8$, and only the rank-one value lies insid
 
 The rank-one sector's phase charge is one half of the sine of two squared, and the unit amplitude built from it is the rectangular root pair of the branching tree: the real part the square root of one minus twice the charge, the imaginary part the square root of twice the charge. In the rank-one fold the charge reads the complement: the real part is positive cosine of $\pi-2$ and the imaginary part the sine of $\pi-2$, so the amplitude is exactly $e^{i(\pi-2)}$.
 
+---
+
+**D.FR.8.3** $\mathcal{R},\varepsilon_q^{\mathrm{floor}},\varepsilon_q^{\mathrm{pole}},\varepsilon_q^{\mathrm{fam}},\varepsilon_q^{\mathrm{real}},\varepsilon_q^{\mathrm{amb}},\Omega^{\mathrm{floor}},m^{\mathrm{pole}},\mathfrak{n}$ — **The Four Reads** · Math.
+
+Every channel is read in one of four seats. The floor is the unentangled vacuum: the phase charge vanishes and the lapse is one, and it is the ground the other seats are measured against. The pole counts alone, a pure metric count in nats with no rotation, so a register count of one thousand two hundred eighty reads $\ln 1280$ over $\mathfrak{h}$, and nine hundred sixty reads $\ln 960$ over $\mathfrak{h}$. The family seat carries the per-member rung phase of the Koide ladder, from zero to one half, before any ambient error is laid on. The reality seat carries the ambient value the observation lands on, after the ten-to-six asymmetry and the drift; the calibration that fixes it lives outside the corpus, so no measured number is a corpus theorem.
+
+---
+
+**D.FR.8.4** $\theta_j,\Theta_j,\delta_{\mathrm{ch}},\varepsilon_q^{(j)},\mathrm{Or}$ — **The Family Read** · Math.
+
+Three rungs sit one third of a turn apart, the first offset from the edge step by the sector's own spacing, and each rung's cone half-angle is read against the positron pole. A rung's phase charge is the quarter of the complement of its cone-angle cosine, so the three zones — inside the leptonic wedge below a quarter turn, the hadronic band across the quarter-to-three-quarter arc, and the region beyond it — fall out of the cosine alone, with the band edges at the two conjugates of the half-square-root of two. The rung-to-lepton assignment is declared here rather than derived: the first rung is the electron, the second the muon, the third the tau.
+
+---
+
+**D.FR.8.5** $\varepsilon_q^{\mathrm{amb}},\Omega^{\mathrm{amb}},\mathcal{M}$ — **The Ambient Field** · Math.
+
+The ambient phase charge is a field on the flavour locus, running from zero at the flat floor to a quarter at the dense-matter horizon, and the ambient lapse is the complement of four times it. At the flat end the lapse is one; as the quarter is approached the lapse tends to zero. The reality seat of the family sector takes this field as its value.
+
 **T.FR.8.4** $\theta_A,\varkappa_A,\varpi_A,\varrho_A$ — **The Alignment Order** · Math.
 
 On the flat side of the carrier a larger rank means a smaller angle, and over the admissible range the half-angle sine rises while the cosine falls. So rank orders the sectors: the phase is strictly decreasing in the rank and the real-axis projection strictly increasing, and the largest rank sits closest to the aligned ray.

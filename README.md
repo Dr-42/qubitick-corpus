@@ -1,7 +1,7 @@
 # qubitick_db
 
-The formal corpus as data. `data/corpus/qubitick_source.md` is the corpus: **467**
-blocks of pure LaTeX symbols, one English paragraph each — six axioms, 440
+The formal corpus as data. `data/corpus/qubitick_source.md` is the corpus: **470**
+blocks of pure LaTeX symbols, one English paragraph each — six axioms, 445
 definitions and theorems over the strata BT, QB, BO, FR, HD, AT, IT, and 19 method
 blocks (kind `M`) stating the standard mathematics a tier leans on, each with the
 source's proof and its DOI. It is both the
@@ -10,7 +10,7 @@ byte, and SQLite is created on demand and thrown away. Git tracks the markdown.
 
 ## Files
 
-- `data/corpus/qubitick_source.md` — the corpus. 467 blocks over the strata
+- `data/corpus/qubitick_source.md` — the corpus. 470 blocks over the strata
   BT, QB, BO, FR, HD, AT, IT, plus six axioms.
 - `data/corpus/qubitick_annotations.md` — the English layer, one card per block,
   joined by id. Hand-written; not emitted.
@@ -118,7 +118,7 @@ proof* rests on `T.BO.4.3`". 2309 rows over 1484 distinct pairs.
 
 **Symbols.** A citation is written only inside a `Proof:`, and a definition has no
 proof, so a definition can never emit one: the citation graph therefore ends at every
-definition (148 terminal nodes — the 6 axioms and all 142 definitions). The blocks do
+definition (151 terminal nodes — the 6 axioms and all 145 definitions). The blocks do
 declare their symbols in the header, so the missing edges are recoverable: a field that
 contains an earlier block's declared symbol is using that block. `qcorpus/symbols.py`
 derives them, under three stated rules — an axiom or a definition declares a symbol
@@ -132,7 +132,7 @@ stated over it. Every definition carries a `Basis` field citing the blocks its S
 composes, so the citation graph alone (2895 pairs, 3750 rows) anchors the whole
 corpus.
 
-    roots                     A.1, A.2 (2 of 465 blocks)
+    roots                     A.1, A.2 (2 of 468 blocks)
     reaching an atom          465 of 465
     definitions with an edge  148 of 148
 
@@ -196,7 +196,7 @@ rows, emit, run the tests -- and an edit over the wire would skip the gate that 
 Pinned counts live in `tests/test_store.py`: 3766 internal citation rows, 0 tag
 rows, 1229 vocabulary tokens; and in `tests/test_grounding.py`: 2904 citation pairs,
 4464 symbol pairs, 5560 in the union, 2656 symbol-only and 1096 citation-only, roots
-`A.1` and `A.2`, 465 blocks reaching an atom, 148 definitions with an edge. Change them deliberately, with the corpus. A citation
+`A.1` and `A.2`, 468 blocks reaching an atom, 151 definitions with an edge. Change them deliberately, with the corpus. A citation
 names its ids one at a time; a span literal is refused by a test, because a span
 expands against reading order, so a block inserted inside it would join the
 citation with no diff to show for it. A row cites what the row uses: `T.BO.4.4`
