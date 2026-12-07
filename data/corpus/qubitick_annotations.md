@@ -2032,7 +2032,7 @@ The axial generator is trace-free at every deformation, one half above and the s
 
 **D.IT.10.1** $H_{\mathrm{eff}},H_{BB},H_{BI},H_{IB},H_{II},E_{\mathrm{int}}^{\mathrm{eff}},n_{\mathrm{ext}},B_{\mathrm{ext}},I_{\mathrm{int}}$ — **The Rung Mask Resolvent** · Math.
 
-The interaction subnetwork splits into a boundary of degree $n_{\mathrm{ext}}$ and a masked interior, and resolving the interior by the Schur complement gives the effective boundary operator $H_{\mathrm{eff}}(\omega)=H_{BB}+H_{BI}(\omega I-H_{II})^{-1}H_{IB}$ together with the shifted internal energy $E_{\mathrm{int}}^{\mathrm{eff}}=E_{\mathrm{int}}-H_{BI}H_{IB}/E_{\mathrm{int}}$. The boundary and the interior partition the register and are disjoint; the coarse-graining operator itself is declared here.
+The interaction subnetwork splits into a boundary of degree $n_{\mathrm{ext}}$ and a masked interior, and resolving the interior by the Schur complement gives the effective boundary operator $H_{\mathrm{eff}}(\omega)=H_{BB}+H_{BI}(\omega I-H_{II})^{-1}H_{IB}$ together with the shifted internal energy $E_{\mathrm{int}}^{\mathrm{eff}}=E_{\mathrm{int}}-H_{BI}H_{IB}/E_{\mathrm{int}}$. The boundary and the interior partition the register and are disjoint; the coarse-graining operator itself is declared here. The internal block is declared to take one of two branches — the closed scalar $H_{II}=E_{\mathrm{int}}I$, for which the shifted energy above is defined, or an open $2\times2$ pair of the T.IT.9.2 form — so the branch identification is a declared admissibility condition, not a derived consequence.
 
 **D.IT.10.2** $\mathcal{C}_{3+3},\Pi_{I,S},B_{\mathrm{bind}},P_{D^-},n_{\mathrm{link}},L_{\mathrm{orb}},S_{\mathrm{spin}},I_{\mathrm{iso}}$ — **The Three-Plus-Three Cluster Factorization** · Math.
 
@@ -2040,11 +2040,11 @@ Two closed three-particle colour singlets are masked before they are coupled, ea
 
 **T.IT.10.1** $H_{\mathrm{eff}},H_{II},F_{\mathrm{S}}^\Sigma,M_g,M_A,\mathrm{Prop}_\infty,E_{\mathrm{int}}^{\mathrm{eff}}$ — **Closed-Boundary Reduction** · Math.
 
-For a closed colour-singlet interior the singlet cancellation removes the gluon field strength and the colour-octet self-interaction, the interior energy collapses to the scalar $E_{\mathrm{int}}$, and the boundary coupling reduces to a single pole; the only massless propagator remains the photon.
+For a closed colour-singlet interior the singlet cancellation removes the gluon field strength and the colour-octet self-interaction; on the declared closed branch $H_{II}=E_{\mathrm{int}}I$ the interior energy collapses to the scalar $E_{\mathrm{int}}$, its spectrum is $\{E_{\mathrm{int}}\}$, and the boundary coupling reduces to a single pole, with the photon the only massless propagator.
 
 **T.IT.10.2** $\theta_j,\Theta_j,\varpi_A,\mathrm{Or},\delta_q,F_{\mathrm{S}}^\Sigma,\mathfrak{w}_{\mathsf{u}},\mathfrak{w}_{\mathsf{d}},H_{\mathrm{eff}},H_{II}$ — **The Open-Boundary Mask** · Math.
 
-At the quark channel the third leg sits exactly one down-sector step past the horizon: $\theta_2(2/27)=3\pi/2-2/27$, so $\Theta_2-\pi/2=2/27$, $\varpi_A(\mathrm{Or}(2))=-\sin(2/27)$, and its reciprocal is the cosecant of that angle. The unclosed colour boundary keeps the down and up channels off the grid, the three row spectra stay distinct, and the closed-boundary reduction fails, so the internal mask remains active in $H_{\mathrm{eff}}$.
+At the quark channel the third leg sits exactly one down-sector step past the horizon: $\theta_2(2/27)=3\pi/2-2/27$, so $\Theta_2-\pi/2=2/27$, $\varpi_A(\mathrm{Or}(2))=-\sin(2/27)$, and its reciprocal is the cosecant of that angle. The unclosed colour boundary keeps the down and up channels off the grid. On the declared open branch, where the internal block is one of the three T.IT.9.2 pair matrices, its spectrum is the corresponding pair; and because that block is not the closed scalar the resolvent is an exact non-identity, so the closed-boundary reduction fails and the internal mask remains active in $H_{\mathrm{eff}}$.
 
 **T.IT.10.3** $P_{D^-},O,\mathcal{C}_{3+3},\Pi_{I,S},B_{\mathrm{bind}},f_{\mathrm{adm}}$ — **Deuteron Overflow Exclusion and Channel Selection** · Math.
 
