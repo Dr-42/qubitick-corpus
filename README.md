@@ -123,11 +123,11 @@ declare their symbols in the header, so the missing edges are recoverable: a fie
 contains an earlier block's declared symbol is using that block. `qcorpus/symbols.py`
 derives them, under three stated rules — an axiom or a definition declares a symbol
 while a theorem or a method only names one; a symbol matches token-exactly and
-contiguously; a redeclared symbol resolves to the nearest earlier declarer. 9626 symbol
-edges over 4607 pairs.
+contiguously; a redeclared symbol resolves to the nearest earlier declarer. 9630 symbol
+edges over 4609 pairs.
 
-The sets are **not nested** — 1158 pairs are citation-only, 2775 are symbol-only — so
-the dependency graph is their union: **5765 pairs**, and the grounding invariants are
+The sets are **not nested** — 1158 pairs are citation-only, 2777 are symbol-only — so
+the dependency graph is their union: **5767 pairs**, and the grounding invariants are
 stated over it. Every definition carries a `Basis` field citing the blocks its Sema
 composes, so the citation graph alone (2990 pairs, 3878 rows) anchors the whole
 corpus.
@@ -195,7 +195,7 @@ rows, emit, run the tests -- and an edit over the wire would skip the gate that 
 
 Pinned counts live in `tests/test_store.py`: 3878 internal citation rows, 0 tag
 rows, 1253 vocabulary tokens; and in `tests/test_grounding.py`: 2990 citation pairs,
-4607 symbol pairs, 5765 in the union, 2775 symbol-only and 1158 citation-only, roots
+4609 symbol pairs, 5767 in the union, 2777 symbol-only and 1158 citation-only, roots
 `A.1` and `A.2`, 479 blocks reaching an atom, 155 definitions with an edge. Change them deliberately, with the corpus. A citation
 names its ids one at a time; a span literal is refused by a test, because a span
 expands against reading order, so a block inserted inside it would join the

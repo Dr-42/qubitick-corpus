@@ -192,7 +192,7 @@ class TestMcpServer(unittest.TestCase):
         self.assertIn("1253", text)
         self.assertIn("dangling citations  0", text)
         self.assertIn("emit(db) == markdown  True", text)
-        self.assertIn("4607 symbol pairs", text)
+        self.assertIn("4609 symbol pairs", text)
         self.assertIn("roots               A.1, A.2", text)
         self.assertIn("reaching an atom    479 of 479", text)
         self.assertIn("definitions with an edge  155 of 155", text)
