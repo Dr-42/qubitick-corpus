@@ -81,8 +81,8 @@ v2 must derive the ramp rather than read it, and must show the shell baseline is
 
 ### B3. Quark up/down inversion
 
-**In v1.0 (exact).** `T.FR.7.4` supplies the `(2, 3, 3)` `C_3` decomposition of `\mathfrak{su}(3)` and the
-column split `(u_R, d_R, u_L, d_L)`; `T.IT.8.4` states that the quark cell weights satisfy `w_d > 0`,
+**In v1.0 (exact).** `T.FR.7.4` supplies the `(2, 3, 3)` `C_3` decomposition of `\mathfrak{su}(3)` (the
+multiplicities of `\omega^j`, `j = 0,1,2`, of `Ad_{P_{(123)}}` on the colour adjoint); `T.IT.8.4` states that the quark cell weights satisfy `w_d > 0`,
 `w_u > 0`, so the quark family weights sit off the lepton grid.
 
 **Deferred.** No corpus operator produces the cross-generation flip
