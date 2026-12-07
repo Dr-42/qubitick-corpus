@@ -1342,7 +1342,7 @@ Each channel's three squared ratios are the roots of a cubic whose coefficients 
 
 **T.HD.8.4** $\Delta_g,\mathcal{R}_s$ — **Splitting Order** · Phys.
 
-The three gaps order strictly and positively. One ratio is exactly the reciprocal of the square root of two, the middle generation's down-to-up ratio is exactly two, and the others sit strictly below and above it — with no single scale relating the ladders.
+The three gaps order strictly and positively. One ratio is exactly the reciprocal of the square root of two, the middle generation's down-to-up ratio is exactly two, and the others sit strictly below and above it — with no single scale relating the ladders. These are geometric chord ratios on the family circle: they fix the ratios, not the absolute masses; the isolated quark mass magnitudes are read through the open-boundary Rung Mask Resolvent `T.IT.10.2` and remain outside this ratio law.
 
 **T.HD.8.5** $\ln 1280,\ln 960,Q_\beta$ — **Log Ratio Bounds** · Math.
 
@@ -2029,6 +2029,26 @@ The closure gap is the radial and spin-orbit parts summed: twenty-two is twelve 
 **T.IT.9.12** $\hat{h}_{\mathrm{ax}},\Delta E_{\mathrm{mac}}$ — **The Deformation Curvature** · Math.
 
 The axial generator is trace-free at every deformation, one half above and the same below in the flat direction twice over. The macroscopic curvature at zero deformation is one fifth of the Coulomb coefficient times the mass-scaled fissile comparison, so the deformation energy is stable while the count sits under the fissile line, exactly critical on it, and unstable past it.
+
+**D.IT.10.1** $H_{\mathrm{eff}},H_{BB},H_{BI},H_{IB},H_{II},E_{\mathrm{int}}^{\mathrm{eff}},n_{\mathrm{ext}},B_{\mathrm{ext}},I_{\mathrm{int}}$ — **The Rung Mask Resolvent** · Math.
+
+The interaction subnetwork splits into a boundary of degree $n_{\mathrm{ext}}$ and a masked interior, and resolving the interior by the Schur complement gives the effective boundary operator $H_{\mathrm{eff}}(\omega)=H_{BB}+H_{BI}(\omega I-H_{II})^{-1}H_{IB}$ together with the shifted internal energy $E_{\mathrm{int}}^{\mathrm{eff}}=E_{\mathrm{int}}-H_{BI}H_{IB}/E_{\mathrm{int}}$. The boundary and the interior partition the register and are disjoint; the coarse-graining operator itself is declared here.
+
+**D.IT.10.2** $\mathcal{C}_{3+3},\Pi_{I,S},B_{\mathrm{bind}},P_{D^-},n_{\mathrm{link}},L_{\mathrm{orb}},S_{\mathrm{spin}},I_{\mathrm{iso}}$ — **The Three-Plus-Three Cluster Factorization** · Math.
+
+Two closed three-particle colour singlets are masked before they are coupled, each link carrying at most two units, with the two-nucleon generalized Pauli condition $(-1)^{L+S+I}=-1$ selecting the $(I=0,S=1)$ and $(I=1,S=0)$ channels at $L=0$, projector idempotence and completeness, and the deuteron binding selectivity $B(\Pi_{0,1})>0$, $B(\Pi_{1,0})=0$. These admissibility premises — the cluster map, the Pauli rule, the projectors, and the selectivity — are declared here; the $D^-$ exclusion probability $P_{D^-}=1-f_{\mathrm{adm}}$ is the notation the theorems below use.
+
+**T.IT.10.1** $H_{\mathrm{eff}},H_{II},F_{\mathrm{S}}^\Sigma,M_g,M_A,\mathrm{Prop}_\infty,E_{\mathrm{int}}^{\mathrm{eff}}$ — **Closed-Boundary Reduction** · Math.
+
+For a closed colour-singlet interior the singlet cancellation removes the gluon field strength and the colour-octet self-interaction, the interior energy collapses to the scalar $E_{\mathrm{int}}$, and the boundary coupling reduces to a single pole; the only massless propagator remains the photon.
+
+**T.IT.10.2** $\theta_j,\Theta_j,\varpi_A,\mathrm{Or},\delta_q,F_{\mathrm{S}}^\Sigma,\mathfrak{w}_{\mathsf{u}},\mathfrak{w}_{\mathsf{d}},H_{\mathrm{eff}},H_{II}$ — **The Open-Boundary Mask** · Math.
+
+At the quark channel the third leg sits exactly one down-sector step past the horizon: $\theta_2(2/27)=3\pi/2-2/27$, so $\Theta_2-\pi/2=2/27$, $\varpi_A(\mathrm{Or}(2))=-\sin(2/27)$, and its reciprocal is the cosecant of that angle. The unclosed colour boundary keeps the down and up channels off the grid, the three row spectra stay distinct, and the closed-boundary reduction fails, so the internal mask remains active in $H_{\mathrm{eff}}$.
+
+**T.IT.10.3** $P_{D^-},O,\mathcal{C}_{3+3},\Pi_{I,S},B_{\mathrm{bind}},f_{\mathrm{adm}}$ — **Deuteron Overflow Exclusion and Channel Selection** · Math.
+
+With each three-particle singlet masked before coupling every local vertex has degree at most three, so the $D^-$ overflow probability vanishes identically on $[0,1]$, whereas an unfactorized six-fold vertex carries $O(6)=112$ and a strictly positive overflow tail on $(0,1]$. The channel selection follows the declared premises: the isospin-singlet spin-triplet channel binds and the isospin-triplet spin-singlet channels do not.
 
 ---
 

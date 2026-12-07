@@ -84,6 +84,22 @@ step signs with it. Until then the map is a declared convention, stated as such 
 2. the light-`A` / staggering boundary of the pairing treatment;
 3. the smooth macroscopic ramp `\mathfrak{h}(A, Z)` underneath the unfitted `M2`-def (Nilsson–Strutinsky + BCS) shell baseline of the §19–§21b ribbon record: the external scripts carry `M2_def`, and the principal records the baseline as **3.95 MeV** — that numeral is present in neither the corpus, the annotations, nor the scripts.
 
+**Promoted (v2 L4, §33).** `D.IT.10.2` declares the `3+3` two-cluster coarse-graining map
+`\mathcal{C}_{3+3}` — each closed colour-singlet nucleon of a three-particle cluster is masked before the
+inter-cluster link (`n_{\mathrm{link}} \le 2`) — together with the two-nucleon generalized Pauli condition
+`(-1)^{L+S+I} = -1`, the spin–isospin projectors `\Pi_{I,S}`, and the declared binding selectivity
+`B_{\mathrm{bind}}(\Pi_{0,1}) > 0`, `B_{\mathrm{bind}}(\Pi_{1,0}) = 0`. `T.IT.10.3` derives from that map the
+exact deuteron overflow exclusion: every local vertex then satisfies `n \le 3`, so
+`P_{\mathrm{D}^-}(n,p) = 1 - f_{\mathrm{adm}}(n,p) = 0` identically on `[0,1]`, whereas an unfactorized `n = 6`
+vertex carries `O(6) = 2^7 - 16 = 112` and `P_{\mathrm{D}^-}(6,p) > 0` on `(0,1]`. The cluster factorization is
+itself a declared admissibility premise, and the channel selection is conditional on it, not derived from it.
+The coarse-graining that folds a closed singlet interior into `E_{\mathrm{int}}^{\mathrm{eff}}` is
+`D.IT.10.1`/`T.IT.10.1`.
+
+**Deferred (unchanged).** The smooth macroscopic ramp `\mathfrak{h}(A,Z)` with its asymptotically vanishing
+`\varepsilon_q^{\mathrm{amb}}(N,Z)`, the Nilsson values `(\kappa_{\mathrm{SO}}, \mu_{\mathrm{Nil}})`, the light-`A`
+staggering boundary, and the quantitative isolated quark mass magnitudes that the ramp would feed all remain open.
+
 v2 must derive the ramp rather than read it, and must show the shell baseline is a limit of it.
 
 ### B3. Quark up/down inversion
@@ -98,7 +114,20 @@ multiplicities of `\omega^j`, `j = 0,1,2`, of `Ad_{P_{(123)}}` on the colour adj
 the corpus as a structural constant, and `44 = D_m(6)` (`D.IT.9.7` declares `D_m(m) := m^2 + m + 2`). The
 ladder numerals themselves — `26/12`, `12\cdot 49`, `8\cdot 17`, `136`, `588` — have zero occurrences in the
 470 blocks; the only literal `49` is the rational `47/49` at `data/corpus/qubitick_source.md:2529` (plus DOI
-digits), and no corpus block uses it as a step. v2 must exhibit the operator whose eigenvalue ordering flips
+digits), and no corpus block uses it as a step. **Promoted (v2 L2, §33).** `T.IT.10.2` proves the exact near-horizon identity at the quark channel:
+`\theta_2(\delta_q) = 3\pi/2 - \delta_q`, hence `\Theta_2(\delta_q) - \pi/2 = \delta_q = 2/27` identically,
+`\varpi_A(\mathrm{Or}(2)) = -\sin(2/27)`, and `1/|\varpi_A(\mathrm{Or}(2))| = \csc(2/27)`; the same theorem proves the
+open-boundary non-cancellation — the unclosed colour boundary (`\mathfrak{w}_u, \mathfrak{w}_d > 0`) does not
+satisfy `T.BO.1.5`'s singlet cancellation, so `F_{\mathrm{S}}`, the gluon couplings and the row-distinct
+`T.IT.9.2` spectra stay active in `H_{\mathrm{eff}}`, and the closed-boundary reduction of `T.IT.10.1` does not
+apply. An annotation note on `T.HD.8.4` records that its ratios are geometric chord ratios on the family
+circle and do not by themselves fix the isolated quark mass magnitudes.
+
+**Deferred (unchanged).** The cross-generation flip operator, the `\times 3.06` Gen-3 amplitude factor, and the
+absolute quark masses: `\csc(2/27)` is a pure number (`\approx 13.51`), not an observed ratio, and nothing in the
+corpus turns it into a mass.
+
+v2 must exhibit the operator whose eigenvalue ordering flips
 between generations.
 
 ### B4. Exclusive hadronic decay rates

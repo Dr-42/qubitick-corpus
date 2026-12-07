@@ -3982,3 +3982,49 @@ Proof:
 -\tfrac{1}{2}\beta_2 - \tfrac{1}{2}\beta_2 + \beta_2 = 0 &\implies \operatorname{tr}\hat{h}_{\mathrm{ax}}(\beta_2) = 0 \wedge \hat{h}_{\mathrm{ax}}(\beta_2) = \beta_2 \operatorname{diag}\bigl( -\tfrac{1}{2}, -\tfrac{1}{2}, 1 \bigr) && [\text{D.IT.9.8}] \\
 \frac{2}{5}\, a_s\, A^{2/3} - \frac{1}{5}\, a_c\, \frac{Z^2}{A^{1/3}} = \frac{1}{5}\, a_c\, A^{2/3} \Bigl( \frac{2 a_s}{a_c} - \frac{Z^2}{A} \Bigr) &= \frac{1}{5}\, a_c\, A^{2/3} \Bigl( \frac{1}{3\,\varepsilon_{\mathrm{EM}}} - \frac{Z^2}{A} \Bigr) && [\text{T.IT.9.10}, \text{D.IT.9.8}] \quad \blacksquare
 \end{aligned}\]
+
+D.IT.10.1 [H_{\mathrm{eff}},H_{BB},H_{BI},H_{IB},H_{II},E_{\mathrm{int}}^{\mathrm{eff}},n_{\mathrm{ext}},B_{\mathrm{ext}},I_{\mathrm{int}}]
+Type: H_{BB}, H_{BI}, H_{IB}, H_{II} \in \mathbb{R} \wedge H_{\mathrm{eff}} : \mathbb{R} \to \mathbb{R} \wedge E_{\mathrm{int}}^{\mathrm{eff}} \in \mathbb{R} \wedge n_{\mathrm{ext}} \in \mathbb{N} \wedge B_{\mathrm{ext}}, I_{\mathrm{int}} \subseteq \mathcal{K}_{\mathrm{core}}
+Sema:
+H_{\mathrm{eff}}(\omega) := H_{BB} + H_{BI} \bigl( \omega I - H_{II} \bigr)^{-1} H_{IB} \wedge E_{\mathrm{int}}^{\mathrm{eff}} := E_{\mathrm{int}} - \frac{H_{BI} H_{IB}}{E_{\mathrm{int}}} \wedge B_{\mathrm{ext}} \cap I_{\mathrm{int}} = \emptyset \wedge B_{\mathrm{ext}} \cup I_{\mathrm{int}} = \mathcal{K}_{\mathrm{core}} \wedge n_{\mathrm{ext}} := \dim_{\mathbb{R}} B_{\mathrm{ext}}
+Basis: \text{D.BO.8.1}, \text{D.BO.6.1}, \text{T.BO.1.5}, \text{T.BO.8.2}, \text{T.HD.14.6}, \text{D.IT.9.1}, \text{T.IT.9.2}
+
+D.IT.10.2 [\mathcal{C}_{3+3},\Pi_{I,S},B_{\mathrm{bind}},P_{D^-},n_{\mathrm{link}},L_{\mathrm{orb}},S_{\mathrm{spin}},I_{\mathrm{iso}}]
+Type: \mathcal{C}_{3+3} : \mathcal{K}_{\mathrm{core}} \to \mathcal{K}_{\mathrm{core}} \wedge \Pi_{I,S} \in \mathrm{End}(\mathcal{K}_{\mathrm{core}}) \wedge B_{\mathrm{bind}} : \Pi_{I,S} \to \mathbb{R} \wedge P_{D^-} : \mathbb{N} \times [0, 1] \to [0, 1] \wedge n_{\mathrm{link}} \in \mathbb{N} \wedge L_{\mathrm{orb}}, S_{\mathrm{spin}}, I_{\mathrm{iso}} \in \mathbb{N}
+Sema:
+n_{\mathrm{link}} \le 2 \wedge (-1)^{L_{\mathrm{orb}} + S_{\mathrm{spin}} + I_{\mathrm{iso}}} = -1 \wedge \bigl( L_{\mathrm{orb}} = 0 \implies (I_{\mathrm{iso}} = 0 \wedge S_{\mathrm{spin}} = 1) \vee (I_{\mathrm{iso}} = 1 \wedge S_{\mathrm{spin}} = 0) \bigr) \wedge \Pi_{I,S}^2 = \Pi_{I,S} \wedge \sum_{I,S} \Pi_{I,S} = I \wedge B_{\mathrm{bind}}(\Pi_{0,1}) > 0 \wedge B_{\mathrm{bind}}(\Pi_{1,0}) = 0 \wedge P_{D^-}(n, p) := 1 - f_{\mathrm{adm}}(n, p)
+Basis: \text{D.IT.10.1}, \text{D.BO.4.1}, \text{T.BO.4.1}, \text{T.AT.7.2}, \text{T.QB.1.5}
+
+T.IT.10.1 [H_{\mathrm{eff}},H_{II},F_{\mathrm{S}}^\Sigma,M_g,M_A,\mathrm{Prop}_\infty,E_{\mathrm{int}}^{\mathrm{eff}}]
+Stmt: \Bigl( n_{\mathrm{ext}} = 2 \wedge |\mathcal{Q}_{\mathrm{c}}(\Sigma)| = 1 \implies F_{\mathrm{S}}^\Sigma(C) = 0 \Bigr) \wedge \Bigl( F_{\mathrm{S}}^\Sigma(C) = 0 \wedge M_g^2 = M_A^2 = 0 \implies H_{II} = E_{\mathrm{int}} \wedge H_{\mathrm{eff}}(\omega) = H_{BB} + \frac{H_{BI} H_{IB}}{\omega - E_{\mathrm{int}}} \wedge E_{\mathrm{int}}^{\mathrm{eff}} = E_{\mathrm{int}} - \frac{H_{BI} H_{IB}}{E_{\mathrm{int}}} \Bigr) \wedge \Bigl( \bigl\{ A \in \mathfrak{I}_{\mathbf{F}} : \mathrm{Prop}_\infty(A) \bigr\} = \{ \mathrm{EM} \} \Bigr)
+Proof:
+\[\begin{aligned}
+|\mathcal{Q}_{\mathrm{c}}(\Sigma)| = 1 &\implies \mathcal{C}(\Sigma; C) = 0 \implies F_{\mathrm{S}}^\Sigma(C) = 0 && [\text{T.BO.1.5}] \\
+n_{\mathrm{ext}} = 2 \wedge F_{\mathrm{S}}^\Sigma(C) = 0 \wedge M_g^2 = M_A^2 = 0 &\implies H_{II} = E_{\mathrm{int}} && [\text{T.BO.1.5}, \text{T.BO.3.3}, \text{T.HD.14.6}] \\
+H_{II} = E_{\mathrm{int}} &\implies H_{BI} \bigl( \omega I - H_{II} \bigr)^{-1} H_{IB} = \frac{H_{BI} H_{IB}}{\omega - E_{\mathrm{int}}} \wedge H_{\mathrm{eff}}(\omega) = H_{BB} + \frac{H_{BI} H_{IB}}{\omega - E_{\mathrm{int}}} \wedge E_{\mathrm{int}}^{\mathrm{eff}} = E_{\mathrm{int}} - \frac{H_{BI} H_{IB}}{E_{\mathrm{int}}} && [\text{D.IT.10.1}] \\
+\bigl\{ A \in \mathfrak{I}_{\mathbf{F}} : \mathrm{Prop}_\infty(A) \bigr\} = \{ \mathrm{EM} \} && [\text{T.BO.8.2}] \quad \blacksquare
+\end{aligned}\]
+
+T.IT.10.2 [\theta_j,\Theta_j,\varpi_A,\mathrm{Or},\delta_q,F_{\mathrm{S}}^\Sigma,\mathfrak{w}_{\mathsf{u}},\mathfrak{w}_{\mathsf{d}},H_{\mathrm{eff}},H_{II}]
+Stmt: \Bigl( \theta_2(\delta_q) = \frac{3\pi}{2} - \delta_q \wedge \Theta_2(\delta_q) - \frac{\pi}{2} = \delta_q = \frac{2}{27} \wedge \varpi_A\bigl(\mathrm{Or}(2)\bigr) = -\sin\frac{2}{27} \wedge \frac{1}{\bigl|\varpi_A\bigl(\mathrm{Or}(2)\bigr)\bigr|} = \csc\frac{2}{27} \Bigr) \wedge \Bigl( \mathfrak{w}_{\mathsf{u}} > 0 \wedge \mathfrak{w}_{\mathsf{d}} > 0 \implies \mathrm{q}_{\mathrm{r}}(\mathsf{u}) \neq \frac{\mathfrak{N}_{\mathsf{u}}}{\mathfrak{N}_{\mathrm{cells}}} \wedge \mathrm{q}_{\mathrm{r}}(\mathsf{d}) \neq \frac{\mathfrak{N}_{\mathsf{d}}}{\mathfrak{N}_{\mathrm{cells}}} \Bigr) \wedge \Bigl( \operatorname{spec}(H_{II}) \in \bigl\{ \bigl\{ \tfrac{3}{2}, \tfrac{1}{2} \bigr\}, \bigl\{ \pm \tfrac{\sqrt{109}}{10} \bigr\}, \bigl\{ \pm \tfrac{\sqrt{101}}{10} \bigr\} \bigr\} \Bigr) \wedge \Bigl( H_{II} \neq E_{\mathrm{int}} \implies H_{\mathrm{eff}}(\omega) \neq H_{BB} + \frac{H_{BI} H_{IB}}{\omega - E_{\mathrm{int}}} \Bigr)
+Proof:
+\[\begin{aligned}
+\theta_j(\delta_{\mathrm{ch}}) = \Bigl( \frac{\pi}{6} - \delta_{\mathrm{ch}} \Bigr) + \frac{2\pi j}{3} \wedge \delta_q = \frac{2}{27} &\implies \theta_2(\delta_q) = \frac{\pi}{6} + \frac{4\pi}{3} - \frac{2}{27} = \frac{3\pi}{2} - \frac{2}{27} && [\text{D.FR.8.4}, \text{T.FR.5.3}] \\
+\cos\Bigl( \frac{3\pi}{2} - \delta_q \Bigr) = -\sin\delta_q \wedge \Theta_j := \arccos\bigl( \cos\theta_j(\delta_{\mathrm{ch}}) \bigr) &\implies \Theta_2(\delta_q) = \arccos\Bigl( -\sin\frac{2}{27} \Bigr) = \frac{\pi}{2} + \frac{2}{27} && [\text{D.FR.8.4}, \text{M.BT.2.2}] \\
+\Theta_2(\delta_q) - \frac{\pi}{2} = \frac{2}{27} \wedge \varpi_A\bigl(\mathrm{Or}(j)\bigr) = 1 - 4\varepsilon_q^{(j)} = \cos\Theta_j &\implies \varpi_A\bigl(\mathrm{Or}(2)\bigr) = -\sin\frac{2}{27} \wedge \frac{1}{\bigl|\varpi_A\bigl(\mathrm{Or}(2)\bigr)\bigr|} = \csc\frac{2}{27} && [\text{D.FR.8.1}, \text{D.FR.8.4}, \text{T.HD.14.9}] \\
+\mathfrak{w}_{\mathsf{u}} > 0 \wedge \mathfrak{w}_{\mathsf{d}} > 0 &\implies \mathrm{q}_{\mathrm{r}}(\mathsf{u}) \neq \frac{\mathfrak{N}_{\mathsf{u}}}{\mathfrak{N}_{\mathrm{cells}}} \wedge \mathrm{q}_{\mathrm{r}}(\mathsf{d}) \neq \frac{\mathfrak{N}_{\mathsf{d}}}{\mathfrak{N}_{\mathrm{cells}}} && [\text{T.IT.8.4}, \text{D.IT.8.3}] \\
+\frac{3}{2} \neq \frac{\sqrt{109}}{10} \wedge \frac{1}{2} \neq \frac{\sqrt{101}}{10} \wedge \frac{\sqrt{109}}{10} \neq \frac{\sqrt{101}}{10} &\implies \operatorname{spec}(H_{II}) \in \bigl\{ \bigl\{ \tfrac{3}{2}, \tfrac{1}{2} \bigr\}, \bigl\{ \pm \tfrac{\sqrt{109}}{10} \bigr\}, \bigl\{ \pm \tfrac{\sqrt{101}}{10} \bigr\} \bigr\} && [\text{T.IT.9.2}, \text{D.IT.10.1}] \\
+H_{II} \neq E_{\mathrm{int}} &\implies H_{\mathrm{eff}}(\omega) \neq H_{BB} + \frac{H_{BI} H_{IB}}{\omega - E_{\mathrm{int}}} && [\text{D.IT.10.1}, \text{T.IT.10.1}] \quad \blacksquare
+\end{aligned}\]
+
+T.IT.10.3 [P_{D^-},O,\mathcal{C}_{3+3},\Pi_{I,S},B_{\mathrm{bind}},f_{\mathrm{adm}}]
+Stmt: \Bigl( \forall p \in [0, 1] : P_{D^-}(3, p) = 1 - f_{\mathrm{adm}}(3, p) = 0 \Bigr) \wedge \Bigl( O(6) = 2^{7} - 16 = 112 \wedge \forall p \in (0, 1] : P_{D^-}(6, p) = 1 - f_{\mathrm{adm}}(6, p) > 0 \Bigr) \wedge \Bigl( \mathcal{C}_{3+3} \implies \forall p \in [0, 1] : P_{D^-}(3, p) = 0 \Bigr) \wedge \Bigl( B_{\mathrm{bind}}(\Pi_{0,1}) > 0 \wedge B_{\mathrm{bind}}(\Pi_{1,0}) = 0 \Bigr)
+Proof:
+\[\begin{aligned}
+f_{\mathrm{adm}}(3, p) := \sum_{k=0}^{3} \binom{3}{k} p^k (1 - p)^{3 - k} = \bigl( p + (1 - p) \bigr)^{3} = 1 &\implies P_{D^-}(3, p) = 1 - f_{\mathrm{adm}}(3, p) = 0 && [\text{D.BO.4.1}, \text{D.IT.10.2}] \\
+\forall n \le 3 : \mathcal{P}_M^{(n)} F_{D^-} \mathcal{P}_M^{(n)} = 0 &\implies P_{D^-}(3, p) = 0 && [\text{T.BO.4.1}] \\
+O(6) = 2^{7} - 16 = 128 - 16 = 112 && [\text{T.BO.4.1}] \\
+P_{D^-}(6, p) = \sum_{k=4}^{6} \binom{6}{k} p^k (1 - p)^{6 - k} \wedge p \in (0, 1] &\implies P_{D^-}(6, p) > 0 && [\text{T.AT.7.2}, \text{D.IT.10.2}] \\
+\mathcal{C}_{3+3} \wedge n_{\mathrm{link}} \le 2 &\implies n \le 3 \implies P_{D^-}(3, p) = 0 && [\text{D.IT.10.2}, \text{T.BO.4.1}] \\
+B_{\mathrm{bind}}(\Pi_{0,1}) > 0 \wedge B_{\mathrm{bind}}(\Pi_{1,0}) = 0 && [\text{D.IT.10.2}] \quad \blacksquare
+\end{aligned}\]
