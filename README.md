@@ -114,27 +114,27 @@ The corpus is a graph before it is a document, and it has two kinds of edge.
 
 **Citations.** `citation` holds one row per citation edge, typed by the field and the
 aligned row it sits on: not "`T.BO.4.4` rests on `T.BO.4.3`" but "*row 2 of its
-proof* rests on `T.BO.4.3`". 2309 rows over 1484 distinct pairs.
+proof* rests on `T.BO.4.3`". 3813 rows over 2942 distinct pairs.
 
 **Symbols.** A citation is written only inside a `Proof:`, and a definition has no
 proof, so a definition can never emit one: the citation graph therefore ends at every
-definition (151 terminal nodes — the 6 axioms and all 145 definitions). The blocks do
+definition (151 terminal nodes — one per definition). The blocks do
 declare their symbols in the header, so the missing edges are recoverable: a field that
 contains an earlier block's declared symbol is using that block. `qcorpus/symbols.py`
 derives them, under three stated rules — an axiom or a definition declares a symbol
 while a theorem or a method only names one; a symbol matches token-exactly and
-contiguously; a redeclared symbol resolves to the nearest earlier declarer. 9383 symbol
-edges over 4435 pairs.
+contiguously; a redeclared symbol resolves to the nearest earlier declarer. 9424 symbol
+edges over 4523 pairs.
 
-The sets are **not nested** — 1089 pairs are citation-only, 2633 are symbol-only — so
-the dependency graph is their union: **5535 pairs**, and the grounding invariants are
+The sets are **not nested** — 1121 pairs are citation-only, 2703 are symbol-only — so
+the dependency graph is their union: **5644 pairs**, and the grounding invariants are
 stated over it. Every definition carries a `Basis` field citing the blocks its Sema
 composes, so the citation graph alone (2895 pairs, 3750 rows) anchors the whole
 corpus.
 
-    roots                     A.1, A.2 (2 of 468 blocks)
-    reaching an atom          465 of 465
-    definitions with an edge  148 of 148
+    roots                     A.1, A.2 (2 of 470 blocks)
+    reaching an atom          470 of 470
+    definitions with an edge  151 of 151
 
 `tools/mcp_dag.py` puts that union behind the Model Context Protocol, so a model walks
 the corpus instead of grepping it. Every traversal takes `via` — `both` (the union,
@@ -193,10 +193,10 @@ rows, emit, run the tests -- and an edit over the wire would skip the gate that 
    that breaks this splits at a comma and stops being a symbol, so the declaration
    leaves the graph with no error and no diff to show for it.
 
-Pinned counts live in `tests/test_store.py`: 3766 internal citation rows, 0 tag
-rows, 1229 vocabulary tokens; and in `tests/test_grounding.py`: 2904 citation pairs,
-4464 symbol pairs, 5560 in the union, 2656 symbol-only and 1096 citation-only, roots
-`A.1` and `A.2`, 468 blocks reaching an atom, 151 definitions with an edge. Change them deliberately, with the corpus. A citation
+Pinned counts live in `tests/test_store.py`: 3813 internal citation rows, 0 tag
+rows, 1231 vocabulary tokens; and in `tests/test_grounding.py`: 2942 citation pairs,
+4523 symbol pairs, 5645 in the union, 2703 symbol-only and 1122 citation-only, roots
+`A.1` and `A.2`, 470 blocks reaching an atom, 151 definitions with an edge. Change them deliberately, with the corpus. A citation
 names its ids one at a time; a span literal is refused by a test, because a span
 expands against reading order, so a block inserted inside it would join the
 citation with no diff to show for it. A row cites what the row uses: `T.BO.4.4`

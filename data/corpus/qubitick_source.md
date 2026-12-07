@@ -2156,7 +2156,7 @@ Basis: \text{D.FR.8.1}, \text{D.FR.8.3}, \text{D.FR.5.1}, \text{D.FR.0.1}, \text
 D.FR.8.5 [\varepsilon_q^{\mathrm{amb}},\Omega^{\mathrm{amb}},\mathcal{M}]
 Type: \varepsilon_q^{\mathrm{amb}}, \Omega^{\mathrm{amb}} : \mathcal{M} \to \mathbb{R}
 Sema:
-\varepsilon_q^{\mathrm{amb}}(x) \in \Bigl[ 0, \frac{1}{4} \Bigr] \wedge \Omega^{\mathrm{amb}}(x)^2 := 1 - 4\varepsilon_q^{\mathrm{amb}}(x) \wedge \Bigl( \varepsilon_q^{\mathrm{amb}} = 0 \implies \Omega^{\mathrm{amb}} = 1 \Bigr) \wedge \Bigl( \varepsilon_q^{\mathrm{amb}} \to \frac{1}{4} \implies \Omega^{\mathrm{amb}} \to 0 \Bigr) \wedge \varepsilon_q^{\mathrm{real}} = \varepsilon_q^{\mathrm{amb}}
+\varepsilon_q^{\mathrm{amb}}(x) \in \Bigl[ 0, \frac{1}{4} \Bigr] \wedge \Omega^{\mathrm{amb}}(x)^2 := 1 - 4\varepsilon_q^{\mathrm{amb}}(x) \wedge \Bigl( \varepsilon_q^{\mathrm{amb}} = 0 \implies \Omega^{\mathrm{amb}} = 1 \Bigr) \wedge \Bigl( \varepsilon_q^{\mathrm{amb}} \to \frac{1}{4} \implies \Omega^{\mathrm{amb}} \to 0 \Bigr) \wedge \varepsilon_q^{\mathrm{real}} = \varepsilon_q^{\mathrm{amb}} \wedge \Omega^{\mathrm{amb}} = \Omega
 Basis: \text{D.FR.8.1}, \text{D.FR.8.3}, \text{D.FR.8.4}, \text{D.FR.0.1}, \text{D.QB.1.1}
 
 T.FR.8.1 [\varpi_A,\varrho_A,\theta_A]
@@ -2927,7 +2927,8 @@ Proof:
 \[\begin{aligned}
 \mathfrak{h}(e) := \Omega(e)\,\mathfrak{h} \wedge \Omega^2 = \varpi_A := 1 - 4\varepsilon_q &\implies \mathfrak{h}(e) = \sqrt{1 - 4\varepsilon_q(e)}\,\mathfrak{h} && [\text{D.QB.1.1}, \text{T.HD.14.5}] \\
 \varepsilon_q = 0 \implies \Omega = 1 &\implies \mathfrak{h}(e) = \mathfrak{h} && [\text{T.HD.14.7}, \text{T.HD.14.5}] \\
-\theta_0(\delta_\ell) \in \Bigl( 0, \frac{\pi}{2} \Bigr) \wedge \theta_1(\delta_\ell) \in \Bigl( \frac{\pi}{2}, \frac{3\pi}{2} \Bigr) \wedge \theta_2(\delta_\ell) \in \Bigl( \pi, \frac{3\pi}{2} \Bigr) &\implies \varpi_A(\mathrm{Or}(0)) > 0 \wedge \varpi_A(\mathrm{Or}(1)) < 0 \wedge \varpi_A(\mathrm{Or}(2)) < 0 && [\text{D.FR.8.4}, \text{D.FR.8.1}, \text{T.FR.5.3}] \\
+\varpi_A = 1 - 4\varepsilon_q \wedge \varepsilon_q = \varepsilon_q^{(j)} = \frac{1 - \cos\Theta_j}{4} &\implies \varpi_A(\mathrm{Or}(j)) = \cos\Theta_j && [\text{D.FR.8.1}, \text{D.FR.8.3}, \text{D.FR.8.4}] \\
+\Theta_j := \arccos\bigl( \cos\theta_j(\delta_\ell) \bigr) \wedge \theta_0(\delta_\ell) \in \Bigl( 0, \frac{\pi}{2} \Bigr) \wedge \theta_1(\delta_\ell) \in \Bigl( \frac{\pi}{2}, \frac{3\pi}{2} \Bigr) \wedge \theta_2(\delta_\ell) \in \Bigl( \pi, \frac{3\pi}{2} \Bigr) &\implies \varpi_A(\mathrm{Or}(0)) > 0 \wedge \varpi_A(\mathrm{Or}(1)) < 0 \wedge \varpi_A(\mathrm{Or}(2)) < 0 && [\text{D.FR.8.4}, \text{D.FR.8.1}, \text{T.FR.5.3}] \\
 \varepsilon_q(e) = \varepsilon_q^{\mathrm{amb}}(e) &\implies \mathfrak{h}(e) = \sqrt{1 - 4\varepsilon_q^{\mathrm{amb}}(e)}\,\mathfrak{h} && [\text{D.FR.8.5}] \\
 \varepsilon_q \to \tfrac{1}{4} \implies \Omega^2 \to 0 &\implies \mathfrak{h}(e) \to 0 && [\text{T.HD.14.5}] \quad \blacksquare
 \end{aligned}
@@ -3044,7 +3045,7 @@ z_i^{(\mathrm{ch})} = \bigl( r_i(\delta_{\mathrm{ch}}) \bigr)^2 &\implies \frac{
 \frac{m_j^{(\nu)}}{m_i^{(\ell)}} = \frac{\sigma_\nu z_j^{(\nu)}}{\sigma_\ell z_i^{(\ell)}} &\implies m_i^{(\mathrm{ch})} = \lambda(\mathrm{ch})\, z_i^{(\mathrm{ch})} \implies \frac{m_i^{(\mathrm{ch})}}{m_j^{(\mathrm{ch})}} = \frac{z_i^{(\mathrm{ch})}}{z_j^{(\mathrm{ch})}} && [\text{T.HD.8.5}, \text{T.HD.16.4}] \\
 \delta_{\mathrm{ch}} = \delta_{\mathrm{ch}'} \wedge r_i(\delta) = 1 + \sqrt{2}\cos\Bigl( \delta + \frac{2\pi i}{3} \Bigr) &\implies r_i(\delta_{\mathrm{ch}}) = r_i(\delta_{\mathrm{ch}'}) \implies \frac{m_i^{(\mathrm{ch})}}{m_j^{(\mathrm{ch})}} = \frac{m_i^{(\mathrm{ch}')}}{m_j^{(\mathrm{ch}')}} && [\text{T.FR.5.1}] \\
 Q_r(\delta_{\mathrm{ch}}) = \frac{2}{3} \wedge m_i = \lambda z_i &\implies \frac{m_0 + m_1 + m_2}{\bigl( \sqrt{m_0} + \sqrt{m_1} + \sqrt{m_2} \bigr)^2} = Q_r(\delta_{\mathrm{ch}}) = \frac{2}{3} && [\text{T.HD.16.5}] \\
-\varepsilon_q^{(j)} = \frac{1 - \cos\Theta_j}{4} \wedge \delta_{\mathrm{ch}} \in \{ \delta_q, \delta_\nu, \delta_\ell \} &\implies z_i^{(\mathrm{ch})} = \bigl( r_i(\delta_{\mathrm{ch}}) \bigr)^2 && [\text{D.FR.8.4}, \text{T.FR.5.3}] \\
+\delta_{\mathrm{ch}} \in \{ \delta_q, \delta_\nu, \delta_\ell \} \wedge \Theta_j := \arccos\bigl( \cos\theta_j(\delta_{\mathrm{ch}}) \bigr) &\implies \varepsilon_q^{(j)} = \frac{1 - \cos\Theta_j}{4} && [\text{D.FR.8.4}, \text{T.FR.5.3}] \\
 16\delta_\nu = 9\delta_\ell = 27\delta_q = 2 &\implies \bigl| \{ \delta_{\mathrm{ch}} \} \bigr| = 3 \wedge \delta_{\mathrm{ch}} \ne \delta_{\mathrm{ch}'}\ (\mathrm{ch} \ne \mathrm{ch}') && [\text{T.FR.5.3}] \quad \blacksquare
 \end{aligned}
 

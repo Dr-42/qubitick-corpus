@@ -1150,7 +1150,7 @@ Three rungs sit one third of a turn apart, the first offset from the edge step b
 
 **D.FR.8.5** $\varepsilon_q^{\mathrm{amb}},\Omega^{\mathrm{amb}},\mathcal{M}$ — **The Ambient Field** · Math.
 
-The ambient phase charge is a field on the flavour locus, running from zero at the flat floor to a quarter at the dense-matter horizon, and the ambient lapse is the complement of four times it. At the flat end the lapse is one; as the quarter is approached the lapse tends to zero. The reality seat of the family sector takes this field as its value.
+The ambient phase charge is a field on the flavour locus, running from zero at the flat floor to a quarter at the dense-matter horizon, and the ambient lapse is the complement of four times it. At the flat end the lapse is one; as the quarter is approached the lapse tends to zero. The reality seat of the family sector takes this field as its value, and the ambient lapse is the lapse itself: \Omega^{\mathrm{amb}} = \Omega.
 
 **T.FR.8.4** $\theta_A,\varkappa_A,\varpi_A,\varrho_A$ — **The Alignment Order** · Math.
 
