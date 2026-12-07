@@ -126,8 +126,8 @@ while a theorem or a method only names one; a symbol matches token-exactly and
 contiguously; a redeclared symbol resolves to the nearest earlier declarer. 9424 symbol
 edges over 4523 pairs.
 
-The sets are **not nested** — 1121 pairs are citation-only, 2703 are symbol-only — so
-the dependency graph is their union: **5644 pairs**, and the grounding invariants are
+The sets are **not nested** — 1122 pairs are citation-only, 2703 are symbol-only — so
+the dependency graph is their union: **5645 pairs**, and the grounding invariants are
 stated over it. Every definition carries a `Basis` field citing the blocks its Sema
 composes, so the citation graph alone (2895 pairs, 3750 rows) anchors the whole
 corpus.
