@@ -4029,3 +4029,24 @@ P_{D^-}(6, p) = \sum_{k=4}^{6} \binom{6}{k} p^k (1 - p)^{6 - k} \wedge p \in (0,
 \mathcal{C}_{3+3} \wedge n_{\mathrm{link}} \le 2 &\implies n \le 3 \implies P_{D^-}(3, p) = 0 && [\text{D.IT.10.2}, \text{T.BO.4.1}] \\
 B_{\mathrm{bind}}(\Pi_{0,1}) > 0 \wedge B_{\mathrm{bind}}(\Pi_{1,0}) = 0 && [\text{D.IT.10.2}] \quad \blacksquare
 \end{aligned}\]
+
+D.IT.11.1 [d_{\mathrm{sh}},d_{\min},\delta_{\mathrm{pair}},\hat{\delta}_{\mathrm{pair}},a_p,\mathcal{E}_{\mathrm{nuc}}^{\mathrm{sh}},\Omega_{\mathrm{nuc}}]
+Type: d_{\mathrm{sh}}: \tau\to\mathbb{R}_{\ge0} \wedge d_{\min}\in\mathbb{R}_{>0} \wedge \delta_{\mathrm{pair}},\hat{\delta}_{\mathrm{pair}}:\tau_+\times\tau_+\to\mathbb{Z} \wedge a_p\in\mathbb{R}_{>0} \wedge \Omega_{\mathrm{nuc}}:\mathcal{M}\to\mathbb{R}_{>0} \wedge \mathcal{E}_{\mathrm{nuc}}^{\mathrm{sh}}:\tau_+\times\tau_+\to\mathbb{R}
+Sema:
+d_{\mathrm{sh}}(x) := \min_{c \in \mathcal{C}_{\mathrm{cl}}}|x-c| \wedge d_{\min} := |\Phi_0| \wedge \delta_{\mathrm{pair}}(N,Z) := (-1)^N + (-1)^Z \wedge \hat{\delta}_{\mathrm{pair}}(N,Z) := -\tfrac{1}{2}\bigl((-1)^N+(-1)^Z\bigr) \wedge a_p := \tfrac{3}{4}a_v \wedge \Omega_{\mathrm{nuc}}(x) := \sqrt{1-2\,\varepsilon_q^{\mathrm{amb}}(x)} \wedge \mathcal{E}_{\mathrm{nuc}}^{\mathrm{sh}}(N,Z) := \frac{\mathcal{E}_0(N,Z)}{\Omega_{\mathrm{nuc}}} - \frac{a_v}{E_{\mathrm{int}}}\Bigl[ \ln\bigl(d_{\mathrm{sh}}(N)+d_{\min}\bigr) + \ln\bigl(d_{\mathrm{sh}}(Z)+d_{\min}\bigr) \Bigr] - a_p\,\frac{\hat{\delta}_{\mathrm{pair}}(N,Z)}{(N+Z)^{1/2}}
+Basis: \text{D.AT.1.1}, \text{A.2}, \text{D.IT.7.1}, \text{D.IT.7.2}, \text{D.IT.9.7}, \text{T.HD.14.6}, \text{T.FR.5.3}, \text{D.FR.8.5}
+
+T.IT.11.1 [d_{\mathrm{sh}},d_{\min},\Omega_{\mathrm{nuc}},\mathcal{E}_{\mathrm{nuc}}^{\mathrm{sh}},\hat{\delta}_{\mathrm{pair}},a_p]
+Stmt: \Bigl( \forall x\in\tau: \bigl(d_{\mathrm{sh}}(x)=0 \iff x\in\mathcal{C}_{\mathrm{cl}}\bigr) \wedge \bigl(d_{\mathrm{sh}}(x)+d_{\min}\ge 2 > 1\bigr) \Bigr) \wedge \Bigl( \frac{a_v}{E_{\mathrm{int}}} = \frac{\ln 2}{36\,\mathfrak{h}} \wedge a_p = \tfrac{3}{4}a_v = \frac{\ln 2}{8\,\mathfrak{h}} = \frac{\delta_\nu \ln 2}{\mathfrak{h}} \Bigr) \wedge \Bigl( \forall x\in\mathcal{M}: 0<\varepsilon_q^{\mathrm{amb}}(x)<\tfrac{1}{4} \implies \Omega_{\mathrm{nuc}}(x)\in\Bigl(\tfrac{1}{\sqrt{2}},1\Bigr) \wedge \Omega_{\mathrm{nuc}}(x)>\Omega^{\mathrm{amb}}(x) \Bigr) \wedge \Bigl( N\equiv Z\equiv 0\;(\mathrm{mod}\;2) \implies \hat{\delta}_{\mathrm{pair}}=-1 \wedge -\frac{a_p\,\hat{\delta}_{\mathrm{pair}}}{(N+Z)^{1/2}}=+\frac{a_p}{(N+Z)^{1/2}}>0 \Bigr) \wedge \Bigl( N+Z\equiv 1\;(\mathrm{mod}\;2) \implies \hat{\delta}_{\mathrm{pair}}=0 \Bigr) \wedge \Bigl( N\equiv Z\equiv 1\;(\mathrm{mod}\;2) \implies \hat{\delta}_{\mathrm{pair}}=+1 \wedge -\frac{a_p\,\hat{\delta}_{\mathrm{pair}}}{(N+Z)^{1/2}}=-\frac{a_p}{(N+Z)^{1/2}}<0 \Bigr)
+Proof:
+\[\begin{aligned}
+d_{\mathrm{sh}}(x)=\min_{c\in\mathcal{C}_{\mathrm{cl}}}|x-c|=0 &\iff \exists c\in\mathcal{C}_{\mathrm{cl}}:x=c \iff x\in\mathcal{C}_{\mathrm{cl}} && [\text{D.IT.11.1}, \text{D.AT.1.1}] \\
+d_{\min}=|\Phi_0|=2 \wedge d_{\mathrm{sh}}(x)\ge0 &\implies d_{\mathrm{sh}}(x)+d_{\min}\ge2>1 && [\text{A.2}, \text{D.IT.11.1}] \\
+a_v=\frac{\ln 2}{6\mathfrak{h}} \wedge E_{\mathrm{int}}=6 &\implies \frac{a_v}{E_{\mathrm{int}}}=\frac{\ln 2}{36\mathfrak{h}} \wedge a_p=\tfrac{3}{4}a_v=\frac{\ln 2}{8\mathfrak{h}} && [\text{D.IT.7.1}, \text{T.HD.14.6}, \text{D.IT.11.1}] \\
+\delta_\nu=\tfrac{1}{8} &\implies \frac{\delta_\nu\ln 2}{\mathfrak{h}}=\frac{\ln 2}{8\mathfrak{h}}=a_p && [\text{T.FR.5.3}, \text{D.IT.11.1}] \\
+0<\varepsilon_q^{\mathrm{amb}}(x)<\tfrac{1}{4} &\implies \tfrac{1}{2}<1-2\varepsilon_q^{\mathrm{amb}}(x)<1 \implies \Omega_{\mathrm{nuc}}(x)=\sqrt{1-2\varepsilon_q^{\mathrm{amb}}(x)}\in\Bigl(\tfrac{1}{\sqrt{2}},1\Bigr) && [\text{D.FR.8.5}, \text{D.IT.11.1}] \\
+1-2\varepsilon_q^{\mathrm{amb}}(x)>1-4\varepsilon_q^{\mathrm{amb}}(x)>0 &\implies \Omega_{\mathrm{nuc}}(x)=\sqrt{1-2\varepsilon_q^{\mathrm{amb}}(x)}>\sqrt{1-4\varepsilon_q^{\mathrm{amb}}(x)}=\Omega^{\mathrm{amb}}(x) && [\text{D.FR.8.5}, \text{D.IT.11.1}] \\
+\bigl((-1)^N,(-1)^Z\bigr)=(+1,+1) &\implies \hat{\delta}_{\mathrm{pair}}=-\tfrac{1}{2}(1+1)=-1 \wedge -\frac{a_p\,\hat{\delta}_{\mathrm{pair}}}{(N+Z)^{1/2}}=+\frac{a_p}{(N+Z)^{1/2}}>0 && [\text{D.IT.11.1}] \\
+\bigl((-1)^N,(-1)^Z\bigr)\in\{(+1,-1),(-1,+1)\} &\implies \hat{\delta}_{\mathrm{pair}}=-\tfrac{1}{2}(0)=0 && [\text{D.IT.11.1}] \\
+\bigl((-1)^N,(-1)^Z\bigr)=(-1,-1) &\implies \hat{\delta}_{\mathrm{pair}}=-\tfrac{1}{2}(-2)=+1 \wedge -\frac{a_p\,\hat{\delta}_{\mathrm{pair}}}{(N+Z)^{1/2}}=-\frac{a_p}{(N+Z)^{1/2}}<0 && [\text{D.IT.11.1}] \quad \blacksquare
+\end{aligned}\]

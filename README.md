@@ -1,6 +1,6 @@
 # qubitick_db
 
-The formal corpus as data. `data/corpus/qubitick_source.md` is the corpus: **479**
+The formal corpus as data. `data/corpus/qubitick_source.md` is the corpus: **481**
 blocks of pure LaTeX symbols, one English paragraph each — six axioms, 454
 definitions and theorems over the strata BT, QB, BO, FR, HD, AT, IT, and 19 method
 blocks (kind `M`) stating the standard mathematics a tier leans on, each with the
@@ -10,7 +10,7 @@ byte, and SQLite is created on demand and thrown away. Git tracks the markdown.
 
 ## Files
 
-- `data/corpus/qubitick_source.md` — the corpus. 479 blocks over the strata
+- `data/corpus/qubitick_source.md` — the corpus. 481 blocks over the strata
   BT, QB, BO, FR, HD, AT, IT, plus six axioms.
 - `data/corpus/qubitick_annotations.md` — the English layer, one card per block,
   joined by id. Hand-written; not emitted.
@@ -132,8 +132,8 @@ stated over it. Every definition carries a `Basis` field citing the blocks its S
 composes, so the citation graph alone (2988 pairs, 3877 rows) anchors the whole
 corpus.
 
-    roots                     A.1, A.2 (2 of 479 blocks)
-    reaching an atom          479 of 479
+    roots                     A.1, A.2 (2 of 481 blocks)
+    reaching an atom          481 of 481
     definitions with an edge  155 of 155
 
 `tools/mcp_dag.py` puts that union behind the Model Context Protocol, so a model walks
@@ -195,8 +195,8 @@ rows, emit, run the tests -- and an edit over the wire would skip the gate that 
 
 Pinned counts live in `tests/test_store.py`: 3877 internal citation rows, 0 tag
 rows, 1252 vocabulary tokens; and in `tests/test_grounding.py`: 2988 citation pairs,
-4607 symbol pairs, 5763 in the union, 2775 symbol-only and 1156 citation-only, roots
-`A.1` and `A.2`, 479 blocks reaching an atom, 155 definitions with an edge. Change them deliberately, with the corpus. A citation
+4638 symbol pairs, 5800 in the union, 2797 symbol-only and 1162 citation-only, roots
+`A.1` and `A.2`, 481 blocks reaching an atom, 156 definitions with an edge. Change them deliberately, with the corpus. A citation
 names its ids one at a time; a span literal is refused by a test, because a span
 expands against reading order, so a block inserted inside it would join the
 citation with no diff to show for it. A row cites what the row uses: `T.BO.4.4`

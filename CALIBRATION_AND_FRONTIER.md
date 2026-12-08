@@ -102,6 +102,17 @@ staggering boundary, and the quantitative isolated quark mass magnitudes that th
 
 v2 must derive the ramp rather than read it, and must show the shell baseline is a limit of it.
 
+**Promoted (v2 L4, §42).** `D.IT.11.1` promotes `d_{\mathrm{sh}}`, `d_{\min}` and the shelled+paired binding law
+`\mathcal{E}_{\mathrm{nuc}}^{\mathrm{sh}}(N,Z) = \mathcal{E}_0/\Omega_{\mathrm{nuc}} - (a_v/E_{\mathrm{int}})[\ln(d_{\mathrm{sh}}(N)+d_{\min})+\ln(d_{\mathrm{sh}}(Z)+d_{\min})] - a_p\,\hat\delta_{\mathrm{pair}}(N+Z)^{-1/2}`,
+with `\Omega_{\mathrm{nuc}} := \sqrt{1-2\varepsilon_q^{\mathrm{amb}}}`. `T.IT.11.1` derives four exact symbolic properties zero-fittedly:
+`d_{\mathrm{sh}}(x)=0 \iff x\in\mathcal{C}_{\mathrm{cl}}` and `d_{\mathrm{sh}}+d_{\min}\ge 2 > 1` (the logarithm never vanishes on the closed shells);
+`a_v/E_{\mathrm{int}} = \ln 2/(36\,\mathfrak{h})` and `a_p = (3/4)a_v = \ln 2/(8\,\mathfrak{h}) = \delta_\nu \ln 2/\mathfrak{h}`;
+`\Omega_{\mathrm{nuc}}\in(1/\sqrt2,1)` and `\Omega_{\mathrm{nuc}} > \Omega^{\mathrm{amb}}` when `0<\varepsilon_q^{\mathrm{amb}}<1/4`; and the pairing term is
+`+a_p(N+Z)^{-1/2}` (even-even), `0` (odd-A), `-a_p(N+Z)^{-1/2}` (odd-odd). The external AME2026 sweep over 2613 nuclides
+at `\varepsilon_q^{\mathrm{amb}} = \varepsilon_\star` gives the verified zero-fit progression
+bare `\mathcal{E}_0` 4.3328 MeV to shelled 2.8228 MeV to shelled+paired 2.6705 MeV, with no fitted nuclear parameter.
+Microscopic closed-shell depth (0.6 MeV via the `D.IT.9.8` Nilsson–Strutinsky term) stays deferred.
+
 ### B3. Quark up/down inversion
 
 **In v1.0 (exact).** `T.FR.7.4` supplies the `(2, 3, 3)` `C_3` decomposition of `\mathfrak{su}(3)` (the

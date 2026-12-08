@@ -2050,6 +2050,15 @@ At the quark channel the third leg sits exactly one down-sector step past the ho
 
 With each three-particle singlet masked before coupling every local vertex has degree at most three, so the $D^-$ overflow probability vanishes identically on $[0,1]$, whereas an unfactorized six-fold vertex carries $O(6)=112$ and a strictly positive overflow tail on $(0,1]$. The channel selection follows the declared premises: the isospin-singlet spin-triplet channel binds and the isospin-triplet spin-singlet channels do not.
 
+
+**D.IT.11.1** $d_{\mathrm{sh}},d_{\min},\delta_{\mathrm{pair}},\hat{\delta}_{\mathrm{pair}},a_p,\mathcal{E}_{\mathrm{nuc}}^{\mathrm{sh}},\Omega_{\mathrm{nuc}}$ — **The Shelled Pairing Specialization** · Math.
+
+This block formally assigns the shell-closure distance d_sh(x) := min over the closed shells {2,8,20,28,50,82,126} of |x-c|, the floor offset d_min := |Phi_0| = 2, the odd-even pairing parities delta_pair and delta_pair-hat (in {-2,0,+2} and {-1,0,+1} respectively), and the ambient nuclear lapse Omega_nuc := sqrt(1 - 2 eps_q^amb). Two items are DECLARED zero-fit specializations rather than derived: a_p := (3/4) a_v, and Omega_nuc := sqrt(1 - 2 eps_q^amb) as a separate ambient-lapse factor in front of E_0. The pairing term -a_p delta_pair-hat (N+Z)^-1/2 together with b_N = b_Z = a_v/E_int constitutes the shelled-plus-paired binding specialization of the D.IT.7.2 binding law.
+
+**T.IT.11.1** $d_{\mathrm{sh}},d_{\min},\Omega_{\mathrm{nuc}},\mathcal{E}_{\mathrm{nuc}}^{\mathrm{sh}},\hat{\delta}_{\mathrm{pair}},a_p$ — **Exact Symbolic Shelled-Binding Properties** · Math.
+
+The four asserted properties are DERIVED symbolically: d_sh(x)=0 exactly at the closed shells and d_sh + d_min >= 2 > 1, so the ln in the shelled binding law never hits zero; a_v/E_int = ln2/(36 h) with a_p = (3/4) a_v = ln2/(8 h) = delta_nu ln2/h via delta_nu = 1/8; Omega_nuc lies in (1/sqrt2, 1) and strictly above Omega^amb when 0 < eps_q^amb < 1/4; and the pairing term is +a_p (N+Z)^-1/2 for even-even, exactly 0 for odd-A, and -a_p (N+Z)^-1/2 for odd-odd nuclides.
+
 ---
 
 **Composing.** `parse_corpus.py` needs `Name` in the field regex; `build_html.js` prints
