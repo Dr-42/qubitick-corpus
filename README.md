@@ -1,12 +1,26 @@
-# qubitick_db
+# qubitick_db — v2.0.0
 
 The formal corpus as data. `data/corpus/qubitick_source.md` is the corpus: **481**
-blocks of pure LaTeX symbols, one English paragraph each — six axioms, 454
+blocks of pure LaTeX symbols, one English paragraph each — six axioms, 456
 definitions and theorems over the strata BT, QB, BO, FR, HD, AT, IT, and 19 method
 blocks (kind `M`) stating the standard mathematics a tier leans on, each with the
 source's proof and its DOI. It is both the
 source and the emitted artifact — ingest reads it, emit must reproduce it byte for
 byte, and SQLite is created on demand and thrown away. Git tracks the markdown.
+
+**v2.0.0.** The corpus is now **481 verified blocks** over the strata BT, QB, BO, FR,
+HD, AT, IT — formally complete through `IT.11` — closed under the derivation gates:
+481/481 blocks reach an axiom, the ingest/emit fixed point holds, 3,901 citations and
+660 declared symbols are tracked, the 70-test suite passes, and the PDF builds to 249
+pages with 0 overfull boxes. v2.0.0 is the direct successor of Zenodo v1
+([https://zenodo.org/doi/10.5281/zenodo.23266001](https://zenodo.org/doi/10.5281/zenodo.23266001)),
+which began at the Qubitic stratum (QB) without the Bitic axioms `A.1`–`A.6`.
+
+**The 16-stratum roadmap.** The corpus is the lower half of a sixteen-stratum, six-era
+architectural program (`<STRATA>.<tier>.<n>`). **Strata 0–6 are proved** — Bitic (BT),
+Qubitic (QB), Bosonic (BO), Fermionic (FR), Hadronic (HD), Atomic (AT), Isotopic (IT,
+through `IT.11`) — and **Strata 7–15 are the planned research roadmap**. The complete
+taxonomy is [CALIBRATION_AND_FRONTIER.md — Section C](CALIBRATION_AND_FRONTIER.md#section-c--the-16-stratum-architectural-program-eras-05)
 
 ## Files
 

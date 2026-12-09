@@ -1,0 +1,31 @@
+{
+  "title": "qubitick — the 16-stratum architectural corpus, v2.0.0",
+  "version": "v2.0.0",
+  "description": "The qubitick formal corpus as data: 481 verified blocks (A 6 + D 156 + T 300 + M 19) over the strata BT, QB, BO, FR, HD, AT, IT — complete through IT.11 — with 3,901 citations, 660 declared symbols, 70 tests passing, and a 249-page LaTeX build with 0 overfull boxes. Strata 0-6 are formally proved; Strata 7-15 document the architectural research roadmap (see CALIBRATION_AND_FRONTIER.md, Section C). Pure LaTeX symbols, no metalanguage, no measured numerals inside corpus fields.",
+  "creators": [
+    {
+      "name": "qubitick project",
+      "affiliation": ""
+    }
+  ],
+  "keywords": [
+    "formal corpus",
+    "axiomatic physics",
+    "qubit",
+    "quantum gravity",
+    "nuclear binding",
+    "Koide",
+    "16-stratum program"
+  ],
+  "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+  "upload_type": "publication",
+  "publication_type": "book",
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "scheme": "doi",
+      "identifier": "10.5281/zenodo.23266001",
+      "relation": "isNewVersionOf"
+    }
+  ]
+}
