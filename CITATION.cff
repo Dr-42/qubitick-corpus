@@ -16,6 +16,11 @@ authors:
   - family-names: "qubitick-project"
 identifiers:
   - type: doi
+    value: "10.5281/zenodo.24990933"
+  - type: doi
+    value: "10.5281/zenodo.23266000"
+    relation: isVersionOf
+  - type: doi
     value: "10.5281/zenodo.23266001"
     relation: isNewVersionOf
 license: CC-BY-4.0

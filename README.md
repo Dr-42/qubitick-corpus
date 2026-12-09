@@ -12,9 +12,11 @@ byte, and SQLite is created on demand and thrown away. Git tracks the markdown.
 HD, AT, IT — formally complete through `IT.11` — closed under the derivation gates:
 481/481 blocks reach an axiom, the ingest/emit fixed point holds, 3,901 citations and
 660 declared symbols are tracked, the 70-test suite passes, and the PDF builds to 249
-pages with 0 overfull boxes. v2.0.0 is the direct successor of Zenodo v1
-([https://zenodo.org/doi/10.5281/zenodo.23266001](https://zenodo.org/doi/10.5281/zenodo.23266001)),
-which began at the Qubitic stratum (QB) without the Bitic axioms `A.1`–`A.6`.
+pages with 0 overfull boxes. v2.0.0 is reserved under DOI
+[10.5281/zenodo.24990933](https://zenodo.org/doi/10.5281/zenodo.24990933) (concept DOI
+[10.5281/zenodo.23266000](https://zenodo.org/doi/10.5281/zenodo.23266000)), and is the direct
+successor of Zenodo v1 ([10.5281/zenodo.23266001](https://zenodo.org/doi/10.5281/zenodo.23266001)), which
+began at the Qubitic stratum (QB) without the Bitic axioms `A.1`–`A.6`.
 
 **The 16-stratum roadmap.** The corpus is the lower half of a sixteen-stratum, six-era
 architectural program (`<STRATA>.<tier>.<n>`). **Strata 0–6 are proved** — Bitic (BT),

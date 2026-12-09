@@ -7,10 +7,12 @@ so that v2.0.0 claims nothing it has not derived; **Section C** records the auth
 architectural program — the proved lineage that v2.0.0 already covers, and the research roadmap the remaining
 strata document.
 
-Lineage: v2.0.0 is the direct successor of Zenodo v1
-([https://zenodo.org/doi/10.5281/zenodo.23266001](https://zenodo.org/doi/10.5281/zenodo.23266001)) — the v1
-release began at the Qubitic stratum (QB) without the Bitic axioms `A.1`–`A.6`. v2.0.0 adds the Bitic foundation
-and carries the corpus to 481 formally proved blocks.
+Lineage: v2.0.0 is reserved under DOI
+[10.5281/zenodo.24990933](https://zenodo.org/doi/10.5281/zenodo.24990933) (concept DOI
+[10.5281/zenodo.23266000](https://zenodo.org/doi/10.5281/zenodo.23266000)); it is the direct successor of
+Zenodo v1 ([10.5281/zenodo.23266001](https://zenodo.org/doi/10.5281/zenodo.23266001)), which began at the Qubitic
+stratum (QB) without the Bitic axioms `A.1`–`A.6`. v2.0.0 adds the Bitic foundation and carries the corpus to
+481 formally proved blocks.
 
 This file is not a corpus block, not a citation target, and not an input to `tools/rebuild.py`. The frozen DAG
 (481 blocks, branch commit `27c29ac`) is unchanged by it. The sentinel rule holds throughout: a measured number
@@ -232,6 +234,5 @@ must grow from.
   `tools/rigor_certificate.py` 481/481 reach an axiom; `pytest -q` 70 passed; `tools/emit_pdf.py` 249 pages,
   0 overfull boxes.
 * This document is the §27 companion deliverable for v2.0.0. It sits outside the corpus DAG and outside the tests.
-* Lineage: v2.0.0 continues Zenodo v1
-  ([https://zenodo.org/doi/10.5281/zenodo.23266001](https://zenodo.org/doi/10.5281/zenodo.23266001)), which began
-  at the Qubitic stratum without the Bitic axioms `A.1`–`A.6`.
+* Lineage: v2.0.0 is reserved under DOI 10.5281/zenodo.24990933 (concept DOI 10.5281/zenodo.23266000); it continues Zenodo v1
+  (10.5281/zenodo.23266001), which began at the Qubitic stratum without the Bitic axioms `A.1`–`A.6`.
